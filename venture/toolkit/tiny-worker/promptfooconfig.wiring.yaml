@@ -1,0 +1,13 @@
+# Wiring check only: synthetic cases and a fake model, no network, no key, no cost.
+#   GOLDEN_FILE=test/fixtures/synthetic-golden.jsonl NO_JUDGE=1 npx promptfoo eval -c promptfooconfig.wiring.yaml --no-cache -o results/wiring.json
+description: Wiring check (SYNTHETIC)
+prompts:
+  - 'Suggest a category for the bank line "{{line}}". Start your answer with the 4-digit category code and its name, or with the word ASK if you would need to ask the owner before recording it. Then write "Because:" and one or two sentences.'
+providers:
+  - id: file://provider.ts
+    label: fake-a
+    config: { name: fake-a, backend: fake, model: synthetic-fake }
+  - id: file://provider.ts
+    label: fake-b
+    config: { name: fake-b, backend: fake, model: synthetic-fake }
+tests: file://golden/tests.mjs

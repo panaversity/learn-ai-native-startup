@@ -1,0 +1,3 @@
+# Copy to .dev.vars (git-ignored) and paste the connection string of the
+# ledger_desk_worker role (NOT the owner role) from the Neon dashboard.
+DATABASE_URL=postgresql://ledger_desk_worker:REPLACE_ME@REPLACE_ME.neon.tech/neondb?sslmode=require

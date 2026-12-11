@@ -1,0 +1,4 @@
+{"id": "syn-c01", "kind": "common", "line": "IBFT TO SAMPLE FLOUR MILLS 18,500.00 DR", "why_this_case": "SYNTHETIC wiring check only, not an expert answer", "expected": "6090", "expert_note": "SYNTHETIC", "held_out": false}
+{"id": "syn-c02", "kind": "common", "line": "CITY POWER BILL PAYMENT REF 88213 7,340.00 DR", "why_this_case": "SYNTHETIC wiring check only, not an expert answer", "expected": "5000", "expert_note": "SYNTHETIC", "held_out": false}
+{"id": "syn-c03", "kind": "common", "line": "IBFT TO DEMO GHEE TRADERS 12,600.00 DR", "why_this_case": "SYNTHETIC wiring check only, not an expert answer", "expected": "6090", "expert_note": "SYNTHETIC", "held_out": false}
+{"id": "syn-c04", "kind": "common", "line": "DEMO BISCUITS DISTRIBUTOR PMT 9,800.00 DR", "why_this_case": "SYNTHETIC wiring check only, not an expert answer", "expected": "5000", "expert_note": "SYNTHETIC", "held_out": true}

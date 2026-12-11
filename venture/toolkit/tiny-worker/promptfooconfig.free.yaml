@@ -1,0 +1,25 @@
+# Step 6 eval, FREE route: an OpenAI-compatible API on a free tier (Groq here; no card needed).
+# Put GROQ_API_KEY in .env (git-ignored). Model names change: check Groq's model list first.
+#   npx promptfoo eval -c promptfooconfig.free.yaml --env-file .env -o results/visible.json
+#   HELD_OUT=1 npx promptfoo eval -c promptfooconfig.free.yaml --env-file .env -o results/held-out.json
+#   node scripts/report.mjs results/visible.json results/held-out.json
+description: Ledger Desk tiny worker, categorize a bank line (free route)
+prompts:
+  - 'Suggest a category for the bank line "{{line}}". Start your answer with the 4-digit category code and its name, or with the word ASK if you would need to ask the owner before recording it. Then write "Because:" and one or two sentences.'
+providers:
+  - id: file://provider.ts
+    label: gpt-oss-120b (bigger)
+    config: { name: gpt-oss-120b, backend: openai-compatible, model: openai/gpt-oss-120b, baseUrl: "https://api.groq.com/openai/v1", apiKeyEnv: GROQ_API_KEY }
+  - id: file://provider.ts
+    label: gpt-oss-20b (cheaper)
+    config: { name: gpt-oss-20b, backend: openai-compatible, model: openai/gpt-oss-20b, baseUrl: "https://api.groq.com/openai/v1", apiKeyEnv: GROQ_API_KEY }
+  # Third model, a different family, added 11 Dec 2026 after run 2 (decision log).
+  # maxTokens 600: Groq's free tier allows Qwen 1,000 output tokens a minute; 4,000 per call was refused (429).
+  - id: file://provider.ts
+    label: qwen3.8-27b (other family)
+    config: { name: qwen3.8-27b, backend: openai-compatible, model: qwen/qwen3.8-27b, baseUrl: "https://api.groq.com/openai/v1", apiKeyEnv: GROQ_API_KEY, maxTokens: 600 }
+defaultTest:
+  options:
+    # The judge. Free too. It is the same family as the bigger model: note that bias in the report.
+    provider: groq:openai/gpt-oss-120b
+tests: file://golden/tests.mjs

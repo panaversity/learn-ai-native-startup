@@ -1,0 +1,17 @@
+# Ledger Desk's Governance Policy: who has authority over this record.
+# Roles only, never personal details. `human:expert` is the founding partner
+# (16 years keeping kiryana books). `human:founder` is the builder.
+version: "0.1"
+audiences:
+  team:
+    description: Ledger Desk's founders and its AI Workers (not customers)
+ownership:
+  - scope: { paths: ["rules"] }
+    owner: human:expert
+approval_authorities:
+  # The expert, and only the expert, approves the rules of the work.
+  # Claude (or any AI) is never an approval authority.
+  - scope: { paths: ["rules"] }
+    actors: [human:expert]
+takedown_authorities:
+  actors: [human:expert, human:founder]

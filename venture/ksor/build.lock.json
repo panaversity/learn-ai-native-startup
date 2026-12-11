@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "build_id": "sha256:f45aa2473971d5de564f8d60bf6441196346e218d6747a98779131b3446cc635",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-09T22:35:44.099Z",
+  "drafts": "hidden",
+  "instance_sha256": "f12e89e34e2b699da884efc843d46cc9a7a7f7f0756b9ac28354ddb09fd85a93",
+  "policy_sha256": "ed5a8322c170ddad7c9bfb09d69b8d6ce31418540ad58094091f17978fba89e0",
+  "people_sha256": "92ae46e536211dd4924b9d32b102a212495dfbc4610a184cf292523237b1f770",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [
+      "team"
+    ],
+    "viewers": {
+      "public": [
+        "public"
+      ],
+      "team": [
+        "public",
+        "team"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/r01-check-the-parchi-then-ask.md",
+      "sha256": "38dda3e8b226faefc53da3f56db0c4e90ff10e7fcf89510f3647bde8e41794f9",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r02-shop-running-costs-are-business.md",
+      "sha256": "31b969f8526b19bc8147e206dc179b6c39f8d0c63ed22d5a1fd458feb57ef3fc",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r03-household-spending-is-personal.md",
+      "sha256": "97e6e99c98727f33de73dd905eb20c897453567ef9d318f7eb0ce8345ce0c906",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r04-goods-taken-home-at-purchase-rate.md",
+      "sha256": "8d7d0ae92ed761725c9c86315a031df21e6da6acd4f38b503e3d2686cd2f314d",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r05-shared-bills-split-by-calculation.md",
+      "sha256": "7bf9b59b6e720ce0b5f9838cd25ee675326bad560c05b57ed973ce1b8ce4516a",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r06-relatives-pay.md",
+      "sha256": "7f46dd1f51fa4b06d6ed7e8b5c05db54c05923baf51474f19fe3e8aba54461ee",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r07-staff-salary-separate.md",
+      "sha256": "05fe75529ea9b929ef2765b74e875d86708f15f4f8ff08407a73e714afe9964f",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r08-hard-cases-go-to-the-accountant.md",
+      "sha256": "1c753b3bfb74c8af8192dcfc150cf0bbc66faf120e1dc52a353cd17de7b0aedb",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r09-daily-sales-one-total.md",
+      "sha256": "c804a657b5839b1530bc5a11e0942c3794b2ae6948d4307a25c154a8dbb28138",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r10-udhaar-per-customer.md",
+      "sha256": "c0ac9538e9a7440f191938cd769382a5ba5221ea591fbae846f8be29ca4051b6",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r11-supplier-dues-per-supplier.md",
+      "sha256": "adb94f861d5e0ddb3e9a9139dc133c883711f71826c1f810f811ae48c1fb764a",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r12-keep-the-parchi.md",
+      "sha256": "374b883c7db9fbf4385aa9e2807ca14cf21d4cfa5cf0669dbb5d06b1d2a2792b",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/r13-correct-a-wrong-entry.md",
+      "sha256": "a20ad94f11e08b90c1193a46901d2ba56128518639de612227a2816e32a53e39",
+      "status": "draft",
+      "audience": [
+        "team"
+      ],
+      "admitted": []
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "7a19bd37f28b281d4ff59a689d718b32f714f67e261c60f6e3ab702309f09607"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "1e69db948001a75482695c39e08c4ab94e010b950eba6aa9f03936764cbaedf3"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "17b8b8e8374e00798ff49be157c17cfa414d36b80fad73aa55bc5f67aac8252d",
+      "files": 1
+    },
+    {
+      "viewer": "team",
+      "sha256": "17b8b8e8374e00798ff49be157c17cfa414d36b80fad73aa55bc5f67aac8252d",
+      "files": 1
+    }
+  ]
+}
