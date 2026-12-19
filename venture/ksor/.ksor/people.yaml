@@ -1,0 +1,5 @@
+# Display names. Roles only: this repo never holds a real person's name.
+version: "0.1"
+people:
+  "human:expert": Founding partner (domain expert)
+  "human:founder": Founder (builder)

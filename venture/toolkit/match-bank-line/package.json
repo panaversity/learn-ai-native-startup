@@ -1,0 +1,17 @@
+{
+  "name": "ledger-desk-match-bank-line",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Step 3: match each bank line to the transaction already recorded for it, or say there is no match. Spec and tests first, code second.",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

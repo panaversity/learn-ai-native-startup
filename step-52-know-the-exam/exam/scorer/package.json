@@ -1,0 +1,14 @@
+{
+  "name": "pcsf-f-scorer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "score": "node --experimental-strip-types src/cli.ts score",
+    "draw": "node --experimental-strip-types src/cli.ts draw",
+    "score-diagnostic": "node --experimental-strip-types src/cli.ts score-diagnostic"
+  },
+  "dependencies": { "zod": "4.6.7" },
+  "devDependencies": { "typescript": "5.9.3", "vitest": "4.1.12" }
+}
