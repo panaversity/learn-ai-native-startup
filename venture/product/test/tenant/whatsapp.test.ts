@@ -45,7 +45,7 @@ const deliver = (from: string, message: object, o: { id?: string; signature?: st
 };
 const text = (body: string, quoted?: string) => ({ type: "text", text: { body }, ...(quoted && { context: { id: quoted } }) });
 const to = (number: string) => sent.filter((s) => s.to === number);
-const settle = () => new Promise((r) => setTimeout(r, 1_800)); // longer than a queue batch waits
+const settle = () => new Promise((r) => setTimeout(r, 800)); // time enough for the queue
 
 /** Links a number the real way: a message, the code that comes back, and the code typed in the app. */
 async function link(companyId: string, member: string) {

@@ -8,3 +8,11 @@ DATABASE_URL=
 LINK_SECRET=
 # Signs events that reach us, such as a bank feed. Made the same way.
 EVENT_SECRET=
+# The app_auth role on the same database. It holds sign-ins, and can't read the books.
+AUTH_DATABASE_URL=
+# Signs sessions. Made the same way as LINK_SECRET.
+AUTH_SECRET=
+# From the app's page in Meta for Developers. The verify token is any long text you make up.
+WHATSAPP_APP_SECRET=
+WHATSAPP_VERIFY_TOKEN=
+WHATSAPP_TOKEN=

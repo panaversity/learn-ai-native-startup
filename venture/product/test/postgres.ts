@@ -6,6 +6,7 @@ import { join } from "node:path";
 
 export const PORT = Number(process.env.PG_PORT ?? 25431); // below 32768, where the system picks ports of its own
 export const APP_URL = `postgresql://app_worker@127.0.0.1:${PORT}/closebook`;
+export const AUTH_URL = `postgresql://app_auth@127.0.0.1:${PORT}/closebook`;
 export const OWNER_URL = `postgresql://owner@127.0.0.1:${PORT}/closebook`;
 
 export default function setup() {

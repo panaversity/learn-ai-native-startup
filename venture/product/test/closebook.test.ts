@@ -2,7 +2,8 @@
 import { env, exports } from "cloudflare:workers";
 import { runDurableObjectAlarm } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import { conversationName } from "../src/closebook-worker.ts";
+import { conversationName } from "../src/conversations.ts";
+import { cookieFor } from "./people.ts";
 import { signLink } from "../src/links.ts";
 import { demoShop, goodClose, rows, seed, type Shop, usd } from "./seed.ts";
 import { plan, resetPlan, type Step } from "./script.ts";
@@ -22,9 +23,9 @@ async function open(over: Partial<Shop> = {}) {
     const [p] = await proposals();
     return signLink(env.LINK_SECRET, { companyId: shop.companyId, proposalId: p!.proposal_id, memberId: p!.reviewer_id, expiresAt: p!.expires_at.getTime(), ...change });
   };
-  const press = async (token: string, decision: "approve" | "reject") => {
+  const press = async (token: string, decision: "approve" | "reject", member = "rae") => {
     const [p] = await proposals();
-    return exports.default.fetch(`https://closebook.test/approve/${token}`, { method: "POST", body: new URLSearchParams({ decision, payloadHash: p!.payload_hash, note: "Checked" }) });
+    return exports.default.fetch(`https://closebook.test/approve/${token}`, { method: "POST", redirect: "manual", headers: { cookie: await cookieFor(shop.companyId, member) }, body: new URLSearchParams({ decision, payloadHash: p!.payload_hash, note: "Checked" }) });
   };
   return { shop, worker, image, count, proposals, link, press };
 }
@@ -175,7 +176,7 @@ describe("closing the month", () => {
     const { shop, worker, link, press, proposals } = await start();
     const good = await link();
     expect((await press(`${good.slice(0, -2)}xx`, "approve")).status).toBe(403);
-    expect((await press(await link({ memberId: "olive" }), "approve")).status).toBe(403);
+    expect((await press(await link({ memberId: "olive" }), "approve", "olive")).status).toBe(403);
     expect((await press(await link({ companyId: "another-shop" }), "approve")).status).toBe(403);
     expect(await proposals()).toMatchObject([{ status: "PENDING" }]);
     await press(good, "approve");
@@ -186,8 +187,8 @@ describe("closing the month", () => {
   });
 
   it("opening the link only shows it: a link preview can't approve", async () => {
-    const { link, proposals } = await start();
-    const page = await exports.default.fetch(`https://closebook.test/approve/${await link()}`);
+    const { shop, link, proposals } = await start();
+    const page = await exports.default.fetch(`https://closebook.test/approve/${await link()}`, { headers: { cookie: await cookieFor(shop.companyId, "rae") } });
     const html = await page.text();
     expect(html).toContain("300.00 USD");
     expect(html).toContain("The owner hasn&#39;t said what it bought");

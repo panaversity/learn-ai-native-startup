@@ -2,24 +2,9 @@
 // order (section 21 of the DSoR specification), and each stage is written down before the next.
 import { type Db, type Query, StoreUnavailable } from "../db.ts";
 import type { Applied, Rule } from "../rules/rules.ts";
+import { may, type Role } from "../roles.ts";
 import { Denied, type Operation, type Posting, prepare, type Prepared } from "./operations.ts";
 import { type BankLine, type Caller, type LedgerPort, Refused } from "./port.ts";
-
-type Role = "owner" | "reviewer" | "viewer";
-const ALLOWED: Record<string, Role[]> = {
-  list_transactions: ["viewer", "reviewer", "owner"],
-  match_lines: ["viewer", "reviewer", "owner"],
-  suggest_category: ["viewer", "reviewer", "owner"],
-  read_case: ["viewer", "reviewer", "owner"],
-  note_on_case: ["owner"],
-  start_close: ["owner"],
-  ask_owner: ["owner"],
-  record_expense: ["owner"],
-  close_month: ["owner"],
-  execute: ["owner"],
-  decide: ["reviewer"],
-  settle: ["reviewer"],
-}; // anything not listed is refused
 
 export type ProposalStatus = "PENDING" | "APPROVED" | "REJECTED" | "EXPIRED" | "EXECUTING" | "COMMITTED" | "FAILED" | "INVALIDATED" | "OUTCOME_UNKNOWN";
 export type Outcome =
@@ -245,7 +230,7 @@ export class Door {
 
   private async unauthorized(caller: Caller, operation: string): Promise<Outcome | null> {
     const role = await this.role(caller, caller.memberId);
-    if (role && ALLOWED[operation]?.includes(role)) return null;
+    if (role && may(role, operation)) return null;
     return this.refuse(caller, operation, "NOT_PERMITTED", "You aren't allowed to do this");
   }
 

@@ -17,7 +17,7 @@ export async function cookieFor(companyId: string | null, memberId: string): Pro
 }
 
 /** One person's browser: it keeps its cookies. */
-export function browser(cookie = "", ip: string = crypto.randomUUID()) {
+export function browser(cookie = "", ip = `10.${[1, 2, 3].map(() => Math.floor(Math.random() * 256)).join(".")}`) {
   const jar = new Map(cookie ? [[cookie.split("=")[0]!, cookie.slice(cookie.indexOf("=") + 1)]] : []);
   const send = async (method: string, path: string, body?: URLSearchParams | object, headers: Record<string, string> = {}) => {
     const form = body instanceof URLSearchParams;

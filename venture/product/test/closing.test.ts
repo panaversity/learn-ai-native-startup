@@ -2,11 +2,12 @@
 import { env, exports } from "cloudflare:workers";
 import { createScheduledController } from "cloudflare:test";
 import { afterEach, describe, expect, it } from "vitest";
-import { conversationName } from "../src/closebook-worker.ts";
+import { conversationName } from "../src/conversations.ts";
 import { reported } from "../src/closing/case-file.ts";
 import { answerQuestion, processId, startClose } from "../src/closing/start.ts";
 import { database } from "../src/db.ts";
 import { deliver, relay, signEvent } from "../src/events.ts";
+import { cookieFor } from "./people.ts";
 import { signLink } from "../src/links.ts";
 import index from "../src/index.ts";
 import { plan, resetPlan } from "./script.ts";
@@ -38,7 +39,7 @@ async function open(over: Partial<Shop> = {}, options: Parameters<typeof resetPl
   const review = async (decision: "approve" | "reject") => {
     const [p] = await rows<{ proposal_id: string; payload_hash: string; expires_at: Date }>(companyId, "SELECT * FROM proposals WHERE status = 'PENDING'");
     const token = await signLink(env.LINK_SECRET, { companyId, proposalId: p!.proposal_id, memberId: "rae", expiresAt: p!.expires_at.getTime() });
-    return exports.default.fetch(`https://closebook.test/approve/${token}`, { method: "POST", body: new URLSearchParams({ decision, payloadHash: p!.payload_hash, note: "Seen" }) });
+    return exports.default.fetch(`https://closebook.test/approve/${token}`, { method: "POST", redirect: "manual", headers: { cookie: await cookieFor(companyId, "rae") }, body: new URLSearchParams({ decision, payloadHash: p!.payload_hash, note: "Seen" }) });
   };
   const answerAll = async (text: string) => {
     for (const q of await eventually(questions, (all) => all.length > 0)) await answerQuestion(env, olive, q.question_id, text);

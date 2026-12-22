@@ -1,5 +1,8 @@
-// Why: the Worker's front door. Nothing is public until customers can sign in (step 20).
+// Why: the Worker's front door. Each way in works out for itself who is calling: a session, a signature or a linked number.
+import { api } from "./api.ts";
 import { approvalPage } from "./approval-page.ts";
+import { whatsappWebhook } from "./channels/whatsapp.ts";
+import { pages } from "./pages.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
@@ -12,15 +15,21 @@ const SHOPS = ["demo-bakery", "demo-toyshop", "demo-grocery"];
 
 export default {
   async fetch(request, env): Promise<Response> {
-    const approval = /^\/approve\/([\w-]+\.[\w-]+)$/.exec(new URL(request.url).pathname);
+    const { pathname } = new URL(request.url);
+    if (pathname.startsWith("/api/v1/")) return api(request, env);
+    if (pathname === "/channels/whatsapp") return whatsappWebhook(request, env);
+    const shown = await pages(request, env);
+    if (shown) return shown;
+
+    const approval = /^\/approve\/([\w-]+\.[\w-]+)$/.exec(pathname);
     if (approval) return approvalPage(request, env, approval[1]!);
 
-    const feed = /^\/events\/([a-z0-9-]{1,40})\/bank-feed$/.exec(new URL(request.url).pathname);
+    const feed = /^\/events\/([a-z0-9-]{1,40})\/bank-feed$/.exec(pathname);
     if (feed) return bankFeed(request, env, feed[1]!);
 
     // A lab door for the step 16 eval, on this computer only: it opens when .dev.vars sets LAB=on.
     // Never set LAB on a deployed Worker. It has no sign-in.
-    const [, lab, foundation, shop] = new URL(request.url).pathname.split("/");
+    const [, lab, foundation, shop] = pathname.split("/");
     if (env.LAB !== "on" || request.method !== "POST" || lab !== "lab" || !SHOPS.includes(shop ?? "")) {
       return new Response("Not found", { status: 404 });
     }

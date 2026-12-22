@@ -1,23 +1,11 @@
 // Why: the page behind an approval link. It shows what is stored, never the worker's own words for it.
 import { PROCESS, reviewed } from "./closing/start.ts";
 import { openDoor } from "./doors.ts";
-import { conversationName } from "./closebook-worker.ts";
+import { conversationName } from "./conversations.ts";
 import type { Outcome, Proposal } from "./dsor/door.ts";
-import type { Caller } from "./dsor/port.ts";
+import { escape, fromElsewhere, page, signInFirst } from "./html.ts";
 import { openLink } from "./links.ts";
-
-const HEADERS = {
-  "content-type": "text/html; charset=utf-8",
-  "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
-  "referrer-policy": "no-referrer", // the link itself is the key, so it mustn't travel to other sites
-  "cache-control": "no-store",
-  "x-content-type-options": "nosniff",
-};
-const escape = (value: unknown) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const page = (status: number, title: string, body: string) =>
-  new Response(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escape(title)}</title>
-<style>body{font:16px/1.5 system-ui;max-width:44rem;margin:2rem auto;padding:0 1rem}td,th{text-align:left;padding:.4rem .6rem .4rem 0;border-bottom:1px solid #ccc}textarea{width:100%}button{font:inherit;padding:.6rem 1.2rem;margin:.5rem .5rem 0 0}</style>
-<h1>${escape(title)}</h1>${body}</html>`, { status, headers: HEADERS });
+import { visitorOf } from "./tenant.ts";
 
 function render(p: Proposal): string {
   const { entries, openLines = [], receipt, closes } = p.payload.posting;
@@ -37,9 +25,18 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   const claims = await openLink(env.LINK_SECRET, token);
   // A link we didn't sign names no company we can trust, so there is no record to write it in.
   if (!claims) return page(403, "This link isn't valid", "<p>Ask for a new one.</p>");
-  // Until step 20 adds sign-in, whoever holds the link acts as the person it names.
-  const caller: Caller = { companyId: claims.companyId, memberId: claims.memberId, via: "direct" };
+  // The link says what to look at. Who is looking comes from the sign-in, and both must agree.
+  const visitor = await visitorOf(request, env);
+  if (visitor.kind === "stranger") return signInFirst(new URL(request.url).pathname);
   const door = openDoor(env);
+  const wrong = page(403, "This link is for someone else", "<p>Sign in as the person it was sent to, and open the shop it is about.</p>");
+  if (visitor.kind !== "member" || visitor.tenant.caller.companyId !== claims.companyId) return wrong;
+  const { caller } = visitor.tenant;
+  if (caller.memberId !== claims.memberId) {
+    await door.refuse(caller, "decide", "NOT_PERMITTED", "The approval link names another member");
+    return wrong;
+  }
+  if (request.method === "POST" && fromElsewhere(request, env)) return page(403, "Nothing was changed", "<p>This came from another site.</p>");
   const p = await door.show(caller, claims.proposalId);
 
   if (request.method === "GET") {

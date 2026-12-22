@@ -1,5 +1,9 @@
 // Why: events from outside, checked and taken once; and our own, never lost and acted on once.
 import { z } from "zod";
+import { handleWhatsApp, type InMessage } from "./channels/whatsapp.ts";
+import { sendWaiting, wakeSender } from "./channels/send.ts";
+import { conversationName } from "./conversations.ts";
+import { hex, hmac, sameText } from "./crypto.ts";
 import { startClose } from "./closing/start.ts";
 import { database, type Query } from "./db.ts";
 import { openDoor } from "./doors.ts";
@@ -16,24 +20,17 @@ const BankFeed = z.strictObject({
   lines: z.array(z.strictObject({ bankId: z.string().min(1).max(200), date: Day, money: Money, direction: z.enum(["in", "out"]), reference: z.string().max(500), isReversal: z.boolean() })).max(1000),
 });
 
-const hmac = async (key: ArrayBuffer | Uint8Array<ArrayBuffer>, text: string) => {
-  const k = await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return crypto.subtle.sign("HMAC", k, new TextEncoder().encode(text));
-};
-const hex = (bytes: ArrayBuffer) => Buffer.from(bytes).toString("hex");
-
 /** Each company has its own key, made from the secret and its ID, so one shop's feed can't sign for another. */
 export async function signEvent(secret: string, companyId: string, body: string, at: number): Promise<string> {
   if (secret.length < 32) throw new Error("EVENT_SECRET must be at least 32 characters");
-  const companyKey = await hmac(new TextEncoder().encode(secret), `company:${companyId}`);
+  const companyKey = await hmac(secret, `company:${companyId}`);
   return `t=${at},v1=${hex(await hmac(companyKey, `${at}.${body}`))}`;
 }
 
 async function signatureFits(env: Env, companyId: string, body: string, header: string): Promise<boolean> {
   const at = Number(/^t=(\d{1,16}),v1=[0-9a-f]+$/.exec(header)?.[1]);
   if (!at || Math.abs(Date.now() - at) > TOLERANCE_MS) return false;
-  const [right, given] = [await signEvent(env.EVENT_SECRET, companyId, body, at), header].map((s) => new TextEncoder().encode(s));
-  return right!.length === given!.length && crypto.subtle.timingSafeEqual(right!, given!);
+  return sameText(await signEvent(env.EVENT_SECRET, companyId, body, at), header);
 }
 
 export async function bankFeed(request: Request, env: Env, companyId: string): Promise<Response> {
@@ -59,7 +56,12 @@ export async function bankFeed(request: Request, env: Env, companyId: string): P
 // Out: the outbox ------------------------------------------------------------
 
 export type OurEvent = { companyId: string; eventId: string; type: string; payload: { period: string } };
-export type Work = ({ kind: "event" } & OurEvent) | { kind: "start_close"; companyId: string; memberId: string; period: string };
+export type Work =
+  | ({ kind: "event" } & OurEvent)
+  | { kind: "start_close"; companyId: string; memberId: string; period: string }
+  | { kind: "whatsapp"; message: InMessage }
+  | { kind: "reply"; companyId: string; conversationId: string; operationId: string }
+  | { kind: "send"; companyId: string };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
 export const recordEvent = (q: Query, companyId: string, e: { id: string; type: string; payload: OurEvent["payload"] }) =>
@@ -86,31 +88,55 @@ export async function deliver(env: Env, e: OurEvent): Promise<void> {
   });
 }
 
-export async function consume(batch: MessageBatch<Work>, env: Env): Promise<void> {
-  for (const message of batch.messages) {
-    try {
-      const work = message.body;
-      if (work.kind === "event") await deliver(env, work);
-      else await startClose(env, { companyId: work.companyId, memberId: work.memberId, via: "agent" }, work.period, { again: false });
-      message.ack();
-    } catch (error) {
-      console.error("an event failed and will be tried again", error);
-      message.retry({ delaySeconds: 30 });
+async function perform(work: Work, env: Env): Promise<void> {
+  switch (work.kind) {
+    case "event":
+      await deliver(env, work);
+      return wakeSender(env, work.companyId);
+    case "start_close":
+      await startClose(env, { companyId: work.companyId, memberId: work.memberId, via: "agent" }, work.period, { again: false });
+      return;
+    case "whatsapp": return handleWhatsApp(env, work.message);
+    case "send": return sendWaiting(env, work.companyId);
+    case "reply": {
+      const state = await env.CLOSEBOOK_WORKER.getByName(conversationName(work.companyId, work.conversationId)).reply(work.operationId);
+      if (state === "done") return wakeSender(env, work.companyId);
+      // An answer wakes it at once. The long delay is only for a wait that ends by itself.
+      await env.EVENTS.send(work, { delaySeconds: state === "waiting" ? 43_200 : 5 });
     }
   }
+}
+
+export async function consume(batch: MessageBatch<Work>, env: Env): Promise<void> {
+  const one = async (message: Message<Work>) => {
+    try {
+      await perform(message.body, env);
+      message.ack();
+    } catch (error) {
+      console.error(`${message.body.kind} failed and will be tried again`, error);
+      message.retry({ delaySeconds: 30 });
+    }
+  };
+  const isReply = (m: Message<Work>) => m.body.kind === "reply"; // these may wait for the model, so they don't hold up the rest
+  const replies = Promise.all(batch.messages.filter(isReply).map(one));
+  for (const message of batch.messages) if (!isReply(message)) await one(message);
+  await replies;
 }
 
 // The schedule ---------------------------------------------------------------
 
 export async function onSchedule(env: Env, cron: string, at: Date): Promise<void> {
-  const shops = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string; member_id: string; close_day: number }>("SELECT company_id, member_id, close_day FROM close_schedule"));
-  if (cron === "0 6 * * *") {
-    const last = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
-    // "Has come", not "is today": a day we missed is caught up. Starting twice starts it once.
-    for (const s of shops.filter((s) => s.close_day <= at.getUTCDate())) {
-      await env.EVENTS.send({ kind: "start_close", companyId: s.company_id, memberId: s.member_id, period: last } satisfies Work);
+  if (cron !== "0 6 * * *") {
+    const all = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));
+    for (const { company_id: id } of all) {
+      await relay(env, id).then(() => sendWaiting(env, id)).catch((error) => console.error(`sending for ${id} failed`, error));
     }
     return;
   }
-  for (const s of shops) await relay(env, s.company_id).catch((error) => console.error(`relay for ${s.company_id} failed`, error));
+  const shops = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string; member_id: string; close_day: number }>("SELECT company_id, member_id, close_day FROM close_schedule"));
+  const last = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+  // "Has come", not "is today": a day we missed is caught up. Starting twice starts it once.
+  for (const s of shops.filter((s) => s.close_day <= at.getUTCDate())) {
+    await env.EVENTS.send({ kind: "start_close", companyId: s.company_id, memberId: s.member_id, period: last } satisfies Work);
+  }
 }

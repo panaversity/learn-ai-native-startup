@@ -1,5 +1,6 @@
 // Why: how a close is started once, and how people's answers reach it.
 import { coordinator } from "../coordinator.ts";
+import { conversationName } from "../conversations.ts";
 import { database } from "../db.ts";
 import { openDoor } from "../doors.ts";
 import type { Caller } from "../dsor/port.ts";
@@ -48,9 +49,11 @@ async function wake(env: Env, id: string, type: "answers" | "review"): Promise<v
   if (status !== "complete" && status !== "errored" && status !== "terminated") await process.sendEvent({ type, payload: {} });
 }
 
+type Answered = { taken: true } | { taken: false; reason: string };
+
 /** The owner's answer to a question a process asked. It moves on once every question has its answer. */
-export async function answerQuestion(env: Env, caller: Caller, questionId: string, text: string): Promise<{ taken: true } | { taken: false; reason: string }> {
-  const allowed = await openDoor(env).read(caller, "ask_owner", async () => true);
+async function answerProcess(env: Env, caller: Caller, questionId: string, text: string): Promise<Answered> {
+  const allowed = await openDoor(env).read(caller, "answer_question", async () => true);
   if (allowed.status !== "OK") return { taken: false, reason: allowed.reason };
   const asked = await database(env.DATABASE_URL).tx(caller.companyId, async (q) => {
     const [row] = await q<{ conversation_id: string }>(
@@ -62,6 +65,16 @@ export async function answerQuestion(env: Env, caller: Caller, questionId: strin
   if (!asked) return { taken: false, reason: "This question isn't waiting for an answer" };
   if (asked.done) await wake(env, asked.id, "answers");
   return { taken: true };
+}
+
+/** The owner's answer, from any channel, to a question from a process or from a conversation. */
+export async function answerQuestion(env: Env, caller: Caller, questionId: string, text: string): Promise<Answered> {
+  const [q] = await database(env.DATABASE_URL).tx(caller.companyId, (sql) => sql<{ conversation_id: string }>("SELECT conversation_id FROM questions WHERE question_id = $1", [questionId]));
+  if (!q) return { taken: false, reason: "There is no such question" };
+  if (q.conversation_id.startsWith(PROCESS)) return answerProcess(env, caller, questionId, text);
+  const allowed = await openDoor(env).read(caller, "answer_question", async () => true);
+  if (allowed.status !== "OK") return { taken: false, reason: allowed.reason };
+  return env.CLOSEBOOK_WORKER.getByName(conversationName(caller.companyId, q.conversation_id)).answer(caller.memberId, questionId, text);
 }
 
 export const reviewed = (env: Env, conversationId: string) => wake(env, conversationId.slice(PROCESS.length), "review");

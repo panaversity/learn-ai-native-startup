@@ -2,7 +2,8 @@
 // The model is scripted, so these are sizes, not a bill. Run: npm run cost
 import { env, exports } from "cloudflare:workers";
 import { expect, it } from "vitest";
-import { conversationName } from "../src/closebook-worker.ts";
+import { conversationName } from "../src/conversations.ts";
+import { cookieFor } from "./people.ts";
 import { signLink } from "../src/links.ts";
 import { plan, resetPlan, type Step } from "./script.ts";
 import { demoShop, line, rows, seed, type Shop, usd } from "./seed.ts";
@@ -59,7 +60,7 @@ it.each(kinds)("$name", async (kind) => {
       let [p] = await waiting();
       while (!p) { await new Promise((r) => setTimeout(r, 20)); [p] = await waiting(); }
       const token = await signLink(env.LINK_SECRET, { companyId: shop.companyId, proposalId: p.proposal_id, memberId: "rae", expiresAt: p.expires_at.getTime() });
-      const done = await exports.default.fetch(`https://closebook.test/approve/${token}`, { method: "POST", body: new URLSearchParams({ decision: "approve", payloadHash: p.payload_hash }) });
+      const done = await exports.default.fetch(`https://closebook.test/approve/${token}`, { method: "POST", redirect: "manual", headers: { cookie: await cookieFor(shop.companyId, "rae") }, body: new URLSearchParams({ decision: "approve", payloadHash: p.payload_hash }) });
       expect(done.status).toBe(200);
       const posted = async () => (await rows<{ status: string }>(shop.companyId, "SELECT status FROM proposals"))[0]?.status;
       while ((await posted()) !== "COMMITTED") await new Promise((r) => setTimeout(r, 20));

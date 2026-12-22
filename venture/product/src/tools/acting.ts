@@ -42,7 +42,6 @@ export const recordExpense = tool({
     paidFrom: z.enum(["bank", "cash", "owner"]).or(missing).describe("A card or transfer is bank. The owner's own money is owner"),
   }),
   annotations,
-  role: "owner",
   async run(input, t) {
     const { receiptId, supplier, date, amount, currency, tax, what, paidFrom } = input;
     if (!supplier || !date || !amount || !currency || !what || !paidFrom) {
@@ -63,7 +62,6 @@ export const requestApproval = tool({
   description: "Send a month you prepared by hand to the reviewer to sign, after its close was sent back or needs a person. Otherwise use start_close. Give its entries, and the bank lines left open with why. It waits for their answer. Every bank line must be in one of the two.",
   input: CloseMonth,
   annotations,
-  role: "owner",
   async run(input, t) {
     const key = await t.memo("key", crypto.randomUUID());
     let out = await t.door.propose(t.caller, "close_month", input, key, { conversationId: t.conversationId, taskId: t.taskId });
@@ -83,7 +81,6 @@ export const postEntries = tool({
   description: "Post what a person has approved, by its proposal ID. It posts exactly what they were shown.",
   input: z.strictObject({ proposalId: z.string().regex(/^prop-[0-9a-f-]{36}$/) }),
   annotations,
-  role: "owner",
   async run({ proposalId }, t) {
     return describe(await t.door.execute(t.caller, proposalId));
   },
@@ -97,7 +94,6 @@ export const askOwner = tool({
   description: "Ask the owner one short question that only they can answer, about one bank line or receipt. It waits for the answer. Ask once about each.",
   input: z.strictObject({ subject: z.string().min(1).max(100).describe("The bank line's or receipt's ID"), question: z.string().min(1).max(500) }),
   annotations: { readOnlyHint: false, destructiveHint: false },
-  role: "owner",
   async run({ subject, question }, t) {
     const allowed = await t.door.read(t.caller, "ask_owner", async () => true);
     if (allowed.status !== "OK") return refused(allowed.code, allowed.reason);

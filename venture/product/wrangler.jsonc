@@ -5,9 +5,15 @@
   "compatibility_date": "2026-12-15",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
-  // No public URL until customers can sign in (step 20).
+  // No public URL until the security review (step 24).
   "workers_dev": false,
-  "vars": { "PI_MODEL": "claude-sonnet-5-5", "SDK_MODEL": "gpt-6.1-terra" },
+  "vars": {
+    "PI_MODEL": "claude-sonnet-5-5", "SDK_MODEL": "gpt-6.1-terra",
+    "BASE_URL": "http://localhost:8787", // the public address, once there is one
+    "EMAIL_FROM": "closebook@example.com",
+    "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0"
+  },
+  "send_email": [{ "name": "EMAIL" }],
   "durable_objects": {
     "bindings": [
       { "name": "PI_WORKER", "class_name": "PiWorker" },
@@ -24,7 +30,7 @@
   "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }],
   "queues": {
     "producers": [{ "binding": "EVENTS", "queue": "closebook-staging-events" }],
-    "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 1, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" }]
+    "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" }]
   },
   // 06:00 UTC: start the closes that are due. Every ten minutes: send events a crash left behind.
   "triggers": { "crons": ["0 6 * * *", "*/10 * * * *"] },

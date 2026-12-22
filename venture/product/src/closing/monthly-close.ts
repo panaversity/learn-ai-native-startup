@@ -10,6 +10,7 @@ import { recordEvent, relay } from "../events.ts";
 import { admittedRules, type Rule } from "../rules/rules.ts";
 import { type Answers, buildMonth, type Draft } from "./build.ts";
 import { confirmed, observed, reported, setStatus, type Status } from "./case-file.ts";
+import { wakeSender } from "../channels/send.ts";
 import { type CloseParams, PROCESS } from "./start.ts";
 
 const REMINDERS = 2;
@@ -45,7 +46,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
       });
     });
     await step.do("let go of the month", () => coordinator(this.env).release(companyId, period, id));
-    await step.do("send the event", () => relay(this.env, companyId));
+    await step.do("send the event and the messages", () => relay(this.env, companyId).then(() => wakeSender(this.env, companyId)));
     return { status: end.status };
   }
 
@@ -74,11 +75,13 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     if (read.draft.questions.length) {
       const asked = await step.do("ask the owner", retry, () => this.ask(id, caller, period, read.draft));
       if (asked > 0) {
+        await step.do("send the questions", retry, () => wakeSender(this.env, companyId));
         await say("waiting_owner", `Asked the owner about ${read.draft.questions.map((q) => q.bankId).join(", ")}`);
         for (let round = 0; round <= REMINDERS; round += 1) {
           await step.waitForEvent(`answers, round ${round}`, { type: "answers", timeout: reminderMs }).catch(() => null); // time ran out
           const left = await step.do(`after round ${round}`, retry, () => this.remind(id, caller, round));
           if (left === 0) break;
+          await step.do(`send reminders, round ${round}`, retry, () => wakeSender(this.env, companyId));
         }
       }
     }
@@ -95,6 +98,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     if (proposed.status === "DENIED") return { status: "needs_person", why: `${proposed.code}: ${proposed.reason}` };
     const { proposalId } = proposed;
     await say("waiting_review", `Sent to ${proposed.reviewerId}`, proposalId);
+    await step.do("send the approval link", retry, () => wakeSender(this.env, companyId));
 
     await step.waitForEvent("the review", { type: "review", timeout: approvalMs }).catch(() => null);
     // The event only woke us. What was decided is in the door's records.
