@@ -2,7 +2,7 @@
 
 **Done when:** `problem.md` says who, how often, how badly and what they do now, a stranger could prove each part wrong, and I agree with the three kill criteria before the first interview.
 
-**Status on 2026-12-22:** drafted. Not finished and not tagged: the founder's own version and agreement are open. Step 8 isn't finished either, so `venture/ksor/` had no approved rules to draw on.
+**Status on 2026-12-22:** the founder accepted the statement and the three kill criteria. Not tagged: the practice questions and the reflection are open. Step 8 isn't finished either, so `venture/ksor/` had no approved rules to draw on.
 
 ## What was done, and by whom
 
@@ -22,8 +22,8 @@ These are the AI's grades of its own work.
 
 ## Open, and only the founder can do it
 
-- [ ] Write my own four sentences in `problem.md`
-- [ ] Agree or change the three kill criteria **before** the first interview, and log it with who decided
+- [ ] Optional, and better for grading: my own four sentences in `problem.md`. I left the writing to the AI, and the file says so
+- [x] Agree the three kill criteria before the first interview (agreed 2026-12-22, logged)
 - [ ] Say which assumption I'm most afraid to test
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently

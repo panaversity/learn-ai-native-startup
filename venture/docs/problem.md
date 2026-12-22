@@ -1,6 +1,6 @@
 # The problem
 
-**Draft of 2026-12-22, written by the AI co-founder.** Nobody has been interviewed. Every number below is a guess, put there so that step 12 can prove it wrong.
+**Version of 2026-12-22, written by the AI co-founder and accepted by the founder.** Nobody has been interviewed. Every number below is a guess, put there so that step 12 can prove it wrong.
 
 ## 1. The problem statement (version 4)
 
@@ -22,11 +22,11 @@
 | 3 | Owners of one to three shops spend four hours or more a month matching bank lines, and their books are late. | A number to test. But it names our solution (matching) as the problem, and forgets the bookkeeper they already pay |
 | 4 | The statement above | The buyers from step 7; the owner's own hours; how late the books are; a cost they can name. Missing bills come first, because matching may be the easy part |
 
-**The founder's own version:** *(the step asks you to write four sentences by hand; put them here, then change version 4 where you disagree)*
+**The founder's own version:** the step asks for four sentences written by hand first. On 2026-12-22 the founder read this version, called it right and left the writing to the AI. So this file has no founder's version, and doesn't pretend to.
 
 ## 3. The three riskiest assumptions
 
-Ranked by what being wrong would cost us. The kill criteria are set now, before any interview, so that we can't move them later. They are the AI's proposals until the founder agrees.
+Ranked by what being wrong would cost us. The kill criteria are set now, before any interview, so that we can't move them later. The AI proposed them, and the founder agreed on 2026-12-22, before any interview.
 
 They are written for ten interviews. With fewer, use the same share, rounded up.
 

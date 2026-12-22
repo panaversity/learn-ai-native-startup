@@ -16,6 +16,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 
 - Never run `git commit` or `git push`. Every commit and push is mine.
 - Never write a real person's name, contact details or a customer's data in any file. No secrets, no keys in files.
+- Everything in this repo is in English: files, commits, tags. Chat with me is in Roman Urdu.
 - Notes for each step go in that step's `NOTES.md`.
 - Never invent evidence. Say plainly when something is a guess.
 - The product suggests. It never posts, pays or sends anything without a person's approval.
@@ -34,6 +35,8 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/decision-log.md`: one row per decision
 - `venture/docs/vertical-decision.md`: what we do, for whom, and the case against
 - `venture/docs/problem.md`: the problem, the riskiest assumptions and when we stop
+- `venture/docs/market.md`: competitors, market size and the road to scale
+- `venture/docs/discovery/`: who we interview, what we ask and how we ask permission
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
 - `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval
