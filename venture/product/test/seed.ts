@@ -33,7 +33,7 @@ export function demoShop(adapter = "native-neon", over: Partial<Shop> = {}): Sho
       { code: "supplies", name: "Supplies", kind: "expense" },
       { code: "electricity", name: "Electricity", kind: "expense" },
     ],
-    documents: [{ id: "doc-104", number: "INV-104", kind: "invoice", open: usd("300.00"), expectedDate: "2026-11-10" }],
+    documents: [{ id: "doc-104", number: "INV-104", kind: "invoice", open: usd("300.00"), expectedDate: "2026-11-10", account: "sales" }],
     statement: { period: "2026-11", opening: "1000.00", closing: "1200.00", currency: "USD" },
     lines: [
       line("b1", "2026-11-10", "in", "300.00", "INV-104"),
@@ -54,7 +54,7 @@ export async function seed(shop: Shop): Promise<Shop> {
     for (const a of shop.accounts) await q("INSERT INTO accounts VALUES ($1, $2, $3, $4)", [shop.companyId, a.code, a.name, a.kind]);
     const s = shop.statement;
     await q("INSERT INTO statements VALUES ($1, $2, $3, $4, $5)", [shop.companyId, s.period, s.opening, s.closing, s.currency]);
-    for (const d of shop.documents) await q("INSERT INTO open_documents VALUES ($1, $2, $3, $4, $5, $6, $7)", [shop.companyId, d.id, d.number, d.kind, d.open.amount, d.open.currency, d.expectedDate]);
+    for (const d of shop.documents) await q("INSERT INTO open_documents VALUES ($1, $2, $3, $4, $5, $6, $7, $8)", [shop.companyId, d.id, d.number, d.kind, d.open.amount, d.open.currency, d.expectedDate, d.account]);
     for (const l of shop.lines) await q("INSERT INTO bank_lines VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)", [shop.companyId, l.bankId, s.period, l.date, l.money.amount, l.money.currency, l.direction, l.reference, l.isReversal]);
   });
   return shop;

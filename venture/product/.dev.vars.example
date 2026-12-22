@@ -6,3 +6,5 @@ OPENAI_API_KEY=
 DATABASE_URL=
 # Signs approval links. Make one with: openssl rand -hex 32
 LINK_SECRET=
+# Signs events that reach us, such as a bank feed. Made the same way.
+EVENT_SECRET=

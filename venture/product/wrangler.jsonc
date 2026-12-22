@@ -12,12 +12,21 @@
     "bindings": [
       { "name": "PI_WORKER", "class_name": "PiWorker" },
       { "name": "SDK_WORKER", "class_name": "SdkWorker" },
-      { "name": "CLOSEBOOK_WORKER", "class_name": "CloseBookWorker" }
+      { "name": "CLOSEBOOK_WORKER", "class_name": "CloseBookWorker" },
+      { "name": "COORDINATOR", "class_name": "Coordinator" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["PiWorker", "SdkWorker"] },
-    { "tag": "v2", "new_sqlite_classes": ["CloseBookWorker"] }
+    { "tag": "v2", "new_sqlite_classes": ["CloseBookWorker"] },
+    { "tag": "v3", "new_sqlite_classes": ["Coordinator"] }
   ],
+  "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }],
+  "queues": {
+    "producers": [{ "binding": "EVENTS", "queue": "closebook-staging-events" }],
+    "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 1, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" }]
+  },
+  // 06:00 UTC: start the closes that are due. Every ten minutes: send events a crash left behind.
+  "triggers": { "crons": ["0 6 * * *", "*/10 * * * *"] },
   "r2_buckets": [{ "binding": "RECEIPTS", "bucket_name": "closebook-staging-receipts" }]
 }

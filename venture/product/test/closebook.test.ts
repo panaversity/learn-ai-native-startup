@@ -227,7 +227,7 @@ describe("reading and matching", () => {
   });
 
   it("spec 2, 4 and 9: a refund, another currency and two fitting invoices go to a person", async () => {
-    const invoice = (id: string, amount: string) => ({ id, number: id, kind: "invoice" as const, open: usd(amount), expectedDate: "2026-11-10" });
+    const invoice = (id: string, amount: string) => ({ id, number: id, kind: "invoice" as const, open: usd(amount), expectedDate: "2026-11-10", account: "sales" });
     const { worker } = await open({
       documents: [invoice("INV-1", "450.00"), invoice("INV-2", "450.00"), invoice("INV-3", "300.00"), invoice("INV-4", "75.00")],
       lines: [

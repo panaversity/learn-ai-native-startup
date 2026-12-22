@@ -8,7 +8,7 @@ export default defineConfig({
     cloudflareTest({
       main: "./test/worker.ts",
       wrangler: { configPath: "./wrangler.jsonc" },
-      miniflare: { bindings: { DATABASE_URL: APP_URL, OWNER_URL, LINK_SECRET: "made-up-secret-for-tests-only-0123456789" } },
+      miniflare: { bindings: { DATABASE_URL: APP_URL, OWNER_URL, EVENT_SECRET: "another-made-up-secret-for-tests-only-012345", LINK_SECRET: "made-up-secret-for-tests-only-0123456789" } },
     }),
   ],
   test: { testTimeout: 20_000, globalSetup: ["./test/postgres.ts"],

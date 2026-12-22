@@ -30,12 +30,14 @@ export async function maybeKill(at: "tool" | "model", ctx: DurableObjectState) {
 
 // The CloseBook worker's plan: what the scripted model does after each tool result.
 export type Step = { text: string } | { tool: string; input: unknown | ((lastResult: string, message: string) => unknown) };
-type Options = { killAfterPosting?: boolean; approvalMs?: number; reminderMs?: number };
+type Options = { killAfterPosting?: boolean; failAfterPosting?: boolean; approvalMs?: number; reminderMs?: number };
 
 export const plan = {
   steps: [] as Step[],
   byMessage: null as ((message: string) => Step[]) | null,
   options: {} as Options,
+  /** Runs in the middle of a posting. */
+  whilePosting: null as (() => Promise<unknown>) | null,
   kills: 0,
   modelCalls: 0,
   toolResults: [] as string[],
@@ -46,5 +48,5 @@ export const plan = {
 };
 
 export function resetPlan(steps: Step[], options: Options = {}) {
-  Object.assign(plan, { steps, byMessage: null, options, kills: 0, modelCalls: 0, toolResults: [], promptChars: 0, answerChars: 0, atOnce: 0 });
+  Object.assign(plan, { steps, byMessage: null, whilePosting: null, options, kills: 0, modelCalls: 0, toolResults: [], promptChars: 0, answerChars: 0, atOnce: 0 });
 }
