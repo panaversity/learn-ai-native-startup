@@ -1,0 +1,90 @@
+// Why: every adapter must behave the same, so the same tests run against each.
+import { describe, expect, it } from "vitest";
+import { FakeLedger } from "../../src/dsor/fake.ts";
+import { NativeNeonLedger } from "../../src/dsor/native-neon.ts";
+import type { Caller, LedgerPort } from "../../src/dsor/port.ts";
+import { appDb, demoShop, line, seed, type Shop, usd } from "../seed.ts";
+
+const as = (shop: Shop): Caller => ({ companyId: shop.companyId, memberId: "olive", via: "agent" });
+const entry = { date: "2026-11-14", debit: "electricity", credit: "bank", money: usd("80.00"), description: "Electricity", bankId: "b2" };
+
+const adapters: [string, (...shops: Shop[]) => Promise<LedgerPort>][] = [
+  ["native-neon", async (...shops) => (await Promise.all(shops.map(seed)), new NativeNeonLedger(appDb()))],
+  ["fake", async (...shops) => new FakeLedger(shops)],
+];
+
+describe.each(adapters)("the %s adapter", (_name, open) => {
+  it("reads back exact amounts", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    expect(await ledger.listTransactions(as(shop), "2026-11")).toEqual(shop.lines);
+    expect(await ledger.listOpenDocuments(as(shop))).toEqual(shop.documents);
+    expect(await ledger.statement(as(shop), "2026-11")).toEqual({ opening: "1000.00", closing: "1200.00", currency: "USD", closed: false });
+    expect(await ledger.statement(as(shop), "2026-10")).toBeNull();
+    expect((await ledger.listAccounts(as(shop))).map((a) => a.code).sort()).toEqual(shop.accounts.map((a) => a.code).sort());
+  });
+
+  it("spec 1: keeps a bank line sent twice once, and two real payments that look alike", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    const twin = line("b4", "2026-11-20", "out", "20.00", "CARD 4411");
+    expect(await ledger.addBankLine(as(shop), "2026-11", twin)).toBe("added");
+    expect(await ledger.addBankLine(as(shop), "2026-11", twin)).toBe("already_there");
+    expect((await ledger.listTransactions(as(shop), "2026-11")).filter((l) => l.money.amount === "20.00")).toHaveLength(2);
+  });
+
+  it("posts one key once, also when both calls arrive together", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    expect(await ledger.wasPosted(as(shop), "k1")).toBe(false);
+    await Promise.all([1, 2].map(() => ledger.postEntries(as(shop), "2026-11", [entry], "k1")));
+    expect(await ledger.listEntries(as(shop), "2026-11")).toEqual([entry]);
+    expect(await ledger.wasPosted(as(shop), "k1")).toBe(true);
+  });
+
+  it("posts all or nothing, and books a bank line once", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    await expect(ledger.postEntries(as(shop), "2026-11", [entry, { ...entry, bankId: "b3", debit: "no-such-account" }], "k1")).rejects.toMatchObject({ code: "UNKNOWN_ACCOUNT" });
+    expect(await ledger.listEntries(as(shop), "2026-11")).toEqual([]);
+    expect(await ledger.wasPosted(as(shop), "k1")).toBe(false);
+    await ledger.postEntries(as(shop), "2026-11", [entry], "k2");
+    await expect(ledger.postEntries(as(shop), "2026-11", [entry], "k3")).rejects.toMatchObject({ code: "ALREADY_BOOKED" });
+  });
+
+  it("spec 15: refuses an entry in a closed month", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    await ledger.closePeriod(as(shop), "2026-11");
+    await ledger.closePeriod(as(shop), "2026-11"); // closing twice is one close
+    expect((await ledger.statement(as(shop), "2026-11"))?.closed).toBe(true);
+    await expect(ledger.postEntries(as(shop), "2026-11", [entry], "k1")).rejects.toMatchObject({ code: "PERIOD_CLOSED" });
+  });
+
+  it("finds a receipt by its file, or by supplier, date and amount", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    const receipt = { sha256: "aa", supplier: "Corner Shop", date: "2026-11-14", money: usd("80.00") };
+    expect(await ledger.findReceipt(as(shop), receipt)).toBeNull();
+    await ledger.postEntries(as(shop), "2026-11", [entry], "k1", receipt);
+    expect(await ledger.findReceipt(as(shop), { ...receipt, supplier: "Other" })).toBe("same_file");
+    expect(await ledger.findReceipt(as(shop), { ...receipt, sha256: "bb", supplier: "corner shop " })).toBe("same_details");
+    expect(await ledger.findReceipt(as(shop), { ...receipt, sha256: "bb", money: usd("80.01") })).toBeNull();
+  });
+
+  it("DSOR cross-tenant: one shop never reads, posts into or closes another's books", async () => {
+    const [mine, theirs] = [demoShop(), demoShop()];
+    theirs.lines = [line("t1", "2026-11-02", "out", "77.77", "THEIRS")];
+    const ledger = await open(mine, theirs);
+    await ledger.postEntries(as(theirs), "2026-11", [{ ...entry, bankId: "t1", money: usd("77.77") }], "same-key", { sha256: "aa", supplier: "S", date: "2026-11-02", money: usd("77.77") });
+    await ledger.closePeriod(as(theirs), "2026-11");
+
+    expect(JSON.stringify(await ledger.listTransactions(as(mine), "2026-11"))).not.toContain("77.77");
+    expect(await ledger.listEntries(as(mine), "2026-11")).toEqual([]);
+    expect(await ledger.wasPosted(as(mine), "same-key")).toBe(false);
+    expect(await ledger.findReceipt(as(mine), { sha256: "aa", supplier: "S", date: "2026-11-02", money: usd("77.77") })).toBeNull();
+    expect((await ledger.statement(as(mine), "2026-11"))?.closed).toBe(false);
+    await ledger.postEntries(as(mine), "2026-11", [entry], "same-key"); // their key doesn't block ours
+    expect(await ledger.listEntries(as(theirs), "2026-11")).toHaveLength(1);
+  });
+});

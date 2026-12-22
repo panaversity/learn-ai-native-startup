@@ -1,0 +1,55 @@
+// Why: the one interface to a shop's books, whatever system holds them.
+import { z } from "zod";
+import { Money } from "../money.ts";
+
+/** Who is asking. It comes from a verified sign-in, never from a tool, a message or the model. */
+export type Caller = {
+  companyId: string;
+  memberId: string;
+  /** "agent" when the worker acts for the member, "direct" when the person acts. */
+  via: "agent" | "direct";
+};
+
+export const PERIOD = /^\d{4}-(0[1-9]|1[0-2])$/;
+export const Day = z.iso.date();
+export const Period = z.string().regex(PERIOD, "a month like 2026-11");
+
+export const Entry = z.strictObject({
+  date: Day,
+  debit: z.string().min(1),
+  credit: z.string().min(1),
+  money: Money,
+  description: z.string().min(1).max(300),
+  bankId: z.string().optional().describe("The bank line this entry books, if any"),
+});
+export type Entry = z.infer<typeof Entry>;
+
+export type Account = { code: string; name: string; kind: "bank" | "cash" | "income" | "expense" | "owner" | "other" };
+export type BankLine = { bankId: string; date: string; money: Money; direction: "in" | "out"; reference: string; isReversal: boolean };
+export type OpenDocument = { id: string; number: string; kind: "invoice" | "bill" | "customer_credit" | "supplier_credit"; open: Money; expectedDate: string };
+export type Statement = { opening: string; closing: string; currency: string; closed: boolean };
+export type Receipt = { sha256: string; supplier: string; date: string; money: Money; tax?: string | undefined };
+
+/** The books refused, and nothing changed. Any other error means that the outcome isn't known. */
+export class Refused extends Error {
+  constructor(readonly code: "PERIOD_CLOSED" | "ALREADY_BOOKED" | "UNKNOWN_ACCOUNT", message: string) {
+    super(message);
+  }
+}
+
+export interface LedgerPort {
+  listAccounts(caller: Caller): Promise<Account[]>;
+  listTransactions(caller: Caller, period: string): Promise<BankLine[]>;
+  listOpenDocuments(caller: Caller): Promise<OpenDocument[]>;
+  listEntries(caller: Caller, period: string): Promise<Entry[]>;
+  statement(caller: Caller, period: string): Promise<Statement | null>;
+  /** A receipt with the same file, or the same supplier, date and amount. */
+  findReceipt(caller: Caller, receipt: Receipt): Promise<"same_file" | "same_details" | null>;
+  /** Keeps a bank line once, by the bank's own ID. */
+  addBankLine(caller: Caller, period: string, line: BankLine): Promise<"added" | "already_there">;
+  /** All or nothing. The same key posts once, however often it is called. */
+  postEntries(caller: Caller, period: string, entries: Entry[], key: string, receipt?: Receipt): Promise<void>;
+  closePeriod(caller: Caller, period: string): Promise<void>;
+  /** Was this key posted? Used to settle an unknown outcome. */
+  wasPosted(caller: Caller, key: string): Promise<boolean>;
+}
