@@ -45,7 +45,7 @@ Everyone passes these before step 1 (or step 7, if you test out).
 
 ### C. Your venture
 
-**You're ready if** you have chosen what you will build. The recommended path is the default venture, **Ledger Desk**, an AI-native services firm that keeps the accounting books for small businesses and retailers and closes them every month, through all 51 steps and Parts II to IV (or the 51 steps, if you stop at Part I), followed by a [Domain Switch Fork](../docs/domain-switch-fork.md) into your own domain or a client's problem. If you already have an idea you have tested with real people, you may build it instead. Step 7 screens your choice with eight tests, so a rough idea is enough today.
+**You're ready if** you have chosen what you will build. The recommended path is the default venture, **Ledger Desk**, an AI-native services firm that keeps the accounting books for small businesses and retailers and closes them every month, through all 51 steps and Parts II and III (or the 51 steps, if you stop at Part I), followed by a [Domain Switch Fork](../docs/domain-switch-fork.md) into your own domain or a client's problem. If you already have an idea you have tested with real people, you may build it instead. Step 7 screens your choice with eight tests, so a rough idea is enough today.
 
 **Check.** Write two sentences in `NOTES.md`: the work your company would do, and for whom.
 

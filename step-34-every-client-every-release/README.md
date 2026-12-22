@@ -4,11 +4,11 @@ Your product now lives inside other companies' AI apps, and those apps change wi
 
 > 🚀 **For your venture:** every Monday, and before every release, Ledger Desk's eval set asks forty realistic questions through the connector ("what's open for October?", "approve the close", "can I expense my phone?") and checks the right tool, the right screen and the right confirmation. When a model update made the review screen appear for a simple status question, the eval caught it before any shop did.
 
-> 🎓 **In a class?** This step is part of **class 20 of 31**, with step 33. Open the [class 20 workspace](../docs/classes/class-20.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 8, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
+> 🎓 **In a class?** This step is part of **class 20 of 31**, with step 33. Open the [class 20 workspace](../docs/classes/class-20.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 > ✨ **Your Universal AI Application:** distribution through Claude and ChatGPT only pays if your product works in both, every week. This step makes that a measured fact, not a hope. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
-**Time:** about 9 hours.
+**Time:** about 8 hours.
 
 ## Learn first
 
@@ -60,7 +60,6 @@ In `venture/product/`:
 - A CI workflow that runs the tests and the eval set on every change and blocks a production deploy below your target score. It also runs `ksor build` on `venture/ksor/`, so a malformed or unapproved rule fails the build, and only admitted documents are published to search (step 32).
 - A weekly scheduled run of the eval set against production with a test company, so a model update shows up as a dropped score.
 - Screenshots `claude.png`, `claude-desktop.png` and `chatgpt.png` from your manual pass.
-- `docs/VERIFICATION.md`: an evidence package for the commit you tag, covering all four levels of [verification](../docs/agentic-app-verification.md), with your business oracle in `docs/verification/oracle.md` and the browser's screenshots in `docs/verification/browser/`.
 
 ## Key concepts
 
@@ -117,26 +116,19 @@ Read the Claude API MCP connector docs and Cloudflare's GitHub Actions guide. Re
 
 **5. The manual pass.** Follow `docs/client-matrix.md` in each app, as a made-up company, and fix or record every difference. Save `claude.png`, `claude-desktop.png` and `chatgpt.png`.
 
-**6. Verify the running product and its business answers.** Read [Agentic Application Verification](../docs/agentic-app-verification.md). Before you paste the prompt, write `venture/product/docs/verification/oracle.md` yourself: at least ten customer questions about your test company's data, each with the answer your domain expert gave or that you checked against a primary source, and how you got it. Record your choice of browser driver in `venture/docs/decision-log.md`.
-
-```text
-Help me verify my product at the four levels in docs/agentic-app-verification.md. First, show me what levels 1 and 2 already prove, with the commands and their results. Then read venture/product/docs/verification/oracle.md and tell me which kinds of case are missing (a money total, a top N, a date edge, an empty result, a refuse-or-escalate answer, another company's data), but don't compute or change any oracle answer: the answers come from my expert or a primary source. Then call my tools over MCP as each test company and compare each structured result with the oracle. Then drive a real browser against my deployed connector and web app as my test companies only (I will sign in myself, and you never type a password), ask the oracle questions that show a screen, and save what each screen showed, any console error and a screenshot in venture/product/docs/verification/browser/. List every mismatch and stop. Don't change any code until I have decided whether the oracle or the product is wrong. Then draft venture/product/docs/VERIFICATION.md with the four-level table for this commit, what failed and what I changed, and what this does not prove.
-```
-
-**7. Talk it through with your co-founder.** Decide what a failure means. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Decide what a failure means. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Show me the three worst misses from the last eval run. For each, ask me whether the fix belongs in the tool description, the code or the expected outcome, and argue for your view. Then challenge my target score: is it high enough to protect a paying customer, and low enough that we still ship? Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
 ```
 
-**8. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-34: <what you did>`, tag it `step-34-done` in **History**, and click **Push origin**.
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-34: <what you did>`, tag it `step-34-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 
 - The eval set scores at or above your target, with every miss explained
 - A deliberately broken tool description fails the CI gate and blocks the deploy
 - The manual pass is done in every app in your client matrix
-- A real browser driven by your AI, and your oracle's answers, agree with the deployed product (levels 3 and 4 of verification)
 
 ## Practice questions
 
@@ -266,7 +258,6 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A client matrix for Claude on the web, Claude Desktop and ChatGPT, with fallbacks and a manual pass (`claude.png`, `claude-desktop.png`, `chatgpt.png`)
 - [ ] A CI gate that blocks a production deploy when tests fail, `ksor build` fails or the eval score drops, shown working once with a deliberate break
 - [ ] A weekly scheduled eval run against production with a test company
-- [ ] `venture/product/docs/VERIFICATION.md` covers all four levels of [verification](../docs/agentic-app-verification.md) for the commit you tag: what ran, the result and the evidence for each, with your oracle (answers from your expert or a primary source, never from the product's code) in `verification/oracle.md`, browser screenshots in `verification/browser/`, what failed and what you changed, and what this does not prove
 - [ ] Tenant isolation: the eval set includes requests for another company's data, and every one is refused
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
 - [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers

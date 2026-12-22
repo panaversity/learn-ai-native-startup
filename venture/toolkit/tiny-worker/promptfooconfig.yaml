@@ -1,0 +1,20 @@
+# Step 6 eval, PAID route: Claude through the Anthropic API (needs ANTHROPIC_API_KEY with credit).
+# The same golden set runs on two models side by side. Free route: promptfooconfig.free.yaml.
+#   npx promptfoo eval -o results/visible.json                  # the 15 visible cases
+#   HELD_OUT=1 npx promptfoo eval -o results/held-out.json      # the 5 held-out cases, at the end only
+#   node scripts/report.mjs results/visible.json results/held-out.json
+description: Ledger Desk tiny worker, categorize a bank line (paid route)
+prompts:
+  - 'Suggest a category for the bank line "{{line}}". Start your answer with the 4-digit category code and its name, or with the word ASK if you would need to ask the owner before recording it. Then write "Because:" and one or two sentences.'
+providers:
+  - id: file://provider.ts
+    label: claude-opus-5-5
+    config: { name: claude-opus-5-5, backend: anthropic, model: claude-opus-5-5 }
+  - id: file://provider.ts
+    label: claude-haiku-5-5
+    config: { name: claude-haiku-5-5, backend: anthropic, model: claude-haiku-5-5 }
+defaultTest:
+  options:
+    # The judge, used only for the reason. A different model from the ones being graded where possible.
+    provider: anthropic:messages:claude-sonnet-5-5
+tests: file://golden/tests.mjs
