@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Code checks the category. A judge model grades only the reason.
+description: CloseBook tiny worker, categorize one bank line
+
+# The provider builds the full task from the case, so this is only a label.
+prompts:
+  - "{{line}}"
+
+providers:
+  - id: file://provider.ts
+    label: sonnet
+    config: { model: claude-sonnet-5-6 }
+  - id: file://provider.ts
+    label: haiku
+    config: { model: claude-haiku-5-5 }
+
+tests: file://eval/cases.ts
+
+defaultTest:
+  assert:
+    - type: javascript
+      metric: category
+      value: output.category === context.vars.expected
+    - type: llm-rubric
+      metric: reason
+      provider: anthropic:messages:claude-sonnet-5-6
+      value: >-
+        The output suggests a bookkeeping category for this bank line:
+        "{{line}}". Known facts: "{{note}}". Grade only the "reason", not
+        whether the category is right. Sound (score 1): it follows from the line
+        or the known facts, and adds no invented fact. Weak (score 0.5): true but
+        too vague to help a person check it. Wrong (score 0): it is missing,
+        invents a fact, or contradicts the line. Pass only when it is sound.

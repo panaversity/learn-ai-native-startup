@@ -23,10 +23,20 @@ const CHART_OF_ACCOUNTS: Record<string, string[]> = {
   "sample bakery": [
     "Cost of goods sold - Flour",
     "Cost of goods sold - Dairy",
+    "Cost of goods sold - Packaging",
     "Rent",
     "Utilities",
     "Salaries",
+    "Repairs and maintenance",
+    "Insurance",
+    "Advertising",
+    "Software",
+    "Bank charges",
+    "Equipment (asset)",
+    "Owner's money in or out",
     "Sales - Shop counter",
+    // Why: a worker with no way to say "I don't know" has to guess.
+    "Ask a person",
   ],
 };
 
