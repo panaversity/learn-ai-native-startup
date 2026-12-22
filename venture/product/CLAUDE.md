@@ -1,6 +1,48 @@
 # CloseBook product
 
-The one codebase the company runs. Company rules: `venture/CLAUDE.md`. What to build now: `spec.md`.
+The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
+
+- **The slice:** one shop's month, from bank lines to a close an accountant signed, plus telling it an expense and asking it a question.
+- **What to build:** `spec.md`. **What not to build:** `venture/docs/scope.md`.
+- **How the parts fit:** `docs/architecture.md`.
+- **Each session:** start from `docs/sessions/template.md`, end with an entry in `docs/sessions/log.md`.
+
+## Architecture decisions
+
+| Decision | Why |
+| --- | --- |
+| One core, two faces: the worker and the MCP server | A rule written twice will differ |
+| One Durable Object per conversation, `company:<id>:conversation:<id>` | Messages in one chat are handled in order |
+| One Workflow per business process, `company:<id>:close:<yyyy-mm>` | A close waits days for people, and must not start twice |
+| Neon with forced row-level security, the company set per transaction | The database refuses a mistake in our code |
+| The company comes from the signed-in user | A model or a document can name any company |
+| Rules only from what `ksor build` admitted, named with their version | A draft isn't a rule, and a decision must be explainable |
+| One append-only case file per shop per month | Work can be picked up, and checked, without the chat |
+| The books only through `src/dsor/` | Every action gets the same checks, whatever system is behind |
+| Side effects save their key before the outside call | A crash must not post twice |
+
+## Dependencies to avoid
+
+- An ORM: row-level security depends on SQL we can read
+- A second agent framework in the product: `@openai/agents` stays in the step 16 lab
+- `McpAgent`: deprecated. Use `createMcpHandler`
+- A DSoR or SSoR package: neither exists yet. We follow their designs in our own code
+- Floating-point money, anywhere
+
+## Trade-offs we accept
+
+- We run more ourselves, in return for choosing any model and keeping records in our own account
+- An unsure line goes to a person, even when a guess would usually be right
+- One country and one currency per shop at first
+
+## Never
+
+- Post, pay or send without a named person's approval
+- Take a company, role or approval from a tool input, a message or a document
+- Report an unknown result as done or failed, or retry it blindly
+- Record an approval of a rule: only the expert does
+- Put a real customer's data in a test, a fixture or a log
+- Edit a closed month or a case record
 
 ## Versions, pinned. Move Pi and `agents` together
 
@@ -9,7 +51,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`. What to b
 | Node | 24 |
 | `agents` | 0.35.x, the first that supports Pi 1.8 |
 | `@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, `chord` | 1.8.x |
-| `@openai/agents` | 0.23.x, for the step 16 comparison only |
+| `@openai/agents` | 0.23.x, for the step 16 lab only |
 
 Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi changes its stored data when it opens, and there is no way back.
 

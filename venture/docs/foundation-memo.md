@@ -50,7 +50,7 @@ The 0.38 hours assumes 6 seconds a call. The SDK would need an adapter to run Cl
 
 ## The choice
 
-**For now: the open stack, the academy's default.** The founder hasn't confirmed it. The reasons are that shop records stay in our own account, one Worker can serve both our own channels and the connector inside Claude and ChatGPT, and it survived both kills.
+**The open stack, the academy's default. The founder chose it on 2026-12-22**, after seeing the crash results and that cost doesn't separate the options. The reasons are that shop records stay in our own account, one Worker can serve both our own channels and the connector inside Claude and ChatGPT, and it survived both kills.
 
 **The best case against:** we are one person at ten hours a week, on an experimental harness. For three cents a month per shop, Managed Agents would take that work away.
 

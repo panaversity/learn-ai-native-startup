@@ -39,7 +39,7 @@
 
 ## Open, and only the founder can do it
 
-- [ ] Confirm or change the foundation
+- [x] Confirm or change the foundation: Pi Durable, 2026-12-22
 - [ ] An Anthropic key with credit in `.dev.vars` on my computer, then `eval/README.md`; put the scores in the memo
 - [ ] A Neon project with `production` and `dev` branches
 - [ ] Read `src/pi-worker.ts` against book lesson 33.8's checklist

@@ -1,0 +1,49 @@
+# Step 17: Architecture, Scope and CLAUDE.md — Notes
+
+**Done when:** a new session can read the files and know what to build, what to refuse and how the parts fit; the accountant has checked the failure cases; and each pilot customer has given written permission, or been asked for it.
+
+**Status on 2026-12-22:** all files written. Not finished and not tagged. Step 15's gate still comes first; the founder chose to go ahead while the interviews are pending.
+
+## The candidate slices
+
+The step asks the founder to write these. The founder left it to the AI, and hasn't chosen between them yet. The files assume number 1.
+
+| Candidate | What the customer pays for | Leaves out |
+| --- | --- | --- |
+| 1. The signed monthly close | A finished month | Tax, payroll, paying bills |
+| 2. Bank matching only | Fewer unmatched lines | The finished month. Software shops already pay for is adding this |
+| 3. Chasing missing bills only | No more reminders from the bookkeeper | Everything after. It may be the better start if step 12 shows that paper is the slow part |
+
+## What was done, and by whom
+
+The AI wrote the architecture, scope, spec, permission request and session files. The step asks the founder to sketch the architecture and write the spec by hand; both files say that didn't happen.
+
+## Checks
+
+- `spec.md` has 17 failure cases, including all eight the step names. It rests on draft rules, and it says so.
+- `CLAUDE.md` is under 120 lines.
+- Each part is marked slice or later, with its step.
+- One idea, a cash-flow forecast, was refused by the evidence rule and logged.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Completeness | 9 | Every file the step asks for |
+| Correctness | 6 | No accountant has read the spec |
+| Founder's judgment | 2 | The slice and sketch are the AI's |
+
+## Open, and only the founder can do it
+
+- [ ] Choose the slice, in one line, with why
+- [ ] Name one thing in `architecture.md` you would draw differently, or say why none
+- [ ] The accountant answers the four questions at the end of `spec.md`
+- [ ] Send the permission request to pilot customers, once there are any
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

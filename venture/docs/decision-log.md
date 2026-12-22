@@ -16,7 +16,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-22 | The prop tests one thing: an owner answers three questions on a phone. | Showing the matching; showing the finished report; collecting documents only | the co-founder's suggestion, with my general go-ahead | If owners don't answer, the close stalls | None yet | What five people do with it |
 | 2026-12-22 | **Not decided:** the price. $200 a month is a placeholder in the cost model. | A price from interviews | not decided | A price needs what people pay today | None yet | Five interviews |
 | 2026-12-22 | Start step 16 before the step 15 gate. | Wait for the interviews | me | The foundation work stays useful if the idea changes | My instruction in chat | Interviews that change the idea |
-| 2026-12-22 | **For now, to be confirmed by me:** build on the open stack (Pi Durable). | OpenAI Agents SDK; Claude Managed Agents | an academy default | Records stay in our account; it survived both kills. Cost doesn't separate the three | `foundation-memo.md` | Upgrades that cost more than a day, twice in three months |
+| 2026-12-22 | Build on the open stack (Pi Durable). | OpenAI Agents SDK; Claude Managed Agents | me, keeping the academy default | Records stay in our account; it survived both kills. Cost doesn't separate the three | `foundation-memo.md` | Upgrades that cost more than a day, twice in three months |
+| 2026-12-22 | **Assumed, for me to confirm:** the first slice is the signed monthly close. | Bank matching only; chasing missing bills only | the co-founder's suggestion | It is what a shop pays for, and matching alone is becoming free | None yet | Interviews showing that finding paper is the slow part |
+| 2026-12-22 | Refused: a 30-day cash-flow forecast in the MVP. | Build it now | the co-founder, applying the scope's evidence rule, with my general go-ahead | No customer has asked | No interviews | Three pilots ask without being prompted |
 
 ## Open questions
 
