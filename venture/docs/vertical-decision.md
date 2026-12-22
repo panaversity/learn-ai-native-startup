@@ -1,6 +1,6 @@
 # Vertical decision (draft, finalized at the Idea gate in step 15)
 
-**Status on 2026-12-22.** The founder chose bookkeeping over teaching. The AI co-founder drafted the rest; anything marked **proposed** still needs the founder's choice. No customer has been interviewed. Web sources were read only as search summaries, so open each one before relying on it.
+**Status on 2026-12-22.** The founder chose bookkeeping over teaching. The AI co-founder drafted the rest. The founder accepted its proposals for the beachhead, the business model and the entry route. Anything still marked **proposed** needs the founder's choice. No customer has been interviewed. Web sources were read only as search summaries, so open each one before relying on it.
 
 ## 1. The body of work
 
@@ -27,7 +27,7 @@ Done for the shop's owner, every month. The owner gets a closed month (every ban
 
 ## 3. The beachhead
 
-**Proposed: candidate B.** The founder decides.
+**Decision: candidate B**, the co-founder's suggestion, accepted by the founder.
 
 | Candidate | How to reach twenty in a month | Why they would buy first | Against |
 | --- | --- | --- | --- |
@@ -35,11 +35,11 @@ Done for the shop's owner, every month. The owner gets a closed month (every ban
 | **B. One to three shops that already pay an outside bookkeeper, reached through that bookkeeper** | Ten bookkeepers can each open several doors | They already pay for this work, and their records exist | The bookkeeper may see us as a rival |
 | C. Small online sellers | Seller groups online | Their records are already digital | More tools aimed at them, and payouts are harder to match |
 
-We propose B because money already changes hands there, and the bookkeeper can become the expert or the channel. That is reasoning, not evidence: steps 10 to 12 test it.
+B, because money already changes hands there, and the bookkeeper can become the expert or the channel. That is reasoning, not evidence: steps 10 to 12 test it.
 
 ## 4. Work or software
 
-**Proposed: sell the finished work.** A closed month at a fixed monthly price, done by an AI Worker and checked by the expert.
+**Decision: sell the finished work**, the co-founder's suggestion, accepted by the founder. A closed month at a fixed monthly price, done by an AI Worker and checked by the expert.
 
 | | Finished work | Software |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Written after the founder chose bookkeeping, most serious first.
 
 ## 6. The entry route
 
-**Proposed: native first**, then connect to the incumbents in step 45.
+**Decision: native first**, the co-founder's suggestion, accepted by the founder. Then we connect to the incumbents in step 45.
 
 | PPP question | Answer |
 | --- | --- |
@@ -74,7 +74,7 @@ Written after the founder chose bookkeeping, most serious first.
 | Fragmentation | **Probably.** Several systems compete, beside spreadsheets and paper. Which ones our buyers use is unknown |
 | AI applicability | **Yes.** Matching and sorting lines is recurring and checkable |
 
-Three of the four look good on paper, which would favour piggyback first. We still propose native first: we don't know that our buyers run either system, and a vendor's review shouldn't block the first pilot. **What would change it:** most interviewees in step 12 already use the same system.
+Three of the four look good on paper, which would favour piggyback first. We still chose native first: we don't know that our buyers run either system, and a vendor's review shouldn't block the first pilot. **What would change it:** most interviewees in step 12 already use the same system.
 
 [time]: https://www.accountantsdaily.com.au/business/21680-1-in-5-smes-spend-a-quarter-of-their-time-on-financial-admin
 [price]: https://www.nerdwallet.com/business/software/learn/bookkeeping-pricing

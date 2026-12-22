@@ -5,9 +5,9 @@ We keep the books of independent retailers with one to three shops, and close th
 ## The company today
 
 - **Vertical:** bookkeeping and the monthly close for small retailers. Chosen by the founder.
-- **Beachhead (proposed):** shops that already pay an outside bookkeeper, reached through that bookkeeper.
-- **Business model (proposed):** sell the finished close at a fixed monthly price, checked by a qualified expert. Not software the shop runs.
-- **Entry route (proposed):** native first; connect to other accounting systems later.
+- **Beachhead:** shops that already pay an outside bookkeeper, reached through that bookkeeper.
+- **Business model:** sell the finished close at a fixed monthly price, checked by a qualified expert. Not software the shop runs.
+- **Entry route:** native first; connect to other accounting systems later.
 - **Not yet:** a customer, an interview, revenue, or a committed accounting expert.
 
 Details and evidence: `venture/docs/vertical-decision.md`.
@@ -35,6 +35,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/vertical-decision.md`: what we do, for whom, and the case against
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
+- `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval
 - `venture/toolkit/`: practice code from steps 2 to 6, and `demo-shops/` (made-up data, never evidence)
 - `venture/founder-bio.md`: one page on me
 - `step-NN-.../NOTES.md`: notes for each step

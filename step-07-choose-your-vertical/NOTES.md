@@ -2,7 +2,7 @@
 
 **Done when:** `vertical-decision.md` has six sections with evidence or an open question behind every score, and the beachhead, the business model and the entry route are my own choices, with my reasons.
 
-**Status on 2026-12-22:** drafted. Not finished and not tagged: three choices and the expert are open.
+**Status on 2026-12-22:** drafted. Not finished and not tagged: the expert and the founder's own parts are open.
 
 ## What was done, and by whom
 
@@ -22,7 +22,7 @@
 ## Open, and only the founder can do it
 
 - [ ] My own reason for choosing bookkeeping, in the decision log
-- [ ] Choose the beachhead, the business model and the entry route
+- [x] Beachhead, business model and entry route: the co-founder's suggestions, accepted by the founder on 2026-12-22
 - [ ] Change any of the eight scores I disagree with
 - [ ] Rewrite the answer to the strongest objection in my words
 - [ ] An accountant agrees to be the expert (test 8)
