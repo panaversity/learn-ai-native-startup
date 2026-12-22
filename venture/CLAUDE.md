@@ -39,6 +39,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/discovery/`: who we interview, what we ask and how we ask permission
 - `venture/docs/first-price.md` and `venture/toolkit/cost-model/`: what a closed month costs us
 - `venture/docs/solution-concept.md` and `venture/prototype/`: the one interaction we test, with made-up data
+- `venture/product/`: the product's code, with its own `CLAUDE.md`. `venture/docs/foundation-memo.md` says why it runs on what it runs on
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
 - `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval

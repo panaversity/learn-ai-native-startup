@@ -1,0 +1,61 @@
+# Foundation memo
+
+**Draft of 2026-12-22, by the AI co-founder.** The crash results are measured. The costs are estimates: no paid model has run, and the rates come from web search summaries or a price list, not from the providers' pages.
+
+## What a crash did
+
+One worker, one spec, the same tests on both. Each object was killed for real, in the Workers runtime on this computer, with a scripted model.
+
+| Killed while | Pi Durable | OpenAI Agents SDK, nothing added |
+| --- | --- | --- |
+| The tool was running | Finished by itself, in under a second | Work lost. Nothing resumed in 6 seconds, and nothing was saved |
+| The model was answering | Finished by itself after about 4 seconds | Work lost |
+
+Nobody asked again in either case. Claude Managed Agents wasn't tested. The SDK result isn't a fault: durability is the part it leaves to us.
+
+Both workers passed the other seven tests, including a refused tool input that names another shop.
+
+## Cost of one closed month
+
+Job mix from `venture/toolkit/cost-model/`: 229 model calls. All *estimated*.
+
+| | Pi Durable | OpenAI Agents SDK | Claude Managed Agents |
+| --- | --- | --- | --- |
+| Model tokens, same Claude models on each | $0.68 | $0.68 | $0.68 |
+| Runtime | Part of our Cloudflare bill, below $0.05 (guess) | The same, plus our time to build durability | 0.38 hours × [$0.08](https://claude.com/blog/claude-managed-agents) = $0.03 |
+| Accountant's review | $40.00 | $40.00 | $40.00 |
+
+The 0.38 hours assumes 6 seconds a call. The SDK would need an adapter to run Claude; on OpenAI's own models the token cost would differ.
+
+**So cost doesn't decide this.** The three are within a few cents of each other, on a job where review costs $40. The usual argument for the open stack, that it is cheaper, doesn't hold with our numbers.
+
+## What does decide it
+
+| | Open stack (Pi Durable) | Claude Managed Agents |
+| --- | --- | --- |
+| Who runs it | We do, including upgrades that can't be undone | Anthropic |
+| Where a shop's conversation is stored | Our Cloudflare account | Anthropic's service, until deleted |
+| Choice of model | Any | Claude only |
+| Maturity | Experimental; the API changes between releases | In beta |
+| Fit with the next steps | The academy's reference stack, with prompts and tests for it | Allowed, but we adapt every step |
+
+## The economy model
+
+**Not scored.** The five questions and both models are set up in `venture/product/eval/`. They need an Anthropic key with credit.
+
+| Model | Score out of 5 | Cost per question |
+| --- | --- | --- |
+| claude-sonnet-5-5 | | |
+| claude-haiku-5-5 (economy) | | |
+
+## The choice
+
+**For now: the open stack, the academy's default.** The founder hasn't confirmed it. The reasons are that shop records stay in our own account, one Worker can serve both our own channels and the connector inside Claude and ChatGPT, and it survived both kills.
+
+**The best case against:** we are one person at ten hours a week, on an experimental harness. For three cents a month per shop, Managed Agents would take that work away.
+
+## What would change it
+
+- A Pi or `agents` upgrade costs us more than a day, twice in three months
+- Customers or their accountants accept conversations being held by Anthropic
+- The economy model scores no worse on Claude, and we never use another provider: then the choice of models is worth nothing to us

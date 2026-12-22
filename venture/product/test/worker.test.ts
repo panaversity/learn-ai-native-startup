@@ -1,13 +1,14 @@
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { resetScript, script } from "./script.ts";
+import { MAX_MODEL_CALLS } from "../src/job.ts";
 import { suppliesSpend } from "../src/purchases.ts";
 
-const until = async (done: () => Promise<boolean>, ms: number) => {
+const until = async (done: () => boolean, ms: number) => {
   const end = Date.now() + ms;
   while (Date.now() < end) {
-    if (await done().catch(() => false)) return true;
-    await new Promise((r) => setTimeout(r, 200));
+    if (done()) return true;
+    await new Promise((r) => setTimeout(r, 50));
   }
   return false;
 };
@@ -51,15 +52,35 @@ describe.each([
     expect(script.toolResults.join()).not.toMatch(/184\.50|95\.25/);
   });
 
-  it.each(["tool", "model"] as const)("survives being killed during the %s call", async (moment) => {
+  it("treats one operation ID as one question", async () => {
+    resetScript([askTool, answer]);
+    const both = [await shop().ask("Supplies in November 2026?", "op-5"), await shop().ask("Supplies in November 2026?", "op-5")];
+    expect(both[1]).toEqual(both[0]);
+    expect(script.toolRuns).toBe(1);
+  });
+
+  it("stops a model that keeps calling the tool", async () => {
+    resetScript(Array.from({ length: 20 }, () => askTool));
+    expect(await shop().ask("Supplies?", "op-6")).toEqual({ status: "unanswered", reason: "turn_limit" });
+    expect(script.modelCalls).toBe(MAX_MODEL_CALLS);
+  });
+
+  // The SDK is expected to fail here: it keeps nothing, and we added nothing. If a new
+  // version makes it pass, `fails` turns red and the foundation memo needs another look.
+  const survives = foundation === "Pi Durable" ? it : it.fails;
+  survives.each([
+    ["tool", 2],
+    ["model", 3],
+  ] as const)("survives being killed during the %s call", async (moment, modelCallsToFinish) => {
     resetScript([askTool, answer], moment);
     const operation = `op-kill-${moment}`;
-    // The caller loses its connection. It never asks again.
+    // The caller loses its connection, and never asks again.
     await shop().ask("What did we spend on supplies in November 2026?", operation).catch(() => {});
-    expect(script.kills).toBe(1);
-    const finished = await until(async () => (await shop().result(operation))?.status === "answered", 8_000);
-    expect(finished, `${foundation} finished the job after the kill`).toBe(true);
-    expect((await shop().result(operation))?.text).toBe(answer.text);
+    if (foundation === "Pi Durable") expect(script.kills).toBe(1);
+    else if (script.kills !== 1) return; // passing here makes `fails` red, so a missed kill is noticed
+    // Nobody touches the object here. It has to wake up and carry on by itself.
+    expect(await until(() => script.modelCalls === modelCallsToFinish, 6_000), "it carried on by itself").toBe(true);
+    expect(await shop().result(operation)).toEqual({ status: "answered", text: answer.text });
   });
 });
 

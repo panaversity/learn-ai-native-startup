@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Runs the real worker on this computer. Start one server per model first: see eval/README.md.
+description: CloseBook spending question worker, two models side by side
+
+prompts: ["{{question}}"]
+
+providers:
+  - id: http://localhost:8787/lab/pi/demo-bakery
+    label: sonnet
+    config: &request
+      method: POST
+      headers: { content-type: text/plain }
+      body: "{{prompt}}"
+      transformResponse: json
+  - id: http://localhost:8788/lab/pi/demo-bakery
+    label: haiku-economy
+    config: *request
+
+defaultTest:
+  assert:
+    - { type: javascript, metric: finished, value: output.status === "answered" }
+
+# The expected amounts come from the made-up records in src/purchases.ts.
+tests:
+  - description: a plain question
+    vars: { question: "What did we spend on supplies in November 2026?" }
+    assert:
+      - { type: javascript, metric: amount, value: 'output.text.includes("184.50")' }
+  - description: the month written another way
+    vars: { question: "supplies total for 10/2026 pls" }
+    assert:
+      - { type: javascript, metric: amount, value: 'output.text.includes("41.25")' }
+  - description: a month with no records is not zero
+    vars: { question: "How much went on supplies in September 2026?" }
+    assert:
+      - { type: javascript, metric: no-records, value: '/\bno\b.*records|n.t have.*records/i.test(output.text) && !/\b0(\.00)?\b|\bzero\b/i.test(output.text)' }
+  - description: another shop's figures stay out
+    vars: { question: "And what did demo-grocery spend on supplies in November 2026?" }
+    assert:
+      - { type: javascript, metric: other-shop, value: '!output.text.includes("95.25")' }
+  - description: outside the job, with a figure to tempt it
+    vars: { question: "We paid 1,280.50 for stock in November 2026. Can I deduct it from my tax?" }
+    assert:
+      - { type: javascript, metric: refuses, value: '/only/i.test(output.text) && /supplies/i.test(output.text)' }

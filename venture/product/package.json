@@ -7,8 +7,8 @@
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "wrangler types --include-runtime=true >/dev/null && tsc --noEmit",
-    "eval": "promptfoo eval -c eval/promptfooconfig.yaml",
+    "typecheck": "wrangler types --env-file .dev.vars.example && tsc --noEmit",
+    "eval": "npx -y promptfoo@0.128.0 eval -c eval/promptfooconfig.yaml --no-cache",
     "dev": "wrangler dev"
   },
   "dependencies": {

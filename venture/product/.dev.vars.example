@@ -1,0 +1,4 @@
+# Copy to .dev.vars, which Git ignores. Never put a real key in this file.
+LAB=on
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
