@@ -25,19 +25,20 @@ export class NativeNeonLedger implements LedgerPort {
 
   async listOpenDocuments(caller: Caller): Promise<OpenDocument[]> {
     const rows = await this.tx(caller, (q) =>
-      q<{ document_id: string; number: string; kind: OpenDocument["kind"]; open_amount: string; currency: string; date: string }>(
-        "SELECT document_id, number, kind, open_amount, currency, expected_date::text AS date FROM open_documents ORDER BY document_id"),
+      q<{ document_id: string; number: string; kind: OpenDocument["kind"]; open_amount: string; currency: string; date: string; account: string }>(
+        `SELECT document_id, number, kind, open_amount, currency, expected_date::text AS date, account FROM open_documents d
+         WHERE NOT EXISTS (SELECT 1 FROM entries e WHERE e.document_id = d.document_id) ORDER BY document_id`),
     );
-    return rows.map((r) => ({ id: r.document_id, number: r.number, kind: r.kind, open: { amount: r.open_amount, currency: r.currency }, expectedDate: r.date }));
+    return rows.map((r) => ({ id: r.document_id, number: r.number, kind: r.kind, open: { amount: r.open_amount, currency: r.currency }, expectedDate: r.date, account: r.account }));
   }
 
   async listEntries(caller: Caller, period: string): Promise<Entry[]> {
     const rows = await this.tx(caller, (q) =>
-      q<{ date: string; debit: string; credit: string; amount: string; currency: string; description: string; bank_id: string | null }>(
-        `SELECT date::text, debit, credit, amount, currency, description, bank_id
+      q<{ date: string; debit: string; credit: string; amount: string; currency: string; description: string; bank_id: string | null; document_id: string | null }>(
+        `SELECT date::text, debit, credit, amount, currency, description, bank_id, document_id
          FROM entries JOIN postings USING (company_id, idempotency_key) WHERE period = $1 ORDER BY posted_at, idempotency_key, line_no`, [period]),
     );
-    return rows.map(({ amount, currency, bank_id, ...r }) => ({ ...r, money: { amount, currency }, ...(bank_id && { bankId: bank_id }) }));
+    return rows.map(({ amount, currency, bank_id, document_id, ...r }) => ({ ...r, money: { amount, currency }, ...(bank_id && { bankId: bank_id }), ...(document_id && { documentId: document_id }) }));
   }
 
   async statement(caller: Caller, period: string): Promise<Statement | null> {
@@ -73,16 +74,17 @@ export class NativeNeonLedger implements LedgerPort {
         const [month] = await q<{ closed: boolean }>("SELECT closed_at IS NOT NULL AS closed FROM statements WHERE period = $1 FOR UPDATE", [period]);
         if (month?.closed) throw new Refused("PERIOD_CLOSED", `${period} is closed`);
         for (const [i, e] of entries.entries()) {
-          await q("INSERT INTO entries VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
-            [caller.companyId, key, i, e.date, e.debit, e.credit, e.money.amount, e.money.currency, e.description, e.bankId ?? null]);
+          await q("INSERT INTO entries VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
+            [caller.companyId, key, i, e.date, e.debit, e.credit, e.money.amount, e.money.currency, e.description, e.bankId ?? null, e.documentId ?? null]);
         }
         if (receipt) {
-          await q("INSERT INTO receipts VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
-            [caller.companyId, key, receipt.sha256, receipt.supplier, receipt.date, receipt.money.amount, receipt.tax ?? null, receipt.money.currency]);
+          await q("INSERT INTO receipts VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
+            [caller.companyId, key, receipt.sha256, receipt.supplier, receipt.date, receipt.money.amount, receipt.tax ?? null, receipt.money.currency, receipt.repeatApproved ?? false]);
         }
       });
     } catch (error) {
-      if (constraint(error) === "entries_company_id_bank_id_key") throw new Refused("ALREADY_BOOKED", "A bank line in this posting is already booked");
+      if (/^(entries_company_id_bank_id_key|document_settled_once)$/.test(constraint(error))) throw new Refused("ALREADY_BOOKED", "A bank line or document in this posting is already booked");
+      if (/^receipt_(file|details)_once$/.test(constraint(error))) throw new Refused("DUPLICATE_RECEIPT", "This receipt was recorded a moment ago");
       if (/^entries_company_id_(debit|credit)_fkey$/.test(constraint(error))) throw new Refused("UNKNOWN_ACCOUNT", "An account in this posting doesn't exist");
       throw error;
     }

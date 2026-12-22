@@ -64,6 +64,7 @@ async function recordExpense(input: z.infer<typeof RecordExpense>, w: World): Pr
   const receipt: Receipt = { sha256: input.receiptId, supplier: input.supplier, date: input.date, money: input.money, ...(input.tax && { tax: input.tax }) };
   const seen = await w.ledger.findReceipt(w.caller, receipt);
   if (seen) needs.push(`possible duplicate: ${seen === "same_file" ? "this file was recorded before" : "the same supplier, date and amount were recorded before"}`);
+  if (seen) receipt.repeatApproved = true; // it can only be posted once a person has said yes
 
   const late = (await w.ledger.statement(w.caller, monthOf(input.date)))?.closed === true;
   if (late) needs.push(`${monthOf(input.date)} is closed, so it is entered today`);

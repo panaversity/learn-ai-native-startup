@@ -1,5 +1,6 @@
 // Why: the shape every tool has, so the worker and, from step 21, the MCP server share one definition.
 import { z } from "zod";
+import type { Started } from "../closing/start.ts";
 import type { Db } from "../db.ts";
 import type { Door } from "../dsor/door.ts";
 import type { Caller } from "../dsor/port.ts";
@@ -12,6 +13,7 @@ export type ToolContext = {
   door: Door;
   db: Db;
   rules: Rule[];
+  startClose(period: string): Promise<Started>;
   now(): number;
   reminderMs: number;
   /** Saves a value the first time, and gives the same one back after a crash. */

@@ -3,13 +3,16 @@
 import { type Db, type Query, StoreUnavailable } from "../db.ts";
 import type { Applied, Rule } from "../rules/rules.ts";
 import { Denied, type Operation, type Posting, prepare, type Prepared } from "./operations.ts";
-import { type Caller, type LedgerPort, Refused } from "./port.ts";
+import { type BankLine, type Caller, type LedgerPort, Refused } from "./port.ts";
 
 type Role = "owner" | "reviewer" | "viewer";
 const ALLOWED: Record<string, Role[]> = {
   list_transactions: ["viewer", "reviewer", "owner"],
   match_lines: ["viewer", "reviewer", "owner"],
   suggest_category: ["viewer", "reviewer", "owner"],
+  read_case: ["viewer", "reviewer", "owner"],
+  note_on_case: ["owner"],
+  start_close: ["owner"],
   ask_owner: ["owner"],
   record_expense: ["owner"],
   close_month: ["owner"],
@@ -149,6 +152,25 @@ export class Door {
   async expire(caller: Caller, proposalId: string): Promise<void> {
     const p = await this.find(caller, "proposal_id", proposalId);
     if (p && this.late(p)) await this.move(caller, p, ["PENDING", "APPROVED"], "EXPIRED", { kind: "transition", reason: "Nobody acted in time" });
+  }
+
+  /** Takes back a proposal that hasn't been posted. */
+  async withdraw(caller: Caller, proposalId: string, why: string): Promise<void> {
+    const p = await this.find(caller, "proposal_id", proposalId);
+    if (p) await this.move(caller, p, ["PENDING", "APPROVED"], "INVALIDATED", { kind: "transition", reason: why }, why);
+  }
+
+  /** Bank lines from a feed whose signature was checked. The bank is the authority on them, so nobody approves them. */
+  receiveLines(companyId: string, period: string, lines: BankLine[], eventId: string): Promise<{ status: "OK"; value: number } | Extract<Outcome, { status: "DENIED" }>> {
+    const caller: Caller = { companyId, memberId: "bank-feed", via: "agent" };
+    return this.guard(async () => {
+      const { ledger } = await this.company(caller);
+      if ((await ledger.statement(caller, period))?.closed) return (await this.refuse(caller, "receive_lines", "PERIOD_CLOSED", `${period} is closed. Event ${eventId}`)) as Extract<Outcome, { status: "DENIED" }>;
+      await this.o.db.tx(companyId, (q) => this.audit(q, caller, { kind: "decision", operation: "receive_lines", outcome: "ALLOW", reason: `event ${eventId}, ${lines.length} lines` }));
+      let added = 0;
+      for (const line of lines) if ((await ledger.addBankLine(caller, period, line)) === "added") added += 1;
+      return { status: "OK" as const, value: added };
+    });
   }
 
   /** Posts an approved proposal, exactly as stored. Safe to call again: it posts once. */

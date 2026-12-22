@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-22, step 19: the monthly close as a process
+
+- **Changed:** the close Workflow, the case file, signed bank events, our own events through a queue, the schedule, the coordinator, and the second migration.
+- **Tests:** 131, of which 2 are the expected failures from step 16.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI chose the mechanisms.
+- **Unfinished:** a run on Neon. The founder's own choice of mechanisms.
+- **Surprises:** a process ID can't contain a colon. One deliberate break went unnoticed until its test was made stricter.
+
 ## 2026-12-22, step 18: the worker
 
 - **Changed:** the worker, seven tools, the governed door, two adapters, approval links, receipts, and the first migration.

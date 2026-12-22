@@ -1,7 +1,8 @@
 // Why: the page behind an approval link. It shows what is stored, never the worker's own words for it.
-import { database } from "./db.ts";
+import { PROCESS, reviewed } from "./closing/start.ts";
+import { openDoor } from "./doors.ts";
 import { conversationName } from "./closebook-worker.ts";
-import { Door, type Outcome, type Proposal } from "./dsor/door.ts";
+import type { Outcome, Proposal } from "./dsor/door.ts";
 import type { Caller } from "./dsor/port.ts";
 import { openLink } from "./links.ts";
 
@@ -38,7 +39,7 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   if (!claims) return page(403, "This link isn't valid", "<p>Ask for a new one.</p>");
   // Until step 20 adds sign-in, whoever holds the link acts as the person it names.
   const caller: Caller = { companyId: claims.companyId, memberId: claims.memberId, via: "direct" };
-  const door = new Door({ db: database(env.DATABASE_URL), ledgers: {}, rules: [], hasReceipt: async () => false, now: Date.now, approvalMs: 0 });
+  const door = openDoor(env);
   const p = await door.show(caller, claims.proposalId);
 
   if (request.method === "GET") {
@@ -54,7 +55,8 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   const out: Outcome = await door.decide(caller, claims.proposalId, decision, String(form.get("payloadHash")), String(form.get("note") ?? ""));
   // Also after "already decided": if the first call failed before waking the worker, this one does.
   if (p && (out.status !== "DENIED" || out.code === "ALREADY_DECIDED")) {
-    await env.CLOSEBOOK_WORKER.getByName(conversationName(claims.companyId, p.conversationId)).decided(claims.proposalId);
+    if (p.conversationId.startsWith(PROCESS)) await reviewed(env, p.conversationId);
+    else await env.CLOSEBOOK_WORKER.getByName(conversationName(claims.companyId, p.conversationId)).decided(claims.proposalId);
   }
   if (out.status === "DENIED") return page(STATUS[out.code] ?? 403, "Nothing was changed", `<p>${escape(out.reason)}.</p>`);
   return page(200, decision === "approve" ? "Approved" : "Sent back", "<p>You can close this page.</p>");

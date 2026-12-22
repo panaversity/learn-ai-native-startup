@@ -52,6 +52,26 @@ describe.each(adapters)("the %s adapter", (_name, open) => {
     await expect(ledger.postEntries(as(shop), "2026-11", [entry], "k3")).rejects.toMatchObject({ code: "ALREADY_BOOKED" });
   });
 
+  it("settles a document once, and stops listing it", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    const paid = { date: "2026-11-10", debit: "bank", credit: "sales", money: usd("300.00"), description: "INV-104", bankId: "b1", documentId: "doc-104" };
+    await ledger.postEntries(as(shop), "2026-11", [paid], "k1");
+    expect(await ledger.listOpenDocuments(as(shop))).toEqual([]);
+    await expect(ledger.postEntries(as(shop), "2026-11", [{ ...paid, bankId: "b2" }], "k2")).rejects.toMatchObject({ code: "ALREADY_BOOKED" });
+  });
+
+  it("spec 10: records one receipt once, even when two arrive together, unless a person approved a second", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    const cash = { date: "2026-11-14", debit: "supplies", credit: "cash", money: usd("80.00"), description: "Cloths" };
+    const receipt = { sha256: "aa", supplier: "Corner Shop", date: "2026-11-14", money: usd("80.00") };
+    const both = await Promise.allSettled(["k1", "k2"].map((k) => ledger.postEntries(as(shop), "2026-11", [cash], k, receipt)));
+    expect(both.map((b) => b.status).sort()).toEqual(["fulfilled", "rejected"]);
+    await ledger.postEntries(as(shop), "2026-11", [cash], "k3", { ...receipt, repeatApproved: true });
+    expect(await ledger.listEntries(as(shop), "2026-11")).toHaveLength(2);
+  });
+
   it("spec 15: refuses an entry in a closed month", async () => {
     const shop = demoShop();
     const ledger = await open(shop);

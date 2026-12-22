@@ -8,6 +8,10 @@ ALTER TABLE receipts ADD COLUMN repeat_approved boolean NOT NULL DEFAULT false;
 CREATE UNIQUE INDEX receipt_file_once ON receipts (company_id, sha256) WHERE NOT repeat_approved;
 CREATE UNIQUE INDEX receipt_details_once ON receipts (company_id, lower(trim(supplier)), date, amount, currency) WHERE NOT repeat_approved;
 
+-- A document is settled by one payment.
+ALTER TABLE entries ADD COLUMN document_id text;
+CREATE UNIQUE INDEX document_settled_once ON entries (company_id, document_id);
+
 -- One matter is one shop's month. Its history is in case_records; this row is only where it stands.
 CREATE TABLE matters (
   company_id text NOT NULL REFERENCES companies,

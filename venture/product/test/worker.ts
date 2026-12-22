@@ -7,6 +7,7 @@ import { TOOL_NAME } from "../src/job.ts";
 import { PiWorker as RealPiWorker } from "../src/pi-worker.ts";
 import { SdkWorker as RealSdkWorker } from "../src/sdk-worker.ts";
 import { CloseBookWorker as RealCloseBookWorker } from "../src/closebook-worker.ts";
+import { MonthlyClose as RealMonthlyClose } from "../src/closing/monthly-close.ts";
 import type { Db } from "../src/db.ts";
 import type { LedgerPort } from "../src/dsor/port.ts";
 import index from "../src/index.ts";
@@ -110,12 +111,13 @@ export class CloseBookWorker extends RealCloseBookWorker {
     return TEST_RULES;
   }
   protected override waits() {
-    return { approvalMs: 60_000, reminderMs: 60_000, ...plan.options };
+    return { approvalMs: 60_000, reminderMs: 60_000, retryMs: 50, ...plan.options };
   }
   protected override ledger(db: Db): LedgerPort {
     const books = super.ledger(db);
     const post = books.postEntries.bind(books);
     books.postEntries = async (...args) => {
+      await plan.whilePosting?.();
       await post(...args);
       if (!plan.options.killAfterPosting || plan.kills > 0) return;
       plan.kills += 1;
@@ -126,5 +128,25 @@ export class CloseBookWorker extends RealCloseBookWorker {
     return books;
   }
 }
+
+/** The real process, with made-up rules, short waits, and a step that dies after posting on request. */
+export class MonthlyClose extends RealMonthlyClose {
+  protected override rules() {
+    return TEST_RULES;
+  }
+  protected override waits() {
+    return { approvalMs: 60_000, reminderMs: 60_000, retryMs: 50, ...plan.options };
+  }
+  protected override async post(...args: Parameters<RealMonthlyClose["post"]>) {
+    await plan.whilePosting?.();
+    const out = await super.post(...args);
+    if (plan.options.failAfterPosting && plan.kills === 0) {
+      plan.kills += 1;
+      throw new Error("the test ended this step after posting, before its result was saved");
+    }
+    return out;
+  }
+}
+export { Coordinator } from "../src/coordinator.ts";
 
 export default index;

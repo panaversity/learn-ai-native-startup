@@ -1,0 +1,67 @@
+// Why: how a close is started once, and how people's answers reach it.
+import { coordinator } from "../coordinator.ts";
+import { database } from "../db.ts";
+import { openDoor } from "../doors.ts";
+import type { Caller } from "../dsor/port.ts";
+import type { Status } from "./case-file.ts";
+
+export type CloseParams = { companyId: string; memberId: string; period: string; run: number };
+export type Started = { started: boolean; id: string; status: Status | "refused" };
+
+/** Built from the company, the month and the run, so starting twice finds the first. Cloudflare allows no colons here. */
+export const processId = (companyId: string, period: string, run: number) => `company_${companyId}_close_${period}_${run}`;
+/** Marks a proposal or a question as belonging to a process and not to a conversation. */
+export const PROCESS = "process:";
+
+const ENDED: Status[] = ["sent_back", "expired", "stopped", "needs_person", "failed"];
+
+/** Starts the month's close. A month that ended without closing starts again as its next run, unless `again` is false. */
+export async function startClose(env: Env, caller: Caller, period: string, { again = true } = {}): Promise<Started> {
+  const allowed = await openDoor(env).read(caller, "start_close", async () => true);
+  if (allowed.status !== "OK") return { started: false, id: "", status: "refused" };
+  if (await coordinator(env).paused(caller.companyId)) return { started: false, id: "", status: "stopped" };
+
+  // First write down that we are starting. If we crash before the process exists, the next call finishes the job.
+  const matter = await database(env.DATABASE_URL).tx(caller.companyId, async (q) => {
+    await q("INSERT INTO matters (company_id, matter_id, member_id, status) VALUES ($1, $2, $3, 'starting') ON CONFLICT DO NOTHING", [caller.companyId, period, caller.memberId]);
+    if (again) await q("UPDATE matters SET run = run + 1, status = 'starting', member_id = $1 WHERE matter_id = $2 AND status = ANY($3)", [caller.memberId, period, ENDED]);
+    return (await q<{ run: number; status: Status; member_id: string }>("SELECT run, status, member_id FROM matters WHERE matter_id = $1", [period]))[0]!;
+  });
+  const id = processId(caller.companyId, period, matter.run);
+  if (matter.status !== "starting") return { started: false, id, status: matter.status };
+  try {
+    await env.MONTHLY_CLOSE.create({ id, params: { companyId: caller.companyId, memberId: matter.member_id, period, run: matter.run } satisfies CloseParams });
+    return { started: true, id, status: "starting" };
+  } catch (error) {
+    // It may exist already: a crash after creating it, or another call a moment ago.
+    if (await exists(env, id)) return { started: false, id, status: "starting" };
+    throw error;
+  }
+}
+
+const exists = (env: Env, id: string) => env.MONTHLY_CLOSE.get(id).then(() => true, () => false);
+
+/** Wakes a process. It carries nothing: the process reads what was said from the database. */
+async function wake(env: Env, id: string, type: "answers" | "review"): Promise<void> {
+  const process = await env.MONTHLY_CLOSE.get(id);
+  const { status } = await process.status();
+  if (status !== "complete" && status !== "errored" && status !== "terminated") await process.sendEvent({ type, payload: {} });
+}
+
+/** The owner's answer to a question a process asked. It moves on once every question has its answer. */
+export async function answerQuestion(env: Env, caller: Caller, questionId: string, text: string): Promise<{ taken: true } | { taken: false; reason: string }> {
+  const allowed = await openDoor(env).read(caller, "ask_owner", async () => true);
+  if (allowed.status !== "OK") return { taken: false, reason: allowed.reason };
+  const asked = await database(env.DATABASE_URL).tx(caller.companyId, async (q) => {
+    const [row] = await q<{ conversation_id: string }>(
+      "UPDATE questions SET status = 'answered', answer = $1 WHERE question_id = $2 AND status = 'waiting' AND conversation_id LIKE 'process:%' RETURNING conversation_id", [text.slice(0, 2000), questionId]);
+    if (!row) return null;
+    const left = await q("SELECT 1 FROM questions WHERE conversation_id = $1 AND status = 'waiting'", [row.conversation_id]);
+    return { id: row.conversation_id.slice(PROCESS.length), done: left.length === 0 };
+  });
+  if (!asked) return { taken: false, reason: "This question isn't waiting for an answer" };
+  if (asked.done) await wake(env, asked.id, "answers");
+  return { taken: true };
+}
+
+export const reviewed = (env: Env, conversationId: string) => wake(env, conversationId.slice(PROCESS.length), "review");

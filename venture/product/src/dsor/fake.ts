@@ -33,7 +33,10 @@ export class FakeLedger implements LedgerPort {
   }
 
   async listAccounts(caller: Caller) { return this.of(caller).accounts; }
-  async listOpenDocuments(caller: Caller) { return this.of(caller).documents; }
+  async listOpenDocuments(caller: Caller) {
+    const settled = new Set([...this.of(caller).postings.values()].flatMap((p) => p.entries.map((e) => e.documentId)));
+    return this.of(caller).documents.filter((d) => !settled.has(d.id));
+  }
   async listTransactions(caller: Caller, period: string) {
     return [...this.of(caller).lines.values()].filter((l) => l.period === period).map((l) => l.line)
       .sort((a, b) => a.date.localeCompare(b.date) || a.bankId.localeCompare(b.bankId));
@@ -45,7 +48,8 @@ export class FakeLedger implements LedgerPort {
     const found = this.of(caller).statements.get(period);
     return found ? { ...found } : null;
   }
-  async findReceipt(caller: Caller, r: Receipt) {
+  async findReceipt(caller: Caller, r: Receipt) { return this.seen(caller, r); }
+  private seen(caller: Caller, r: Receipt) {
     const kept = [...this.of(caller).postings.values()].flatMap((p) => p.receipt ?? []);
     if (kept.some((k) => k.sha256 === r.sha256)) return "same_file" as const;
     const details = (k: Receipt) => [k.supplier.trim().toLowerCase(), k.date, k.money.amount, k.money.currency].join("|");
@@ -68,9 +72,12 @@ export class FakeLedger implements LedgerPort {
       if (books.statements.get(period)?.closed) throw new Refused("PERIOD_CLOSED", `${period} is closed`);
       const codes = new Set(books.accounts.map((a) => a.code));
       if (entries.some((e) => !codes.has(e.debit) || !codes.has(e.credit))) throw new Refused("UNKNOWN_ACCOUNT", "An account in this posting doesn't exist");
-      const booked = [...books.postings.values()].flatMap((p) => p.entries.flatMap((e) => e.bankId ?? []));
-      const all = [...booked, ...entries.flatMap((e) => e.bankId ?? [])];
-      if (new Set(all).size !== all.length) throw new Refused("ALREADY_BOOKED", "A bank line in this posting is already booked");
+      const all = [...[...books.postings.values()].flatMap((p) => p.entries), ...entries];
+      for (const field of ["bankId", "documentId"] as const) {
+        const used = all.flatMap((e) => e[field] ?? []);
+        if (new Set(used).size !== used.length) throw new Refused("ALREADY_BOOKED", "A bank line or document in this posting is already booked");
+      }
+      if (receipt && !receipt.repeatApproved && this.seen(caller, receipt)) throw new Refused("DUPLICATE_RECEIPT", "This receipt was recorded a moment ago");
       books.postings.set(key, { period, entries: structuredClone(entries), receipt });
     }
     if (lost === "lost_after_posting") throw new Error("timeout");

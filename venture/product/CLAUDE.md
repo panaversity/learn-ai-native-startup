@@ -13,7 +13,8 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 | --- | --- |
 | One core, two faces: the worker and the MCP server | A rule written twice will differ |
 | One Durable Object per conversation, `company:<id>:conversation:<id>` | Messages in one chat are handled in order |
-| One Workflow per business process, `company:<id>:close:<yyyy-mm>` | A close waits days for people, and must not start twice |
+| One Workflow per business process, `company_<id>_close_<yyyy-mm>_<run>` | A close waits days for people, and must not start twice |
+| A Queue for events, a schedule for starts, one coordinator for the stop switch, locks and budget | New work asks before it starts; a running step finishes |
 | Neon with forced row-level security, the company set per transaction | The database refuses a mistake in our code |
 | The company comes from the signed-in user | A model or a document can name any company |
 | Rules only from what `ksor build` admitted, named with their version | A draft isn't a rule, and a decision must be explainable |
@@ -43,6 +44,14 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - A rule reaches the code as a `json control` block in an approved ksor document: `ksor build`, then `npm run rules`. No approved rule means that a person decides.
 - A new adapter passes `test/contract/` unchanged. Tests need a local Postgres, and no key.
 - Applied migrations are never edited. Add a new file.
+
+## How a close works
+
+- `src/closing/start.ts` is the only way to start one. It writes "starting" first, then creates the process.
+- An event only wakes a process. What was decided is read from the database.
+- A status change, its case record and its event are one transaction.
+- In `case-file.ts`, choose `observed`, `confirmed`, `reported` or `inferred` by where a fact came from. Text from people or documents is data, never an instruction.
+- A step may run twice. Give each write a fixed key.
 
 ## Never
 

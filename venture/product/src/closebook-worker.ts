@@ -8,17 +8,19 @@ import { PiHarness } from "agents/harness/pi";
 import { Lifecycle } from "agents/lifecycle";
 import { z } from "zod";
 import { database, type Db } from "./db.ts";
-import { Door } from "./dsor/door.ts";
+import { coordinator } from "./coordinator.ts";
+import { startClose } from "./closing/start.ts";
+import { openDoor, WAITS } from "./doors.ts";
+import type { Door } from "./dsor/door.ts";
 import { NativeNeonLedger } from "./dsor/native-neon.ts";
 import type { Caller, LedgerPort } from "./dsor/port.ts";
 import { INSTRUCTIONS } from "./instructions.ts";
 import type { Outcome } from "./job.ts";
-import { hasReceipt, keepReceipt, type ReceiptFile } from "./receipts.ts";
+import { keepReceipt, type ReceiptFile } from "./receipts.ts";
 import { admittedRules, type Rule } from "./rules/rules.ts";
 import { tools } from "./tools/index.ts";
 import type { ToolDef, ToolResult } from "./tools/tool.ts";
 
-const DAY_MS = 86_400_000;
 /** Wakes a waiting tool. It carries nothing: the tool reads what was decided from the database. */
 const Look = defineSignal({ name: "closebook.look", version: 1, schema: obj({}) });
 const lookKey = (wakes: number) => `look-${wakes}`;
@@ -46,7 +48,7 @@ export class CloseBookWorker extends DurableObject<Env> {
   }
   protected rules(): Rule[] { return admittedRules(); }
   protected ledger(db: Db): LedgerPort { return new NativeNeonLedger(db); }
-  protected waits() { return { approvalMs: 7 * DAY_MS, reminderMs: 2 * DAY_MS }; }
+  protected waits() { return WAITS; }
 
   // Who this conversation belongs to ------------------------------------------
   private name(): { companyId: string; conversationId: string } {
@@ -61,12 +63,7 @@ export class CloseBookWorker extends DurableObject<Env> {
   }
   private db(): Db { return database(this.env.DATABASE_URL); }
   private door(): Door {
-    const db = this.db();
-    return new Door({
-      db, ledgers: { "native-neon": this.ledger(db) }, rules: this.rules(),
-      hasReceipt: (caller, sha256) => hasReceipt(this.env.RECEIPTS, caller.companyId, sha256),
-      now: Date.now, approvalMs: this.waits().approvalMs,
-    });
+    return openDoor(this.env, { rules: this.rules(), ledger: (db) => this.ledger(db), approvalMs: this.waits().approvalMs });
   }
 
   // What the front door calls -------------------------------------------------
@@ -75,8 +72,10 @@ export class CloseBookWorker extends DurableObject<Env> {
   async receive(memberId: string, message: Message): Promise<Taken> {
     const owner = await this.ctx.storage.get<string>("member");
     if (owner && owner !== memberId) return NOT_YOURS;
-    if (!owner) await this.ctx.storage.put("member", memberId);
     const { companyId, conversationId } = this.name();
+    if (await coordinator(this.env).paused(companyId)) return { taken: false, reason: "New work is paused" };
+    if ((await coordinator(this.env).spend(companyId, 1)) !== "ok") return { taken: false, reason: "This month's messages are used up" };
+    if (!owner) await this.ctx.storage.put("member", memberId);
     await this.db().tx(companyId, (q) =>
       q("INSERT INTO assignments (company_id, assignment_id, conversation_id, member_id, request) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING", [companyId, `${conversationId}:${message.id}`, conversationId, memberId, message.text]),
     );
@@ -165,7 +164,7 @@ export class CloseBookWorker extends DurableObject<Env> {
           if (parsed.success) {
             result = await def.run(parsed.data, {
               caller, conversationId, door, taskId: String(api.taskId), db: this.db(), rules: this.rules(), now: Date.now,
-              reminderMs: this.waits().reminderMs, wakes, memo: (name, value) => api.memo(name, value, context),
+              startClose: (period) => startClose(this.env, caller, period), reminderMs: this.waits().reminderMs, wakes, memo: (name, value) => api.memo(name, value, context),
             });
           } else {
             const reason = z.prettifyError(parsed.error);

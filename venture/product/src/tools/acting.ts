@@ -60,7 +60,7 @@ export const recordExpense = tool({
 
 export const requestApproval = tool({
   name: "request_approval",
-  description: "Send a whole month to the reviewer to sign: its entries, and the bank lines left open with why. It waits for their answer. Every bank line must be in one of the two.",
+  description: "Send a month you prepared by hand to the reviewer to sign, after its close was sent back or needs a person. Otherwise use start_close. Give its entries, and the bank lines left open with why. It waits for their answer. Every bank line must be in one of the two.",
   input: CloseMonth,
   annotations,
   role: "owner",
