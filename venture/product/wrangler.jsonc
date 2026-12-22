@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "closebook-staging",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // No public URL until customers can sign in (step 20).
+  "workers_dev": false,
+  "vars": { "PI_MODEL": "claude-sonnet-5-5", "SDK_MODEL": "gpt-6.1-terra" },
+  "durable_objects": {
+    "bindings": [
+      { "name": "PI_WORKER", "class_name": "PiWorker" },
+      { "name": "SDK_WORKER", "class_name": "SdkWorker" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PiWorker", "SdkWorker"] }]
+}
