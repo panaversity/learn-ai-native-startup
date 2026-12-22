@@ -1,0 +1,46 @@
+{
+  "notice": "MADE-UP DEMO DATA. No real shop, person or payment. Not evidence of anything.",
+  "shops": [
+    {
+      "id": "demo-bakery", "name": "Demo Bakery", "about": "one shop, uses an outside bookkeeper", "currency": "USD",
+      "documents": [
+        { "id": "b1", "number": "INV-10", "kind": "invoice", "openMinor": 45000, "currency": "USD", "expectedDate": "2026-11-10" },
+        { "id": "b2", "number": "INV-104", "kind": "invoice", "openMinor": 45000, "currency": "USD", "expectedDate": "2026-11-10" },
+        { "id": "b3", "number": "BILL-77", "kind": "bill", "openMinor": 128050, "currency": "USD", "expectedDate": "2026-11-15" },
+        { "id": "b4", "number": "CN-5", "kind": "customer_credit", "openMinor": 6000, "currency": "USD", "expectedDate": "2026-11-20" }
+      ],
+      "lines": [
+        { "date": "2026-11-10", "amountMinor": 45000, "currency": "USD", "direction": "in", "reference": "INV-104 cafe order", "isReversal": false, "expect": "match b2" },
+        { "date": "2026-11-11", "amountMinor": 45000, "currency": "USD", "direction": "in", "reference": "thank you", "isReversal": false, "expect": "ambiguous b1,b2" },
+        { "date": "2026-11-14", "amountMinor": 128050, "currency": "USD", "direction": "out", "reference": "flour supplier", "isReversal": false, "expect": "match b3" },
+        { "date": "2026-11-20", "amountMinor": 6000, "currency": "USD", "direction": "out", "reference": "CN-5 refund", "isReversal": false, "expect": "match b4" }
+      ]
+    },
+    {
+      "id": "demo-toyshop", "name": "Demo Toy Shop", "about": "two shops, the owner does the books", "currency": "USD",
+      "documents": [
+        { "id": "t1", "number": "INV-201", "kind": "invoice", "openMinor": 100000, "currency": "USD", "expectedDate": "2026-11-05" },
+        { "id": "t2", "number": "BILL-31", "kind": "bill", "openMinor": 90000, "currency": "USD", "expectedDate": "2026-11-01" },
+        { "id": "t3", "number": "BILL-32", "kind": "bill", "openMinor": 36500, "currency": "USD", "expectedDate": "2026-11-12" }
+      ],
+      "lines": [
+        { "date": "2026-11-05", "amountMinor": 97100, "currency": "USD", "direction": "in", "reference": "INV-201", "isReversal": false, "expect": "no_match amount" },
+        { "date": "2026-11-09", "amountMinor": 90000, "currency": "USD", "direction": "out", "reference": "rent", "isReversal": false, "expect": "no_match date" },
+        { "date": "2026-11-12", "amountMinor": 36500, "currency": "USD", "direction": "out", "reference": "BILL-32", "isReversal": false, "expect": "match t3" }
+      ]
+    },
+    {
+      "id": "demo-grocery", "name": "Demo Grocery", "about": "three shops, mostly paper bills", "currency": "USD",
+      "documents": [
+        { "id": "g1", "number": "BILL-901", "kind": "bill", "openMinor": 20000, "currency": "USD", "expectedDate": "2026-11-18" },
+        { "id": "g2", "number": "BILL-902", "kind": "bill", "openMinor": 30000, "currency": "USD", "expectedDate": "2026-11-18" },
+        { "id": "g3", "number": "BILL-903", "kind": "bill", "openMinor": 75000, "currency": "USD", "expectedDate": "2026-11-25" }
+      ],
+      "lines": [
+        { "date": "2026-11-18", "amountMinor": 50000, "currency": "USD", "direction": "out", "reference": "BILL-901 BILL-902", "isReversal": false, "expect": "no_match several_documents_referenced" },
+        { "date": "2026-11-25", "amountMinor": 75000, "currency": "USD", "direction": "out", "reference": "BILL-898", "isReversal": false, "expect": "no_match reference_conflict" },
+        { "date": "2026-11-26", "amountMinor": 75000, "currency": "USD", "direction": "in", "reference": "BILL-903 returned", "isReversal": true, "expect": "no_match reversal" }
+      ]
+    }
+  ]
+}

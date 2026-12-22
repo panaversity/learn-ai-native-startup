@@ -35,6 +35,6 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/vertical-decision.md`: what we do, for whom, and the case against
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
-- `venture/toolkit/`: practice code from steps 2 to 6
+- `venture/toolkit/`: practice code from steps 2 to 6, and `demo-shops/` (made-up data, never evidence)
 - `venture/founder-bio.md`: one page on me
 - `step-NN-.../NOTES.md`: notes for each step
