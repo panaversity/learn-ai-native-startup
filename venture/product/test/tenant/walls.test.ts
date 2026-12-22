@@ -127,7 +127,8 @@ describe("roles", () => {
   it("a viewer reads, and changes nothing", async () => {
     const shop = await seed(demoShop());
     const vic = await as(shop.companyId, "vic");
-    expect((await vic.get(`/api/v1/transactions?period=${NOV}`)).status).toBe(200);
+    expect((await vic.get("/api/v1/me")).status).toBe(200);
+    expect((await vic.get(`/api/v1/transactions?period=${NOV}`)).status).toBe(403); // a single line can be somebody's wages
     expect((await vic.post("/api/v1/closes", { period: NOV })).status).toBe(403);
     expect((await vic.put("/api/v1/settings", { closeDay: 3 })).status).toBe(403);
     expect((await vic.form("/invite", { email: "x@example.com", role: "owner" })).status).toBe(403);

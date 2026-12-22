@@ -1,7 +1,7 @@
 // Why: the page behind an approval link. It shows what is stored, never the worker's own words for it.
 import { PROCESS, reviewed } from "./closing/start.ts";
 import { openDoor } from "./doors.ts";
-import { conversationName } from "./conversations.ts";
+import { conversationName, VIA_APP } from "./conversations.ts";
 import type { Outcome, Proposal } from "./dsor/door.ts";
 import { escape, fromElsewhere, page, signInFirst } from "./html.ts";
 import { openLink } from "./links.ts";
@@ -53,6 +53,7 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   // Also after "already decided": if the first call failed before waking the worker, this one does.
   if (p && (out.status !== "DENIED" || out.code === "ALREADY_DECIDED")) {
     if (p.conversationId.startsWith(PROCESS)) await reviewed(env, p.conversationId);
+    else if (p.conversationId.startsWith(VIA_APP)) await env.EVENTS.send({ kind: "expense", companyId: claims.companyId, memberId: p.requestedBy, proposalId: p.proposalId });
     else await env.CLOSEBOOK_WORKER.getByName(conversationName(claims.companyId, p.conversationId)).decided(claims.proposalId);
   }
   if (out.status === "DENIED") return page(STATUS[out.code] ?? 403, "Nothing was changed", `<p>${escape(out.reason)}.</p>`);

@@ -234,7 +234,8 @@ export class Door {
     return this.refuse(caller, operation, "NOT_PERMITTED", "You aren't allowed to do this");
   }
 
-  private async role(caller: Caller, memberId: string): Promise<Role | null> {
+  /** The member's role now, or null if they aren't one. */
+  async role(caller: Caller, memberId: string): Promise<Role | null> {
     const [m] = await this.o.db.tx(caller.companyId, (q) => q<{ role: Role }>("SELECT role FROM members WHERE member_id = $1 AND active", [memberId]));
     return m?.role ?? null;
   }

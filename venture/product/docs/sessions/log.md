@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-22, step 21: the MCP connector
+
+- **Changed:** `/mcp`, nine shared tools, exact answers about money, sign-in for AI apps, the receipt page, the tool-selection eval, and the fourth migration.
+- **Tests:** 203, of which 2 are the expected failures from step 16. Also run with the MCP Inspector.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI made them; the founder hasn't argued them yet.
+- **Unfinished:** the eval's score, Claude, ChatGPT, a limit on calls.
+- **Surprises:** a viewer could have worked out the wages from cash and profit, so those are hidden too.
+
 ## 2026-12-22, step 20: the customer door
 
 - **Changed:** sign-in, the tenant module, one role table, pages, the API, approval links that need a sign-in, WhatsApp, and the third migration.

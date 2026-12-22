@@ -1,0 +1,56 @@
+# The connector's tools
+
+What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The code is in `src/tools/`, and the worker uses the same definitions.
+
+**Drafted by the AI on 2026-12-22.** The step asks the founder to write this design. Read it against how you would ask, and change what you disagree with.
+
+## Rules for every tool
+
+- No tool takes a company or a person. Both come from the sign-in.
+- The role is checked in code on every call, from `src/roles.ts`.
+- An answer has a short text, then the same facts as fields. Text from records is marked as data.
+- An error says what to do next.
+- No tool approves, pays or sends money.
+
+## The tools
+
+| Tool | Use it when | Not when | Input | Output | Who | Hints |
+| --- | --- | --- | --- | --- | --- | --- |
+| `get_close_status` | "Is October done? What is it waiting for?" | You want the questions or payments themselves | month | status, open questions, unbooked lines | everyone | read-only |
+| `ask_books` | Any question about totals: spending, income, profit, cash | You want one payment | what to ask, month, and optionally a month to compare, a grouping, one thing | exact total, date read, whether closed, gaps, entries | everyone; see below | read-only |
+| `list_open_questions` | "What do you need from me?" | Nobody was asked yet: `list_exceptions` | none | questions with IDs | owner, reviewer | read-only |
+| `answer_question` | The owner has answered | The owner hasn't said it | question ID, answer | taken | owner | writes |
+| `list_exceptions` | "Which payments are unclear?" | You want all payments | month | lines, with why | owner, reviewer | read-only |
+| `list_transactions` | Looking up a payment | Totals | month | statement and lines | owner, reviewer | read-only |
+| `record_expense` | The owner has paid a cost | Paying someone | the receipt's fields; null for what isn't known | status, or an upload link | owner | writes |
+| `start_close` | "Close November" | Asking how far it is | month | started or not | owner | writes |
+| `approve_close` | The accountant wants to check and sign | Anyone else | month | a link to our page | reviewer | read-only |
+
+`approve_close` gives a link and nothing more. The accountant signs in on our page, sees the exact entries and decides there. A model can be talked into calling a tool, so calling one must never be the approval.
+
+## Questions about money
+
+The model picks the question. Code adds up, in cents. Every answer names its month, the day it was read, whether the month is closed, what is missing, and the entries it used. Nothing found is "not known", never zero.
+
+An account can be marked `owner_only`, such as wages. A viewer doesn't see it anywhere. While a shop has such an account, a viewer gets no profit and no cash either, because the hidden amount could be worked out from them.
+
+## Receipts
+
+An AI app can't pass us a photo. `record_expense` without a receipt gives a link to a page of ours. It works for that person, for one hour, for one photo.
+
+## What it can read, and one ready-made request
+
+| Name | What | Who |
+| --- | --- | --- |
+| `closebook://accounts` | The chart of accounts | everyone, without owner-only accounts |
+| `closebook://reports/2026-11` | One month: income, costs, profit, cash | owner, reviewer |
+| `prepare_month_close` (a prompt) | Walks the owner through getting a month ready | the person chooses it |
+
+## Errors
+
+| Code | Means | Next |
+| --- | --- | --- |
+| `NOT_PERMITTED` | This role can't | The accountant approves, the owner does the rest |
+| `INVALID_INPUT` | An unknown field or a wrong form | Correct it and try once |
+| `STOPPED` | Someone paused the worker | Wait for the owner |
+| `EVIDENCE_STORE_UNAVAILABLE` | We can't write down what we do, so we do nothing | Try in a few minutes |

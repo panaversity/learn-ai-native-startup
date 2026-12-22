@@ -12,7 +12,7 @@ const FREE_MS = 24 * 3_600_000 - 5 * 60_000; // WhatsApp's 24 hours, less a marg
 export const wakeSender = (env: Env, companyId: string) => env.EVENTS.send({ kind: "send", companyId }).then(() => {});
 
 const SUBJECT: Record<string, string> = {
-  question: "A question about a payment", reminder: "Reminder: a question about a payment", approval: "Please check this in CloseBook", "month.closed": "Your month is closed",
+  question: "A question about a payment", reminder: "Reminder: a question about a payment", approval: "Please check this in CloseBook", "month.closed": "Your month is closed", expense: "About an expense",
 };
 
 export async function sendWaiting(env: Env, companyId: string): Promise<void> {

@@ -1,6 +1,6 @@
 // Why: the one place that works out who is asking, for which company, and in which role. Every door
 // takes the company from here. None takes it from an address, a body, a header, a document or a model.
-import { withAuth } from "./auth.ts";
+import { type AppGrant, withAuth } from "./auth.ts";
 import { database } from "./db.ts";
 import type { Caller } from "./dsor/port.ts";
 import type { Role } from "./roles.ts";
@@ -27,6 +27,9 @@ export async function visitorOf(request: Request, env: Env): Promise<Visitor> {
   const tenant = session.activeOrganizationId ? await membership(env, session.activeOrganizationId, user.id, "direct") : null;
   return tenant ? { kind: "member", email: user.email, tenant } : { kind: "no_company", email: user.email };
 }
+
+/** From an AI app's token, which our sign-in made for one person and the shop they chose. */
+export const tenantOfGrant = (env: Env, grant: AppGrant): Promise<Tenant | null> => membership(env, grant.companyId, grant.userId, "agent");
 
 /** From a phone number its member linked while signed in. Never from what the message says. */
 export async function tenantOfNumber(env: Env, number: string): Promise<Tenant | null> {

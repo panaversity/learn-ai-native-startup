@@ -29,6 +29,11 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-22 | Sign-in tables in their own schema, with their own database role. | One role for everything | the co-founder, with my general go-ahead | A mistake on one side can't read the other | Step 20 tests | None expected |
 | 2026-12-22 | A chat never approves. The reviewer opens a link and signs in. | Approve by replying "yes" | an academy rail | A phone can be borrowed | Step 20 tests | Not mine to change |
 | 2026-12-22 | In WhatsApp, only a reply to a question answers it. | Treat the next message as the answer | the co-founder, with my general go-ahead | A new expense could be taken for an answer | None yet | Owners who keep answering without replying |
+| 2026-12-22 | Nothing is approved through an AI app. `approve_close` only gives the accountant a link to our page. | A tool that approves after the app asks the person | the co-founder, on the academy rail that a person approves | A model can be talked into calling a tool | Step 21 tests | Step 23's confirmations, if they prove who said yes |
+| 2026-12-22 | Nine tools for a person's AI app, and only what a person would ask for. | All fourteen of the worker's tools; fewer, larger tools | the co-founder, with my general go-ahead. For me to argue | Fewer choices are easier to get right | None yet: the eval hasn't run | Misses in the eval, or tools nobody uses |
+| 2026-12-22 | One connection reaches one shop, chosen when the person allows the app. | A tool that switches shops | the co-founder, with my general go-ahead | A model can't pick the wrong shop | Step 21 tests | Bookkeepers with many shops who find it slow |
+| 2026-12-22 | Viewers don't see single bank lines, owner-only accounts, or a profit or cash figure that would give those away. | Show all totals | the co-founder, with my general go-ahead. For me to argue | A line can be somebody's wages | Step 21 tests | Viewers who need cash to do their job |
+| 2026-12-22 | AI apps register themselves; client ID documents are off. | Allow both | the co-founder, with my general go-ahead | Our server would fetch any address a stranger names | The library's own warning | An AI app that needs it. Look again in step 24 |
 
 ## Open questions
 

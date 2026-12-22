@@ -61,6 +61,12 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - `/api/auth` isn't public. Pages call it through `callAuth`, so that its limits count.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
+## How the connector works
+
+- `src/mcp.ts` only shows what `src/tools/` defines. Add a tool there, a row in `docs/mcp-tools.md` and a request in `evals/`.
+- `runTool` does the role, the input check and the refusal for both faces. No tool approves: it gives a link.
+- Sums about money are made in `src/books.ts`, never by a model.
+
 ## Never
 
 - Post, pay or send without a named person's approval
@@ -99,6 +105,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - `npm run typecheck`
 - `npm run rules`: load the rules `ksor build` admitted
 - `npm run cost`: fifty made-up jobs, for `docs/cost-report.md`
+- `npm run eval:tools`: does a model pick the right tool? See `evals/README.md`
 - `npm run eval`: two models side by side; see `eval/README.md`
 
 Tests swap the model and the tool's kill switch in `test/worker.ts`. The worker code itself is the real one.

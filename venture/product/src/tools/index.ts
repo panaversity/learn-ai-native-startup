@@ -1,6 +1,12 @@
 // Why: the one list of tools. A face shows these, and adds none of its own.
-import { askOwner, postEntries, recordExpense, requestApproval } from "./acting.ts";
+import { answerQuestionTool, approveClose, askOwner, postEntries, recordExpense, requestApproval } from "./acting.ts";
 import { noteOnCase, readCaseTool, startCloseTool } from "./closing.ts";
-import { listTransactions, matchLines, suggestCategory } from "./reading.ts";
+import { askBooks, getCloseStatus, listExceptions, listOpenQuestions, listTransactions, matchLines, suggestCategory } from "./reading.ts";
 
-export const tools = [listTransactions, matchLines, suggestCategory, askOwner, recordExpense, startCloseTool, readCaseTool, noteOnCase, requestApproval, postEntries];
+const shared = [getCloseStatus, askBooks, listOpenQuestions, listExceptions, listTransactions, recordExpense, startCloseTool];
+
+/** What our own worker works with. */
+export const tools = [...shared, matchLines, suggestCategory, askOwner, readCaseTool, noteOnCase, requestApproval, postEntries];
+
+/** What a person's own AI app gets: what a person would ask for, and nothing that waits for days or belongs to the worker's own job. */
+export const connectorTools = [...shared, answerQuestionTool, approveClose];

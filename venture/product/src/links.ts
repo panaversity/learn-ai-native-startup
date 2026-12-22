@@ -1,8 +1,10 @@
-// Why: an approval link names one proposal and one person, ends at a set time, and can't be changed.
+// Why: a link names one person and one thing, ends at a set time, and can't be changed or used for the other kind.
 import { z } from "zod";
 
 const Claims = z.strictObject({ companyId: z.string(), proposalId: z.string(), memberId: z.string(), expiresAt: z.number() });
 export type LinkClaims = z.infer<typeof Claims>;
+const Upload = z.strictObject({ companyId: z.string(), memberId: z.string(), uploadId: z.string(), expiresAt: z.number() });
+export type UploadClaims = z.infer<typeof Upload>;
 
 const base64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 const fromBase64url = (text: string) => Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
@@ -12,19 +14,22 @@ function key(secret: string): Promise<CryptoKey> {
   return crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
-export async function signLink(secret: string, claims: LinkClaims): Promise<string> {
+export async function signLink(secret: string, claims: LinkClaims | UploadClaims): Promise<string> {
   const body = base64url(new TextEncoder().encode(JSON.stringify(claims)));
   const signature = await crypto.subtle.sign("HMAC", await key(secret), new TextEncoder().encode(body));
   return `${body}.${base64url(new Uint8Array(signature))}`;
 }
 
 /** The claims, or null if we didn't sign exactly this. The door checks the time and the person. */
-export async function openLink(secret: string, token: string): Promise<LinkClaims | null> {
+export const openLink = (secret: string, token: string) => open(secret, token, Claims);
+export const openUpload = (secret: string, token: string) => open(secret, token, Upload);
+
+async function open<T>(secret: string, token: string, claims: z.ZodType<T>): Promise<T | null> {
   const [body, signature, ...rest] = token.split(".");
   if (!body || !signature || rest.length) return null;
   try {
     const good = await crypto.subtle.verify("HMAC", await key(secret), fromBase64url(signature), new TextEncoder().encode(body));
-    return good ? Claims.parse(JSON.parse(new TextDecoder().decode(fromBase64url(body)))) : null;
+    return good ? claims.parse(JSON.parse(new TextDecoder().decode(fromBase64url(body)))) : null;
   } catch (error) {
     if (error instanceof Error && error.message.startsWith("LINK_SECRET")) throw error;
     return null;

@@ -7,7 +7,7 @@ import { demoShop, seed } from "../seed.ts";
 import { askAccess, authorize, clientWith, decide, HOST, MCP, onwardTo, signed, token } from "./connect.ts";
 
 const raw = (access?: string, headers: Record<string, string> = {}) =>
-  exports.default.fetch(MCP, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(access && { authorization: `Bearer ${access}` }), ...headers }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }) });
+  exports.default.fetch(MCP, { method: "POST", headers: { host: "closebook.test", "content-type": "application/json", accept: "application/json, text/event-stream", ...(access && { authorization: `Bearer ${access}` }), ...headers }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: {} }) });
 
 describe("finding the sign-in", () => {
   it("a call without a token is told where to sign in", async () => {
@@ -18,8 +18,10 @@ describe("finding the sign-in", () => {
     expect(resource).toMatchObject({ resource: MCP });
     const issuer = new URL(resource.authorization_servers[0]!);
     const server = (await (await exports.default.fetch(`${issuer.origin}/.well-known/oauth-authorization-server${issuer.pathname}`)).json()) as Record<string, unknown>;
-    expect(server).toMatchObject({ issuer: issuer.href, code_challenge_methods_supported: ["S256"], client_id_metadata_document_supported: true });
+    expect(server).toMatchObject({ issuer: issuer.href, code_challenge_methods_supported: ["S256"] });
     expect(server.registration_endpoint).toBeTruthy();
+    // Fetching an address that a stranger names needs a guarded network call, which a Worker can't make. So we don't offer it.
+    expect(server.client_id_metadata_document_supported).not.toBe(true);
   });
 
   it("only the addresses an AI app needs are open", async () => {
@@ -63,7 +65,7 @@ describe("a person connects their AI app", () => {
     const oauth_query = page.split("?")[1]!;
     expect((await olive.form("/connect", { oauth_query, decision: "allow" }, { origin: "https://evil.example" })).status).toBe(403);
     expect(onwardTo((await decide(olive, page, "allow", { oauth_query: oauth_query.replace("ai-app.example", "evil.example") })).html)).toBeUndefined();
-    for (const over of [{ oauth_query: oauth_query.replace("ai-app.example", "evil.example") }, { shop: "another" }]) expect((await decide(olive, page, "allow", over)).to).toBeUndefined();
+    for (const over of [{ oauth_query: oauth_query.replace("ai-app.example", "evil.example") }, { shop: "another" }] as Record<string, string>[]) expect((await decide(olive, page, "allow", over)).to).toBeUndefined();
   });
 
   it("a new token comes from the refresh token, for the same shop", async () => {
@@ -95,7 +97,7 @@ describe("who is kept out", () => {
     const { access, clientId } = await authorize(a.companyId, "olive");
     const claims = JSON.parse(Buffer.from(access.split(".")[1]!, "base64url").toString()) as Record<string, unknown>;
     const other = Object.fromEntries(Object.entries({ ...claims, azp: clientId }).map(([k, v]) => [k, v === a.companyId ? b.companyId : v]));
-    expect((await raw(await signed(other))).status).toBe(403);
+    expect((await raw(await signed(other))).status).toBe(401); // they never allowed this app there
   });
 
   it("a removed member, on the next call", async () => {

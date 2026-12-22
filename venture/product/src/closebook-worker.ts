@@ -10,7 +10,7 @@ import { z } from "zod";
 import { database, type Db } from "./db.ts";
 import { CHAT, isWaiting } from "./conversations.ts";
 import { coordinator } from "./coordinator.ts";
-import { startClose } from "./closing/start.ts";
+import { answerQuestion, startClose } from "./closing/start.ts";
 import { openDoor, WAITS } from "./doors.ts";
 import type { Door } from "./dsor/door.ts";
 import { NativeNeonLedger } from "./dsor/native-neon.ts";
@@ -20,9 +20,10 @@ import type { Outcome } from "./job.ts";
 import { keepReceipt, type ReceiptFile } from "./receipts.ts";
 import { admittedRules, type Rule } from "./rules/rules.ts";
 import { tools } from "./tools/index.ts";
-import { refused, type ToolDef, type ToolResult } from "./tools/tool.ts";
+import { forModel, runTool, type ToolDef, type ToolResult } from "./tools/tool.ts";
+import { findUpload, uploadLink } from "./upload-page.ts";
 import type { Work } from "./events.ts";
-import { wakeSender } from "./channels/send.ts";
+import { approvalUrl, wakeSender } from "./channels/send.ts";
 
 /** Wakes a waiting tool. It carries nothing: the tool reads what was decided from the database. */
 const Look = defineSignal({ name: "closebook.look", version: 1, schema: obj({}) });
@@ -196,26 +197,19 @@ export class CloseBookWorker extends DurableObject<Env> {
           const door = this.door();
           const { conversationId } = this.name();
           const wakes = api.wake ? (api.checkpoint?.wakes ?? 0) + 1 : (api.checkpoint?.wakes ?? 0);
-          const parsed = def.input.safeParse(args);
-          let result: ToolResult;
-          const allowed = await door.read(caller, def.name, async () => true); // the role, before anything else
-          if (allowed.status !== "OK") {
-            result = refused(allowed.code, allowed.reason);
-          } else if (parsed.success) {
-            result = await def.run(parsed.data, {
-              caller, conversationId, door, taskId: String(api.taskId), db: this.db(), rules: this.rules(), now: Date.now,
-              startClose: (period) => startClose(this.env, caller, period), reminderMs: this.waits().reminderMs, wakes, memo: (name, value) => api.memo(name, value, context), wakeSender: () => wakeSender(this.env, caller.companyId),
-            });
-          } else {
-            const reason = z.prettifyError(parsed.error);
-            await door.refuse(caller, def.name, "INVALID_INPUT", reason);
-            result = { text: `Refused, INVALID_INPUT: ${reason}`, isError: true };
-          }
+          const result: ToolResult = await runTool(def, args, {
+            caller, conversationId, door, taskId: String(api.taskId), db: this.db(), rules: this.rules(), now: Date.now, reminderMs: this.waits().reminderMs, wakes,
+            startClose: (period) => startClose(this.env, caller, period), answer: (questionId, text) => answerQuestion(this.env, caller, questionId, text),
+            approvalUrl: (proposalId, expiresAt) => approvalUrl(this.env, caller.companyId, caller.memberId, proposalId, new Date(expiresAt)),
+            uploads: { link: () => uploadLink(this.env, caller), find: (id) => findUpload(this.env, caller, id) },
+            memo: (name, value) => api.memo(name, value, context), wakeSender: () => wakeSender(this.env, caller.companyId),
+          });
           if ("sleepUntil" in result) {
             this.calls.waiting.add(api.callId);
             return { kind: "sleep" as const, checkpoint: { wakes }, signals: [Look.key(lookKey(wakes))], until: result.sleepUntil };
           }
-          const { text, isError = false } = result;
+          const { isError = false } = result;
+          const text = forModel(result.text, result.data).join("\n");
           await this.db().tx(caller.companyId, (q) => q("INSERT INTO steps (company_id, step_id, conversation_id, tool, result) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING", [caller.companyId, `${conversationId}:${api.taskId}`, conversationId, def.name, text]));
           return { output: [{ type: "text" as const, text }], isError };
         } finally {

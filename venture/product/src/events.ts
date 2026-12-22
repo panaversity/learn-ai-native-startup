@@ -61,6 +61,7 @@ export type Work =
   | { kind: "start_close"; companyId: string; memberId: string; period: string }
   | { kind: "whatsapp"; message: InMessage }
   | { kind: "reply"; companyId: string; conversationId: string; operationId: string }
+  | { kind: "expense"; companyId: string; memberId: string; proposalId: string }
   | { kind: "send"; companyId: string };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
@@ -88,6 +89,20 @@ export async function deliver(env: Env, e: OurEvent): Promise<void> {
   });
 }
 
+/** The accountant decided on an expense that came through an AI app. No conversation of ours waits for it, so code finishes it. */
+async function finishExpense(env: Env, { companyId, memberId, proposalId }: Extract<Work, { kind: "expense" }>): Promise<void> {
+  const [door, caller] = [openDoor(env), { companyId, memberId, via: "agent" as const }];
+  const p = await door.show(caller, proposalId);
+  if (!p || p.status === "PENDING") return;
+  const out = p.status === "REJECTED" ? { status: "REJECTED" as const } : await door.execute(caller, proposalId);
+  const what = p.payload.posting.entries.map((e) => `${e.money.amount} ${e.money.currency}, ${e.description}`).join("; ");
+  const body = out.status === "COMMITTED" ? `Recorded: ${what}.`
+    : out.status === "REJECTED" ? `Your accountant sent this back, so it isn't recorded: ${what}.${p.note ? ` Their note: ${p.note}` : ""}`
+    : out.status === "OUTCOME_UNKNOWN" ? `We don't know yet whether this was recorded, and are checking: ${what}.`
+    : `This wasn't recorded: ${what}. ${"reason" in out ? out.reason : ""}`;
+  await database(env.DATABASE_URL).tx(companyId, (q) => q("INSERT INTO outbox (company_id, message_id, to_member, kind, ref, body) VALUES ($1, $2, $3, 'expense', $4, $5) ON CONFLICT DO NOTHING", [companyId, `expense-${proposalId}-${out.status}`, memberId, proposalId, body]));
+}
+
 async function perform(work: Work, env: Env): Promise<void> {
   switch (work.kind) {
     case "event":
@@ -97,6 +112,9 @@ async function perform(work: Work, env: Env): Promise<void> {
       await startClose(env, { companyId: work.companyId, memberId: work.memberId, via: "agent" }, work.period, { again: false });
       return;
     case "whatsapp": return handleWhatsApp(env, work.message);
+    case "expense":
+      await finishExpense(env, work);
+      return wakeSender(env, work.companyId);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
       const state = await env.CLOSEBOOK_WORKER.getByName(conversationName(work.companyId, work.conversationId)).reply(work.operationId);

@@ -2,7 +2,7 @@
 // admitted by `ksor build` isn't here, and without a rule a person decides.
 import { z } from "zod";
 import { Money, toMinor } from "../money.ts";
-import admitted from "./admitted.json";
+import admitted from "./admitted.json" with { type: "json" };
 
 const Control = z.discriminatedUnion("control", [
   z.strictObject({ control: z.literal("expense_limit"), ...Money.shape }),

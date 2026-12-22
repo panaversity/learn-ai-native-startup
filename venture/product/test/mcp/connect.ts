@@ -49,7 +49,7 @@ export async function authorize(companyId: string, memberId: string) {
 
 export async function clientWith(access: string) {
   const client = new Client({ name: "test", version: "1.0.0" });
-  await client.connect(new StreamableHTTPClientTransport(new URL(MCP), { fetch: (url, init) => exports.default.fetch(new Request(url as string, init as RequestInit)), requestInit: { headers: { authorization: `Bearer ${access}` } } }));
+  await client.connect(new StreamableHTTPClientTransport(new URL(MCP), { fetch: (url, init) => exports.default.fetch(new Request(url as string, init as RequestInit)), requestInit: { headers: { authorization: `Bearer ${access}`, host: "closebook.test" } } }));
   return client;
 }
 

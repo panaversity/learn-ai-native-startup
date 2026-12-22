@@ -1,6 +1,9 @@
-// Why: the Worker's front door. Each way in works out for itself who is calling: a session, a signature or a linked number.
+// Why: the Worker's front door. Each way in works out for itself who is calling: a session, a token, a signature or a linked number.
 import { api } from "./api.ts";
 import { approvalPage } from "./approval-page.ts";
+import { authorizeApp, forAiApps } from "./auth.ts";
+import { mcpDoor } from "./mcp.ts";
+import { uploadPage } from "./upload-page.ts";
 import { whatsappWebhook } from "./channels/whatsapp.ts";
 import { pages } from "./pages.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
@@ -14,15 +17,20 @@ export { SdkWorker } from "./sdk-worker.ts";
 const SHOPS = ["demo-bakery", "demo-toyshop", "demo-grocery"];
 
 export default {
-  async fetch(request, env): Promise<Response> {
+  async fetch(request, env, ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname.startsWith("/api/v1/")) return api(request, env);
     if (pathname === "/channels/whatsapp") return whatsappWebhook(request, env);
+    if (pathname === "/mcp") return mcpDoor(request, ctx);
+    if (forAiApps(pathname)) return authorizeApp(request, env);
     const shown = await pages(request, env);
     if (shown) return shown;
 
     const approval = /^\/approve\/([\w-]+\.[\w-]+)$/.exec(pathname);
     if (approval) return approvalPage(request, env, approval[1]!);
+
+    const receipt = /^\/receipt\/([\w-]+\.[\w-]+)$/.exec(pathname);
+    if (receipt) return uploadPage(request, env, receipt[1]!);
 
     const feed = /^\/events\/([a-z0-9-]{1,40})\/bank-feed$/.exec(pathname);
     if (feed) return bankFeed(request, env, feed[1]!);

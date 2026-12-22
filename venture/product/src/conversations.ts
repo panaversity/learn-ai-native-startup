@@ -4,6 +4,8 @@ import type { Query } from "./db.ts";
 export const conversationName = (companyId: string, conversationId: string) => `company:${companyId}:conversation:${conversationId}`;
 /** Conversations that began in WhatsApp. Their answers go back there. */
 export const CHAT = "wa-";
+/** Marks a proposal that came from a person's own AI app. No conversation of ours waits for it. */
+export const VIA_APP = "app:";
 
 /** True while a call in it sleeps until a person answers. Its next messages would wait too. */
 export async function isWaiting(q: Query, conversationId: string): Promise<boolean> {

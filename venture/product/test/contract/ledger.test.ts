@@ -42,6 +42,17 @@ describe.each(adapters)("the %s adapter", (_name, open) => {
     expect(await ledger.wasPosted(as(shop), "k1")).toBe(true);
   });
 
+  it("lists booked entries with an ID each, and the supplier when there is a receipt", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    const second = { date: "2026-11-15", debit: "supplies", credit: "cash", money: usd("3.10"), description: "Cloths" };
+    await ledger.postEntries(as(shop), "2026-11", [entry], "k1");
+    await ledger.postEntries(as(shop), "2026-11", [second], "k2", { sha256: "aa", supplier: "Corner Shop", date: "2026-11-15", money: usd("3.10") });
+    expect(await ledger.listBooked(as(shop), "2026-11")).toEqual([{ ...entry, id: "k1:0" }, { ...second, id: "k2:0", supplier: "Corner Shop" }]);
+    expect(await ledger.listEntries(as(shop), "2026-11")).toEqual([entry, second]);
+    expect(await ledger.listBooked(as(shop), "2026-10")).toEqual([]);
+  });
+
   it("posts all or nothing, and books a bank line once", async () => {
     const shop = demoShop();
     const ledger = await open(shop);

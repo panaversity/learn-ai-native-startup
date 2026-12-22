@@ -93,7 +93,7 @@ describe("a month, from the owner's AI app to the accountant's", () => {
     for (const [name, args] of [["approve_close", { period: NOV }], ["start_close", { period: NOV }], ["list_transactions", { period: NOV }], ["list_exceptions", { period: NOV }], ["answer_question", { questionId: "q", answer: "x" }]] as const) {
       const out = await viewer.call(name, args);
       expect(out.isError, name).toBe(true);
-      expect(out.text).toMatch(/NOT_PERMITTED.*Ask the shop's owner/s);
+      expect(out.text).toMatch(/NOT_PERMITTED.*the owner does the rest/s);
     }
     expect(await rows(shop.companyId, "SELECT operation FROM audit WHERE member_id = 'vic' AND outcome = 'DENY'")).toHaveLength(5);
   });
@@ -161,7 +161,7 @@ describe("questions about money", () => {
   it("a viewer never sees an owner-only account, not even by subtraction", async () => {
     const { shop } = await booked();
     const viewer = await connect(shop.companyId, "vic");
-    for (const args of [{ ask: "spend", period: NOV, groupBy: "category" }, { ask: "spend", period: NOV, only: "wages" }, { ask: "spend", period: NOV, compareTo: "2026-10" }, { ask: "profit", period: NOV }]) {
+    for (const args of [{ ask: "spend", period: NOV, groupBy: "category" }, { ask: "spend", period: NOV, only: "wages" }, { ask: "spend", period: NOV, compareTo: "2026-10" }, { ask: "profit", period: NOV }, { ask: "cash", period: NOV }]) {
       const out = await viewer.call("ask_books", args);
       expect(out.text).not.toMatch(/wages|500\.00|525\.25|225\.25|k3/i);
     }
@@ -200,10 +200,10 @@ describe("telling it an expense from an AI app", () => {
     const { approvalUrl } = await import("../../src/channels/send.ts");
     const path = new URL(await approvalUrl(env, shop.companyId, "rae", p!.proposal_id, p!.expires_at)).pathname;
     expect((await (await as(shop.companyId, "rae")).form(path, { decision: "approve", payloadHash: p!.payload_hash })).status).toBe(200);
-    expect(await rows(shop.companyId, "SELECT amount FROM entries")).toEqual([{ amount: "60.00" }]);
+    expect(await eventually(() => rows(shop.companyId, "SELECT amount FROM entries"), (r) => r.length > 0)).toEqual([{ amount: "60.00" }]);
     expect((await call("record_expense", { receiptId, ...said })).data).toMatchObject({ status: "COMMITTED" });
     expect(await rows(shop.companyId, "SELECT 1 FROM entries")).toHaveLength(1);
-    expect(await rows(shop.companyId, "SELECT kind FROM outbox WHERE to_member = 'olive'")).toEqual([{ kind: "expense" }]);
+    expect(await eventually(() => rows(shop.companyId, "SELECT kind FROM outbox WHERE to_member = 'olive'"), (r) => r.length > 0)).toEqual([{ kind: "expense" }]);
   });
 
   it("the link works for the person and shop it names, once, and for photos only", async () => {

@@ -1,0 +1,10 @@
+# Does the model pick the right tool?
+
+`tool-selection.jsonl` has twenty requests a shop owner or accountant might make: fifteen clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
+
+**Not run yet:** it needs an Anthropic key with credit.
+
+1. Put the key in `.dev.vars`.
+2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`.
+
+It needs 18 of 20. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. `npm run eval:tools -- --check` checks the file without a key.

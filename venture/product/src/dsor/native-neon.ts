@@ -1,6 +1,6 @@
 // Why: the books kept in our own Postgres. Row-level security limits every query to the caller's company.
 import type { Db, Query } from "../db.ts";
-import { type Account, type BankLine, type Caller, type Entry, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
+import { type Account, type BankLine, type BookedEntry, type Caller, type Entry, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
 
 const constraint = (error: unknown) => (error as { constraint?: string }).constraint ?? "";
 
@@ -11,8 +11,9 @@ export class NativeNeonLedger implements LedgerPort {
     return this.db.tx(caller.companyId, work);
   }
 
-  listAccounts(caller: Caller) {
-    return this.tx(caller, (q) => q<Account>("SELECT code, name, kind FROM accounts ORDER BY code"));
+  async listAccounts(caller: Caller): Promise<Account[]> {
+    const rows = await this.tx(caller, (q) => q<Account & { owner_only: boolean }>("SELECT code, name, kind, owner_only FROM accounts ORDER BY code"));
+    return rows.map(({ owner_only, ...a }) => ({ ...a, ...(owner_only && { ownerOnly: true }) }));
   }
 
   async listTransactions(caller: Caller, period: string): Promise<BankLine[]> {
@@ -33,12 +34,17 @@ export class NativeNeonLedger implements LedgerPort {
   }
 
   async listEntries(caller: Caller, period: string): Promise<Entry[]> {
+    return (await this.listBooked(caller, period)).map(({ id: _, supplier: __, ...entry }) => entry);
+  }
+
+  async listBooked(caller: Caller, period: string): Promise<BookedEntry[]> {
     const rows = await this.tx(caller, (q) =>
-      q<{ date: string; debit: string; credit: string; amount: string; currency: string; description: string; bank_id: string | null; document_id: string | null }>(
-        `SELECT date::text, debit, credit, amount, currency, description, bank_id, document_id
-         FROM entries JOIN postings USING (company_id, idempotency_key) WHERE period = $1 ORDER BY posted_at, idempotency_key, line_no`, [period]),
+      q<{ id: string; date: string; debit: string; credit: string; amount: string; currency: string; description: string; bank_id: string | null; document_id: string | null; supplier: string | null }>(
+        `SELECT idempotency_key || ':' || line_no AS id, e.date::text, debit, credit, e.amount, e.currency, description, bank_id, document_id, supplier
+         FROM entries e JOIN postings USING (company_id, idempotency_key) LEFT JOIN receipts USING (company_id, idempotency_key)
+         WHERE period = $1 ORDER BY posted_at, idempotency_key, line_no`, [period]),
     );
-    return rows.map(({ amount, currency, bank_id, document_id, ...r }) => ({ ...r, money: { amount, currency }, ...(bank_id && { bankId: bank_id }), ...(document_id && { documentId: document_id }) }));
+    return rows.map(({ amount, currency, bank_id, document_id, supplier, ...r }) => ({ ...r, money: { amount, currency }, ...(bank_id && { bankId: bank_id }), ...(document_id && { documentId: document_id }), ...(supplier && { supplier }) }));
   }
 
   async statement(caller: Caller, period: string): Promise<Statement | null> {

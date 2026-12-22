@@ -11,17 +11,17 @@
     "rules": "node scripts/load-rules.ts",
     "typecheck": "wrangler types --env-file .dev.vars.example && tsc --noEmit",
     "eval": "npx -y promptfoo@0.128.0 eval -c eval/promptfooconfig.yaml --no-cache",
+    "eval:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/tool-selection.ts",
     "dev": "wrangler dev"
   },
   "dependencies": {
-    "@better-auth/cimd": "~1.7.31",
     "@better-auth/mcp": "~1.7.31",
     "@better-auth/oauth-provider": "~1.7.31",
     "@earendil-works/chord": "~1.8.0",
     "@earendil-works/pi-ai": "~1.8.0",
     "@earendil-works/pi-durable": "~1.8.0",
     "@earendil-works/pi-schema": "~1.8.0",
-    "@modelcontextprotocol/server": "^2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
     "@openai/agents": "^0.23.2",
     "agents": "^0.35.1",
     "better-auth": "~1.7.31",
@@ -31,7 +31,7 @@
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
     "@cloudflare/vitest-plugin": "~1.13.2",
-    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/client": "2.4.0",
     "@types/pg": "^8.23.1",
     "typescript": "~5.9.0",
     "vitest": "^5.1.0",

@@ -1,8 +1,10 @@
 // Why: sign-in, companies, roles and invitations, with Better Auth. Its tables are in their own schema,
 // reached by their own database role, which can't read the books.
+import { mcp, requireMcpAuth } from "@better-auth/mcp";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { organization } from "better-auth/plugins/organization";
+import { jwt } from "better-auth/plugins/jwt";
 import { createAccessControl } from "better-auth/plugins/access";
 import { Pool } from "pg";
 import { mail } from "./email.ts";
@@ -14,6 +16,10 @@ const roles = {
   viewer: ac.newRole({ organization: [] }),
 };
 const HOUR = 3600;
+/** Where an AI app connects, and the only place its tokens work. */
+export const mcpUrl = (env: Env) => `${env.BASE_URL}/mcp`;
+export const SCOPE = "closebook";
+const COMPANY = "closebook/company"; // the claim that names the shop the person chose when they allowed the app
 
 export function authOptions(env: Env, pool: Pool) {
   return {
@@ -61,6 +67,24 @@ export function authOptions(env: Env, pool: Pool) {
         sendInvitationEmail: ({ id, email, role, organization }) =>
           mail.send(env, { to: email, subject: "An invitation to CloseBook", text: `You are invited to join ${organization.name} on CloseBook as ${role}.\n\nSign in with this email address to accept:\n${env.BASE_URL}/invitation/${id}\n\nIt works for seven days.` }),
       }),
+      // AI apps, such as Claude and ChatGPT, sign a person in here and get a token for one shop.
+      jwt({ disableSettingJwtHeader: true }),
+      mcp({
+        resource: mcpUrl(env),
+        resourceSeedScope: "process", // we build this for each request, and one Worker has one database
+        loginPage: "/sign-in", consentPage: "/connect",
+        scopes: [SCOPE, "offline_access"],
+        grantTypes: ["authorization_code", "refresh_token"],
+        accessTokenExpiresIn: HOUR / 4,
+        // An app introduces itself. That gives it nothing: a person must still allow it, for one shop.
+        allowDynamicClientRegistration: true, allowUnauthenticatedClientRegistration: true, clientRegistrationDefaultApplicationType: "infer",
+        postLogin: {
+          page: "/connect",
+          shouldRedirect: ({ session }) => !session.activeOrganizationId,
+          consentReferenceId: ({ session }) => session.activeOrganizationId as string | undefined,
+        },
+        customAccessTokenClaims: ({ referenceId }) => ({ [COMPANY]: referenceId }),
+      }),
     ],
   } satisfies BetterAuthOptions;
 }
@@ -88,3 +112,54 @@ export function callAuth(env: Env, request: Request, path: string, body: object)
   }
   return withAuth(env, (auth) => auth.handler(new Request(`${env.BASE_URL}/api/auth${path}`, { method: "POST", headers, body: JSON.stringify(body) })));
 }
+
+// AI apps ----------------------------------------------------------------------
+
+/** The library's routes that an AI app or its browser calls. The rest stay closed. */
+const OPEN = /^\/(\.well-known\/(oauth-protected-resource(\/mcp)?|(oauth-authorization-server|openid-configuration)\/api\/auth)|api\/auth\/(jwks|oauth2\/(authorize|token|register|revoke)))$/;
+export const forAiApps = (pathname: string) => OPEN.test(pathname);
+export const authorizeApp = (request: Request, env: Env) => withAuth(env, (auth) => auth.handler(request));
+
+export type AppGrant = { userId: string; companyId: string; clientId: string };
+const consentOf = (g: AppGrant) => [{ field: "userId", value: g.userId }, { field: "clientId", value: g.clientId }, { field: "referenceId", value: g.companyId }];
+
+/** Checks the token's signature, issuer, address, time and scope, and that the person still allows this app. */
+export async function grantOf(request: Request, env: Env): Promise<AppGrant | Response> {
+  return withAuth(env, async (auth) => {
+    let grant: AppGrant | null = null;
+    const checked = await requireMcpAuth(auth, async (_, claims) => {
+      const [userId, companyId, clientId] = [claims.sub, claims[COMPANY], claims.azp];
+      if (typeof userId !== "string" || typeof companyId !== "string" || typeof clientId !== "string") return new Response("This token names no shop", { status: 403 });
+      grant = { userId, companyId, clientId };
+      return new Response();
+    }, { resource: mcpUrl(env), requiredScopes: [SCOPE] })(request);
+    if (!grant) return checked;
+    const { adapter } = await auth.$context;
+    if (await adapter.findOne({ model: "oauthConsent", where: consentOf(grant) })) return grant;
+    // Without a token the library gives its usual "sign in" answer, which is what a disconnected app needs.
+    return requireMcpAuth(auth, () => new Response(), { resource: mcpUrl(env), requiredScopes: [SCOPE] })(new Request(request.url, { method: "POST" }));
+  });
+}
+
+/** What an app calls itself, or null if it isn't known here. */
+const nameOf = async (adapter: { findOne<T>(o: { model: string; where: { field: string; value: string }[] }): Promise<T | null> }, clientId: string) => {
+  const app = await adapter.findOne<{ name?: string }>({ model: "oauthClient", where: [{ field: "clientId", value: clientId }] });
+  return app && (app.name || "An app without a name");
+};
+export const appName = (env: Env, clientId: string) => withAuth(env, async (auth) => nameOf((await auth.$context).adapter, clientId));
+
+/** The apps this person allowed for this shop. */
+export const connectedApps = (env: Env, userId: string, companyId: string) =>
+  withAuth(env, async (auth) => {
+    const { adapter } = await auth.$context;
+    const consents = await adapter.findMany<{ clientId: string }>({ model: "oauthConsent", where: [{ field: "userId", value: userId }, { field: "referenceId", value: companyId }] });
+    return Promise.all(consents.map(async ({ clientId }) => ({ clientId, name: (await nameOf(adapter, clientId)) ?? "An app that is gone" })));
+  });
+
+/** Takes effect on the app's next call. */
+export const disconnectApp = (env: Env, grant: AppGrant) =>
+  withAuth(env, async (auth) => {
+    const { adapter } = await auth.$context;
+    await adapter.deleteMany({ model: "oauthConsent", where: consentOf(grant) });
+    await adapter.deleteMany({ model: "oauthRefreshToken", where: consentOf(grant) });
+  });

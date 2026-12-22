@@ -1,0 +1,116 @@
+// Why: the second face. A person's own AI app, such as Claude or ChatGPT, uses the same tools, through the same door.
+// It has no session and no memory: each request brings a token, and everything is looked up again.
+import { env } from "cloudflare:workers";
+import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
+import { z } from "zod";
+import { canSeeAll, monthReport } from "./books.ts";
+import { grantOf } from "./auth.ts";
+import { approvalUrl, wakeSender } from "./channels/send.ts";
+import { answerQuestion, startClose } from "./closing/start.ts";
+import { VIA_APP } from "./conversations.ts";
+import { hex } from "./crypto.ts";
+import { database } from "./db.ts";
+import { openDoor, WAITS } from "./doors.ts";
+import { type LedgerPort, Period } from "./dsor/port.ts";
+import { CONNECTOR_INSTRUCTIONS } from "./instructions.ts";
+import { admittedRules } from "./rules/rules.ts";
+import { type Tenant, tenantOfGrant } from "./tenant.ts";
+import { connectorTools } from "./tools/index.ts";
+import { forModel, runTool, type ToolContext, type ToolDef } from "./tools/tool.ts";
+import { findUpload, uploadLink } from "./upload-page.ts";
+
+type Props = { tenant: Tenant; clientId: string; correlationId: string };
+/** Who is calling. It is set below from the token, for this request only. */
+function props(): Props {
+  const found = getMcpAuthContext()?.props;
+  if (!found) throw new Error("A tool ran without a signed-in caller");
+  return found as Props;
+}
+
+async function hash(value: unknown): Promise<string> {
+  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(value))));
+}
+
+function contextFor({ tenant: { caller }, clientId, correlationId }: Props, tool: string, args: unknown): ToolContext {
+  const { companyId, memberId } = caller;
+  return {
+    caller, conversationId: `${VIA_APP}${clientId}`, taskId: correlationId, door: openDoor(env), db: database(env.DATABASE_URL), rules: admittedRules(),
+    now: Date.now, reminderMs: WAITS.reminderMs, wakes: 0,
+    startClose: (period) => startClose(env, caller, period),
+    answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
+    approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
+    uploads: { link: () => uploadLink(env, caller), find: (id) => findUpload(env, caller, id) },
+    wakeSender: () => wakeSender(env, companyId),
+    // Nothing is kept between calls, so the key comes from the call itself: the same call sent twice is one.
+    memo: async (name) => `app-${await hash([companyId, memberId, tool, name, args])}`,
+  };
+}
+
+/** One line per call: who, what and how it went. Never what was asked or found. */
+async function logged<T>(event: string, name: string, work: () => Promise<T>, failed: (value: T) => boolean = () => false): Promise<T> {
+  const { tenant, clientId, correlationId } = props();
+  const from = Date.now();
+  const write = (outcome: string) => console.log(JSON.stringify({ event, companyId: tenant.caller.companyId, memberId: tenant.caller.memberId, clientId, name, outcome, ms: Date.now() - from, correlationId }));
+  try {
+    const value = await work();
+    write(failed(value) ? "refused" : "ok");
+    return value;
+  } catch (error) {
+    write("error");
+    throw error;
+  }
+}
+
+function addTool(server: McpServer, def: ToolDef): void {
+  // The app is shown the schema, and `runTool` checks it, so that a refusal is written down like any other.
+  const standard = (def.input as z.ZodObject)["~standard"];
+  const shown = { "~standard": { ...standard, validate: (value: unknown) => ({ value }) } } as unknown as z.ZodObject;
+  server.registerTool(def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: def.annotations }, async (args: unknown) => {
+    const input = args ?? {};
+    const out = await logged("mcp.tool", def.name, () => runTool(def, input, contextFor(props(), def.name, input)), (r) => "isError" in r && r.isError === true);
+    if ("sleepUntil" in out) throw new Error(`${def.name} waits for a person, so it can't be offered here`);
+    return { content: forModel(out.text, out.data).map((text) => ({ type: "text" as const, text })), ...(out.data && { structuredContent: out.data }), ...(out.isError && { isError: true }) };
+  });
+}
+
+async function readAs<T>(operation: string, work: (books: LedgerPort, tenant: Tenant) => Promise<T>) {
+  const { tenant } = props();
+  const out = await logged("mcp.resource", operation, () => openDoor(env).read(tenant.caller, operation, (books) => work(books, tenant)), (o) => o.status !== "OK");
+  if (out.status !== "OK") throw new Error(`${out.code}: ${out.reason}. This person's role can't read it.`);
+  return out.value;
+}
+const asJson = (uri: URL, value: unknown) => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(value, null, 2) }] });
+
+function createServer(): McpServer {
+  const server = new McpServer({ name: "closebook", title: "CloseBook", version: "0.1.0" }, { instructions: CONNECTOR_INSTRUCTIONS });
+  for (const def of connectorTools) addTool(server, def);
+
+  server.registerResource("accounts", "closebook://accounts", { title: "Chart of accounts", description: "The categories this shop's books use", mimeType: "application/json" }, async (uri) =>
+    asJson(uri, await readAs("read_accounts", async (books, { caller, role }) =>
+      (await books.listAccounts(caller)).filter((a) => canSeeAll(role) || !a.ownerOnly).map(({ code, name, kind }) => ({ code, name, kind })))));
+
+  server.registerResource("month-report", new ResourceTemplate("closebook://reports/{period}", { list: undefined }), { title: "One month's report", description: "Income, costs, profit and cash for one month, such as closebook://reports/2026-11", mimeType: "application/json" }, async (uri, { period }) => {
+    const month = Period.parse(period);
+    return asJson(uri, await readAs("read_report", (ledger, { caller, role, currency }) => monthReport(month, { ledger, caller, role, currency, today: new Date().toISOString().slice(0, 10) })));
+  });
+
+  server.registerPrompt("prepare_month_close", { title: "Prepare this month's close", description: "See where a month stands, and get it ready for the accountant", argsSchema: z.object({ period: Period.describe("The month, like 2026-11") }) }, ({ period }) => ({
+    messages: [{ role: "user", content: { type: "text", text: `Help me get ${period} ready for my accountant. Use get_close_status first. If nobody has started it, ask me before you use start_close. Then show me the questions from list_open_questions one at a time, and send each of my answers with answer_question, in my own words. At the end, tell me what is still open. Don't answer a question for me.` } }],
+  }));
+  return server;
+}
+
+const { hostname, origin } = new URL(env.BASE_URL);
+const handler = createMcpHandler(createServer, { route: "/mcp", allowedHostnames: [hostname], allowedOriginHostnames: [hostname], corsOptions: { origin } });
+
+export async function mcpDoor(request: Request, ctx: ExecutionContext): Promise<Response> {
+  if (request.method === "OPTIONS") return handler(request, env, ctx);
+  const grant = await grantOf(request, env);
+  if (grant instanceof Response) return grant;
+  // The token says who signed in and which shop they chose. Whether they still belong there is asked each time.
+  const tenant = await tenantOfGrant(env, grant);
+  if (!tenant) return new Response("You are no longer a member of this shop", { status: 403 });
+  const mine: Props = { tenant, clientId: grant.clientId, correlationId: request.headers.get("cf-ray") ?? crypto.randomUUID() };
+  return handler(request, env, { props: mine, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p), passThroughOnException() {} } as unknown as ExecutionContext);
+}

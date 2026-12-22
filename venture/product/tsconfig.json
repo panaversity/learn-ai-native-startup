@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "types": ["node", "./worker-configuration.d.ts", "@cloudflare/vitest-plugin/types"]
   },
-  "include": ["src", "test", "vitest.config.ts", "vitest.cost.config.ts"]
+  "include": ["src", "test", "scripts/tool-selection.ts", "vitest.config.ts", "vitest.cost.config.ts"]
 }

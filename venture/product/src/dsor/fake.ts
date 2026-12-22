@@ -1,5 +1,5 @@
 // Why: books in memory, for tests. It can also lose an answer, as a real system does.
-import { type Account, type BankLine, type Caller, type Entry, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
+import { type Account, type BankLine, type BookedEntry, type Caller, type Entry, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
 
 type Books = {
   accounts: Account[];
@@ -43,6 +43,10 @@ export class FakeLedger implements LedgerPort {
   }
   async listEntries(caller: Caller, period: string) {
     return [...this.of(caller).postings.values()].filter((p) => p.period === period).flatMap((p) => p.entries);
+  }
+  async listBooked(caller: Caller, period: string): Promise<BookedEntry[]> {
+    return [...this.of(caller).postings].filter(([, p]) => p.period === period)
+      .flatMap(([key, p]) => p.entries.map((e, i) => ({ ...e, id: `${key}:${i}`, ...(p.receipt && { supplier: p.receipt.supplier }) })));
   }
   async statement(caller: Caller, period: string) {
     const found = this.of(caller).statements.get(period);

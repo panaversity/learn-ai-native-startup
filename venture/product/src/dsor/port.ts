@@ -25,7 +25,9 @@ export const Entry = z.strictObject({
 });
 export type Entry = z.infer<typeof Entry>;
 
-export type Account = { code: string; name: string; kind: "bank" | "cash" | "income" | "expense" | "owner" | "other" };
+export type Account = { code: string; name: string; kind: "bank" | "cash" | "income" | "expense" | "owner" | "other"; /** Payroll and the like, which a viewer may not see. */ ownerOnly?: boolean };
+/** An entry in the books, with an ID to point at, and the supplier if it came with a receipt. */
+export type BookedEntry = Entry & { id: string; supplier?: string };
 export type BankLine = { bankId: string; date: string; money: Money; direction: "in" | "out"; reference: string; isReversal: boolean };
 export type OpenDocument = { id: string; number: string; kind: "invoice" | "bill" | "customer_credit" | "supplier_credit"; open: Money; expectedDate: string; /** Where its payment is booked. */ account: string };
 export type Statement = { opening: string; closing: string; currency: string; closed: boolean };
@@ -44,6 +46,8 @@ export interface LedgerPort {
   /** Invoices and bills no entry has settled yet. */
   listOpenDocuments(caller: Caller): Promise<OpenDocument[]>;
   listEntries(caller: Caller, period: string): Promise<Entry[]>;
+  /** The same entries, to answer a question from and to name as evidence. */
+  listBooked(caller: Caller, period: string): Promise<BookedEntry[]>;
   statement(caller: Caller, period: string): Promise<Statement | null>;
   /** A receipt with the same file, or the same supplier, date and amount. */
   findReceipt(caller: Caller, receipt: Receipt): Promise<"same_file" | "same_details" | null>;

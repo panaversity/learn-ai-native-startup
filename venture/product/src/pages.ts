@@ -1,6 +1,7 @@
 // Why: the pages of the door: sign in, open or create a shop, invite and remove people, answer questions.
 import { z } from "zod";
-import { callAuth, withAuth } from "./auth.ts";
+import { callAuth, connectedApps, disconnectApp, mcpUrl, withAuth } from "./auth.ts";
+import { answerConnect, askToConnect } from "./connect-page.ts";
 import { approvalUrl } from "./channels/send.ts";
 import { linkNumber } from "./channels/link.ts";
 import { answerQuestion } from "./closing/start.ts";
@@ -15,7 +16,15 @@ const sorry = (status: number, why: string) => page(status, "That didn't work", 
 const Email = z.string().trim().toLowerCase().pipe(z.email());
 
 /** Only our own pages that need a sign-in. Anything else is dropped, so a link can't send people elsewhere. */
-const nextPage = (value: unknown) => (typeof value === "string" && /^\/(approve\/[\w-]+\.[\w-]+|invitation\/[\w-]+)$/.test(value) ? value : "/");
+const nextPage = (value: unknown) => (typeof value === "string" && /^\/((approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
+
+/** An AI app sent them here. After signing in they go back to the app's own request, which is then checked from the start. */
+function whereNext(params: URLSearchParams): string {
+  if (!params.has("client_id")) return nextPage(params.get("next"));
+  const asked = new URLSearchParams([...params].filter(([name]) => APP_REQUEST.includes(name)));
+  return nextPage(`/api/auth/oauth2/authorize?${asked}`);
+}
+const APP_REQUEST = ["response_type", "client_id", "redirect_uri", "scope", "state", "resource", "code_challenge", "code_challenge_method"];
 
 function signInForm(next: string, email?: string, problem = "", status = 200): Response {
   const hidden = next === "/" ? "" : `<input type="hidden" name="next" value="${escape(next)}">`;
@@ -59,6 +68,7 @@ async function home(request: Request, env: Env, visitor: Exclude<Visitor, { kind
     await q<{ proposal_id: string; period: string; expires_at: Date }>("SELECT proposal_id, period, expires_at FROM proposals WHERE status = 'PENDING' AND reviewer_id = $1 AND expires_at > now()", [memberId]),
     await q<{ number: string }>("SELECT number FROM whatsapp_links WHERE member_id = $1", [memberId]),
   ] as const);
+  const apps = await connectedApps(env, memberId, companyId);
   const can = (action: string) => may(open.role, action);
   const links = await Promise.all(approvals.map(async (p) => `<li><a href="${escape(await approvalUrl(env, companyId, memberId, p.proposal_id, p.expires_at))}">${escape(p.period)}</a></li>`));
   return page(200, open.company, `<p>Signed in as ${escape(visitor.email)}, ${open.role}.</p>
@@ -67,6 +77,7 @@ ${can("answer_question") && questions.length ? `<h2>Questions for you</h2>${ques
 <h2>People</h2><table>${people.map((p) => `<tr><td>${escape(p.email ?? p.member_id)}<td>${escape(p.role)}<td>${can("remove_member") && p.member_id !== memberId ? form("/remove", `<input type="hidden" name="memberId" value="${escape(p.member_id)}">`, "Remove") : ""}`).join("")}</table>
 ${can("invite") ? form("/invite", `<label>Invite, by email <input name="email" type="email" required></label><label>As <select name="role">${roleList}</select></label>`, "Invite") : ""}
 <h2>WhatsApp</h2>${phone ? `<p>Linked to the number that ends in ${escape(phone.number.slice(-4))}. Send STOP from it to end this.</p>` : `<p>Send any message to CloseBook on WhatsApp. It answers with a code. Enter it here to use that number, and to agree to get messages there.</p>${form("/whatsapp", '<label>Your number, with the country code <input name="number" inputmode="tel" required></label><label>Code <input name="code" inputmode="numeric" required></label>', "Link this number")}`}
+<h2>AI apps</h2>${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
 }
 
@@ -92,6 +103,10 @@ const ACTIONS: Record<string, { action: string; run: Act }> = {
     const out = text ? await answerQuestion(env, tenant.caller, fields.question ?? "", text) : { taken: false as const, reason: "The answer is empty" };
     return out.taken ? goTo("/") : sorry(400, out.reason);
   } },
+  "/disconnect": { action: "disconnect_app", async run({ env, tenant: { caller } }, fields) {
+    await disconnectApp(env, { userId: caller.memberId, companyId: caller.companyId, clientId: fields.clientId ?? "" });
+    return goTo("/");
+  } },
   "/whatsapp": { action: "link_number", async run({ env, tenant }, fields) {
     const [number, code] = [(fields.number ?? "").replace(/\D/g, ""), (fields.code ?? "").trim()];
     return number && (await linkNumber(env, tenant.caller, number, code)) ? goTo("/") : sorry(400, "That code isn't right for this number, or it is too old.");
@@ -114,7 +129,7 @@ async function openCompany(request: Request, env: Env, fields: Record<string, st
   return out.ok ? goTo("/", out.headers.getSetCookie()) : sorry(400, "It couldn't be opened.");
 }
 
-const PATHS = /^\/($|sign-in$|sign-out$|company$|switch$|invitation\/([\w-]+)$|invite$|remove$|answer$|whatsapp$)/;
+const PATHS = /^\/($|sign-in$|sign-out$|company$|switch$|invitation\/([\w-]+)$|invite$|remove$|answer$|whatsapp$|connect$|disconnect$)/;
 
 /** Null when the address isn't one of these pages. */
 export async function pages(request: Request, env: Env): Promise<Response | null> {
@@ -126,9 +141,10 @@ export async function pages(request: Request, env: Env): Promise<Response | null
   if (isPost && fromElsewhere(request, env)) return sorry(403, "This came from another site.");
   const fields = isPost ? Object.fromEntries([...(await request.formData())].map(([k, v]) => [k, String(v)])) : {};
 
-  if (url.pathname === "/sign-in") return isPost ? signIn(request, env, fields) : signInForm(nextPage(url.searchParams.get("next")));
+  if (url.pathname === "/sign-in") return isPost ? signIn(request, env, fields) : signInForm(whereNext(url.searchParams));
   const visitor = await visitorOf(request, env);
-  if (visitor.kind === "stranger") return signInFirst(url.pathname);
+  if (visitor.kind === "stranger") return url.pathname === "/connect" ? signInForm(whereNext(url.searchParams)) : signInFirst(url.pathname);
+  if (url.pathname === "/connect") return isPost ? answerConnect(request, env, visitor, fields) : askToConnect(env, visitor, url.search.slice(1));
   if (url.pathname === "/") return home(request, env, visitor);
   const invitationId = path[2];
   if (invitationId && !isPost) return page(200, "Join this shop", `<p>Signed in as ${escape(visitor.email)}.</p>${form(url.pathname, "", "Accept the invitation")}`);
