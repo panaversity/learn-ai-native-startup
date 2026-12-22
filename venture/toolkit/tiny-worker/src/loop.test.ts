@@ -3,6 +3,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { runLoop } from "./loop.ts";
+import { priceFor } from "./price.ts";
 import type { Message, ModelCall, ModelResponse, ToolDefinition } from "./types.ts";
 
 function fixture(name: string): ModelResponse[] {
@@ -32,8 +33,9 @@ describe("tiny worker loop", () => {
     expect(result.stopReason).toBe("answer");
     expect(result.toolCalls).toBe(1);
     expect(result.trace).toHaveLength(2);
-    expect(result.trace[0]?.toolName).toBe("lookupCategories");
-    expect(result.trace[0]?.toolInput).toEqual({ business: "Sample Bakery" });
+    expect(result.trace[0]?.tools).toEqual([
+      { name: "lookupCategories", input: { business: "Sample Bakery" } },
+    ]);
     expect(result.answer).toContain("Cost of goods sold - Flour");
 
     // The second call must carry the tool result, or the model has no new facts.
@@ -61,6 +63,25 @@ describe("tiny worker loop", () => {
     expect(result.stopReason).toBe("cost_cap");
     expect(result.trace).toHaveLength(1);
     expect(result.totalCostUsd).toBeGreaterThan(0.05);
+  });
+
+  it("answers every tool request when the model asks for two at once", async () => {
+    const { callModel, seen } = recordedModel("two-tools");
+    const result = await runLoop({ callModel, task: TASK });
+    expect(result.stopReason).toBe("answer");
+    expect(result.toolCalls).toBe(2);
+    const results = seen[1]?.at(-1)?.content as { tool_use_id: string }[];
+    expect(results.map((r) => r.tool_use_id)).toEqual(["toolu_a", "toolu_b"]);
+  });
+
+  it("does not call a cut-off reply an answer", async () => {
+    const { callModel } = recordedModel("cut-off");
+    const result = await runLoop({ callModel, task: TASK });
+    expect(result.stopReason).toBe("incomplete");
+  });
+
+  it("refuses a model whose price it does not know", () => {
+    expect(() => priceFor("unknown-model")).toThrow("No price for model");
   });
 
   it("costs nothing to run: the fake model never calls the network", async () => {

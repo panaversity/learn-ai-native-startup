@@ -16,9 +16,9 @@
 ## Checks I ran
 
 - `npx tsc --noEmit`: passes, no errors.
-- `npx vitest run`: 4 tests pass.
+- `npx vitest run`: 7 tests pass (4 on 2026-12-09, 3 more added on 2026-12-22).
 - Broke the cap on purpose (turn limit 5 → 3) and ran the tests: the turn-cap test failed with "expected ... to have a length of 5 but got 3". I put the cap back to 5 and the tests passed again.
-- Price used: $3 per million input tokens, $15 per million output tokens. This is an example price; a live run's real cost comes from the trace.
+- Price used: $2 per million input tokens, $10 per million output tokens (`claude-sonnet-5-6`, as of 2026-12-10), kept in `src/price.ts`. The first version used $3 and $15 as an example.
 - Real run tried on 2026-12-09 with a key in `.env`: the Messages API answered `400 invalid_request_error` — "Your credit balance is too low to access the Anthropic API." So the code reached the provider, but the account has no credit yet. No `trace.json` was written.
 
 ## The six words, in my words
@@ -45,6 +45,19 @@
 - Clear: round 1 mixed the loop and the tool in one file. I split them (`tool.ts`, `loop.ts`, `price.ts`, `run.ts`), so a reader can follow one idea per file, and each file says at the top why it exists.
 - Correct: round 1 returned any stop reason other than `tool_use` as an answer, even when the model had sent no text. The loop now also checks that the model really asked for the tool before it runs it.
 - Small: round 1 built the trace inside the real run only. The trace now comes out of the loop itself, so the fixture tests check it too.
+
+## Review on 2026-12-22 (by the AI developer, Claude Code)
+
+The founder asked the AI to re-check this step. It found and fixed four problems in the first version:
+
+1. If the model asked for two tools in one reply, only the first got a result, and the API would reject the next call. Now every request gets its result.
+2. A cut-off or refused reply was reported as an "answer". It now stops with `incomplete`.
+3. The reply limit was 512 tokens, which the model's own thinking could use up. It is now 4,096, and the dollar cap still ends the run.
+4. Any model was priced with one example price, so the dollar cap could be wrong. A model with no known price now stops the run before the first call.
+
+The trace also records how long each call took. The turn cap was broken again on purpose (5 to 3): that one test failed and the other six passed; then it was put back.
+
+**Who commits:** for this session the founder told the AI, in chat, to commit, push and tag. This replaces the usual "the AI never commits" rule and is the founder's choice.
 
 ## Still to do in this step
 
