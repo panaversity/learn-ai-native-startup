@@ -55,10 +55,10 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 ## How people get in
 
-- `src/tenant.ts` is the only place that decides the person, company and role: from a session, or from a linked number.
+- `src/tenant.ts` is the only place that decides the person, company and role: from a session, an AI app's token, or a linked number.
 - Every new tool, route or process start gets a line in `src/roles.ts`. What isn't listed is refused.
 - Inputs are strict Zod objects with no company field. A new route gets a test in `test/tenant/`.
-- `/api/auth` isn't public. Pages call it through `callAuth`, so that its limits count.
+- `/api/auth` is closed, except the few addresses in `OPEN` (`src/auth.ts`) that AI apps need. Pages call it through `callAuth`, so that its limits count.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
 ## How the connector works
