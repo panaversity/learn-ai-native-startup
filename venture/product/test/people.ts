@@ -19,12 +19,12 @@ export async function cookieFor(companyId: string | null, memberId: string): Pro
 /** One person's browser: it keeps its cookies. */
 export function browser(cookie = "", ip = `10.${[1, 2, 3].map(() => Math.floor(Math.random() * 256)).join(".")}`) {
   const jar = new Map(cookie ? [[cookie.split("=")[0]!, cookie.slice(cookie.indexOf("=") + 1)]] : []);
-  const send = async (method: string, path: string, body?: URLSearchParams | object, headers: Record<string, string> = {}) => {
-    const form = body instanceof URLSearchParams;
+  const send = async (method: string, path: string, body?: URLSearchParams | FormData | object, headers: Record<string, string> = {}) => {
+    const form = body instanceof URLSearchParams || body instanceof FormData;
     const response = await exports.default.fetch(HOST + path, {
       method, redirect: "manual",
       headers: { "cf-connecting-ip": ip, origin: HOST, cookie: [...jar].map(([k, v]) => `${k}=${v}`).join("; "), ...(body && !form && { "content-type": "application/json" }), ...headers },
-      ...(body && { body: form ? body : JSON.stringify(body) }),
+      ...(body && { body: form ? (body as FormData) : JSON.stringify(body) }),
     });
     for (const line of response.headers.getSetCookie()) {
       const [pair] = line.split(";");
@@ -38,6 +38,7 @@ export function browser(cookie = "", ip = `10.${[1, 2, 3].map(() => Math.floor(M
     get: (path: string, headers?: Record<string, string>) => send("GET", path, undefined, headers),
     form: (path: string, fields: Record<string, string>, headers?: Record<string, string>) => send("POST", path, new URLSearchParams(fields), headers),
     post: (path: string, body: object, headers?: Record<string, string>) => send("POST", path, body, headers),
+    upload: (path: string, body: FormData) => send("POST", path, body),
     put: (path: string, body: object) => send("PUT", path, body),
   };
 }
