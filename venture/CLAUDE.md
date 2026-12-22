@@ -33,6 +33,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 
 - `venture/docs/decision-log.md`: one row per decision
 - `venture/docs/vertical-decision.md`: what we do, for whom, and the case against
+- `venture/docs/problem.md`: the problem, the riskiest assumptions and when we stop
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
 - `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval
