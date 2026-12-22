@@ -13,6 +13,8 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-22 | Everything written in this repo is in English. Chat with the AI is in Roman Urdu. | A mix of languages | me | Graders and customers read English | My instruction in chat | A customer document that needs another language |
 | 2026-12-22 | Interview seven shop owners and three bookkeepers, starting with people we can be introduced to. | Owners only; strangers only | the co-founder's suggestion, with my general go-ahead | A bookkeeper sees many shops, and could block us | None yet | Too few replies, or bookkeepers turn out to be the buyer |
 | 2026-12-22 | **Open, for me to decide:** the first country, and a target valuation with its multiple (`market.md`, section 6). | UK figures are only an example | not decided | | | |
+| 2026-12-22 | The prop tests one thing: an owner answers three questions on a phone. | Showing the matching; showing the finished report; collecting documents only | the co-founder's suggestion, with my general go-ahead | If owners don't answer, the close stalls | None yet | What five people do with it |
+| 2026-12-22 | **Not decided:** the price. $200 a month is a placeholder in the cost model. | A price from interviews | not decided | A price needs what people pay today | None yet | Five interviews |
 
 ## Open questions
 

@@ -1,0 +1,35 @@
+# Step 14: The Prototype as a Prop — Notes
+
+**Done when:** five people from the target profile have used the prop while I watched, and at least one thing in the solution concept changed because of what they did.
+
+**Status on 2026-12-22:** the prop is ready. No session has happened, so `prototype-sessions.md` doesn't exist yet. Not tagged.
+
+## What was done, and by whom
+
+- The AI wrote version 1 of `solution-concept.md`, chose the core interaction and built the one-page prop with made-up data.
+
+## Checks
+
+Run in a browser at phone size: all three questions can be answered, "Go back" works, an "I don't know" keeps the month open, nothing runs off the side, and there were no errors.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Smallness | 9 | One file, one interaction |
+| Clarity | 8 | Not yet seen by a real owner |
+| Evidence | 0 | No sessions |
+
+## Open, and only the founder can do it
+
+- [ ] My predictions, before the first session: what will each person do at questions 1, 2 and 3?
+- [ ] Five real sessions, each starting with consent
+- [ ] Give the AI the anonymized notes; it writes the session file and version 2 of the concept
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

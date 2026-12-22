@@ -37,6 +37,8 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/problem.md`: the problem, the riskiest assumptions and when we stop
 - `venture/docs/market.md`: competitors, market size and the road to scale
 - `venture/docs/discovery/`: who we interview, what we ask and how we ask permission
+- `venture/docs/first-price.md` and `venture/toolkit/cost-model/`: what a closed month costs us
+- `venture/docs/solution-concept.md` and `venture/prototype/`: the one interaction we test, with made-up data
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
 - `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval
