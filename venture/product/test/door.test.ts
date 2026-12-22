@@ -292,6 +292,7 @@ describe("recording an expense", () => {
     ["a date in the future", { date: "2026-12-05" }, "FUTURE_DATE"],
     ["an inexact amount", { money: usd("60") }, "INVALID_INPUT"],
     ["zero", { money: usd("0.00") }, "INVALID_INPUT"],
+    ["an inexact tax", { tax: "6" }, "INVALID_INPUT"],
     ["tax above the total", { tax: "61.00" }, "INVALID_INPUT"],
   ])("refuses %s", async (_name, input, code) => {
     const { record } = await open();

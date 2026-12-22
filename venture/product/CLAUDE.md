@@ -35,6 +35,15 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - An unsure line goes to a person, even when a guess would usually be right
 - One country and one currency per shop at first
 
+## How the door works
+
+- `src/dsor/door.ts` is the pipeline, `operations.ts` holds each command's checks, `port.ts` is the interface to the books. A tool never queries the books itself.
+- A command is proposed, decided on, then executed. `prepare` runs again before posting, and any change voids the approval.
+- An approval, a deadline or an answer is read from the database, never from the signal that woke the worker.
+- A rule reaches the code as a `json control` block in an approved ksor document: `ksor build`, then `npm run rules`. No approved rule means that a person decides.
+- A new adapter passes `test/contract/` unchanged. Tests need a local Postgres, and no key.
+- Applied migrations are never edited. Add a new file.
+
 ## Never
 
 - Post, pay or send without a named person's approval
@@ -70,6 +79,8 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 
 - `npm test`: every test, in the Workers runtime
 - `npm run typecheck`
+- `npm run rules`: load the rules `ksor build` admitted
+- `npm run cost`: fifty made-up jobs, for `docs/cost-report.md`
 - `npm run eval`: two models side by side; see `eval/README.md`
 
 Tests swap the model and the tool's kill switch in `test/worker.ts`. The worker code itself is the real one.

@@ -1,5 +1,6 @@
 // Why: the whole worker, with a scripted model: conversations, waiting, crashes and links.
 import { env, exports } from "cloudflare:workers";
+import { runDurableObjectAlarm } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { conversationName } from "../src/closebook-worker.ts";
 import { signLink } from "../src/links.ts";
@@ -93,7 +94,8 @@ describe("telling it an expense", () => {
     await worker().receive("olive", { id: "m1", text: "paid 60", receipt: image });
     await eventually(async () => plan.kills, (n) => n === 1);
     expect(plan.kills).toBe(1);
-    // Nobody calls the object. It wakes up and finishes by itself.
+    // Nobody calls the object. Its own alarm, due within 30 seconds, wakes it. We only ring that alarm early.
+    await runDurableObjectAlarm(worker());
     expect(await eventually(() => count("steps"), (n) => n === 1)).toBe(1);
     expect(await worker().result("m1")).toEqual({ status: "answered", text: "Recorded." });
     expect(await count("postings")).toBe(1);
@@ -142,8 +144,10 @@ describe("closing the month", () => {
   it("spec 7: a crash right after posting the month never posts twice", async () => {
     const { worker, count, link, press } = await start({}, { killAfterPosting: true });
     await press(await link(), "approve");
-    expect(await eventually(() => count("steps"), (n) => n === 2)).toBe(2);
+    await eventually(async () => plan.kills, (n) => n === 1);
     expect(plan.kills).toBe(1);
+    await runDurableObjectAlarm(worker("close"));
+    expect(await eventually(() => count("steps"), (n) => n === 2)).toBe(2);
     expect(await worker("close").result("m1")).toMatchObject({ text: "November is closed." });
     expect(await count("entries")).toBe(2);
   });
@@ -219,7 +223,7 @@ describe("reading and matching", () => {
     const { worker } = await open();
     resetPlan([say("Hello.")]);
     await worker().receive("olive", { id: "m1", text: "hi" });
-    await expect(worker().receive("vic", { id: "m2", text: "hi" })).rejects.toThrow(/another member/);
+    expect(await worker().receive("vic", { id: "m2", text: "hi" })).toMatchObject({ taken: false, reason: expect.stringContaining("another member") });
   });
 
   it("spec 2, 4 and 9: a refund, another currency and two fitting invoices go to a person", async () => {
@@ -270,7 +274,7 @@ describe("asking the owner", () => {
     resetPlan([ask, say("Thank you.")]);
     await worker("close").receive("olive", { id: "m1", text: "Close November" });
     const [q] = await eventually(() => rows<{ question_id: string }>(shop.companyId, "SELECT question_id FROM questions"), (r) => r.length === 1);
-    await expect(worker("close").answer("vic", q!.question_id, "A guess")).rejects.toThrow();
+    expect(await worker("close").answer("vic", q!.question_id, "A guess")).toMatchObject({ taken: false });
     await worker("close").answer("olive", q!.question_id, "Printer paper");
     expect(await worker("close").result("m1")).toMatchObject({ text: "Thank you." });
     expect(plan.toolResults[0]).toContain("Printer paper");

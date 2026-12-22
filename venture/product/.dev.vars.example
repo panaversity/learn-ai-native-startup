@@ -2,3 +2,7 @@
 LAB=on
 ANTHROPIC_API_KEY=
 OPENAI_API_KEY=
+# The app_worker role on the Neon dev branch, never the owner role.
+DATABASE_URL=
+# Signs approval links. Make one with: openssl rand -hex 32
+LINK_SECRET=

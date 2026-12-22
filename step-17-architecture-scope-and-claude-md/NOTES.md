@@ -6,7 +6,7 @@
 
 ## The candidate slices
 
-The step asks the founder to write these. The founder left it to the AI, and hasn't chosen between them yet. The files assume number 1.
+The step asks the founder to write these. The founder left that to the AI, and then chose number 1 on 2026-12-22.
 
 | Candidate | What the customer pays for | Leaves out |
 | --- | --- | --- |
@@ -31,13 +31,14 @@ The AI wrote the architecture, scope, spec, permission request and session files
 | --- | --- | --- |
 | Completeness | 9 | Every file the step asks for |
 | Correctness | 6 | No accountant has read the spec |
-| Founder's judgment | 2 | The slice and sketch are the AI's |
+| Founder's judgment | 2 | The founder picked the slice; the sketch is the AI's |
 
 ## Open, and only the founder can do it
 
-- [ ] Choose the slice, in one line, with why
+- [x] Choose the slice: the signed monthly close
+- [ ] Say why, in one line of your own
 - [ ] Name one thing in `architecture.md` you would draw differently, or say why none
-- [ ] The accountant answers the four questions at the end of `spec.md`
+- [ ] The accountant answers the five questions at the end of `spec.md`
 - [ ] Send the permission request to pilot customers, once there are any
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently

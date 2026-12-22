@@ -7,6 +7,8 @@
   },
   "scripts": {
     "test": "vitest run",
+    "cost": "vitest run --config vitest.cost.config.ts",
+    "rules": "node scripts/load-rules.ts",
     "typecheck": "wrangler types --env-file .dev.vars.example && tsc --noEmit",
     "eval": "npx -y promptfoo@0.128.0 eval -c eval/promptfooconfig.yaml --no-cache",
     "dev": "wrangler dev"

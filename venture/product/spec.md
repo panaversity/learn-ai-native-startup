@@ -15,8 +15,8 @@ Two conversations sit around it:
 
 - Bank lines for the month, with the opening and closing balance
 - Open invoices, bills and credit notes
-- Receipts, as photos or PDFs
-- The shop's settings: currency, approval limit, who reviews, answer deadline
+- Receipts, as photos. PDFs come later
+- The shop's settings: currency, and who reviews. The approval limit is one of the accountant's rules
 
 ## Tools
 
@@ -37,7 +37,7 @@ Each is defined once, in `src/tools/`, and used by both faces. None takes a comp
 
 - Nothing is posted without a named person's approval. The worker and the person it acts for can't approve their own proposal.
 - **The month:** the reviewer signs, by signed link, or on a screen in Claude or ChatGPT.
-- **An expense the owner reports** is the owner's own instruction. Above the shop's limit it also waits for the reviewer.
+- **An expense the owner reports** is the owner's own instruction. It also waits for the reviewer when it is above the limit in the approved rules, no approved rule gives its category, it may be a duplicate, or its month is closed. With no approved rules, every expense waits.
 - An approval covers the exact entries shown. If they change, it is void.
 
 ## Out
@@ -78,4 +78,5 @@ A made-up shop's month closes from end to end, every case above has a passing te
 1. Do rules 2, 5, 7, 14, 15 and 19 say what you would do?
 2. Which real case is missing from the table?
 3. What limit should send an expense to you?
-4. How many reminders, and how many days apart, before you take over an unanswered question?
+4. Money paid by card waits in an "in transit" account until the bank line arrives, so it is counted once. Is that how you would do it?
+5. How many reminders, and how many days apart, before you take over an unanswered question?

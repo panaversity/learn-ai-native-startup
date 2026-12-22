@@ -1,0 +1,98 @@
+// Why: the books kept in our own Postgres. Row-level security limits every query to the caller's company.
+import type { Db, Query } from "../db.ts";
+import { type Account, type BankLine, type Caller, type Entry, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
+
+const constraint = (error: unknown) => (error as { constraint?: string }).constraint ?? "";
+
+export class NativeNeonLedger implements LedgerPort {
+  constructor(private readonly db: Db) {}
+
+  private tx<T>(caller: Caller, work: (q: Query) => Promise<T>): Promise<T> {
+    return this.db.tx(caller.companyId, work);
+  }
+
+  listAccounts(caller: Caller) {
+    return this.tx(caller, (q) => q<Account>("SELECT code, name, kind FROM accounts ORDER BY code"));
+  }
+
+  async listTransactions(caller: Caller, period: string): Promise<BankLine[]> {
+    const rows = await this.tx(caller, (q) =>
+      q<{ bank_id: string; date: string; amount: string; currency: string; direction: "in" | "out"; reference: string; is_reversal: boolean }>(
+        "SELECT bank_id, date::text, amount, currency, direction, reference, is_reversal FROM bank_lines WHERE period = $1 ORDER BY date, bank_id", [period]),
+    );
+    return rows.map((r) => ({ bankId: r.bank_id, date: r.date, money: { amount: r.amount, currency: r.currency }, direction: r.direction, reference: r.reference, isReversal: r.is_reversal }));
+  }
+
+  async listOpenDocuments(caller: Caller): Promise<OpenDocument[]> {
+    const rows = await this.tx(caller, (q) =>
+      q<{ document_id: string; number: string; kind: OpenDocument["kind"]; open_amount: string; currency: string; date: string }>(
+        "SELECT document_id, number, kind, open_amount, currency, expected_date::text AS date FROM open_documents ORDER BY document_id"),
+    );
+    return rows.map((r) => ({ id: r.document_id, number: r.number, kind: r.kind, open: { amount: r.open_amount, currency: r.currency }, expectedDate: r.date }));
+  }
+
+  async listEntries(caller: Caller, period: string): Promise<Entry[]> {
+    const rows = await this.tx(caller, (q) =>
+      q<{ date: string; debit: string; credit: string; amount: string; currency: string; description: string; bank_id: string | null }>(
+        `SELECT date::text, debit, credit, amount, currency, description, bank_id
+         FROM entries JOIN postings USING (company_id, idempotency_key) WHERE period = $1 ORDER BY posted_at, idempotency_key, line_no`, [period]),
+    );
+    return rows.map(({ amount, currency, bank_id, ...r }) => ({ ...r, money: { amount, currency }, ...(bank_id && { bankId: bank_id }) }));
+  }
+
+  async statement(caller: Caller, period: string): Promise<Statement | null> {
+    const [row] = await this.tx(caller, (q) => q<Statement>("SELECT opening, closing, currency, closed_at IS NOT NULL AS closed FROM statements WHERE period = $1", [period]));
+    return row ?? null;
+  }
+
+  async findReceipt(caller: Caller, r: Receipt) {
+    const [row] = await this.tx(caller, (q) =>
+      q<{ same_file: boolean }>(
+        `SELECT sha256 = $1 AS same_file FROM receipts
+         WHERE sha256 = $1 OR (lower(trim(supplier)) = lower(trim($2)) AND date = $3 AND amount = $4 AND currency = $5)
+         ORDER BY 1 DESC LIMIT 1`, [r.sha256, r.supplier, r.date, r.money.amount, r.money.currency]),
+    );
+    return row ? (row.same_file ? "same_file" as const : "same_details" as const) : null;
+  }
+
+  async addBankLine(caller: Caller, period: string, l: BankLine) {
+    const added = await this.tx(caller, (q) =>
+      q(`INSERT INTO bank_lines VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT (company_id, bank_id) DO NOTHING RETURNING 1`,
+        [caller.companyId, l.bankId, period, l.date, l.money.amount, l.money.currency, l.direction, l.reference, l.isReversal]),
+    );
+    return added.length ? "added" as const : "already_there" as const;
+  }
+
+  async postEntries(caller: Caller, period: string, entries: Entry[], key: string, receipt?: Receipt): Promise<void> {
+    try {
+      await this.tx(caller, async (q) => {
+        // The insert claims the key: a second call waits here, then finds it taken.
+        const claimed = await q("INSERT INTO postings (company_id, idempotency_key, period) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING 1", [caller.companyId, key, period]);
+        if (claimed.length === 0) return;
+        // The lock stops the month from closing between this check and our commit.
+        const [month] = await q<{ closed: boolean }>("SELECT closed_at IS NOT NULL AS closed FROM statements WHERE period = $1 FOR UPDATE", [period]);
+        if (month?.closed) throw new Refused("PERIOD_CLOSED", `${period} is closed`);
+        for (const [i, e] of entries.entries()) {
+          await q("INSERT INTO entries VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+            [caller.companyId, key, i, e.date, e.debit, e.credit, e.money.amount, e.money.currency, e.description, e.bankId ?? null]);
+        }
+        if (receipt) {
+          await q("INSERT INTO receipts VALUES ($1, $2, $3, $4, $5, $6, $7, $8)",
+            [caller.companyId, key, receipt.sha256, receipt.supplier, receipt.date, receipt.money.amount, receipt.tax ?? null, receipt.money.currency]);
+        }
+      });
+    } catch (error) {
+      if (constraint(error) === "entries_company_id_bank_id_key") throw new Refused("ALREADY_BOOKED", "A bank line in this posting is already booked");
+      if (/^entries_company_id_(debit|credit)_fkey$/.test(constraint(error))) throw new Refused("UNKNOWN_ACCOUNT", "An account in this posting doesn't exist");
+      throw error;
+    }
+  }
+
+  async closePeriod(caller: Caller, period: string): Promise<void> {
+    await this.tx(caller, (q) => q("UPDATE statements SET closed_at = now() WHERE period = $1 AND closed_at IS NULL", [period]));
+  }
+
+  async wasPosted(caller: Caller, key: string): Promise<boolean> {
+    return (await this.tx(caller, (q) => q("SELECT 1 FROM postings WHERE idempotency_key = $1", [key]))).length > 0;
+  }
+}

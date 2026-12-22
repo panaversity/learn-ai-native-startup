@@ -6,7 +6,12 @@ import { Usage } from "@openai/agents";
 import { TOOL_NAME } from "../src/job.ts";
 import { PiWorker as RealPiWorker } from "../src/pi-worker.ts";
 import { SdkWorker as RealSdkWorker } from "../src/sdk-worker.ts";
-import { maybeKill, script, type Turn } from "./script.ts";
+import { CloseBookWorker as RealCloseBookWorker } from "../src/closebook-worker.ts";
+import type { Db } from "../src/db.ts";
+import type { LedgerPort } from "../src/dsor/port.ts";
+import index from "../src/index.ts";
+import { maybeKill, plan, script, type Turn } from "./script.ts";
+import { TEST_RULES } from "./seed.ts";
 
 async function nextTurn(toolResults: string[], ctx: DurableObjectState): Promise<Turn> {
   script.modelCalls += 1;
@@ -68,4 +73,58 @@ export class SdkWorker extends RealSdkWorker {
   }
 }
 
-export default {};
+/** The real CloseBook worker, with a scripted model, made-up rules, short waits, and a crash on request. */
+export class CloseBookWorker extends RealCloseBookWorker {
+  protected override model() {
+    return { provider: "faux", id: "scripted" };
+  }
+  protected override models(): Models {
+    const faux = fauxProvider({ provider: "faux", models: [{ id: "scripted" }] });
+    let working = 0;
+    const answer = async (context: { messages: readonly { role: string; content: unknown }[] }) => {
+      working += 1;
+      plan.atOnce = Math.max(plan.atOnce, working);
+      plan.modelCalls += 1;
+      plan.promptChars += JSON.stringify(context, (key, value) => (key === "data" ? undefined : value)).length;
+      const from = context.messages.findLastIndex((m) => m.role === "user");
+      const message = JSON.stringify(context.messages[from]?.content);
+      const results = context.messages.slice(from).filter((m) => m.role === "toolResult").map((m) => JSON.stringify(m.content));
+      plan.toolResults = results;
+      const step = (plan.byMessage?.(message) ?? plan.steps)[results.length] ?? { text: "The plan has no more steps." };
+      await new Promise((r) => setTimeout(r, 5));
+      working -= 1;
+      if ("text" in step) {
+        plan.answerChars += step.text.length;
+        return fauxAssistantMessage(step.text);
+      }
+      const input = typeof step.input === "function" ? step.input(results.at(-1) ?? message, message) : step.input;
+      plan.answerChars += JSON.stringify(input).length;
+      return fauxAssistantMessage(fauxToolCall(step.tool, input as Record<string, string>), { stopReason: "toolUse" });
+    };
+    faux.setResponses(Array.from({ length: 200 }, () => answer));
+    const models = createModels();
+    models.setProvider(faux.provider);
+    return models;
+  }
+  protected override rules() {
+    return TEST_RULES;
+  }
+  protected override waits() {
+    return { approvalMs: 60_000, reminderMs: 60_000, ...plan.options };
+  }
+  protected override ledger(db: Db): LedgerPort {
+    const books = super.ledger(db);
+    const post = books.postEntries.bind(books);
+    books.postEntries = async (...args) => {
+      await post(...args);
+      if (!plan.options.killAfterPosting || plan.kills > 0) return;
+      plan.kills += 1;
+      await this.ctx.storage.sync();
+      this.ctx.abort("killed by the test, right after posting");
+      await new Promise(() => {});
+    };
+    return books;
+  }
+}
+
+export default index;
