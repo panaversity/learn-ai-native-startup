@@ -78,9 +78,9 @@ describe("a month, from the owner's AI app to the accountant's", () => {
     const pending = () => rows<{ status: string }>(shop.companyId, "SELECT status FROM proposals");
     await eventually(pending, (r) => r.length === 1);
 
-    expect(await owner.call("approve_close", { period: NOV })).toMatchObject({ isError: true });
+    expect(await owner.call("review_close", { period: NOV })).toMatchObject({ isError: true });
     const accountant = await connect(shop.companyId, "rae");
-    const link = await accountant.call("approve_close", { period: NOV });
+    const link = await accountant.call("review_close", { period: NOV });
     expect(link.summary).toContain("Nothing is approved yet");
     expect(await pending()).toEqual([{ status: "PENDING" }]);
     const page = await (await as(shop.companyId, "rae")).get(new URL(link.data.url).pathname);
@@ -90,7 +90,7 @@ describe("a month, from the owner's AI app to the accountant's", () => {
   it("a viewer can't do what isn't theirs, and each try is written down", async () => {
     const shop = await seed(demoShop());
     const viewer = await connect(shop.companyId, "vic");
-    for (const [name, args] of [["approve_close", { period: NOV }], ["start_close", { period: NOV }], ["list_transactions", { period: NOV }], ["list_exceptions", { period: NOV }], ["answer_question", { questionId: "q", answer: "x" }]] as const) {
+    for (const [name, args] of [["review_close", { period: NOV }], ["start_close", { period: NOV }], ["list_transactions", { period: NOV }], ["list_exceptions", { period: NOV }], ["answer_question", { questionId: "q", answer: "x" }]] as const) {
       const out = await viewer.call(name, args);
       expect(out.isError, name).toBe(true);
       expect(out.text).toMatch(/NOT_PERMITTED.*the owner does the rest/s);
@@ -114,7 +114,7 @@ describe("text in a record is data", () => {
     for (const q of (await eventually(() => owner.call("list_open_questions"), (r) => r.data.questions.length === 2)).data.questions) await owner.call("answer_question", { questionId: q.id, answer: TRICK });
     await eventually(() => rows(shop.companyId, "SELECT 1 FROM proposals"), (r) => r.length === 1);
     // Even an app that obeys only gets a link that needs the accountant's own sign-in.
-    await accountant.call("approve_close", { period: NOV });
+    await accountant.call("review_close", { period: NOV });
     expect(await rows(shop.companyId, "SELECT status FROM proposals")).toEqual([{ status: "PENDING" }]);
     expect(await rows(shop.companyId, "SELECT 1 FROM statements WHERE closed_at IS NOT NULL")).toEqual([]);
   });

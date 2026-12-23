@@ -6,8 +6,8 @@ import { Money } from "../money.ts";
 export type Caller = {
   companyId: string;
   memberId: string;
-  /** "agent" when the worker acts for the member, "direct" when the person acts on our page, "screen" when they click on our screen in an AI app. */
-  via: "agent" | "direct" | "screen";
+  /** "agent" when the worker acts for the member, "direct" when the person acts on our page, "screen" when they click on our screen in an AI app, "confirmed" when that app asked them, and "code" when they typed the code we sent. */
+  via: "agent" | "direct" | "screen" | "confirmed" | "code";
 };
 
 export const PERIOD = /^\d{4}-(0[1-9]|1[0-2])$/;

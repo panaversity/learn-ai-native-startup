@@ -2,6 +2,7 @@
 // and no model decides what happens next.
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { coordinator } from "../coordinator.ts";
+import { may } from "../roles.ts";
 import { database, type Db, type Query } from "../db.ts";
 import { openDoor, WAITS } from "../doors.ts";
 import type { Door, Outcome } from "../dsor/door.ts";
@@ -9,9 +10,9 @@ import type { Caller, LedgerPort } from "../dsor/port.ts";
 import { recordEvent, relay } from "../events.ts";
 import { admittedRules, type Rule } from "../rules/rules.ts";
 import { type Answers, buildMonth, type Draft } from "./build.ts";
-import { confirmed, observed, reported, setStatus, type Status } from "./case-file.ts";
+import { confirmed, observed, PROCESS, reported, setStatus, type Status } from "./case-file.ts";
 import { wakeSender } from "../channels/send.ts";
-import { type CloseParams, PROCESS } from "./start.ts";
+import type { CloseParams } from "./start.ts";
 
 const REMINDERS = 2;
 const monthBefore = (period: string) => {
@@ -28,7 +29,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
   protected post(door: Door, caller: Caller, proposalId: string): Promise<Outcome> { return door.execute(caller, proposalId); }
 
   override async run(event: Readonly<WorkflowEvent<CloseParams>>, step: WorkflowStep): Promise<{ status: Status }> {
-    const { companyId, memberId, period } = event.payload;
+    const { companyId, period } = event.payload;
     const id = event.instanceId;
     let end: End;
     try {
@@ -42,7 +43,12 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
       await this.tx(companyId, async (q) => {
         await setStatus(q, companyId, period, end.status, { key: `${id}:end`, why: end.why, evidence: end.evidence });
         if (end.status === "closed") await recordEvent(q, companyId, { id: `closed:${id}`, type: "month.closed", payload: { period } });
-        else if (end.status !== "stopped") await message(q, companyId, { id: `${id}:end`, to: memberId, kind: `close.${end.status}`, ref: period, body: end.why });
+        else if (end.status !== "stopped") {
+          // To every owner: the one who started it may be the one who left.
+          const owners = await q<{ member_id: string }>("SELECT member_id FROM members WHERE role = 'owner' AND active");
+          for (const o of owners) await message(q, companyId, { id: `${id}:end:${o.member_id}`, to: o.member_id, kind: `close.${end.status}`, ref: period, body: end.why });
+        }
+        await recordEvent(q, companyId, { id: `ended:${id}`, type: "close.ended", payload: { period, jobId: id, status: end.status } });
       });
     });
     await step.do("let go of the month", () => coordinator(this.env).release(companyId, period, id));
@@ -59,6 +65,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     const { approvalMs, reminderMs, retryMs } = this.waits();
     const retry = { retries: { limit: 5, delay: retryMs, backoff: "exponential" as const } };
     const door = openDoor(this.env, { rules: this.rules(), ...(this.ledger && { ledger: this.ledger }), approvalMs });
+    const stillAllowed = (when: string) => step.do(`still allowed? ${when}`, retry, () => this.gone(door, caller));
     const say = (status: Status, why: string, evidence?: string) =>
       step.do(`status: ${status}`, retry, () => this.tx(companyId, (q) => setStatus(q, companyId, period, status, { key: `${id}:${status}`, why, evidence })));
 
@@ -75,10 +82,12 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     if (read.draft.questions.length) {
       const asked = await step.do("ask the owner", retry, () => this.ask(id, caller, period, read.draft));
       if (asked > 0) {
-        await step.do("send the questions", retry, () => wakeSender(this.env, companyId));
+        await step.do("send the questions", retry, () => this.send(companyId));
         await say("waiting_owner", `Asked the owner about ${read.draft.questions.map((q) => q.bankId).join(", ")}`);
         for (let round = 0; round <= REMINDERS; round += 1) {
-          await step.waitForEvent(`answers, round ${round}`, { type: "answers", timeout: reminderMs }).catch(() => null); // time ran out
+          await this.waitFor(step, `answers, round ${round}`, "answers", reminderMs, async () => !!(await this.gone(door, caller)) || (await this.unanswered(id, companyId)) === 0);
+          const gone = await stillAllowed(`After round ${round}`);
+          if (gone) return { status: "needs_person", why: gone };
           const left = await step.do(`after round ${round}`, retry, () => this.remind(id, caller, round));
           if (left === 0) break;
           await step.do(`send reminders, round ${round}`, retry, () => wakeSender(this.env, companyId));
@@ -86,32 +95,40 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
       }
     }
 
+    const gone = await stillAllowed("Before it goes to the accountant");
+    if (gone) return { status: "needs_person", why: gone };
     const posting = await step.do("decide on the entries", retry, () => this.decide(id, door, caller, period));
     const key = `close:${id}`;
     const proposed = await step.do("ask the reviewer", retry, async () => {
       const out = await door.propose(caller, "close_month", posting, key, { conversationId: `${PROCESS}${id}` });
       if (out.status === "PENDING") {
-        await this.tx(companyId, (q) => message(q, companyId, { id: `approval-${out.proposalId}`, to: out.reviewerId, kind: "approval", ref: out.proposalId, body: `Please check ${period}` }));
+        await this.tx(companyId, async (q) => {
+          await message(q, companyId, { id: `approval-${out.proposalId}`, to: out.reviewerId, kind: "approval", ref: out.proposalId, body: `Please check ${period}` });
+          await recordEvent(q, companyId, { id: `ready:${id}`, type: "close.ready_to_approve", payload: { period, jobId: id, reviewerId: out.reviewerId } });
+        });
       }
       return out;
     });
     if (proposed.status === "DENIED") return { status: "needs_person", why: `${proposed.code}: ${proposed.reason}` };
     const { proposalId } = proposed;
     await say("waiting_review", `Sent to ${proposed.reviewerId}`, proposalId);
-    await step.do("send the approval link", retry, () => wakeSender(this.env, companyId));
+    await step.do("send the approval link", retry, () => this.send(companyId));
 
-    await step.waitForEvent("the review", { type: "review", timeout: approvalMs }).catch(() => null);
+    await this.waitFor(step, "the review", "review", approvalMs, async () => (await door.show(caller, proposalId))?.status !== "PENDING" || !!(await this.gone(door, caller, proposed.reviewerId)));
     // The event only woke us. What was decided is in the door's records.
     const review = await step.do("read the review", retry, () => this.readReview(id, door, caller, period, proposalId));
+    if (review.status === "INVALIDATED") return { status: "needs_person", why: review.note, evidence: proposalId };
     if (review.status === "PENDING" || review.status === "EXPIRED") return { status: "expired", why: "Nobody reviewed it in time", evidence: proposalId };
     if (review.status === "REJECTED") return { status: "sent_back", why: `The reviewer sent it back: ${review.note || "no note"}`, evidence: proposalId };
 
-    const paused = await step.do("is work paused?", retry, async () => {
-      const now = await coordinator(this.env).paused(companyId);
-      if (now) await door.withdraw(caller, proposalId, "Work was paused before it was posted");
-      return now;
+    const stop = await step.do("may it still be posted?", retry, async (): Promise<End | null> => {
+      const paused = await coordinator(this.env).paused(companyId);
+      const left = await this.gone(door, caller, proposed.reviewerId);
+      if (!paused && !left) return null;
+      await door.withdraw(caller, proposalId, left ?? "Work was paused before it was posted");
+      return left ? { status: "needs_person", why: left, evidence: proposalId } : { status: "stopped", why: "Work was paused before posting. Nothing was posted", evidence: proposalId };
     });
-    if (paused) return { status: "stopped", why: "Work was paused before posting. Nothing was posted", evidence: proposalId };
+    if (stop) return stop;
 
     await say("posting", "Approved, and being posted", proposalId);
     let out = await step.do("post", retry, () => this.post(door, caller, proposalId));
@@ -121,6 +138,34 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     }
     if (out.status === "COMMITTED") return { status: "closed", why: "Posted and closed", evidence: proposalId };
     return { status: "needs_person", why: `${out.status}: ${out.reason}`, evidence: proposalId };
+  }
+
+  /** Our own events, and then what waits in the outbox. */
+  private send(companyId: string): Promise<void> {
+    return relay(this.env, companyId).then(() => wakeSender(this.env, companyId));
+  }
+
+  /** Waits until it is done or the time runs out. An event only wakes it: one that changed nothing uses up no reminder and ends no review. */
+  private async waitFor(step: WorkflowStep, name: string, type: "answers" | "review", ms: number, done: () => Promise<boolean>): Promise<void> {
+    const until = await step.do(`${name}: until when`, async () => Date.now() + ms);
+    for (let look = 0; ; look += 1) {
+      const left = await step.do(`${name}: time left, look ${look}`, async () => until - Date.now());
+      if (left <= 0) return;
+      const woke = await step.waitForEvent(`${name}, look ${look}`, { type, timeout: left }).then(() => true, () => false); // false: time ran out
+      if (!woke || (await step.do(`${name}: done, look ${look}`, done))) return;
+    }
+  }
+
+  private unanswered(id: string, companyId: string): Promise<number> {
+    return this.tx(companyId, async (q) => (await q("SELECT 1 FROM questions WHERE conversation_id = $1 AND status = 'waiting'", [`${PROCESS}${id}`])).length);
+  }
+
+  /** Why it can't go on for these people, or null. Somebody may have left while it waited. */
+  private async gone(door: Door, caller: Caller, reviewerId?: string): Promise<string | null> {
+    const role = await door.role(caller, caller.memberId);
+    if (!role || !may(role, "start_close")) return "The person who started this is no longer an owner here. An owner can start it again";
+    if (reviewerId && (await door.role(caller, reviewerId)) !== "reviewer") return "The accountant who was asked to sign no longer has that role here. Invite one if you need to, and start it again";
+    return null;
   }
 
   private async draft(door: Door, caller: Caller, period: string, answers: Answers): Promise<Draft> {
@@ -141,10 +186,14 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
       for (const { bankId, question } of questions) {
         const questionId = `q-${id}-${bankId}`;
         const isNew = await q("INSERT INTO questions (company_id, question_id, subject, conversation_id, question) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING RETURNING 1", [companyId, questionId, bankId, `${PROCESS}${id}`, question]);
-        if (isNew.length) await message(q, companyId, { id: `${questionId}-0`, to: memberId, kind: "question", ref: questionId, body: question });
+        // An earlier run may have asked, and ended before the answer came. This run waits for it now.
+        const [taken] = isNew.length ? [] : await q<{ question_id: string }>("UPDATE questions SET conversation_id = $1 WHERE subject = $2 AND status = 'waiting' AND conversation_id LIKE 'process:%' AND conversation_id <> $1 RETURNING question_id", [`${PROCESS}${id}`, bankId]);
+        if (isNew.length || taken) await message(q, companyId, { id: `${questionId}-0`, to: memberId, kind: "question", ref: taken?.question_id ?? questionId, body: question });
       }
       await observed(q, companyId, { matterId: period, key: `${id}:lines`, kind: "episode", topic: "lines", source: "bank", body: `${questions.length} lines had no match and no rule` });
-      return waiting(q, questions.map((x) => x.bankId));
+      const count = await waiting(q, questions.map((x) => x.bankId));
+      if (count) await recordEvent(q, companyId, { id: `waiting:${id}`, type: "close.waiting_for_you", payload: { period, jobId: id, count } });
+      return count;
     });
   }
 
@@ -189,7 +238,12 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
 
   private async readReview(id: string, door: Door, caller: Caller, period: string, proposalId: string): Promise<{ status: string; note: string }> {
     await door.expire(caller, proposalId); // only if its time has passed
-    const p = (await door.show(caller, proposalId))!;
+    let p = (await door.show(caller, proposalId))!;
+    const gone = p.status === "PENDING" || p.status === "APPROVED" ? await this.gone(door, caller, p.reviewerId) : null;
+    if (gone) {
+      await door.withdraw(caller, proposalId, gone);
+      p = (await door.show(caller, proposalId))!;
+    }
     if (p.status === "PENDING") await door.withdraw(caller, proposalId, "Nobody reviewed it in time"); // the two clocks differ by a moment
     if (p.status === "APPROVED" || p.status === "REJECTED") {
       await this.tx(caller.companyId, async (q) => {

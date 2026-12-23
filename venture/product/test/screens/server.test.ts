@@ -28,7 +28,7 @@ async function waiting() {
   for (const q of questions) await owner.call("answer_question", { questionId: q.id, answer: "cleaning cloths" });
   await eventually(() => rows(shop.companyId, "SELECT 1 FROM proposals"), (r) => r.length === 1);
   const accountant = await connect(shop.companyId, "rae");
-  const open = async () => (await accountant.client.callTool({ name: "approve_close", arguments: { period: NOV } })) as { structuredContent: any; _meta: any; content: { text: string }[] };
+  const open = async () => (await accountant.client.callTool({ name: "review_close", arguments: { period: NOV } })) as { structuredContent: any; _meta: any; content: { text: string }[] };
   const status = async () => (await rows<{ status: string }>(shop.companyId, "SELECT status FROM proposals"))[0]!.status;
   return { shop, owner, accountant, open, status };
 }
@@ -38,7 +38,7 @@ describe("the screen", () => {
     const { client } = await connect((await seed(demoShop())).companyId, "olive");
     const { tools } = await client.listTools();
     const ui = (name: string) => (tools.find((t) => t.name === name)!._meta as any)?.ui;
-    for (const name of ["list_open_questions", "approve_close"]) expect(ui(name).resourceUri).toBe(URI);
+    for (const name of ["list_open_questions", "review_close"]) expect(ui(name).resourceUri).toBe(URI);
     for (const name of ["save_review_draft", "decide_close"]) expect(ui(name).visibility).toEqual(["app"]);
     const [page] = (await client.readResource({ uri: URI })).contents as { mimeType: string; text: string; _meta?: any }[];
     expect(page!.mimeType).toBe("text/html;profile=mcp-app");
@@ -165,7 +165,7 @@ describe("size", () => {
     const out = await openDoor(env).propose({ companyId: shop.companyId, memberId: "olive", via: "agent" }, "close_month", { period: NOV, entries, openLines: [] }, "k", { conversationId: "c" });
     expect(out.status).toBe("PENDING");
     const { client } = await connect(shop.companyId, "rae");
-    const month = (await client.callTool({ name: "approve_close", arguments: { period: NOV } })) as any;
+    const month = (await client.callTool({ name: "review_close", arguments: { period: NOV } })) as any;
     expect(count(JSON.stringify(month.structuredContent))).toBeLessThanOrEqual(BUDGET);
     expect(month.structuredContent.approval).toMatchObject({ entryCount: 300 });
     expect(month.structuredContent.approval.leftOut).toBeGreaterThan(0);

@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-23, step 23: long work in the chat
+
+- **Changed:** jobs, MCP Tasks and Events, `get_job_status`, `review_close`, an `approve_close` that asks first, a close that stops when its people leave, and the sixth migration.
+- **Tests:** 246, of which 2 are the expected failures from step 16. New ones: `test/long-work/`.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI made them, for the founder to argue.
+- **Unfinished:** Claude and ChatGPT. A webhook for ChatGPT's events.
+- **Surprises:** a wake that changed nothing would have used up a reminder, or ended a review as expired. Each wait now goes on until its own time is up.
+
 ## 2026-12-23, step 22: the review screen
 
 - **Changed:** the screen on `list_open_questions` and `approve_close`, drafts, tickets, the page behind approval links, checks on GitHub, and the fifth migration.

@@ -209,6 +209,7 @@ export class CloseBookWorker extends DurableObject<Env> {
             this.calls.waiting.add(api.callId);
             return { kind: "sleep" as const, checkpoint: { wakes }, signals: [Look.key(lookKey(wakes))], until: result.sleepUntil };
           }
+          if ("ask" in result) throw new Error(`${def.name} asks through an AI app, so it can't run here`);
           const { isError = false } = result;
           const text = forModel(result.text, result.data).join("\n");
           await this.db().tx(caller.companyId, (q) => q("INSERT INTO steps (company_id, step_id, conversation_id, tool, result) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING", [caller.companyId, `${conversationId}:${api.taskId}`, conversationId, def.name, text]));

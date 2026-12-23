@@ -30,7 +30,7 @@
 | Channels | Claude and ChatGPT | Slice | 21, 22 |
 | Channels | Other AI apps, a listing in their directories | Later | 34, 40 |
 | 1. Faces | AI Worker: one Durable Object per conversation | Slice | 18 |
-| 1. Faces | MCP server and the review screen (`docs/screens.md`) | Slice | 21, 22, 23 |
+| 1. Faces | MCP server, the review screen (`docs/screens.md`), tasks, events and confirmations (`docs/long-work.md`) | Slice | 21, 22, 23 |
 | 1. Faces | Generated dashboards, skills over MCP | Later | 38, 39 |
 | 2. Core | One tool layer, role contract, the close as a Workflow | Slice | 18, 19 |
 | 2. Core | The three records, below | Slice | 8, 18, 19 |

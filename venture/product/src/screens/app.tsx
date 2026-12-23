@@ -41,7 +41,7 @@ function Screen() {
 
   const refresh = async (from: Data) => {
     if (!app || from.kind === "message") return;
-    setData(read(from.kind === "questions" ? await call(app, "list_open_questions", {}) : await call(app, "approve_close", { period: from.view.period })));
+    setData(read(from.kind === "questions" ? await call(app, "list_open_questions", {}) : await call(app, "review_close", { period: from.view.period })));
   };
   useEffect(() => {
     if (!app || !first) return;

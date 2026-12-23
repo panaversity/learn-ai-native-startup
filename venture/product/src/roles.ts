@@ -12,14 +12,16 @@ const books: readonly Role[] = ["owner", "reviewer"];
 export const ALLOWED: Record<string, readonly Role[]> = {
   // Reading
   ask_books: everyone, get_close_status: everyone, read_accounts: everyone, suggest_category: everyone,
-  list_transactions: books, match_lines: books, read_case: books, list_questions: books, list_open_questions: books, list_exceptions: books, read_report: books,
+  list_transactions: books, match_lines: books, read_case: books, list_questions: books, list_open_questions: books, list_exceptions: books, read_report: books, get_job_status: books,
   // Talking to the worker, which then has this person's rights and no more
   send_message: everyone, link_number: everyone, connect_app: everyone, disconnect_app: everyone,
   // Running the shop's books
   start_close: owner, note_on_case: owner, ask_owner: owner, answer_question: owner, save_review_draft: owner,
   record_expense: owner, request_approval: owner, close_month: owner, post_entries: owner, execute: owner,
   // The second pair of eyes
-  list_approvals: reviewer, approve_close: reviewer, decide: reviewer, decide_close: reviewer, settle: reviewer,
+  list_approvals: reviewer, review_close: reviewer, approve_close: reviewer, decide: reviewer, decide_close: reviewer, settle: reviewer,
+  // What a person's AI app may be told about
+  "close.waiting_for_you": owner, "close.ready_to_approve": reviewer, "close.ended": owner,
   // Running the shop's account
   change_settings: owner, invite: owner, remove_member: owner,
 };

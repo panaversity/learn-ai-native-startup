@@ -4,6 +4,12 @@ import type { Query } from "../db.ts";
 import type { Applied } from "../rules/rules.ts";
 
 export type Status = "starting" | "matching" | "waiting_owner" | "waiting_review" | "posting" | "closed" | "sent_back" | "expired" | "stopped" | "needs_person" | "failed";
+/** An owner can start the month again after one of these. */
+export const ENDED: Status[] = ["sent_back", "expired", "stopped", "needs_person", "failed"];
+
+/** Marks a proposal or a question as belonging to a process and not to a conversation. */
+export const PROCESS = "process:";
+
 type Origin = "observed" | "confirmed" | "reported" | "inferred";
 
 type NewRecord = {
@@ -35,6 +41,7 @@ export const inferred = (q: Query, companyId: string, r: NewRecord) => add(q, co
 /** Moves the month on, and says so in the case file, in one transaction. */
 export async function setStatus(q: Query, companyId: string, matterId: string, status: Status, o: { key: string; why: string; evidence?: string | undefined }): Promise<void> {
   await q("UPDATE matters SET status = $1 WHERE matter_id = $2", [status, matterId]);
+  await q("UPDATE jobs SET status = $1, why = $2, changed_at = now() WHERE matter_id = $3 AND run = (SELECT run FROM matters WHERE matter_id = $3)", [status, o.why.slice(0, 1000), matterId]);
   await observed(q, companyId, { matterId, key: o.key, kind: "claim", topic: "status", source: "process", body: `${status}: ${o.why}`, evidence: o.evidence });
 }
 

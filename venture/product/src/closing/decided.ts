@@ -3,7 +3,8 @@ import { conversationName, VIA_APP } from "../conversations.ts";
 import { openDoor } from "../doors.ts";
 import type { Outcome } from "../dsor/door.ts";
 import type { Caller } from "../dsor/port.ts";
-import { PROCESS, reviewed } from "./start.ts";
+import { PROCESS } from "./case-file.ts";
+import { reviewed } from "./start.ts";
 
 /** Also after "already decided": if the first call failed before waking the worker, this one does. */
 export async function afterDecision(env: Env, caller: Caller, proposalId: string, out: Outcome): Promise<void> {

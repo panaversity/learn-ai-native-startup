@@ -53,8 +53,10 @@ describe("a close as a task", () => {
     expect(CreateTaskResultV2Schema.safeParse(task).error).toBeUndefined();
     expect(task).toMatchObject({ resultType: "task", status: "working", ttlMs: null });
     expect(jobId).toMatch(/_[A-Za-z0-9_-]{22}$/);
+    expect((await started()).jobId.slice(-22)).not.toBe(jobId.slice(-22));
     expect(await rows(companyId, "SELECT job_id, member_id FROM jobs")).toEqual([{ job_id: jobId, member_id: "olive" }]);
-    expect(await (await env.MONTHLY_CLOSE.get(jobId)).status()).toMatchObject({ status: "waiting" });
+    // Runs still, days after the answer went out. The local runtime says "running" while it waits.
+    expect(["running", "waiting"]).toContain((await (await env.MONTHLY_CLOSE.get(jobId)).status()).status);
   });
 
   it("starting twice gives the same handle", async () => {
@@ -128,6 +130,7 @@ describe("events", () => {
     expect((await poll(owner, "close.nothing", null)).error?.code).toBe(-32023);
     expect((await poll(owner, "close.ended", "not-ours")).error?.code).toBe(-32602);
     expect((await rpc(owner, POLL, { name: "close.ended", arguments: { companyId } })).error?.code).toBe(-32602);
+    expect((await rpc(owner, POLL, { name: "close.ended" }, {}, { "mcp-name": "close.waiting_for_you" })).error?.code).toBe(-32020);
   });
 
   it("reach only the right person of the same shop, once, with nothing from the records", async () => {
@@ -185,6 +188,7 @@ describe("signing a month asks first", () => {
     }
     const signed = await callTool(rae, "approve_close", args, FORMS, yes(asked.result.requestState));
     expect(signed.result.content[0].text).toContain("Signed");
+    expect((await callTool(rae, "approve_close", args, FORMS, yes(asked.result.requestState))).result.isError).toBe(true); // the same answer again
     expect(await reaches(companyId, "closed")).toBe("closed");
     expect(await rows(companyId, "SELECT via FROM audit WHERE kind = 'transition' AND outcome = 'APPROVED'")).toEqual([{ via: "confirmed" }]);
   });
@@ -259,6 +263,21 @@ describe("somebody leaves in the middle", () => {
     expect((await proposal(companyId)).status).toBe("INVALIDATED");
     expect(await rows(companyId, "SELECT 1 FROM entries")).toEqual([]);
     expect(await toOwners(companyId)).toEqual([{ to_member: "olive" }]);
+  });
+
+  it("a wake that changes nothing uses up no reminder and ends no review", async () => {
+    const { companyId, owner } = await started();
+    const nudge = async () => { for (const memberId of ["olive", "rae"]) await env.EVENTS.send({ kind: "people_changed", companyId, memberId }); };
+    await nudge();
+    await nudge();
+    await new Promise((r) => setTimeout(r, 1500));
+    expect(await rows(companyId, "SELECT reminders FROM questions")).toEqual([{ reminders: 0 }, { reminders: 0 }]);
+    await answerAll(owner);
+    expect(await reaches(companyId, "waiting_review")).toBe("waiting_review");
+    await nudge();
+    await new Promise((r) => setTimeout(r, 1500));
+    expect(await statusOf(companyId)).toBe("waiting_review");
+    expect((await proposal(companyId)).status).toBe("PENDING");
   });
 
   it("an owner removed on our page: it stops, and another owner goes on with the same questions", async () => {

@@ -31,7 +31,7 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   if (request.method === "GET") {
     if (!p || p.reviewerId !== claims.memberId) return page(403, "This link isn't valid", "<p>Ask for a new one.</p>");
     if (p.status !== "PENDING" || Date.now() > p.expiresAt) return page(410, "There is nothing left to decide", `<p>Its status is ${escape(p.status)}.</p>`);
-    const view = await door.read(caller, "approve_close", (books) => approvalView(books, caller, p));
+    const view = await door.read(caller, "review_close", (books) => approvalView(books, caller, p));
     if (view.status !== "OK") return wrong;
     return page(200, view.value.title, approvalHtml(view.value, p.payloadHash));
   }

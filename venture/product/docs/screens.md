@@ -1,6 +1,6 @@
 # The review screen
 
-One screen, inside the person's AI app. It is on two tools that already answer in words: `list_open_questions` and `approve_close`.
+One screen, inside the person's AI app. It is on two tools that already answer in words: `list_open_questions` and `review_close`.
 
 **Drafted by the AI on 2026-12-23.** The step asks the founder to sketch this. Change what you disagree with.
 
@@ -33,7 +33,7 @@ If the month is too large for the screen, it says so and links to our page. Nobo
 
 | Action | Tool | Role | The model sees the tool |
 | --- | --- | --- | --- |
-| Open, refresh | `list_open_questions`, `approve_close` | owner or reviewer; reviewer | yes |
+| Open, refresh | `list_open_questions`, `review_close` | owner or reviewer; reviewer | yes |
 | Choose or write | `save_review_draft` | owner | no |
 | Send answers | `answer_question`, once for each | owner | yes |
 | Approve, send back | `decide_close` | reviewer | no |

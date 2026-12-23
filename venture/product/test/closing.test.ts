@@ -114,7 +114,7 @@ describe("closing a month from start to end", () => {
     await review("reject");
     expect(await reaches("sent_back")).toBe("sent_back");
     expect(await count("entries")).toBe(0);
-    expect(await startClose(env, olive, NOV)).toMatchObject({ started: true, id: processId(olive.companyId, NOV, 2) });
+    expect(await startClose(env, olive, NOV)).toMatchObject({ started: true, id: expect.stringContaining(processId(olive.companyId, NOV, 2)) });
     expect(await reaches("waiting_review")).toBe("waiting_review"); // the owner isn't asked twice
     await review("approve");
     expect(await reaches("closed")).toBe("closed");
@@ -146,7 +146,7 @@ describe("the handoff", () => {
     await eventually(questions, (q) => q.length === 2);
     await rows(shop.companyId, "UPDATE matters SET status = 'starting'");
     const again = await startClose(env, olive, NOV);
-    expect(again).toMatchObject({ started: false, id: processId(shop.companyId, NOV, 1) });
+    expect(again).toMatchObject({ started: false, id: expect.stringContaining(processId(shop.companyId, NOV, 1)) });
     await new Promise((r) => setTimeout(r, 300));
     expect(await count("questions")).toBe(2);
     expect(await count("matters")).toBe(1);
@@ -304,7 +304,7 @@ describe("our own events", () => {
     await reaches("waiting_review");
     await review("approve");
     await reaches("closed");
-    const [event] = await rows<{ event_id: string; type: string }>(companyId, "SELECT event_id, type FROM events_out");
+    const [event] = await rows<{ event_id: string; type: string }>(companyId, "SELECT event_id, type FROM events_out WHERE type = 'month.closed'");
     expect(event!.type).toBe("month.closed");
     const message = { companyId, eventId: event!.event_id, type: event!.type, payload: { period: NOV } };
     await deliver(env, message);
@@ -315,7 +315,7 @@ describe("our own events", () => {
     await database(env.OWNER_URL).tx(companyId, (q) => q("DELETE FROM outbox WHERE kind = 'month.closed'"));
     await deliver(env, message);
     expect(await rows(companyId, "SELECT 1 FROM outbox WHERE kind = 'month.closed'")).toEqual([]);
-    expect(await count("events_out")).toBe(1);
+    expect((await rows<{ type: string }>(companyId, "SELECT type FROM events_out ORDER BY type")).map((e) => e.type)).toEqual(["close.ended", "close.ready_to_approve", "close.waiting_for_you", "month.closed"]);
   });
 
   it("one left behind by a crash is sent by the next relay", async () => {

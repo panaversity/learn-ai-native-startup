@@ -4,7 +4,8 @@ import { handleWhatsApp, type InMessage } from "./channels/whatsapp.ts";
 import { sendWaiting, wakeSender } from "./channels/send.ts";
 import { conversationName } from "./conversations.ts";
 import { hex, hmac, sameText } from "./crypto.ts";
-import { startClose } from "./closing/start.ts";
+import { type CloseNews, forApps } from "./app-events.ts";
+import { startClose, wakeForPerson } from "./closing/start.ts";
 import { database, type Query } from "./db.ts";
 import { openDoor } from "./doors.ts";
 import { Day, Period } from "./dsor/port.ts";
@@ -55,13 +56,14 @@ export async function bankFeed(request: Request, env: Env, companyId: string): P
 
 // Out: the outbox ------------------------------------------------------------
 
-export type OurEvent = { companyId: string; eventId: string; type: string; payload: { period: string } };
+export type OurEvent = { companyId: string; eventId: string; type: string; payload: { period: string } | CloseNews };
 export type Work =
   | ({ kind: "event" } & OurEvent)
   | { kind: "start_close"; companyId: string; memberId: string; period: string }
   | { kind: "whatsapp"; message: InMessage }
   | { kind: "reply"; companyId: string; conversationId: string; operationId: string }
   | { kind: "expense"; companyId: string; memberId: string; proposalId: string }
+  | { kind: "people_changed"; companyId: string; memberId: string }
   | { kind: "send"; companyId: string };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
@@ -82,7 +84,9 @@ export async function relay(env: Env, companyId: string): Promise<void> {
 export async function deliver(env: Env, e: OurEvent): Promise<void> {
   await database(env.DATABASE_URL).tx(e.companyId, async (q) => {
     const isNew = await q("INSERT INTO events_in (company_id, source, event_id) VALUES ($1, 'closebook', $2) ON CONFLICT DO NOTHING RETURNING 1", [e.companyId, e.eventId]);
-    if (!isNew.length || e.type !== "month.closed") return;
+    if (!isNew.length) return;
+    if ("jobId" in e.payload) return forApps(q, e.companyId, e.eventId, e.type, e.payload);
+    if (e.type !== "month.closed") return;
     await q(
       `INSERT INTO outbox SELECT company_id, $1, member_id, $2, $3, $4 FROM members WHERE role = 'owner' AND active ON CONFLICT DO NOTHING`,
       [`${e.type}:${e.payload.period}`, e.type, e.payload.period, `${e.payload.period} is closed and signed.`]);
@@ -115,6 +119,7 @@ async function perform(work: Work, env: Env): Promise<void> {
     case "expense":
       await finishExpense(env, work);
       return wakeSender(env, work.companyId);
+    case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
       const state = await env.CLOSEBOOK_WORKER.getByName(conversationName(work.companyId, work.conversationId)).reply(work.operationId);

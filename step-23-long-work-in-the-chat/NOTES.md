@@ -1,0 +1,101 @@
+# Step 23: Long Work in the Chat — Notes
+
+**Done when:** a person starts a close from their AI app and gets a handle at once, hears when they must do something, and a month is signed only after they confirm it, while nobody outside the shop can see or steer any of it.
+
+**Status on 2026-12-23:** built and tested on this computer, with a made-up shop and test clients. **Not yet:** Claude, ChatGPT and the tag. Those need a deployed copy and the founder's accounts.
+
+## What was built, in `venture/product/`
+
+- **The lists the step asks for:** `docs/long-work.md` has the long work, the moments and the actions that can't be undone. The AI drafted it. The step wants the founder's own.
+- **A task** (`src/app-tasks.ts`): `start_close` gives a handle to an app that knows MCP Tasks. The Workflow does the work, and the handle is its ID, with 128 random bits.
+- **A fallback for every other app:** `get_job_status`. It reads the same record, so both tell one story.
+- **Three events** (`src/app-events.ts`): questions wait, a month waits to be signed, a close ended. They go through our Queue. They hold a month, a job ID and one sentence of ours.
+- **A question before signing** (`src/confirm.ts`): `approve_close` names the shop, the entries and the effect, and waits for the person. The seal on it names the company, person, arguments, exact entries and time.
+- **A fallback for an app that can't ask:** we send the person a code by email or WhatsApp. The app never sees it, so a model can't confirm alone.
+- **People who leave:** the close looks again at the owner and the accountant before each step with an effect. Removing somebody wakes it at once.
+
+`approve_close` used to show the month. That is now `review_close`, which changes nothing.
+
+The AI made the design and wrote the code, under the founder's general go-ahead.
+
+## Tests
+
+246 tests: 244 pass, and 2 are step 16's expected failures. Of the 19 new ones, 18 are in `test/long-work/` and one is in `test/tenant/sign-in.test.ts`. All but one were committed before the code, failing.
+
+**Changed after the code was written:**
+
+- One test is new: a wake that changes nothing. While building, we saw that it would have used up a reminder, or ended a review as expired.
+- One test expected the Workflow to say "waiting". The local runtime says "running", so both are accepted.
+- Three tests got one more check each: the same answer sent twice, a wrong header, and two handles that must differ.
+- Older tests: the job ID now ends in a random part, there are more events, and `review_close` replaced `approve_close`.
+- The tool-selection file keeps its twenty requests. Two were replaced, so that the new tools are covered. It hasn't been run with a model.
+
+**Broken on purpose, to see the tests notice.** Ten of eleven were caught at once:
+
+| Break | What failed |
+| --- | --- |
+| A seal works for another person | The refused-seals test |
+| An old seal still works | The same |
+| A seal works for other arguments | The same |
+| A seal works for other entries | The same |
+| Any code is accepted | The code test |
+| `approve_close` signs before the answer | The confirmation test |
+| Every accountant gets the event | The events test |
+| An owner who left isn't noticed | Both tests about owners |
+| An accountant who left isn't noticed | The demotion test |
+| A wake ends the wait | The test about wakes |
+| The handle isn't random | **Nothing, at first.** The test now compares two handles |
+
+## A real run
+
+People signed in through the real pages and connected their apps. `local-long-work.png` shows the first run. The clients are ours, **not Claude or ChatGPT**.
+
+| Step | Result |
+| --- | --- |
+| An app that knows Tasks started November | A handle at once, status `working` |
+| Both apps asked for events | The owner's and the accountant's own, and nothing else |
+| The accountant chose "Not now" | Nothing was signed |
+| An older app sent a wrong code | Refused |
+| The accountant chose "Approve" | Closed. The log says `confirmed` |
+| In a second run, the older app sent the code from the email | Signed and closed. The log says `code` |
+| A second owner started December, and was removed on our page | It stopped in under a second, and said why |
+
+## Which fallback each app needs
+
+From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/client-matrix), **not from trying them**:
+
+| App | Long work | Events | Confirmation |
+| --- | --- | --- | --- |
+| Claude on the web | Task | Email, WhatsApp or the screen | Asked on each call; the code if it can't |
+| Claude Desktop | `get_job_status` | The same | The same |
+| ChatGPT | `get_job_status` | The same: it needs a webhook, which we don't offer | The same |
+
+## Known gaps
+
+- **We can't check that an AI app really asked the person.** A code is stronger, unless the model can read their email.
+- **Cancelling a task doesn't stop the close.** It is the shop's work. An owner has no button to stop one month.
+- **An event without the `Mcp-Name` header is accepted.** The spec wants it refused, but the official client doesn't send it. A wrong one is refused.
+- **No limit on wrong codes.** There are about a million million codes, and each lasts at most 20 minutes. Step 24 looks at limits.
+- **A small expense can be recorded without a second question,** and there is no tool to correct it yet.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 9 | Two real runs, eleven deliberate breaks, one of which led to a better test |
+| Completeness | 6 | No Claude, no ChatGPT, no webhook |
+| Founder's judgment | 1 | The lists and the design are the AI's |
+
+## Open, and only the founder can do it
+
+- [ ] Read `docs/long-work.md`. Is there a moment a customer must hear about that isn't there? An action that must ask first?
+- [ ] Decide: is a code by email good enough for signing, or only our page?
+- [ ] Approve a staging deploy, then `claude.png` and `chatgpt.png`
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

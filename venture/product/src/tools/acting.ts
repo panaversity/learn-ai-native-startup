@@ -133,33 +133,79 @@ const ApprovalOut = z.object({
   openLines: z.array(z.object({ line: z.string(), why: z.string() })), entries: z.array(z.object({ date: z.string(), what: z.string(), from: z.string(), into: z.string(), amount: z.string() })),
 });
 
-export const approveClose = tool({
-  name: "approve_close",
-  title: "Check and sign a month",
-  description: "For the accountant, when they want to check, approve or send back one month. It shows the exact entries on a screen, and gives a link to our page with the same. The accountant decides on one of the two. It approves nothing itself, and you can't approve for them. Never say that a month is approved because you called this.",
+/** The month that waits for this person, as they must see it before they sign. */
+async function monthToSign(t: ToolContext, period: string, operation: string) {
+  const out = await t.door.read(t.caller, operation, async (books) => {
+    const [row] = await t.db.tx(t.caller.companyId, (q) => q<{ proposal_id: string }>("SELECT proposal_id FROM proposals WHERE operation = 'close_month' AND period = $1 AND status = 'PENDING' AND reviewer_id = $2", [period, t.caller.memberId]));
+    const p = row && (await t.door.show(t.caller, row.proposal_id));
+    return p && t.now() <= p.expiresAt ? { p, view: await approvalView(books, t.caller, p) } : null;
+  });
+  if (out.status !== "OK") return { problem: refused(out.code, out.reason) };
+  if (!out.value) return { problem: { text: `Nothing about ${period} waits for you. See get_close_status for where it stands.`, isError: true } };
+  const { p, view } = out.value;
+  const facts = { readAt: new Date(t.now()).toISOString(), period, url: await t.approvalUrl(p.proposalId, p.expiresAt), expiresAt: new Date(p.expiresAt).toISOString() };
+  const approval = withinBudget(view, facts);
+  return { p, view, facts, approval, whole: approval.leftOut === 0 }; // nobody signs a list they can't see all of
+}
+
+export const reviewClose = tool({
+  name: "review_close",
+  title: "Check a month",
+  description: "For the accountant, when they want to check, sign or send back one month. Always use it first. It shows the exact entries, on a screen if the app has one, with a link to our page. It approves nothing.",
   input: z.strictObject({ period: Period }),
   output: z.object({ readAt: z.string(), period: Period, url: z.string(), expiresAt: z.string(), approval: ApprovalOut }),
-  annotations: { readOnlyHint: true, destructiveHint: false }, // it only shows
+  annotations: { readOnlyHint: true, destructiveHint: false },
   screen: "review",
   async run({ period }, t) {
-    const out = await t.door.read(t.caller, "approve_close", async (books) => {
-      const [row] = await t.db.tx(t.caller.companyId, (q) => q<{ proposal_id: string }>("SELECT proposal_id FROM proposals WHERE operation = 'close_month' AND period = $1 AND status = 'PENDING' AND reviewer_id = $2", [period, t.caller.memberId]));
-      const p = row && (await t.door.show(t.caller, row.proposal_id));
-      return p && t.now() <= p.expiresAt ? { p, view: await approvalView(books, t.caller, p) } : null;
-    });
-    if (out.status !== "OK") return refused(out.code, out.reason);
-    if (!out.value) return { text: `Nothing about ${period} waits for you. See get_close_status for where it stands.`, isError: true };
-    const { p, view } = out.value;
-    const url = await t.approvalUrl(p.proposalId, p.expiresAt);
-    const facts = { readAt: new Date(t.now()).toISOString(), period, url, expiresAt: new Date(p.expiresAt).toISOString() };
-    const approval = withinBudget(view, facts);
-    const whole = approval.leftOut === 0; // nobody signs a list they can't see all of
-    const where = whole ? "Decide on the screen, if your app shows one, or open this page, sign in, and decide there:" : `The list is too long for a screen: ${approval.leftOut} are missing here. Open this page, sign in, and decide there:`;
+    const m = await monthToSign(t, period, "review_close");
+    if (m.problem) return m.problem;
+    const { p, view, facts, approval, whole } = m;
+    const where = whole ? "The accountant decides on the screen, or says yes here and you call approve_close, or opens this page and signs in:" : `The list is too long for a chat: ${approval.leftOut} are missing here. Open this page, sign in, and decide there:`;
     return {
       data: { ...facts, approval },
       ...(whole && t.screen && { screenOnly: { ticket: await t.screen.ticket(p) } }),
-      text: `Nothing is approved yet. Entries to check in ${period}: ${view.entryCount}. Lines left open: ${view.openLines.length}. ${where}\n${url}`,
+      text: `Nothing is approved yet. Entries to check in ${period}: ${view.entryCount}. Lines left open: ${view.openLines.length}. ${where}\n${facts.url}`,
     };
+  },
+});
+
+const many = (n: number, one: string, more: string) => `${n} ${n === 1 ? one : more}`;
+
+export const approveClose = tool({
+  name: "approve_close",
+  title: "Sign a month",
+  description: "Sign one month, after the accountant saw it with review_close and told you to approve it. It asks them to confirm first, because this locks the month for good. If it answers with a confirmation, we sent them a code: ask them for it, and call again with both. Never make up a code. The month is signed only if this says so.",
+  input: z.strictObject({
+    period: Period, proposalId: z.string().min(1).max(200).describe("From review_close"),
+    confirmation: z.string().max(2000).optional().describe("What this tool gave you, unchanged"), code: z.string().max(40).optional().describe("What the person typed"),
+  }),
+  output: z.object({ status: z.enum(["APPROVED", "NOT_APPROVED", "NEEDS_CODE"]), confirmation: z.string().optional() }),
+  annotations: { readOnlyHint: false, destructiveHint: true },
+  async run({ period, proposalId, confirmation, code }, t) {
+    if (!t.confirm) return refused("NOT_CONFIRMED", "Nobody can be asked here");
+    const m = await monthToSign(t, period, "approve_close");
+    if (m.problem) return m.problem;
+    const { p, view, facts, whole } = m;
+    if (p.proposalId !== proposalId) return refused("APPROVAL_MISMATCH", "This isn't the month that waits now");
+    if (!whole) return { text: `This month is too long to sign in a chat. Open this page, sign in, and decide there:\n${facts.url}`, isError: true };
+
+    const asked = { tool: "approve_close", args: { period, proposalId }, payloadHash: p.payloadHash };
+    const answer = await t.confirm.answer(asked, { confirmation, code });
+    if (answer.kind === "bad") {
+      await t.door.refuse(t.caller, "approve_close", answer.code, answer.reason, p);
+      return refused(answer.code, answer.reason);
+    }
+    if (answer.kind === "no") return { data: { status: "NOT_APPROVED" }, text: "They didn't confirm, so nothing is approved. The month still waits." };
+    if (answer.kind === "yes") {
+      const out = await t.confirm.approve(proposalId, p.payloadHash, answer.via);
+      return out.status === "DENIED" ? refused(out.code, out.reason) : { data: { status: "APPROVED" }, text: `Signed. ${period} is being booked now.` };
+    }
+
+    const { state, code: fresh, until } = await t.confirm.seal(asked);
+    const what = `Approve ${period} for ${t.confirm.company}? ${many(view.entryCount, "entry", "entries")}, ${many(view.openLines.length, "line", "lines")} left open. This locks the month: nobody can change it afterwards.`;
+    if (t.confirm.canAsk) return { ask: { message: what, state } };
+    await leaveMessage(t, { id: `code-${proposalId}-${until}`, to: t.caller.memberId, kind: "code", ref: proposalId, body: `${what}\n\nTo sign, type this code in your AI app: ${fresh}\nIt works until ${new Date(until).toISOString().slice(11, 16)} UTC. If you didn't ask for it, do nothing, and nothing is signed.` });
+    return { data: { status: "NEEDS_CODE", confirmation: state }, text: `Nothing is approved yet. Ask the person: "${what}" We sent them a code, by email or WhatsApp. If they want to sign, they type it here, and you call approve_close again with the code and this confirmation.` };
   },
 });
 

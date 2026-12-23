@@ -10,7 +10,7 @@ What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The 
 - The role is checked in code on every call, from `src/roles.ts`.
 - An answer has a short text, then the same facts as fields. Text from records is marked as data.
 - An error says what to do next.
-- No tool a model is offered approves, pays or sends money.
+- No tool pays or sends money. The one that signs, `approve_close`, asks the person first: see `docs/long-work.md`.
 
 ## The tools
 
@@ -23,14 +23,16 @@ What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The 
 | `list_exceptions` | "Which payments are unclear?" | You want all payments | month | lines, with why | owner, reviewer | read-only |
 | `list_transactions` | Looking up a payment | Totals | month | statement and lines | owner, reviewer | read-only |
 | `record_expense` | The owner has paid a cost | Paying someone | the receipt's fields; null for what isn't known | status, or an upload link | owner | writes |
-| `start_close` | "Close November" | Asking how far it is | month | started or not | owner | writes |
-| `approve_close` | The accountant wants to check and sign | Anyone else | month | the entries, open lines and a link to our page | reviewer | read-only |
+| `start_close` | "Close November" | Asking how far it is | month | started or not, and a job ID; a task for an app that knows them | owner | writes |
+| `get_job_status` | An app follows a close by its job ID | You only know the month: `get_close_status` | job ID | status, a sentence, whether it ended and why | owner, reviewer | read-only |
+| `review_close` | The accountant wants to check or sign. Always first | Anyone else | month | the entries, open lines and a link to our page | reviewer | read-only |
+| `approve_close` | They saw it and said to approve | Before they saw it | month, proposal ID, and in the second call the confirmation and code | signed, not approved, or a code was sent | reviewer | can't be undone |
 | `save_review_draft` | Our screen only: a choice not sent yet | | question ID, choice, text | kept | owner | writes |
 | `decide_close` | Our screen only: the accountant clicked | | proposal, decision, note, ticket | signed or sent back | reviewer | can't be undone |
 
 The last two are hidden from the model. That protects nothing, so they are checked like the others.
 
-`approve_close` shows the month and approves nothing. The accountant decides on our page, after signing in, or on the review screen. `docs/screens.md` says why a model can't press that button.
+`review_close` shows the month and approves nothing. The accountant decides on our page after signing in, on the review screen, or in the chat, where `approve_close` asks them once more. `docs/screens.md` says why a model can't press that button.
 
 ## Questions about money
 

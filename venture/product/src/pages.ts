@@ -4,6 +4,7 @@ import { callAuth, connectedApps, disconnectApp, mcpUrl, withAuth } from "./auth
 import { answerConnect, askToConnect } from "./connect-page.ts";
 import { approvalUrl } from "./channels/send.ts";
 import { linkNumber } from "./channels/link.ts";
+import type { Work } from "./events.ts";
 import { answerQuestion } from "./closing/start.ts";
 import { database } from "./db.ts";
 import { openDoor } from "./doors.ts";
@@ -96,6 +97,7 @@ const ACTIONS: Record<string, { action: string; run: Act }> = {
     const [member] = await database(env.DATABASE_URL).tx(tenant.caller.companyId, (q) => q<{ email: string }>("SELECT email FROM members WHERE member_id = $1 AND active", [fields.memberId ?? ""]));
     if (!member) return sorry(400, "There is no such member in this shop.");
     const out = await callAuth(env, request, "/organization/remove-member", { memberIdOrEmail: member.email, organizationId: tenant.caller.companyId });
+    if (out.ok) await env.EVENTS.send({ kind: "people_changed", companyId: tenant.caller.companyId, memberId: fields.memberId! } satisfies Work);
     return out.ok ? goTo("/") : sorry(400, "They couldn't be removed. A shop needs an owner.");
   } },
   "/answer": { action: "answer_question", async run({ env, tenant }, fields) {

@@ -4,17 +4,15 @@ import { conversationName } from "../conversations.ts";
 import { database } from "../db.ts";
 import { openDoor } from "../doors.ts";
 import type { Caller } from "../dsor/port.ts";
-import type { Status } from "./case-file.ts";
+import { ENDED, PROCESS, type Status } from "./case-file.ts";
 
 export type CloseParams = { companyId: string; memberId: string; period: string; run: number };
 export type Started = { started: boolean; id: string; status: Status | "refused" };
 
-/** Built from the company, the month and the run, so starting twice finds the first. Cloudflare allows no colons here. */
-export const processId = (companyId: string, period: string, run: number) => `company_${companyId}_close_${period}_${run}`;
-/** Marks a proposal or a question as belonging to a process and not to a conversation. */
-export const PROCESS = "process:";
-
-const ENDED: Status[] = ["sent_back", "expired", "stopped", "needs_person", "failed"];
+/** The company, the month and the run, and then a random part: an AI app holds this ID, and nobody may guess another.
+ *  It is written down before it is used, so starting twice finds the first. Cloudflare allows no colons and 100 characters. */
+export const processId = (companyId: string, period: string, run: number) => `company_${companyId}_close_${period}_${run}_`;
+const random = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(16)))).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 
 /** Starts the month's close. A month that ended without closing starts again as its next run, unless `again` is false. */
 export async function startClose(env: Env, caller: Caller, period: string, { again = true } = {}): Promise<Started> {
@@ -26,9 +24,12 @@ export async function startClose(env: Env, caller: Caller, period: string, { aga
   const matter = await database(env.DATABASE_URL).tx(caller.companyId, async (q) => {
     await q("INSERT INTO matters (company_id, matter_id, member_id, status) VALUES ($1, $2, $3, 'starting') ON CONFLICT DO NOTHING", [caller.companyId, period, caller.memberId]);
     if (again) await q("UPDATE matters SET run = run + 1, status = 'starting', member_id = $1 WHERE matter_id = $2 AND status = ANY($3)", [caller.memberId, period, ENDED]);
-    return (await q<{ run: number; status: Status; member_id: string }>("SELECT run, status, member_id FROM matters WHERE matter_id = $1", [period]))[0]!;
+    const m = (await q<{ run: number; status: Status; member_id: string }>("SELECT run, status, member_id FROM matters WHERE matter_id = $1", [period]))[0]!;
+    await q("INSERT INTO jobs (company_id, job_id, matter_id, run, member_id, status) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING", [caller.companyId, processId(caller.companyId, period, m.run) + random(), period, m.run, m.member_id, m.status]);
+    const [job] = await q<{ job_id: string }>("SELECT job_id FROM jobs WHERE matter_id = $1 AND run = $2", [period, m.run]);
+    return { ...m, id: job!.job_id };
   });
-  const id = processId(caller.companyId, period, matter.run);
+  const { id } = matter;
   if (matter.status !== "starting") return { started: false, id, status: matter.status };
   try {
     await env.MONTHLY_CLOSE.create({ id, params: { companyId: caller.companyId, memberId: matter.member_id, period, run: matter.run } satisfies CloseParams });
@@ -75,6 +76,17 @@ export async function answerQuestion(env: Env, caller: Caller, questionId: strin
   const allowed = await openDoor(env).read(caller, "answer_question", async () => true);
   if (allowed.status !== "OK") return { taken: false, reason: allowed.reason };
   return env.CLOSEBOOK_WORKER.getByName(conversationName(caller.companyId, q.conversation_id)).answer(caller.memberId, questionId, text);
+}
+
+/** Somebody left or changed role. Whatever they started or must sign looks again now, and not when its time runs out. */
+export async function wakeForPerson(env: Env, companyId: string, memberId: string): Promise<void> {
+  const jobs = await database(env.DATABASE_URL).tx(companyId, (q) => q<{ job_id: string }>(
+    `SELECT job_id FROM jobs j WHERE NOT status = ANY($1) AND (member_id = $2 OR EXISTS
+      (SELECT 1 FROM proposals p WHERE p.conversation_id = $3 || j.job_id AND p.reviewer_id = $2 AND p.status IN ('PENDING', 'APPROVED')))`, [[...ENDED, "closed"], memberId, PROCESS]));
+  for (const { job_id: id } of jobs) {
+    await wake(env, id, "answers");
+    await wake(env, id, "review");
+  }
 }
 
 export const reviewed = (env: Env, conversationId: string) => wake(env, conversationId.slice(PROCESS.length), "review");

@@ -33,7 +33,7 @@ async function show(tool: string, result: object, answer: (name: string, args: a
   await page.exposeFunction("heard", (kind: string, value: unknown) => void heard.push({ kind, value }));
   await page.setContent("<!doctype html><body style='margin:0'></body>");
   await page.addScriptTag({ content: hostScript });
-  await page.evaluate(([html, first, theme]) => (globalThis as any).show(html, first, theme), [readFileSync("dist/screens/review.html", "utf8"), { tool, args: tool === "approve_close" ? { period: "2026-11" } : {}, result }, o.theme ?? "light"] as const);
+  await page.evaluate(([html, first, theme]) => (globalThis as any).show(html, first, theme), [readFileSync("dist/screens/review.html", "utf8"), { tool, args: tool === "review_close" ? { period: "2026-11" } : {}, result }, o.theme ?? "light"] as const);
   return { page, screen: page.frameLocator("iframe"), calls, heard, errors };
 }
 const until = async (ok: () => boolean) => { for (let i = 0; i < 100 && !ok(); i += 1) await new Promise((r) => setTimeout(r, 30)); expect(ok()).toBe(true); };
@@ -80,7 +80,7 @@ describe("the owner's questions", () => {
 
 describe("the accountant's month", () => {
   it("shows what is open first, asks once more, and sends the ticket with the decision", async () => {
-    const { screen, calls, page } = await show("approve_close", month(), () => ({ content: [{ type: "text", text: "Signed." }], structuredContent: { status: "APPROVED" } }));
+    const { screen, calls, page } = await show("review_close", month(), () => ({ content: [{ type: "text", text: "Signed." }], structuredContent: { status: "APPROVED" } }));
     await screen.getByText("INV-104 settled").waitFor();
     const [open, entry] = await Promise.all([screen.getByText("No approved rule covers it").boundingBox(), screen.getByText("INV-104 settled").boundingBox()]);
     expect(open!.y).toBeLessThan(entry!.y);
@@ -95,7 +95,7 @@ describe("the accountant's month", () => {
   });
 
   it("without a ticket there is no button, only the way to our page", async () => {
-    const { screen, heard } = await show("approve_close", month({ leftOut: 40, entryCount: 41 }, null));
+    const { screen, heard } = await show("review_close", month({ leftOut: 40, entryCount: 41 }, null));
     await screen.getByText(/40 more/).waitFor();
     expect(await screen.getByRole("button", { name: /Approve/ }).count()).toBe(0);
     await screen.getByRole("button", { name: /Open the full list/ }).click();
@@ -103,13 +103,13 @@ describe("the accountant's month", () => {
   });
 
   it("an old screen reads again before anyone can sign", async () => {
-    const { screen, calls } = await show("approve_close", month({}, "old-ticket", { readAt: new Date(Date.now() - 3_600_000).toISOString() }), () => month({ entries: [{ date: "2026-11-11", what: "newer entry", from: "Sales", into: "Bank", amount: "1.00 USD" }] }, "new-ticket"));
+    const { screen, calls } = await show("review_close", month({}, "old-ticket", { readAt: new Date(Date.now() - 3_600_000).toISOString() }), () => month({ entries: [{ date: "2026-11-11", what: "newer entry", from: "Sales", into: "Bank", amount: "1.00 USD" }] }, "new-ticket"));
     await screen.getByText("newer entry").waitFor();
-    expect(calls).toEqual([{ name: "approve_close", args: { period: "2026-11" } }]);
+    expect(calls).toEqual([{ name: "review_close", args: { period: "2026-11" } }]);
   });
 
   it("a refusal is shown in words, and the month can be tried again", async () => {
-    const { screen } = await show("approve_close", month(), () => ({ content: [{ type: "text", text: "Refused, STOPPED: work is paused." }], isError: true }));
+    const { screen } = await show("review_close", month(), () => ({ content: [{ type: "text", text: "Refused, STOPPED: work is paused." }], isError: true }));
     await screen.getByRole("button", { name: "Send back" }).click();
     await screen.getByRole("alert").getByText(/work is paused/).waitFor();
     expect(await screen.getByRole("button", { name: "Send back" }).isEnabled()).toBe(true);
@@ -120,7 +120,7 @@ describe("safe, and usable by everyone", () => {
   it("text from records is shown, never run", async () => {
     for (const [tool, result] of [
       ["list_open_questions", asked([question(TRICK, { reference: TRICK, question: TRICK, suggestion: { answer: TRICK, why: TRICK }, draft: { choice: "change", text: TRICK } })])],
-      ["approve_close", month({ title: TRICK, reason: TRICK, entries: [{ date: TRICK, what: TRICK, from: TRICK, into: TRICK, amount: TRICK }], openLines: [{ line: TRICK, why: TRICK }] })],
+      ["review_close", month({ title: TRICK, reason: TRICK, entries: [{ date: TRICK, what: TRICK, from: TRICK, into: TRICK, amount: TRICK }], openLines: [{ line: TRICK, why: TRICK }] })],
     ] as const) {
       const { page, screen, errors } = await show(tool, result);
       await screen.getByText("<script>window.hacked=1</script>", { exact: false }).first().waitFor();
@@ -143,7 +143,7 @@ describe("safe, and usable by everyone", () => {
   });
 
   it("names every control", async () => {
-    for (const [tool, result] of [["list_open_questions", asked([question("q1", { draft: { choice: "change", text: "x" } })])], ["approve_close", month()]] as const) {
+    for (const [tool, result] of [["list_open_questions", asked([question("q1", { draft: { choice: "change", text: "x" } })])], ["review_close", month()]] as const) {
       const { screen } = await show(tool, result);
       await screen.getByRole("button").first().waitFor();
       for (const control of await screen.locator("button, input, textarea").all()) expect(await control.evaluate((el: any) => (el.labels?.[0]?.textContent || el.getAttribute("aria-label") || el.textContent || "").trim())).not.toBe("");
@@ -152,7 +152,7 @@ describe("safe, and usable by everyone", () => {
   });
 
   it("fits a phone", async () => {
-    for (const [tool, result] of [["list_open_questions", asked([question("q1", { suggestion: { answer: "w".repeat(60), why: "before" } })])], ["approve_close", month({ entries: [{ date: "2026-11-10", what: "x".repeat(90), from: "Paid, not yet on the bank statement", into: "Electricity", amount: "123456789.00 USD" }] })]] as const) {
+    for (const [tool, result] of [["list_open_questions", asked([question("q1", { suggestion: { answer: "w".repeat(60), why: "before" } })])], ["review_close", month({ entries: [{ date: "2026-11-10", what: "x".repeat(90), from: "Paid, not yet on the bank statement", into: "Electricity", amount: "123456789.00 USD" }] })]] as const) {
       const { screen } = await show(tool, result, undefined, { width: 320 });
       await screen.getByRole("button").first().waitFor();
       expect(await screen.locator("html").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
@@ -160,7 +160,7 @@ describe("safe, and usable by everyone", () => {
   });
 
   it("takes the app's colours, also when they change", async () => {
-    const { page, screen } = await show("approve_close", month(), undefined, { theme: "dark" });
+    const { page, screen } = await show("review_close", month(), undefined, { theme: "dark" });
     const colours = () => screen.locator("body").evaluate((el) => { const s = getComputedStyle(el); return [s.color, s.backgroundColor]; });
     await screen.getByText("INV-104 settled").waitFor();
     expect(await colours()).toEqual(["rgb(250, 250, 240)", "rgb(30, 30, 30)"]);

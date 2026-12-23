@@ -1,10 +1,14 @@
 // Why: the second face. A person's own AI app, such as Claude or ChatGPT, uses the same tools, through the same door.
 // It has no session and no memory: each request brings a token, and everything is looked up again.
 import { env } from "cloudflare:workers";
-import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import { inputRequired, McpServer, MissingRequiredClientCapabilityError, ProtocolError, ResourceTemplate, type ServerContext } from "@modelcontextprotocol/server";
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
 import { z } from "zod";
+import { listEvents, pollEvents, PollParams } from "./app-events.ts";
+import { type Abilities, asTask, canAsk, EVENTS, knowsTasks, TASKS } from "./app-tasks.ts";
+import { type JobView, readJob } from "./closing/jobs.ts";
+import { confirmOf, type FromApp } from "./confirm.ts";
 import { canSeeAll, monthReport } from "./books.ts";
 import { grantOf } from "./auth.ts";
 import { approvalUrl, wakeSender } from "./channels/send.ts";
@@ -36,7 +40,8 @@ async function hash(value: unknown): Promise<string> {
   return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(value))));
 }
 
-function contextFor({ tenant: { caller }, clientId, correlationId }: Props, tool: string, args: unknown): ToolContext {
+function contextFor({ tenant, clientId, correlationId }: Props, tool: string, args: unknown, app: FromApp): ToolContext {
+  const { caller } = tenant;
   const { companyId, memberId } = caller;
   return {
     caller, conversationId: `${VIA_APP}${clientId}`, taskId: correlationId, door: openDoor(env), db: database(env.DATABASE_URL), rules: admittedRules(),
@@ -45,7 +50,7 @@ function contextFor({ tenant: { caller }, clientId, correlationId }: Props, tool
     answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
     approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
     uploads: { link: () => uploadLink(env, caller), find: (id) => findUpload(env, caller, id) },
-    drafts: draftsOf(env, caller), screen: screenOf(env, caller),
+    drafts: draftsOf(env, caller), screen: screenOf(env, caller), confirm: confirmOf(env, tenant, app),
     wakeSender: () => wakeSender(env, companyId),
     // Nothing is kept between calls, so the key comes from the call itself: the same call sent twice is one.
     memo: async (name) => `app-${await hash([companyId, memberId, tool, name, args])}`,
@@ -67,6 +72,34 @@ async function logged<T>(event: string, name: string, work: () => Promise<T>, fa
   }
 }
 
+const abilities = (ctx: ServerContext) => (ctx.mcpReq.envelope as Record<string, unknown> | undefined)?.["io.modelcontextprotocol/clientCapabilities"] as Abilities;
+const YES_OR_NO = { type: "object" as const, properties: { decision: { type: "string" as const, title: "Your decision", oneOf: [{ const: "approve", title: "Approve and lock the month" }, { const: "not_now", title: "Not now" }] } }, required: ["decision"] };
+
+async function jobOf(jobId: string): Promise<JobView> {
+  const out = await readJob(openDoor(env), database(env.DATABASE_URL), props().tenant.caller, jobId);
+  // Another shop's job, no job and a role that can't look are one answer, so nothing can be learned from it.
+  if (out.status !== "OK" || !out.value) throw new ProtocolError(-32602, "There is no such task");
+  return out.value;
+}
+
+function addTasksAndEvents({ server }: McpServer): void {
+  const onTask = (method: string, answer: (job: JobView) => Record<string, unknown>) =>
+    server.setRequestHandler(method, { params: z.object({ taskId: z.string().max(200) }) }, ({ taskId }, ctx) => logged("mcp.task", method, async () => {
+      if (!knowsTasks(abilities(ctx))) throw new MissingRequiredClientCapabilityError({ requiredCapabilities: { extensions: { [TASKS]: {} } } });
+      return answer(await jobOf(taskId));
+    }));
+  onTask("tasks/get", asTask);
+  onTask("tasks/update", () => ({})); // we ask for nothing through a task
+  onTask("tasks/cancel", () => ({})); // taken, and not acted on: the close is the shop's work, not the app's
+
+  server.setRequestHandler("events/list", { params: z.object({}).optional() }, () => logged("mcp.events", "list", async () => listEvents(props().tenant.role)));
+  server.setRequestHandler("events/poll", { params: PollParams }, (p, ctx) => logged("mcp.events", p.name.slice(0, 50), async () => {
+    const header = ctx.http?.req?.headers.get("mcp-name");
+    if (header && header !== p.name) throw new ProtocolError(-32020, "The Mcp-Name header names another event");
+    return pollEvents(database(env.DATABASE_URL), props().tenant, p);
+  }));
+}
+
 const REVIEW = "ui://closebook/review.html";
 
 function addTool(server: McpServer, def: ToolDef): void {
@@ -74,11 +107,17 @@ function addTool(server: McpServer, def: ToolDef): void {
   const standard = (def.input as z.ZodObject)["~standard"];
   const shown = { "~standard": { ...standard, validate: (value: unknown) => ({ value }) } } as unknown as z.ZodObject;
   const ui = { ...(def.screen && { resourceUri: REVIEW }), ...(def.hidden && { visibility: ["app" as const] }) };
-  registerAppTool(server, def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: def.annotations, _meta: { ui } }, async (args: unknown) => {
+  registerAppTool(server, def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: def.annotations, _meta: { ui } }, async (args: unknown, ctx: ServerContext) => {
     const input = args ?? {};
-    const out = await logged("mcp.tool", def.name, () => runTool(def, input, contextFor(props(), def.name, input)), (r) => "isError" in r && r.isError === true);
+    const able = abilities(ctx);
+    const app = { canAsk: canAsk(able), state: ctx.mcpReq.requestState<string | undefined>(), responses: ctx.mcpReq.inputResponses };
+    const out = await logged("mcp.tool", def.name, () => runTool(def, input, contextFor(props(), def.name, input, app)), (r) => "isError" in r && r.isError === true);
     if ("sleepUntil" in out) throw new Error(`${def.name} waits for a person, so it can't be offered here`);
-    return { content: forModel(out.text, out.data).map((text) => ({ type: "text" as const, text })), ...(out.data && { structuredContent: out.data }), ...(out.screenOnly && { _meta: { "closebook/screen": out.screenOnly } }), ...(out.isError && { isError: true }) };
+    if ("ask" in out) return inputRequired({ requestState: out.ask.state, inputRequests: { approve: inputRequired.elicit({ message: out.ask.message, requestedSchema: YES_OR_NO }) } }) as never;
+    const job = out.task && knowsTasks(able) ? await jobOf(out.task) : null;
+    // A month that has already ended is a plain answer. Only running work becomes a task.
+    const task = job && !job.ended && { resultType: "task", ...asTask(job) };
+    return { ...task, content: forModel(out.text, out.data).map((text) => ({ type: "text" as const, text })), ...(out.data && { structuredContent: out.data }), ...(out.screenOnly && { _meta: { "closebook/screen": out.screenOnly } }), ...(out.isError && { isError: true }) };
   });
 }
 
@@ -91,7 +130,8 @@ async function readAs<T>(operation: string, work: (books: LedgerPort, tenant: Te
 const asJson = (uri: URL, value: unknown) => ({ contents: [{ uri: uri.href, mimeType: "application/json", text: JSON.stringify(value, null, 2) }] });
 
 function createServer(): McpServer {
-  const server = new McpServer({ name: "closebook", title: "CloseBook", version: "0.1.0" }, { instructions: CONNECTOR_INSTRUCTIONS });
+  const server = new McpServer({ name: "closebook", title: "CloseBook", version: "0.1.0" }, { instructions: CONNECTOR_INSTRUCTIONS, capabilities: { extensions: { [TASKS]: {}, [EVENTS]: {} } } });
+  addTasksAndEvents(server);
   for (const def of connectorTools) addTool(server, def);
 
   // The page is the same for everyone and holds no data. It asks for nothing from outside.

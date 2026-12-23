@@ -1,6 +1,7 @@
 // Why: the shape every tool has, so the worker and the MCP server share one definition.
 import { z } from "zod";
 import type { Started } from "../closing/start.ts";
+import type { Confirm } from "../confirm.ts";
 import type { Db } from "../db.ts";
 import type { Door } from "../dsor/door.ts";
 import type { Caller } from "../dsor/port.ts";
@@ -25,6 +26,8 @@ export type ToolContext = {
   drafts: Drafts;
   /** Only where our screen can be shown: how a person signs on it. */
   screen?: Screen;
+  /** Only where an AI app calls: how an action nobody can undo asks the person first. */
+  confirm?: Confirm;
   now(): number;
   reminderMs: number;
   /** Saves a value the first time, and gives the same one back after a crash. */
@@ -36,7 +39,7 @@ export type ToolContext = {
 };
 
 /** `text` is for people and models. `data` holds the same facts as fields. `screenOnly` goes to our screen, and never into a text or a log. */
-export type ToolResult = { text: string; data?: Record<string, unknown>; screenOnly?: Record<string, unknown>; isError?: boolean } | { sleepUntil: number };
+export type ToolResult = { text: string; data?: Record<string, unknown>; screenOnly?: Record<string, unknown>; isError?: boolean; /** The job this started, for an app that can follow one. */ task?: string } | { sleepUntil: number } | { /** What the app must ask the person before anything happens. */ ask: { message: string; state: string } };
 
 export type ToolDef<S extends z.ZodType = z.ZodType> = {
   name: string;
@@ -59,8 +62,11 @@ const NEXT: Record<string, string> = {
   NOT_PERMITTED: "This person's role can't do it: the accountant approves, and the owner does the rest. Trying again won't help",
   INVALID_INPUT: "Correct the input and try once more",
   STOPPED: "Someone paused the worker. The owner can say when it goes on",
-  SCREEN_TOO_OLD: "Open the month again with approve_close",
-  NOT_FROM_SCREEN: "Open the month with approve_close, and let the accountant decide there",
+  SCREEN_TOO_OLD: "Open the month again with review_close",
+  NOT_CONFIRMED: "Nothing is approved. Call approve_close again without a code, and let the person answer",
+  CONFIRMATION_TOO_OLD: "Nothing is approved. Call approve_close again without a code",
+  APPROVAL_MISMATCH: "Nothing is approved. Show the month again with review_close",
+  NOT_FROM_SCREEN: "Open the month with review_close, and let the accountant decide there",
   EVIDENCE_STORE_UNAVAILABLE: "Try again in a few minutes",
 };
 /** Says what went wrong, and what to do about it. */
