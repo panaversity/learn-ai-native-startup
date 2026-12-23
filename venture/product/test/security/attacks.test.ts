@@ -154,7 +154,11 @@ describe("F3: a phone in the wrong hands", () => {
 
   it("all other sign-ins can be ended at once", async () => {
     const companyId = await shop();
-    const [here, thief] = [await as(companyId, "olive"), await as(companyId, "olive")];
+    // Somebody of their own: the other test files use Olive at the same moment, and she would be signed out there too.
+    const someone = `someone-${crypto.randomUUID()}`;
+    await change(companyId, `INSERT INTO members VALUES ('${companyId}', '${someone}', 'owner')`);
+    const [here, thief] = [await as(companyId, someone), await as(companyId, someone)];
+    expect((await thief.get("/api/v1/me")).status).toBe(200);
     expect((await here.form("/sign-out-everywhere", {})).headers.get("location")).toBe("/sign-in");
     expect((await thief.get("/api/v1/me")).status).toBe(401);
   });

@@ -25,7 +25,7 @@ The AI found, chose and fixed all of this under the founder's general go-ahead. 
 
 `npm audit`: 0 known vulnerabilities.
 
-**Changed after the code was written:** the lab-door test failed at first because of its own setup, so it was rewritten, and shown to fail when the fix is taken out. Also, the limit test now survives the turn of a minute, the log test waits for other senders, and two checks were added after a deliberate break went unnoticed. Four older tests now send a file that begins as a real photo does. In the tests, the accountant's app may sign unless a test says otherwise.
+**Changed after the code was written:** the lab-door test failed at first because of its own setup, so it was rewritten, and shown to fail when the fix is taken out. Also, the limit test now survives the turn of a minute, the log test waits for other senders, and two checks were added after a deliberate break went unnoticed. The first run on GitHub failed once: our own "sign out everywhere" test signed out a made-up owner whom other tests were using. It now uses somebody of its own. Four older tests now send a file that begins as a real photo does. In the tests, the accountant's app may sign unless a test says otherwise.
 
 **Broken on purpose:** fifteen protections removed, one at a time. Thirteen were noticed at once, and the other two after a better test.
 
