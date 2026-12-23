@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-23, step 26: staging prepared
+
+- **Changed:** `npm run setup` makes everything an environment needs, and the tenth migration.
+- **Tests:** 339, of which 2 are the expected failures from step 16.
+- **Decisions:** the tests' tables now belong to an owner above row-level security, as on Neon.
+- **Unfinished:** the accounts, the domain, and the deploy, which waits for the founder's yes.
+- **Surprises:** on Neon, somebody removed from one shop would have been out of all their shops. Our own Postgres hid it.
+
 ## 2026-12-23, step 26: ready for the first users
 
 - **Changed:** a shop's records come in through the door, a wrong expense can be taken back, feedback, production settings beside staging, `migrate`, `check:deploy`, `check:walls`, and the ninth migration.

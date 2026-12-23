@@ -94,7 +94,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi changes its stored data when it opens, and there is no way back.
 
 ## Rules
-
+- On Neon the tables' owner stands above row-level security. So a `SECURITY DEFINER` function names the company in every statement.
 - A migration that has run is never edited: write the next one. It must work with the code still running.
 - After changing `src/auth.ts`, a test shows whether the `auth` tables need a new migration.
 - Before using any Pi API, read `node_modules/@earendil-works/pi-durable/README.md` and `node_modules/agents/docs/harnesses/pi.md`. Never guess an API.
@@ -111,7 +111,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
 - `npm run report`, `npm run feedback`: the week's numbers and words. `docs/usage.md`
-- `npm run migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
+- `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted
 - `npm run eval:tools`: does a model pick the right tool? See `evals/README.md`

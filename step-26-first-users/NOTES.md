@@ -17,13 +17,17 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 
 ## Tests
 
-338 tests: 336 pass, and 2 are step 16's expected failures. Most of the new ones are in `test/pilot/`. The first of them were committed before the code, and failed then. The ones for the report and for both ledgers came after it.
+339 tests: 337 pass, and 2 are step 16's expected failures. Most of the new ones are in `test/pilot/`. The first of them were committed before the code, and failed then. The ones for the report and for both ledgers came after it.
 
 **Broken on purpose:** twelve protections, one at a time. All twelve were noticed.
 
 **A real run on a local server, with an empty database:** the migrations ran, and a second time did nothing. `check:walls` signed in two test people and held. Then a new shop invited an accountant, had a malformed file refused, sent a good one, and was told it was in. The month wasn't closed in this run. The tests do that part.
 
 **Found on the way:** bringing records in would have counted as a job the AI did well, and an expense that was taken back would have stayed "accepted". Both would have made the weekly report look better than the truth.
+
+**Found while preparing staging:** on Neon the tables' owner stands above row-level security, and in our tests it didn't. So somebody removed from one shop would have been out of all their shops. The tests now have such an owner. One of them failed first, and the tenth migration fixes it.
+
+**`npm run setup`** ran twice against a local Postgres with passwords, with a stand-in for Cloudflare's command. It has never spoken to Cloudflare or Neon.
 
 ## Known gaps
 
@@ -47,7 +51,7 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 - [ ] Predictions in step 25's notes, before the first shop
 - [ ] A person who reviews the code, a lawyer for the two texts, and a yes or no to each risk in `security-review.md`
 - [ ] The accountant: approve the first rules, sign the review contract
-- [ ] Neon and Cloudflare accounts, a domain, a billing notification, then `deploy.md` for staging and for production
+- [ ] The seven steps and three commands in `venture/product/docs/deploy.md` for staging, and later for production
 - [ ] Find two shops and a sponsor in each, and agree on the contract of success. Commit redacted copies
 - [ ] Sit next to both while they start
 - [ ] Each week, `week-NN.md`: your reading first, then the AI's

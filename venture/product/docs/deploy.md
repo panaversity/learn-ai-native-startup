@@ -1,6 +1,6 @@
 # Deploying
 
-**Nothing has been deployed yet.** There is no Cloudflare or Neon project behind this file. The local parts were tried on 2026-12-23, and the rest follows the makers' documentation.
+**Nothing has been deployed yet.** There is no Cloudflare or Neon project behind this file. The local parts were tried on 2026-12-23: `npm run setup` against a local Postgres, with a stand-in for Cloudflare's command. The rest follows the makers' documentation.
 
 The founder runs each command that touches an account. An AI prepares, explains and asks first.
 
@@ -14,39 +14,63 @@ The founder runs each command that touches an account. An AI prepares, explains 
 
 Both are in `wrangler.jsonc`. No name is shared. The second one adds `--env production` to every `wrangler` command below.
 
-## Once, for each of the two
+## Once: staging, about an hour
 
-1. **Neon:** make the project in the region the privacy notice names. The first branch is `production`. Run the migrations there while it is empty, and only then make `dev` from it. Never make a branch of `production` after a real shop is in it: a branch copies the data.
-2. **Migrations,** as the tables' owner, on the direct connection:
+Everything here is on the founder's own computer and accounts. No key, password or connection string goes into a chat, an email or Git.
 
-   ```bash
-   OWNER_URL='...' npm run migrate
-   ```
+**What it costs,** checked on 2026-12-23 in the makers' pages. Look again before paying:
 
-   It shows what would run. Then again with `-- --apply`. It ends by checking that every table is walled off, and that the Worker's logins have no special rights.
-3. **The two logins:** give `app_worker` and `app_auth` a long password each, in Neon's SQL editor. Use different ones on the two branches.
-4. **Cloudflare:** set a billing notification first. Then make the queues and the bucket:
+| What | Cost | Why it is needed |
+| --- | --- | --- |
+| Cloudflare Workers Paid | from $5 a month | [Email to anyone but your own verified addresses](https://developers.cloudflare.com/email-service/platform/pricing/) needs it. The free plan also gives each request only [10 ms of computing](https://developers.cloudflare.com/workers/platform/limits/) |
+| A domain | a yearly fee | Sign-in codes come by email, and email needs a domain of our own |
+| Neon | the free plan is enough for staging | |
+| Anthropic | by use. Set a monthly limit | Reading receipts and messages |
 
-   ```bash
-   npx wrangler queues create closebook-staging-events
-   ```
+| # | Step | Good when |
+| --- | --- | --- |
+| 1 | **Cloudflare:** make an account, turn on two-step sign-in, choose Workers Paid, and set a billing notification. Turn R2 on, which asks for a card | the notification is listed |
+| 2 | **Domain:** buy one, in Cloudflare or elsewhere, and add it to the account | it says "Active" |
+| 3 | **Email:** in the Email Service, set the domain up for sending. Or, after signing in below: `npx wrangler email sending enable your-domain` | it says it is ready to send |
+| 4 | **Neon:** make a project in the region the privacy notice names. Its first branch is `production`. Make a second one, `dev`, now, while there is no data. Turn Neon Auth off: we have our own | two branches |
+| 5 | **Anthropic:** make a key only for staging, with a monthly limit | it is in your password manager |
+| 6 | **Settings:** tell your AI the domain. It writes `BASE_URL`, `EMAIL_FROM` and the route below, and you commit them | `npm run check:deploy -- staging` says nothing stops it |
+| 7 | **Your computer:** install Node 24, open the fork on the right branch, and open a terminal in `venture/product` | `node --version` says 24 |
 
-   ```bash
-   npx wrangler queues create closebook-staging-events-failed
-   ```
+```jsonc
+// Step 6, in wrangler.jsonc
+"BASE_URL": "https://staging.your-domain",
+"EMAIL_FROM": "closebook@your-domain",
+"routes": [{ "pattern": "staging.your-domain", "custom_domain": true }],
+```
 
-   ```bash
-   npx wrangler r2 bucket create closebook-staging-receipts
-   ```
+Then, in that terminal, one after another:
 
-5. **Address and mail:** put `BASE_URL`, `EMAIL_FROM` and the route in `wrangler.jsonc`. Set the domain up for sending in Cloudflare.
-6. **Secrets,** one command each. It asks for the value, so it never lands in a file or in your shell's history:
+```bash
+npm ci
+```
 
-   ```bash
-   npx wrangler secret put DATABASE_URL
-   ```
+```bash
+npx wrangler login
+```
 
-   The others: `AUTH_DATABASE_URL`, `ANTHROPIC_API_KEY`, `LINK_SECRET`, `EVENT_SECRET`, `AUTH_SECRET`, `OPS_SECRET`, `WHATSAPP_APP_SECRET`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_TOKEN`. Staging and production never share one. Make the four that end in `_SECRET`, apart from WhatsApp's, with `openssl rand -hex 32`. Never set `LAB`.
+```bash
+npm run setup -- staging
+```
+
+The last one asks for two things, and doesn't show them: the owner's connection string of Neon's `dev` branch, with pooling off, and the Anthropic key. It runs the migrations, checks the walls, gives the Worker's two logins new passwords, makes the queues, the bucket and all other secrets, and hands them to Cloudflare. At the end it shows one secret for your password manager: it works the emergency stop.
+
+If it stops halfway, run it again. It makes only what is missing.
+
+**WhatsApp stays off** until its three secrets are set with `npx wrangler secret put`. Staging doesn't need it to begin.
+
+**Never set `LAB`.**
+
+Then go on with "Every time", from row 1.
+
+## Once: production
+
+The same, later: Neon's `production` branch, a second Anthropic key, `npm run setup -- production`, and its own address under `env.production`. Never make a branch of `production` once a real shop is in it: a branch copies the data.
 
 ## Every time
 

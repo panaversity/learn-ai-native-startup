@@ -15,6 +15,7 @@
     "report": "node --env-file-if-exists=.dev.vars scripts/weekly-report.ts",
     "feedback": "node --env-file-if-exists=.dev.vars scripts/feedback.ts",
     "migrate": "node scripts/migrate.ts",
+    "setup": "node scripts/setup.ts",
     "check:deploy": "node scripts/check-deploy.ts",
     "check:walls": "node scripts/check-walls.ts",
     "made-up-jobs": "node scripts/made-up-jobs.ts",
