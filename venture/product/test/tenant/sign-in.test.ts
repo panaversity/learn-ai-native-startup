@@ -5,7 +5,10 @@ import { getMigrations } from "better-auth/db/migration";
 import { Pool } from "pg";
 import { authOptions } from "../../src/auth.ts";
 import { mail } from "../../src/email.ts";
-import { browser } from "../people.ts";
+import { startClose } from "../../src/closing/start.ts";
+import { database } from "../../src/db.ts";
+import { browser, eventually } from "../people.ts";
+import { rows } from "../seed.ts";
 
 type Letter = { to: string; subject: string; text: string };
 const letters: Letter[] = [];
@@ -118,6 +121,24 @@ describe("a shop's life", () => {
     expect((await owner.form("/remove", { memberId })).status).toBe(303);
     expect((await vic.get("/api/v1/me")).status).toBe(403);
     expect((await vic.get("/api/v1/transactions?period=2026-11")).status).toBe(403);
+  });
+
+  it("removing somebody on the page stops a close that waits for them", async () => {
+    const { owner, me } = await newShop();
+    const { email, path } = await invite(owner, "omar", "owner");
+    const omar = await signIn(email, path);
+    await omar.form(path, {});
+    const { memberId } = (await (await omar.get("/api/v1/me")).json()) as { memberId: string };
+    const [{ company_id: companyId }] = (await database(env.AUTH_DATABASE_URL).tx("", (q) => q<{ company_id: string }>(`SELECT "organizationId" AS company_id FROM auth.member WHERE "userId" = $1`, [me.memberId]))) as [{ company_id: string }];
+    await database(env.OWNER_URL).tx(companyId, async (q) => {
+      await q("INSERT INTO statements VALUES ($1, '2026-11', 100, 80, 'USD')", [companyId]);
+      await q("INSERT INTO bank_lines VALUES ($1, 'x1', '2026-11', '2026-11-05', 20, 'USD', 'out', 'UNKNOWN 1', false)", [companyId]);
+    });
+    await startClose(env, { companyId, memberId, via: "agent" }, "2026-11");
+    const status = async () => (await rows<{ status: string }>(companyId, "SELECT status FROM matters"))[0]?.status;
+    expect(await eventually(status, (s) => s === "waiting_owner")).toBe("waiting_owner");
+    expect((await owner.form("/remove", { memberId })).status).toBe(303);
+    expect(await eventually(status, (s) => s === "needs_person")).toBe("needs_person");
   });
 
   it("an owner can't remove someone from another shop, and the last owner can't be removed", async () => {

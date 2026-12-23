@@ -37,6 +37,7 @@
     "@anthropic-ai/sdk": "^1.25.0",
     "@cloudflare/vitest-plugin": "~1.13.2",
     "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/ext-tasks": "0.2.3",
     "@types/pg": "^8.23.1",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
