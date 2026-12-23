@@ -37,11 +37,11 @@ export async function token(body: Record<string, string>) {
   return { status: response.status, json: (await response.json()) as { access_token: string; refresh_token: string } };
 }
 
-/** The whole sign-in, from nothing to a token. */
-export async function authorize(companyId: string, memberId: string) {
+/** The whole sign-in, from nothing to a token. Rae, the accountant, also lets the app sign for her, unless a test says no. */
+export async function authorize(companyId: string, memberId: string, { signs = memberId === "rae" } = {}) {
   const person = await as(companyId, memberId);
   const { clientId, verifier, page } = await askAccess(person);
-  const { to } = await decide(person, page, "allow");
+  const { to } = await decide(person, page, "allow", signs ? { signs: "yes" } : {});
   const code = new URL(to!).searchParams.get("code")!;
   const { json } = await token({ grant_type: "authorization_code", client_id: clientId, code, redirect_uri: CALLBACK, code_verifier: verifier });
   return { person, clientId, access: json.access_token, refresh: json.refresh_token };
@@ -54,8 +54,8 @@ export async function clientWith(access: string) {
 }
 
 /** One member's AI app, connected to their shop. */
-export async function connect(companyId: string, memberId: string) {
-  const { access, ...rest } = await authorize(companyId, memberId);
+export async function connect(companyId: string, memberId: string, o: { signs?: boolean } = {}) {
+  const { access, ...rest } = await authorize(companyId, memberId, o);
   const client = await clientWith(access);
   const call = async (name: string, args: Record<string, unknown> = {}) => {
     const out = await client.callTool({ name, arguments: args });

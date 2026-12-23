@@ -16,3 +16,5 @@ AUTH_SECRET=
 WHATSAPP_APP_SECRET=
 WHATSAPP_VERIFY_TOKEN=
 WHATSAPP_TOKEN=
+# Signs the emergency stop (npm run stop). Made the same way as LINK_SECRET. Keep a copy where you can reach it in a hurry.
+OPS_SECRET=

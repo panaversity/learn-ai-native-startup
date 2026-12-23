@@ -1,63 +1,17 @@
 // Why: the chat channel. A number acts as one member of one shop, and a chat can never approve.
-import { createHmac } from "node:crypto";
 import { env } from "cloudflare:workers";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { sendWaiting } from "../../src/channels/send.ts";
 import { database } from "../../src/db.ts";
 import { mail } from "../../src/email.ts";
+import { deliver, letters, link, newNumber, sent, settle, text, to, withMeta } from "../meta.ts";
 import { as, browser, eventually } from "../people.ts";
 import { plan, resetPlan, type Step } from "../script.ts";
 import { demoShop, rows, seed } from "../seed.ts";
 
 const NOV = "2026-11";
-type Sent = { to: string; type: string; text?: { body: string }; template?: { name: string } };
-let sent: (Sent & { id: string })[] = [];
-const letters: { to: string; subject: string; text: string }[] = [];
-const photo = new Uint8Array([137, 80, 78, 71, 1, 2, 3]);
+withMeta();
 
-beforeEach(() => {
-  [sent, letters.length] = [[], 0];
-  vi.spyOn(mail, "send").mockImplementation(async (_env, letter) => void letters.push(letter));
-  const real = globalThis.fetch;
-  // Meta's side, made up: it takes messages and hands out one photo.
-  vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
-    const request = new Request(input as RequestInfo, init as RequestInit);
-    const url = new URL(request.url);
-    if (url.hostname === "graph.facebook.com") {
-      expect(request.headers.get("authorization")).toBe("Bearer made-up-whatsapp-token");
-      if (request.method === "GET") return Response.json({ url: "https://lookaside.fbsbx.com/photo", mime_type: "image/png", file_size: photo.length });
-      const body = (await request.json()) as Sent;
-      const id = `wamid.out-${crypto.randomUUID()}`;
-      sent.push({ ...body, id });
-      return Response.json({ messages: [{ id }] });
-    }
-    if (url.hostname === "lookaside.fbsbx.com") return new Response(photo);
-    return real(input as RequestInfo, init as RequestInit);
-  });
-});
-afterEach(() => vi.restoreAllMocks());
-
-const newNumber = () => `1555${Math.floor(Math.random() * 1e7).toString().padStart(7, "0")}`;
-const deliver = (from: string, message: object, o: { id?: string; signature?: string; phone?: string } = {}) => {
-  const body = JSON.stringify({ object: "whatsapp_business_account", entry: [{ id: "1", changes: [{ field: "messages", value: { messaging_product: "whatsapp", metadata: { display_phone_number: "1", phone_number_id: o.phone ?? "made-up-phone-id" }, contacts: [{ wa_id: from }], messages: [{ from, id: o.id ?? `wamid.${crypto.randomUUID()}`, timestamp: "1", ...message }] } }] }] });
-  const signature = o.signature ?? `sha256=${createHmac("sha256", "made-up-app-secret").update(body).digest("hex")}`;
-  return browser().post("/channels/whatsapp", JSON.parse(body), { "x-hub-signature-256": signature });
-};
-const text = (body: string, quoted?: string) => ({ type: "text", text: { body }, ...(quoted && { context: { id: quoted } }) });
-const to = (number: string) => sent.filter((s) => s.to === number);
-const settle = () => new Promise((r) => setTimeout(r, 800)); // time enough for the queue
-
-/** Links a number the real way: a message, the code that comes back, and the code typed in the app. */
-async function link(companyId: string, member: string) {
-  const number = newNumber();
-  await deliver(number, text("hello"));
-  const [invitation] = await eventually(() => to(number), (s) => s.length > 0);
-  const code = /\b\d{8}\b/.exec(invitation!.text!.body)![0];
-  const person = await as(companyId, member);
-  expect((await person.post("/api/v1/whatsapp", { number, code })).status).toBe(200);
-  sent = sent.filter((s) => s.to !== number);
-  return { number, person, invitation: invitation!, code };
-}
 async function shop() {
   resetPlan([]);
   return (await seed(demoShop())).companyId;
