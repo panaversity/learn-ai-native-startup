@@ -21,6 +21,8 @@ export type ApprovalView = {
   entries: EntryRow[];
   /** Recorded during the month, such as small expenses nobody had to approve. */
   booked: EntryRow[]; bookedCount: number;
+  /** A shop's own records that wait to come in. Shown on our page only. */
+  records?: { title: string; rows: string[][] }[];
 };
 type EntryRow = { date: string; what: string; from: string; into: string; amount: string };
 
@@ -35,7 +37,7 @@ export function thatFit<T>(items: T[], rest: unknown, budget = BUDGET): T[] {
 
 /** What the accountant signs: read from the stored proposal, with names instead of codes. */
 export async function approvalView(books: LedgerPort, caller: Caller, p: Proposal): Promise<ApprovalView> {
-  const { entries, openLines = [], booked = [], receipt, closes } = p.payload.posting;
+  const { entries, openLines = [], booked = [], receipt, closes, records } = p.payload.posting;
   const [accounts, statement, lines] = await Promise.all([books.listAccounts(caller), books.statement(caller, p.period), books.listTransactions(caller, p.period)]);
   const name = (code: string) => accounts.find((a) => a.code === code)?.name ?? code;
   const bankLine = (id: string) => {
@@ -44,12 +46,17 @@ export async function approvalView(books: LedgerPort, caller: Caller, p: Proposa
   };
   const row = (e: Entry): EntryRow => ({ date: e.date, what: e.description, from: name(e.credit), into: name(e.debit), amount: `${e.money.amount} ${e.money.currency}` });
   return {
-    proposalId: p.proposalId, title: closes ? `Closing ${p.period}` : "One expense", reason: p.reason,
-    bank: closes && statement ? { opening: statement.opening, closing: statement.closing, currency: statement.currency } : null,
+    proposalId: p.proposalId, title: closes ? `Closing ${p.period}` : records ? `Records for ${p.period}` : entries.some((e) => e.undoes) ? "Take back an expense" : "One expense", reason: p.reason,
+    bank: records?.statement ? { ...records.statement, currency: records.currency } : closes && statement ? { opening: statement.opening, closing: statement.closing, currency: statement.currency } : null,
     receipt: receipt ? `${receipt.supplier}, ${receipt.date}, ${receipt.money.amount} ${receipt.money.currency}` : null,
     entryCount: entries.length, leftOut: 0,
     openLines: openLines.map((l) => ({ line: bankLine(l.bankId), why: l.why })),
     entries: entries.map(row), booked: booked.map(row), bookedCount: booked.length,
+    ...(records && { records: [
+      { title: `Bank lines: ${records.lines.length}`, rows: [["Date", "The bank says", "In or out", "Amount"], ...records.lines.map((l) => [l.date, `${l.reference}${l.isReversal ? " (money back)" : ""}`, l.direction, `${l.money.amount} ${l.money.currency}`])] },
+      { title: `New accounts: ${records.accounts.length}`, rows: [["Code", "Name", "Kind", "Hidden from viewers"], ...records.accounts.map((a) => [a.code, a.name, a.kind, a.ownerOnly ? "yes" : "no"])] },
+      { title: `Unpaid invoices and bills: ${records.documents.length}`, rows: [["Number", "Kind", "Expected", "Account", "Amount"], ...records.documents.map((d) => [d.number, d.kind.replace("_", " "), d.expectedDate, d.account, `${d.open.amount} ${d.open.currency}`])] },
+    ] }),
   };
 }
 

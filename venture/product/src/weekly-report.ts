@@ -24,12 +24,13 @@ const ACTIONS = `
   UNION ALL SELECT started_at FROM jobs WHERE by_person AND started_at < $1
   UNION ALL SELECT at FROM audit WHERE kind = 'transition' AND outcome IN ('APPROVED', 'REJECTED') AND via <> 'agent' AND at < $1`;
 // A job is everything under one correlation ID. If any decision in it was a correction, the job was corrected.
+// Bringing records in is the shop's own work, so it is no job of ours and can't make us look good.
 const JOBS = `
   SELECT min(at) AS started, bool_or(cost_usd IS NULL) AS unpriced, sum(cost_usd)::float8 AS cost,
     bool_or(work IN ('close', 'close_month', 'start_close')) AS closes,
     CASE WHEN bool_or(outcome = 'corrected') THEN 'corrected' WHEN bool_or(outcome = 'accepted') THEN 'accepted' END AS outcome,
     max(at) FILTER (WHERE part = 'review') AS decided_at, sum(review_minutes)::int AS minutes
-  FROM usage WHERE at < $1 GROUP BY correlation_id ORDER BY 1`;
+  FROM usage WHERE at < $1 AND work <> 'import_records' GROUP BY correlation_id ORDER BY 1`;
 
 async function readShop(q: Query, until: Date): Promise<Omit<Shop, "companyId"> | null> {
   const [c] = await q<{ counted: boolean; opened_at: Date }>("SELECT counted, opened_at FROM companies");

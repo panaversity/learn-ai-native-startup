@@ -42,6 +42,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/product/`: the product's code, with its own `CLAUDE.md`. `venture/docs/foundation-memo.md` says why it runs on what it runs on
 - `venture/docs/scope.md`: what the MVP does and doesn't, and what evidence adds something
 - `venture/docs/metrics.md`: what success would look like, written before any user. `sean-ellis-survey.md`: what we ask after the second month
+- `venture/docs/contract-of-success.md`, `onboarding.md`: how a pilot starts. `venture/evidence/pilots/`: what happened, written by the founder first
 - `venture/docs/data-permission.md`: the data we touch and how we ask for it
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`

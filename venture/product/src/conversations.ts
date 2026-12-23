@@ -6,6 +6,8 @@ export const conversationName = (companyId: string, conversationId: string) => `
 export const CHAT = "wa-";
 /** Marks a proposal that came from a person's own AI app. No conversation of ours waits for it. */
 export const VIA_APP = "app:";
+/** Marks one that came from our own page. */
+export const VIA_PAGE = "page:";
 
 /** True while a call in it sleeps until a person answers. Its next messages would wait too. */
 export async function isWaiting(q: Query, conversationId: string): Promise<boolean> {

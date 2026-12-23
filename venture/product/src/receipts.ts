@@ -22,3 +22,9 @@ export async function keepReceipt(bucket: R2Bucket, companyId: string, file: Rec
 export async function hasReceipt(bucket: R2Bucket, companyId: string, sha256: string): Promise<boolean> {
   return (await bucket.head(keyFor(companyId, sha256))) !== null;
 }
+
+// A shop's own files, from its bank or its old system: kept as they came, like a receipt.
+const fileKey = (companyId: string, sha256: string) => `company/${companyId}/imports/${sha256}`;
+export const fingerprint = async (bytes: Uint8Array<ArrayBuffer>) => Buffer.from(await crypto.subtle.digest("SHA-256", bytes)).toString("hex");
+export const keepFile = async (bucket: R2Bucket, companyId: string, sha256: string, bytes: Uint8Array) => { await bucket.put(fileKey(companyId, sha256), bytes, { httpMetadata: { contentType: "text/csv" } }); };
+export const hasFile = async (bucket: R2Bucket, companyId: string, sha256: string) => (await bucket.head(fileKey(companyId, sha256))) !== null;

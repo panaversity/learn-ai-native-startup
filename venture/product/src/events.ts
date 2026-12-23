@@ -96,14 +96,15 @@ export async function deliver(env: Env, e: OurEvent): Promise<void> {
   });
 }
 
-/** The accountant decided on an expense that came through an AI app. No conversation of ours waits for it, so code finishes it. */
+/** The accountant decided on an expense that came through an AI app, or on something from our own page. No conversation of ours waits for it, so code finishes it. */
 async function finishExpense(env: Env, { companyId, memberId, proposalId }: Extract<Work, { kind: "expense" }>): Promise<void> {
   const [door, caller] = [openDoor(env), { companyId, memberId, via: "agent" as const }];
   const p = await door.show(caller, proposalId);
   if (!p || p.status === "PENDING") return;
   const out = p.status === "REJECTED" ? { status: "REJECTED" as const } : await door.execute(caller, proposalId);
-  const what = p.payload.posting.entries.map((e) => `${e.money.amount} ${e.money.currency}, ${e.description}`).join("; ");
-  const body = out.status === "COMMITTED" ? `Recorded: ${what}.`
+  const records = p.payload.posting.records;
+  const what = records ? `the records for ${p.period}` : p.payload.posting.entries.map((e) => `${e.money.amount} ${e.money.currency}, ${e.description}`).join("; ");
+  const body = out.status === "COMMITTED" ? `Recorded: ${what}.${records?.statement ? ` You can start the close of ${p.period} now.` : ""}`
     : out.status === "REJECTED" ? `Your accountant sent this back, so it isn't recorded: ${what}.${p.note ? ` Their note: ${p.note}` : ""}`
     : out.status === "OUTCOME_UNKNOWN" ? `We don't know yet whether this was recorded, and are checking: ${what}.`
     : `This wasn't recorded: ${what}. ${"reason" in out ? out.reason : ""}`;

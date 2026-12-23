@@ -24,6 +24,8 @@ jobs:
           cache-dependency-path: venture/product/package-lock.json
       - run: npm ci
       - run: npm run typecheck
+      - name: Production is staging under other names
+        run: npm run check:deploy -- production --config-only
       - name: Tests in the Workers runtime, with a local Postgres
         run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run
       - run: npx playwright install --with-deps chromium

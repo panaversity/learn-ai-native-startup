@@ -1,5 +1,5 @@
 // Why: whoever asked must hear that a person decided, wherever that person did it.
-import { conversationName, VIA_APP } from "../conversations.ts";
+import { conversationName, VIA_APP, VIA_PAGE } from "../conversations.ts";
 import { wakeSender } from "../channels/send.ts";
 import { database } from "../db.ts";
 import { openDoor } from "../doors.ts";
@@ -16,7 +16,7 @@ export async function afterDecision(env: Env, caller: Caller, proposalId: string
   if (!p) return;
   logJob("decision", { companyId: caller.companyId, correlationId: p.correlationId, proposalId, operation: p.operation, status: p.status }); // how they signed is in the audit
   if (p.conversationId.startsWith(PROCESS)) await reviewed(env, p.conversationId);
-  else if (p.conversationId.startsWith(VIA_APP)) await env.EVENTS.send({ kind: "expense", companyId: caller.companyId, memberId: p.requestedBy, proposalId, correlationId: p.correlationId });
+  else if (p.conversationId.startsWith(VIA_APP) || p.conversationId.startsWith(VIA_PAGE)) await env.EVENTS.send({ kind: "expense", companyId: caller.companyId, memberId: p.requestedBy, proposalId, correlationId: p.correlationId });
   else await env.CLOSEBOOK_WORKER.getByName(conversationName(caller.companyId, p.conversationId)).decided(proposalId);
 }
 

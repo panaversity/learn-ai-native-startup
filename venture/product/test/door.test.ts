@@ -20,7 +20,7 @@ async function open(over: Partial<Shop> = {}, options: { rules?: Rule[]; adapter
     db: appDb(),
     ledgers: { fake, "native-neon": new NativeNeonLedger(appDb()) },
     rules: options.rules ?? TEST_RULES,
-    hasReceipt: async () => true,
+    hasReceipt: async () => true, hasFile: async () => true,
     now: () => clock.now,
     approvalMs: 60_000,
   });
@@ -58,7 +58,7 @@ describe("who may do what", () => {
 
   it("DSOR-EXE-03b: does nothing when it can't write its records", async () => {
     const { shop, fake, agent } = await open();
-    const door = new Door({ db: database("postgresql://app_worker@127.0.0.1:1/none"), ledgers: { fake }, rules: TEST_RULES, hasReceipt: async () => true, now: () => NOW, approvalMs: 1 });
+    const door = new Door({ db: database("postgresql://app_worker@127.0.0.1:1/none"), ledgers: { fake }, rules: TEST_RULES, hasReceipt: async () => true, hasFile: async () => true, now: () => NOW, approvalMs: 1 });
     expect(await door.propose(agent, "record_expense", expense, "k", { conversationId: "c1" })).toMatchObject({ code: "EVIDENCE_STORE_UNAVAILABLE" });
     expect(await fake.listEntries({ ...agent, companyId: shop.companyId }, "2026-11")).toEqual([]);
   });

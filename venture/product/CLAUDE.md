@@ -95,6 +95,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 
 ## Rules
 
+- A migration that has run is never edited: write the next one. It must work with the code still running.
 - After changing `src/auth.ts`, a test shows whether the `auth` tables need a new migration.
 - Before using any Pi API, read `node_modules/@earendil-works/pi-durable/README.md` and `node_modules/agents/docs/harnesses/pi.md`. Never guess an API.
 - A tool with a side effect saves its idempotency key with `api.memo()` before the outside call. Only a read-only tool may be `replay: "safe"` without one.
@@ -109,11 +110,10 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 ## Commands
 
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
-- `npm run build:screens`: runs by itself before tests, `dev` and a deploy
-- `npm run report`: the week's numbers. `docs/usage.md`
+- `npm run report`, `npm run feedback`: the week's numbers and words. `docs/usage.md`
+- `npm run migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted
-- `npm run cost`: fifty made-up jobs, for `docs/cost-report.md`
 - `npm run eval:tools`: does a model pick the right tool? See `evals/README.md`
 - `npm run eval`: two models side by side; see `eval/README.md`
 

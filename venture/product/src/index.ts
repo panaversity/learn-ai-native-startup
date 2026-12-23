@@ -8,6 +8,8 @@ import { guarded, readWithin } from "./front.ts";
 import { uploadPage } from "./upload-page.ts";
 import { whatsappWebhook } from "./channels/whatsapp.ts";
 import { pages } from "./pages.ts";
+import { feedbackPage } from "./feedback.ts";
+import { recordsPage } from "./records-page.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
@@ -26,6 +28,8 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/mcp") return mcpDoor(request, ctx);
   if (forAiApps(pathname)) return authorizeApp(request, env);
   if (pathname === "/ops/switch") return opsSwitch(request, env);
+  if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
+  if (pathname === "/feedback") return feedbackPage(request, env);
   const shown = await pages(request, env);
   if (shown) return shown;
 

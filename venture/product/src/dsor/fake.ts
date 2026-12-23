@@ -1,5 +1,5 @@
 // Why: books in memory, for tests. It can also lose an answer, as a real system does.
-import { type Account, type BankLine, type BookedEntry, type Caller, type Entry, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
+import { type Account, type BankLine, type BookedEntry, type Caller, type Entry, type Imported, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
 
 type Books = {
   accounts: Account[];
@@ -77,15 +77,28 @@ export class FakeLedger implements LedgerPort {
       const codes = new Set(books.accounts.map((a) => a.code));
       if (entries.some((e) => !codes.has(e.debit) || !codes.has(e.credit))) throw new Refused("UNKNOWN_ACCOUNT", "An account in this posting doesn't exist");
       const all = [...[...books.postings.values()].flatMap((p) => p.entries), ...entries];
-      for (const field of ["bankId", "documentId"] as const) {
+      for (const field of ["bankId", "documentId", "undoes"] as const) {
         const used = all.flatMap((e) => e[field] ?? []);
-        if (new Set(used).size !== used.length) throw new Refused("ALREADY_BOOKED", "A bank line or document in this posting is already booked");
+        if (new Set(used).size !== used.length) throw new Refused("ALREADY_BOOKED", "A bank line, document or undone entry in this posting is already booked");
       }
       if (receipt && !receipt.repeatApproved && this.seen(caller, receipt)) throw new Refused("DUPLICATE_RECEIPT", "This receipt was recorded a moment ago");
       books.postings.set(key, { period, entries: structuredClone(entries), receipt });
     }
     if (lost === "lost_after_posting") throw new Error("timeout");
   }
+  async importRecords(caller: Caller, period: string, r: Imported, key: string) {
+    const books = this.of(caller);
+    if (books.postings.has(key)) return;
+    const there = (r.statement && books.statements.has(period)) || r.lines.some((l) => books.lines.has(l.bankId)) ||
+      r.accounts.some((a) => books.accounts.some((b) => b.code === a.code)) || r.documents.some((d) => books.documents.some((b) => b.id === d.id));
+    if (there) throw new Refused("ALREADY_THERE", "Some of these records are in the books already");
+    if (r.statement) books.statements.set(period, { ...r.statement, currency: r.currency, closed: false });
+    for (const line of r.lines) books.lines.set(line.bankId, { period, line });
+    books.accounts = [...books.accounts, ...r.accounts];
+    books.documents = [...books.documents, ...r.documents];
+    books.postings.set(key, { period, entries: [] });
+  }
+
   async closePeriod(caller: Caller, period: string) {
     const statement = this.of(caller).statements.get(period);
     if (statement) statement.closed = true;

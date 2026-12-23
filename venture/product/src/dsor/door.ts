@@ -24,6 +24,7 @@ type Options = {
   ledgers: Record<string, LedgerPort>;
   rules: Rule[];
   hasReceipt(caller: Caller, sha256: string): Promise<boolean>;
+  hasFile(caller: Caller, sha256: string): Promise<boolean>;
   now(): number;
   approvalMs: number;
 };
@@ -131,8 +132,9 @@ export class Door {
       }
       if (payloadHash !== p.payloadHash) return refuse("APPROVAL_MISMATCH", "This isn't what was shown");
       const to = decision === "approve" ? "APPROVED" : "REJECTED";
+      // Agreeing to take an expense back says that the job which recorded it was wrong.
       const moved = await this.move(caller, p, ["PENDING"], to, { kind: "transition", reason: note.slice(0, 500) }, note.slice(0, 500),
-        (q) => insertUsage(q, caller.companyId, { key: `review:${proposalId}`, correlationId: p.correlationId, job: jobOf(p), part: "review", work: p.operation, review: { outcome: to === "APPROVED" ? "accepted" : "corrected", minutes } }));
+        (q) => insertUsage(q, caller.companyId, { key: `review:${proposalId}`, correlationId: p.correlationId, job: jobOf(p), part: "review", work: p.operation, review: { outcome: (to === "APPROVED") === (p.operation !== "undo_expense") ? "accepted" : "corrected", minutes } }));
       if (!moved) return refuse("ALREADY_DECIDED", "This was already decided");
       return this.view({ ...p, status: to, note });
     });
@@ -197,7 +199,8 @@ export class Door {
       const { ledger } = await this.company(caller);
       const { posting } = p.payload;
       try {
-        await ledger.postEntries(caller, posting.period, posting.entries, p.key, posting.receipt);
+        if (posting.records) await ledger.importRecords(caller, posting.period, posting.records, p.key);
+        else await ledger.postEntries(caller, posting.period, posting.entries, p.key, posting.receipt);
         if (posting.closes) await ledger.closePeriod(caller, posting.period);
       } catch (error) {
         if (error instanceof Refused) return this.finish(caller, p, "FAILED", `${error.code}: ${error.message}`);
@@ -254,7 +257,7 @@ export class Door {
 
   private async prepare(caller: Caller, operation: Operation, input: unknown): Promise<Prepared> {
     const today = new Date(this.o.now()).toISOString().slice(0, 10);
-    return prepare(operation, input, { caller, ...(await this.company(caller)), rules: this.o.rules, today, hasReceipt: this.o.hasReceipt });
+    return prepare(operation, input, { caller, ...(await this.company(caller)), rules: this.o.rules, today, hasReceipt: this.o.hasReceipt, hasFile: this.o.hasFile });
   }
 
   private async recheck(caller: Caller, p: Proposal): Promise<Prepared | string> {

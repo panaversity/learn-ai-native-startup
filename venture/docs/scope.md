@@ -11,6 +11,7 @@
 5. Answers a simple question about spending from the books
 6. Sends the month to an accountant, who signs or rejects it
 7. Closes the month, and lists what is open
+8. Brings a month of a shop's own records in from files, and takes a wrong expense back. Added in step 26: no shop could start without the first, or safely without the second
 
 ## It doesn't
 

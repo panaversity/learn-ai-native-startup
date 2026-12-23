@@ -103,11 +103,13 @@ The AI proposes these. **They count only when the founder has confirmed them.**
 | A3 | An owner can invite their own second address as the accountant | We can't know who is behind an address. The pilot terms forbid it, and we name the accountant with each pilot shop | Before the first pilot |
 | A4 | No timed deletion | Step 30 builds it. Until then we delete a pilot's data by hand | Step 30 |
 | A5 | The model provider sees receipts and bank text | The product can't work without it. The privacy notice says so | Step 31 |
-| A6 | A wrong expense can't be corrected in the product | The accountant sees it now, and can send the month back. A correcting entry is still missing | Before the first pilot |
+| A6 | ~~A wrong expense can't be corrected in the product~~ | **Fixed in step 26:** the owner takes it back under "Records", the accountant agrees, and an opposite entry is posted. Nothing is removed | Done |
 | A7 | GitHub Actions are named by version tag, not by exact commit | They are GitHub's own, and the job has no secrets | Step 28 |
 | A8 | Changing the link key breaks every open link | Links last days, and a new one can be sent | Step 35 |
 | A9 | Whoever holds a linked phone can read the books and record small expenses until it is unlinked | It can't sign, the owner can cut it off, and the accountant sees each expense | After the first pilot |
 | A10 | No webhook for events, so ChatGPT misses them | Our server would call any address a stranger names | Step 34 |
+
+**Changed in step 26, so read it too:** the Worker's login may now add accounts, statements, invoices and bills, which only the tables' owner could do before. It uses that in one place, `importRecords`, after the accountant agreed. It can't change or remove them.
 
 ## 4. Human review
 
@@ -115,7 +117,7 @@ The AI proposes these. **They count only when the founder has confirmed them.**
 | --- | --- | --- | --- |
 | *Nobody yet* | | | |
 
-**To read, in this order:** `src/tenant.ts`, `src/auth.ts`, `src/links.ts` and `src/crypto.ts`, `src/app-rights.ts` with `src/confirm.ts` and `src/screens/ticket.ts`, `src/channels/whatsapp.ts` with `link.ts`, `src/receipts.ts` with `src/upload-page.ts`, `migrations/`.
+**To read, in this order:** `src/tenant.ts`, `src/auth.ts`, `src/links.ts` and `src/crypto.ts`, `src/app-rights.ts` with `src/confirm.ts` and `src/screens/ticket.ts`, `src/channels/whatsapp.ts` with `link.ts`, `src/receipts.ts` with `src/upload-page.ts`, `src/records-page.ts` with `src/import/records.ts`, `migrations/`.
 
 ## 5. Red team
 

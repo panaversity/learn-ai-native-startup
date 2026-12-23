@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-23, step 26: ready for the first users
+
+- **Changed:** a shop's records come in through the door, a wrong expense can be taken back, feedback, production settings beside staging, `migrate`, `check:deploy`, `check:walls`, and the ninth migration.
+- **Tests:** 338, of which 2 are the expected failures from step 16. New ones: `test/pilot/`, written and run before the code.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI made them, for the founder to argue.
+- **Unfinished:** everything with real people and real accounts: no deploy, no pilot, no cycle.
+- **Surprises:** a shop made on our own page could never have closed a month. Only the tests had put accounts and bank lines in.
+
 ## 2026-12-23, step 25: measure before launch
 
 - **Changed:** targets, usage rows, one ID per job through every part and its logs, the minutes an accountant spent, `npm run report`, the survey, and the eighth migration.

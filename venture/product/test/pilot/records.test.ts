@@ -6,6 +6,7 @@ import { readRecords } from "../../src/import/records.ts";
 import { as, browser, eventually } from "../people.ts";
 import { appDb, demoShop, rows, seed } from "../seed.ts";
 import { openDoor } from "../../src/doors.ts";
+import { readShops } from "../../src/weekly-report.ts";
 import type { Caller } from "../../src/dsor/port.ts";
 
 const BANK = "date,description,money in,money out\n2026-11-03,INV-7 cafe,250.00,\n2026-11-09,\"MILL, NORTH\",,80.5\n2026-11-09,\"MILL, NORTH\",,80.5\n2026-11-28,CARD 4411,,20\n";
@@ -93,6 +94,8 @@ describe("a shop's records", () => {
     await shop.owner.upload("/records", sheet());
     expect(await kept(shop.companyId)).toEqual(after);
     expect(await rows(shop.companyId, "SELECT 1 FROM proposals")).toHaveLength(1);
+    const counted = async () => (await readShops(appDb(), new Date(Date.now() + 60_000))).find((s) => s.companyId === shop.companyId)!.jobs;
+    expect(await counted()).toEqual([]); // the shop's own work, and no success of ours
     const files = await env.RECEIPTS.list({ prefix: `company/${shop.companyId}/imports/` });
     expect(files.objects).toHaveLength(3); // what was sent, as it was sent
 
@@ -190,6 +193,22 @@ describe("a wrong expense", () => {
     expect(await eventually(s.entries, (e) => e.length === 2)).toEqual([{ debit: "supplies", credit: "in-transit", undoes: null }, { debit: "in-transit", credit: "supplies", undoes: "k-1:0" }]);
     expect((await s.owner.form("/records/undo", { period: "2026-11", entry: "k-1:0", why: "Again" })).status).toBe(409);
     expect(await s.entries()).toHaveLength(2);
+  });
+
+  it("marks the job that recorded it as corrected, also after it was accepted", async () => {
+    const shop = await seed(demoShop());
+    const { companyId } = shop;
+    const [olive, rae] = [{ companyId, memberId: "olive", via: "agent" as const }, { companyId, memberId: "rae", via: "direct" as const }];
+    await env.RECEIPTS.put(`company/${companyId}/receipts/${"b".repeat(64)}`, "x");
+    const door = openDoor(env);
+    const out = await door.propose(olive, "record_expense", { receiptId: "b".repeat(64), supplier: "S", date: "2026-11-20", money: { amount: "9.00", currency: "USD" }, what: "x", paidFrom: "cash" }, "e-1", { conversationId: "c", correlationId: "the-job" });
+    if (out.status === "DENIED") throw new Error(out.reason);
+    await door.decide(rae, out.proposalId, "approve", (await door.show(rae, out.proposalId))!.payloadHash);
+    await door.execute(olive, out.proposalId);
+    const owner = await as(companyId, "olive");
+    await owner.form("/records/undo", { period: "2026-11", entry: "e-1:0", why: "Wrong shop" });
+    await decide({ companyId, owner, accountant: await as(companyId, "rae") }, "approve");
+    expect(await rows(companyId, "SELECT correlation_id, work, outcome FROM usage ORDER BY at")).toEqual([{ correlation_id: "the-job", work: "record_expense", outcome: "accepted" }, { correlation_id: "the-job", work: "undo_expense", outcome: "corrected" }]);
   });
 
   it("in a closed month, is undone today", async () => {

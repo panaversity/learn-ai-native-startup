@@ -1,6 +1,6 @@
 // Why: the books kept in our own Postgres. Row-level security limits every query to the caller's company.
 import type { Db, Query } from "../db.ts";
-import { type Account, type BankLine, type BookedEntry, type Caller, type Entry, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
+import { type Account, type BankLine, type BookedEntry, type Caller, type Entry, type Imported, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
 
 const constraint = (error: unknown) => (error as { constraint?: string }).constraint ?? "";
 
@@ -39,12 +39,12 @@ export class NativeNeonLedger implements LedgerPort {
 
   async listBooked(caller: Caller, period: string): Promise<BookedEntry[]> {
     const rows = await this.tx(caller, (q) =>
-      q<{ id: string; date: string; debit: string; credit: string; amount: string; currency: string; description: string; bank_id: string | null; document_id: string | null; supplier: string | null }>(
-        `SELECT idempotency_key || ':' || line_no AS id, e.date::text, debit, credit, e.amount, e.currency, description, bank_id, document_id, supplier
+      q<{ id: string; date: string; debit: string; credit: string; amount: string; currency: string; description: string; bank_id: string | null; document_id: string | null; undoes: string | null; supplier: string | null }>(
+        `SELECT idempotency_key || ':' || line_no AS id, e.date::text, debit, credit, e.amount, e.currency, description, bank_id, document_id, undoes, supplier
          FROM entries e JOIN postings USING (company_id, idempotency_key) LEFT JOIN receipts USING (company_id, idempotency_key)
          WHERE period = $1 ORDER BY posted_at, idempotency_key, line_no`, [period]),
     );
-    return rows.map(({ amount, currency, bank_id, document_id, supplier, ...r }) => ({ ...r, money: { amount, currency }, ...(bank_id && { bankId: bank_id }), ...(document_id && { documentId: document_id }), ...(supplier && { supplier }) }));
+    return rows.map(({ amount, currency, bank_id, document_id, undoes, supplier, ...r }) => ({ ...r, money: { amount, currency }, ...(bank_id && { bankId: bank_id }), ...(document_id && { documentId: document_id }), ...(undoes && { undoes }), ...(supplier && { supplier }) }));
   }
 
   async statement(caller: Caller, period: string): Promise<Statement | null> {
@@ -80,8 +80,8 @@ export class NativeNeonLedger implements LedgerPort {
         const [month] = await q<{ closed: boolean }>("SELECT closed_at IS NOT NULL AS closed FROM statements WHERE period = $1 FOR UPDATE", [period]);
         if (month?.closed) throw new Refused("PERIOD_CLOSED", `${period} is closed`);
         for (const [i, e] of entries.entries()) {
-          await q("INSERT INTO entries VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
-            [caller.companyId, key, i, e.date, e.debit, e.credit, e.money.amount, e.money.currency, e.description, e.bankId ?? null, e.documentId ?? null]);
+          await q("INSERT INTO entries VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+            [caller.companyId, key, i, e.date, e.debit, e.credit, e.money.amount, e.money.currency, e.description, e.bankId ?? null, e.documentId ?? null, e.undoes ?? null]);
         }
         if (receipt) {
           await q("INSERT INTO receipts VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
@@ -89,9 +89,31 @@ export class NativeNeonLedger implements LedgerPort {
         }
       });
     } catch (error) {
-      if (/^(entries_company_id_bank_id_key|document_settled_once)$/.test(constraint(error))) throw new Refused("ALREADY_BOOKED", "A bank line or document in this posting is already booked");
+      if (/^(entries_company_id_bank_id_key|document_settled_once|undone_once)$/.test(constraint(error))) throw new Refused("ALREADY_BOOKED", "A bank line, document or undone entry in this posting is already booked");
       if (/^receipt_(file|details)_once$/.test(constraint(error))) throw new Refused("DUPLICATE_RECEIPT", "This receipt was recorded a moment ago");
       if (/^entries_company_id_(debit|credit)_fkey$/.test(constraint(error))) throw new Refused("UNKNOWN_ACCOUNT", "An account in this posting doesn't exist");
+      throw error;
+    }
+  }
+
+  async importRecords(caller: Caller, period: string, r: Imported, key: string): Promise<void> {
+    const { companyId } = caller;
+    try {
+      await this.tx(caller, async (q) => {
+        const claimed = await q("INSERT INTO postings (company_id, idempotency_key, period) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING 1", [companyId, key, period]);
+        if (claimed.length === 0) return;
+        if (r.statement) await q("INSERT INTO statements (company_id, period, opening, closing, currency) VALUES ($1, $2, $3, $4, $5)", [companyId, period, r.statement.opening, r.statement.closing, r.currency]);
+        // One statement for each table, so that a month of lines doesn't take a trip to the database each.
+        await q(`INSERT INTO accounts (company_id, code, name, kind, owner_only) SELECT $1, code, name, kind, coalesce("ownerOnly", false) FROM jsonb_to_recordset($2) AS t(code text, name text, kind text, "ownerOnly" boolean)`, [companyId, JSON.stringify(r.accounts)]);
+        await q(`INSERT INTO bank_lines (company_id, bank_id, period, date, amount, currency, direction, reference, is_reversal)
+                 SELECT $1, "bankId", $3, date, (money->>'amount')::numeric, money->>'currency', direction, reference, "isReversal"
+                 FROM jsonb_to_recordset($2) AS t("bankId" text, date date, money jsonb, direction text, reference text, "isReversal" boolean)`, [companyId, JSON.stringify(r.lines), period]);
+        await q(`INSERT INTO open_documents (company_id, document_id, number, kind, open_amount, currency, expected_date, account)
+                 SELECT $1, id, number, kind, (open->>'amount')::numeric, open->>'currency', "expectedDate", account
+                 FROM jsonb_to_recordset($2) AS t(id text, number text, kind text, open jsonb, "expectedDate" date, account text)`, [companyId, JSON.stringify(r.documents)]);
+      });
+    } catch (error) {
+      if (/^(statements|accounts|bank_lines|open_documents)_pkey$/.test(constraint(error))) throw new Refused("ALREADY_THERE", "Some of these records are in the books already");
       throw error;
     }
   }

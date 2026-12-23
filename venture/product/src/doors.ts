@@ -3,7 +3,7 @@ import { database, type Db } from "./db.ts";
 import { Door } from "./dsor/door.ts";
 import { NativeNeonLedger } from "./dsor/native-neon.ts";
 import type { LedgerPort } from "./dsor/port.ts";
-import { hasReceipt } from "./receipts.ts";
+import { hasFile, hasReceipt } from "./receipts.ts";
 import { admittedRules, type Rule } from "./rules/rules.ts";
 
 const DAY_MS = 86_400_000;
@@ -16,6 +16,7 @@ export function openDoor(env: Env, o: { rules?: Rule[]; ledger?: (db: Db) => Led
     ledgers: { "native-neon": o.ledger?.(db) ?? new NativeNeonLedger(db) },
     rules: o.rules ?? admittedRules(),
     hasReceipt: (caller, sha256) => hasReceipt(env.RECEIPTS, caller.companyId, sha256),
+    hasFile: (caller, sha256) => hasFile(env.RECEIPTS, caller.companyId, sha256),
     now: Date.now,
     approvalMs: o.approvalMs ?? WAITS.approvalMs,
   });

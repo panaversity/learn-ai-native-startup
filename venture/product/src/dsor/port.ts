@@ -22,6 +22,7 @@ export const Entry = z.strictObject({
   description: z.string().min(1).max(300),
   bankId: z.string().optional().describe("The bank line this entry books, if any"),
   documentId: z.string().optional().describe("The invoice or bill this entry settles, if any"),
+  undoes: z.string().optional().describe("The entry this one takes back, if any"),
 });
 export type Entry = z.infer<typeof Entry>;
 
@@ -32,10 +33,12 @@ export type BankLine = { bankId: string; date: string; money: Money; direction: 
 export type OpenDocument = { id: string; number: string; kind: "invoice" | "bill" | "customer_credit" | "supplier_credit"; open: Money; expectedDate: string; /** Where its payment is booked. */ account: string };
 export type Statement = { opening: string; closing: string; currency: string; closed: boolean };
 export type Receipt = { sha256: string; supplier: string; date: string; money: Money; tax?: string | undefined; /** A person approved recording it again. */ repeatApproved?: true };
+/** What a shop brings from its bank and its old system, all checked. */
+export type Imported = { statement: { opening: string; closing: string } | null; currency: string; lines: BankLine[]; accounts: Account[]; documents: OpenDocument[] };
 
 /** The books refused, and nothing changed. Any other error means that the outcome isn't known. */
 export class Refused extends Error {
-  constructor(readonly code: "PERIOD_CLOSED" | "ALREADY_BOOKED" | "UNKNOWN_ACCOUNT" | "DUPLICATE_RECEIPT", message: string) {
+  constructor(readonly code: "PERIOD_CLOSED" | "ALREADY_BOOKED" | "ALREADY_THERE" | "UNKNOWN_ACCOUNT" | "DUPLICATE_RECEIPT", message: string) {
     super(message);
   }
 }
@@ -55,6 +58,8 @@ export interface LedgerPort {
   addBankLine(caller: Caller, period: string, line: BankLine): Promise<"added" | "already_there">;
   /** All or nothing. The same key posts once, however often it is called. */
   postEntries(caller: Caller, period: string, entries: Entry[], key: string, receipt?: Receipt): Promise<void>;
+  /** Brings a shop's own records in, all or nothing, and once for each key. */
+  importRecords(caller: Caller, period: string, records: Imported, key: string): Promise<void>;
   closePeriod(caller: Caller, period: string): Promise<void>;
   /** Was this key posted? Used to settle an unknown outcome. */
   wasPosted(caller: Caller, key: string): Promise<boolean>;

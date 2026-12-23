@@ -14,9 +14,9 @@ export const ALLOWED: Record<string, readonly Role[]> = {
   ask_books: everyone, get_close_status: everyone, read_accounts: everyone, suggest_category: everyone,
   list_transactions: books, match_lines: books, read_case: books, list_questions: books, list_open_questions: books, list_exceptions: books, read_report: books, get_job_status: books,
   // Talking to the worker, which then has this person's rights and no more
-  send_message: everyone, link_number: everyone, connect_app: everyone, disconnect_app: everyone,
+  send_feedback: everyone, send_message: everyone, link_number: everyone, connect_app: everyone, disconnect_app: everyone,
   // Running the shop's books
-  start_close: owner, note_on_case: owner, ask_owner: owner, answer_question: owner, save_review_draft: owner,
+  import_records: owner, undo_expense: owner, start_close: owner, note_on_case: owner, ask_owner: owner, answer_question: owner, save_review_draft: owner,
   record_expense: owner, request_approval: owner, close_month: owner, post_entries: owner, execute: owner,
   // The second pair of eyes
   list_approvals: reviewer, review_close: reviewer, approve_close: reviewer, decide: reviewer, decide_close: reviewer, settle: reviewer,

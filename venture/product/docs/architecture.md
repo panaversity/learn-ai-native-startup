@@ -37,6 +37,7 @@
 | 2. Core | Search by meaning, model router, paid check | Later | 32, 29, 37 |
 | 3. Trust | Sign-in, companies, roles, tenant module, forced row-level security | Slice | 20 |
 | 3. Trust | Security review | Slice | 24 |
+| Channels | Our own pages: records in, an expense taken back, feedback | Slice | 26 |
 | 3. Trust | Usage rows, one ID per job, the weekly report (`docs/usage.md`) | Slice | 25 |
 | 3. Trust | Cross-tenant suite in CI, full audit log, enterprise sign-in | Later | 30, 33, 47 |
 | 4. Data | Neon, Durable Objects, Workflows, Queues, R2 for receipts | Slice | 18, 19 |
@@ -63,7 +64,7 @@ Until step 20 there is one fixed test company and made-up data. No real shop's d
 
 **DSoR, the door.** One port, `LedgerPort`, in `src/dsor/`.
 
-- **Operations:** list accounts, list transactions, post entries, attach a document, close a period
+- **Operations:** bring a shop's records in, take an expense back, list accounts, list transactions, post entries, attach a document, close a period
 - **Checks, in order:** who is asking; which company; role, read fresh from the database; permission, denied unless given; the idempotency key; the current state; the rules; the decision recorded, refusals too; a record of intent; then the action
 - **Adapters:** `native-neon` for the slice and `fake` for tests. QuickBooks Online or Xero could come in step 45
 - **Unknown results** are reported as unknown and looked up by key, never retried blindly

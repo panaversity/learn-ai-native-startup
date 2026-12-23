@@ -13,6 +13,10 @@ const FREE_MS = 24 * 3_600_000 - 5 * 60_000; // WhatsApp's 24 hours, less a marg
 
 export const wakeSender = (env: Env, companyId: string) => env.EVENTS.send({ kind: "send", companyId }).then(() => {});
 
+/** Asks the named accountant to look. Asking twice is one message. */
+export const leaveApproval = (env: Env, companyId: string, p: { proposalId: string; reviewerId: string; reason: string }) =>
+  database(env.DATABASE_URL).tx(companyId, (q) => q("INSERT INTO outbox (company_id, message_id, to_member, kind, ref, body) VALUES ($1, $2, $3, 'approval', $4, $5) ON CONFLICT DO NOTHING", [companyId, `approval-${p.proposalId}`, p.reviewerId, p.proposalId, `Please check: ${p.reason}`])).then(() => {});
+
 const SUBJECT: Record<string, string> = {
   question: "A question about a payment", reminder: "Reminder: a question about a payment", approval: "Please check this in CloseBook", "month.closed": "Your month is closed", expense: "About an expense", code: "Your code to sign a month", signed: "An AI app signed a month for you", linked: "A phone number was linked to you",
 };

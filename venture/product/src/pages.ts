@@ -18,7 +18,7 @@ const sorry = (status: number, why: string) => page(status, "That didn't work", 
 const Email = z.string().trim().toLowerCase().pipe(z.email());
 
 /** Only our own pages that need a sign-in. Anything else is dropped, so a link can't send people elsewhere. */
-const nextPage = (value: unknown) => (typeof value === "string" && /^\/((approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
+const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
 
 /** An AI app sent them here. After signing in they go back to the app's own request, which is then checked from the start. */
 function whereNext(params: URLSearchParams): string {
@@ -61,7 +61,8 @@ async function home(request: Request, env: Env, visitor: Exclude<Visitor, { kind
   const open = visitor.kind === "member" ? visitor.tenant : null;
   const others = all.filter((c) => c.id !== open?.caller.companyId).map((c) => form("/switch", `<input type="hidden" name="company" value="${escape(c.slug)}">`, `Open ${escape(c.name)}`)).join("");
   const rest = `${others && `<h2>Your other shops</h2>${others}`}${newCompany}${form("/sign-out", "", "Sign out")}${form("/sign-out-everywhere", "", "Sign out everywhere")}`;
-  if (!open) return page(200, "CloseBook", `<p>Signed in as ${escape(visitor.email)}. No shop is open.</p>${rest}`);
+  if (!open) return page(200, "CloseBook", `<p>Signed in as ${escape(visitor.email)}. No shop is open.</p><h2>Tell us</h2><p><a href="/feedback">Something is wrong, missing, unclear or good</a></p>
+${rest}`);
 
   const { companyId, memberId } = open.caller;
   const [people, questions, approvals, [phone]] = await database(env.DATABASE_URL).tx(companyId, async (q) => [
@@ -79,6 +80,7 @@ ${can("answer_question") && questions.length ? `<h2>Questions for you</h2>${ques
 <h2>People</h2><table>${people.map((p) => `<tr><td>${escape(p.email ?? p.member_id)}<td>${escape(p.role)}<td>${can("remove_member") && p.member_id !== memberId ? form("/remove", `<input type="hidden" name="memberId" value="${escape(p.member_id)}">`, "Remove") : ""}`).join("")}</table>
 ${can("invite") ? form("/invite", `<label>Invite, by email <input name="email" type="email" required></label><label>As <select name="role">${roleList}</select></label>`, "Invite") : ""}
 <h2>WhatsApp</h2>${phone ? `<p>Linked to the number that ends in ${escape(phone.number.slice(-4))}. Send STOP from it to end this. If the phone is lost, unlink it here.</p>${form("/unlink", "", "Unlink this number")}` : `<p>Send any message to CloseBook on WhatsApp. It answers with a code. Enter it here to use that number, and to agree to get messages there.</p>${form("/whatsapp", '<label>Your number, with the country code <input name="number" inputmode="tel" required></label><label>Code <input name="code" inputmode="numeric" required></label>', "Link this number")}`}
+${can("import_records") ? '<h2>Records</h2><p><a href="/records">Bring in a month from your bank, or take back a wrong expense</a></p>' : ""}
 <h2>AI apps</h2>${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
 }

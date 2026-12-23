@@ -83,6 +83,36 @@ describe.each(adapters)("the %s adapter", (_name, open) => {
     expect(await ledger.listEntries(as(shop), "2026-11")).toHaveLength(2);
   });
 
+  it("brings a shop's records in once, all or nothing", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    const records = {
+      statement: { opening: "1200.00", closing: "1150.50" }, currency: "USD", lines: [line("d1", "2026-12-02", "out", "49.50", "MILL", { isReversal: true })],
+      accounts: [{ code: "wages", name: "Wages", kind: "expense" as const, ownerOnly: true }],
+      documents: [{ id: "bill-9", number: "9", kind: "bill" as const, open: usd("49.50"), expectedDate: "2026-12-01", account: "wages" }],
+    };
+    await Promise.all([1, 2].map(() => ledger.importRecords(as(shop), "2026-12", records, "i1")));
+    expect(await ledger.wasPosted(as(shop), "i1")).toBe(true);
+    expect(await ledger.listTransactions(as(shop), "2026-12")).toEqual(records.lines);
+    expect(await ledger.statement(as(shop), "2026-12")).toEqual({ ...records.statement, currency: "USD", closed: false });
+    expect((await ledger.listAccounts(as(shop))).find((a) => a.code === "wages")).toEqual(records.accounts[0]);
+    expect(await ledger.listOpenDocuments(as(shop))).toContainEqual(records.documents[0]);
+    // The month is new here, and the account isn't. So the month mustn't come in either.
+    await expect(ledger.importRecords(as(shop), "2027-01", { ...records, lines: [], documents: [] }, "i2")).rejects.toMatchObject({ code: "ALREADY_THERE" });
+    expect([await ledger.statement(as(shop), "2027-01"), await ledger.wasPosted(as(shop), "i2")]).toEqual([null, false]);
+  });
+
+  it("takes an entry back once", async () => {
+    const shop = demoShop();
+    const ledger = await open(shop);
+    await ledger.postEntries(as(shop), "2026-11", [entry], "k1");
+    const { bankId: _, ...rest } = entry;
+    const back = { ...rest, debit: entry.credit, credit: entry.debit, undoes: "k1:0" };
+    await ledger.postEntries(as(shop), "2026-11", [back], "k2");
+    expect(await ledger.listEntries(as(shop), "2026-11")).toEqual([entry, back]);
+    await expect(ledger.postEntries(as(shop), "2026-11", [back], "k3")).rejects.toMatchObject({ code: "ALREADY_BOOKED" });
+  });
+
   it("spec 15: refuses an entry in a closed month", async () => {
     const shop = demoShop();
     const ledger = await open(shop);

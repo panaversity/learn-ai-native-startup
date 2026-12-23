@@ -21,7 +21,7 @@ export function ApprovalReview({ view, children }: { view: ApprovalView; childre
         </section>
       )}
       {booked.length > 0 && <Entries title={`Recorded during the month: ${view.bookedCount}`} note="They are in the books already. Small ones were recorded without anyone checking them." entries={booked} />}
-      <Entries title={`Entries: ${view.entryCount}`} entries={entries} />
+      {view.records ? view.records.map((r) => <Records key={r.title} {...r} />) : <Entries title={`Entries: ${view.entryCount}`} entries={entries} />}
       {children}
     </div>
   );
@@ -39,5 +39,17 @@ const Entries = ({ title, note, entries }: { title: string; note?: string; entri
         ))}
       </tbody>
     </table>
+  </section>
+);
+
+const Records = ({ title, rows: [head = [], ...rows] }: { title: string; rows: string[][] }) => (
+  <section>
+    <h2>{title}</h2>
+    {rows.length > 0 && (
+      <table role="table">
+        <thead role="rowgroup"><tr role="row">{head.map((h) => <th role="columnheader" key={h}>{h}</th>)}</tr></thead>
+        <tbody role="rowgroup">{rows.map((r, i) => <tr role="row" key={i}>{r.map((c, j) => <td role="cell" key={j} data-name={head[j]}>{c}</td>)}</tr>)}</tbody>
+      </table>
+    )}
   </section>
 );
