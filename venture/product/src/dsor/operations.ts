@@ -30,7 +30,7 @@ export const CloseMonth = z.strictObject({
 
 export type World = { caller: Caller; ledger: LedgerPort; rules: Rule[]; currency: string; today: string; hasReceipt(caller: Caller, sha256: string): Promise<boolean> };
 /** What will be posted. The approval covers exactly this. */
-export type Posting = { period: string; entries: Entry[]; receipt?: Receipt; closes?: true; openLines?: { bankId: string; why: string }[] };
+export type Posting = { period: string; entries: Entry[]; receipt?: Receipt; closes?: true; openLines?: { bankId: string; why: string }[]; /** What was recorded in the month before its close. Part of what is signed, and not posted again. */ booked?: Entry[] };
 export type Prepared = { posting: Posting; controls: Applied[]; needs: string[] };
 
 /** The command breaks a rule that no approval can lift. */
@@ -126,7 +126,7 @@ async function closeMonth(input: z.infer<typeof CloseMonth>, w: World): Promise<
   const difference = toMinor(statement.closing) - books;
   if (difference !== 0n) throw new Denied("NOT_RECONCILED", `The bank statement and the books differ by ${fromMinor(difference)} ${statement.currency}`);
 
-  return { posting: { period, entries, closes: true, openLines }, controls: [], needs: ["a month is closed only with the reviewer's signature"] };
+  return { posting: { period, entries, closes: true, openLines, booked: booked.filter((e) => !e.bankId) }, controls: [], needs: ["a month is closed only with the reviewer's signature"] };
 }
 
 export const operations = {

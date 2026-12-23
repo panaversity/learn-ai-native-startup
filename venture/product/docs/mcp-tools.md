@@ -32,7 +32,7 @@ What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The 
 
 The last two are hidden from the model. That protects nothing, so they are checked like the others.
 
-`review_close` shows the month and approves nothing. The accountant decides on our page after signing in, on the review screen, or in the chat, where `approve_close` asks them once more. `docs/screens.md` says why a model can't press that button.
+`review_close` shows the month and approves nothing. The accountant decides on our page after signing in, on the review screen, or in the chat, where `approve_close` asks them once more. Both ways in the chat work only if the accountant let that app sign when they connected it. `docs/screens.md` says why.
 
 ## Questions about money
 
@@ -56,6 +56,7 @@ An AI app can't pass us a photo. `record_expense` without a receipt gives a link
 
 | Code | Means | Next |
 | --- | --- | --- |
+| `APP_MAY_NOT_SIGN` | The accountant hasn't let this app sign | They sign on our page, or connect the app again and tick the box |
 | `NOT_PERMITTED` | This role can't | The accountant approves, the owner does the rest |
 | `INVALID_INPUT` | An unknown field or a wrong form | Correct it and try once |
 | `STOPPED` | Someone paused the worker | Wait for the owner |

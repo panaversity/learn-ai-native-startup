@@ -68,7 +68,9 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - `src/mcp.ts` only shows what `src/tools/` defines. Add a tool there, a row in `docs/mcp-tools.md` and a request in `evals/`.
 - `runTool` does the role, the input check and the refusal for both faces. A tool that can't be undone asks the person first, with `src/confirm.ts`: `docs/long-work.md`.
 - Screens: `docs/screens.md`. What a person signs is drawn by `src/screens/review.tsx`, in the chat and on our page. A new screen-only tool is `hidden`, and gets a role like any other.
-- The ticket for `decide_close` goes in `screenOnly`, never in a text, `data` or a log.
+- An app signs only if `src/app-rights.ts` says this person let it. The ticket for `decide_close` goes in `screenOnly`, never in a text, `data` or a log.
+- Outside words go in a tool's `data`, never in its `text`. In a message to a person, `withoutLinks` takes out links that aren't ours.
+- Log an error with `logFailure`, never with its own words.
 - Sums about money are made in `src/books.ts`, never by a model.
 
 ## Never
@@ -101,13 +103,14 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - Keys go in `.dev.vars` on this computer or in Worker secrets, never in a file Git tracks.
 - Tests come first, use scripted model answers, and need no key.
 - Ask the founder before creating a cloud resource or deploying.
-- Never set `LAB` on a deployed Worker. That door has no sign-in.
+- Never set `LAB` on a deployed Worker.
 
 ## Commands
 
 - `npm test`: every test. `npm run test:screens`: only those in a browser
 - `npm run build:screens`: runs by itself before tests, `dev` and a deploy
 - `npm run typecheck`
+- `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted
 - `npm run cost`: fifty made-up jobs, for `docs/cost-report.md`
 - `npm run eval:tools`: does a model pick the right tool? See `evals/README.md`

@@ -3,6 +3,8 @@
 import { database, type Query } from "../db.ts";
 import { mail } from "../email.ts";
 import { signLink } from "../links.ts";
+import { logFailure } from "../log.ts";
+import { withoutLinks } from "../no-links.ts";
 import { sendTemplate, sendText } from "./graph.ts";
 
 type Row = { message_id: string; to_member: string; kind: string; ref: string; body: string; nudged_at: Date | null };
@@ -12,7 +14,7 @@ const FREE_MS = 24 * 3_600_000 - 5 * 60_000; // WhatsApp's 24 hours, less a marg
 export const wakeSender = (env: Env, companyId: string) => env.EVENTS.send({ kind: "send", companyId }).then(() => {});
 
 const SUBJECT: Record<string, string> = {
-  question: "A question about a payment", reminder: "Reminder: a question about a payment", approval: "Please check this in CloseBook", "month.closed": "Your month is closed", expense: "About an expense", code: "Your code to sign a month",
+  question: "A question about a payment", reminder: "Reminder: a question about a payment", approval: "Please check this in CloseBook", "month.closed": "Your month is closed", expense: "About an expense", code: "Your code to sign a month", signed: "An AI app signed a month for you", linked: "A phone number was linked to you",
 };
 
 export async function sendWaiting(env: Env, companyId: string): Promise<void> {
@@ -27,10 +29,13 @@ export async function sendWaiting(env: Env, companyId: string): Promise<void> {
     try {
       await send(env, companyId, row);
     } catch (error) {
-      console.error(`message ${row.message_id} wasn't sent, and will be tried again`, error); // its claim runs out by itself
+      logFailure(`message ${row.message_id} wasn't sent, and will be tried again`, error); // its claim runs out by itself
     }
   }
 }
+
+/** About the account itself. A phone can be lost, or its number taken over, so these go where the person signs in. */
+const EMAIL_ONLY = ["code", "signed", "linked"];
 
 async function send(env: Env, companyId: string, row: Row): Promise<void> {
   const db = database(env.DATABASE_URL);
@@ -41,8 +46,8 @@ async function send(env: Env, companyId: string, row: Row): Promise<void> {
   const done = (by: "whatsapp" | "email" | "nobody", providerId: string | null = null) =>
     db.tx(companyId, (q) => q("UPDATE outbox SET sent_at = now(), sent_by = $1, provider_id = $2 WHERE message_id = $3", [by, providerId, row.message_id]));
 
-  if (!to || (!to.number && !to.email)) return void (await done("nobody")); // they left, so there is no one to tell
-  if (!to.number) {
+  if (!to || (!to.number && !to.email) || (!to.email && EMAIL_ONLY.includes(row.kind))) return void (await done("nobody")); // they left, or there is no way to tell them
+  if (!to.number || EMAIL_ONLY.includes(row.kind)) {
     await mail.send(env, { to: to.email!, subject: SUBJECT[row.kind] ?? "From CloseBook", text: `${await fullText(env, db.tx, companyId, row)}\n\n${env.BASE_URL}` });
     return void (await done("email"));
   }
@@ -60,9 +65,10 @@ async function send(env: Env, companyId: string, row: Row): Promise<void> {
 export const releaseHeld = (q: Query, memberId: string) => q("UPDATE outbox SET claimed_at = NULL WHERE to_member = $1 AND sent_at IS NULL", [memberId]);
 
 async function fullText(env: Env, tx: ReturnType<typeof database>["tx"], companyId: string, row: Row): Promise<string> {
-  if (row.kind !== "approval") return row.body;
+  const body = withoutLinks(row.body, env.BASE_URL);
+  if (row.kind !== "approval") return body;
   const [p] = await tx(companyId, (q) => q<{ expires_at: Date }>("SELECT expires_at FROM proposals WHERE proposal_id = $1", [row.ref]));
-  return `${row.body}\n\nOpen this to see it and decide. You will need to sign in:\n${await approvalUrl(env, companyId, row.to_member, row.ref, p!.expires_at)}`;
+  return `${body}\n\nOpen this to see it and decide. You will need to sign in:\n${await approvalUrl(env, companyId, row.to_member, row.ref, p!.expires_at)}`;
 }
 
 export const approvalUrl = async (env: Env, companyId: string, memberId: string, proposalId: string, expiresAt: Date) =>

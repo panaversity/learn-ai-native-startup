@@ -10,7 +10,7 @@ const asked = (questions: object[], more: object = {}) => ({ content: [{ type: "
 const month = (more: object = {}, ticket: string | null = "the-ticket", over: object = {}) => ({
   content: [{ type: "text", text: "Nothing is approved yet." }],
   structuredContent: { readAt: new Date().toISOString(), period: "2026-11", url: "https://closebook.test/approve/a.b", approval: {
-    proposalId: "prop-1", title: "Closing 2026-11", reason: "a month is closed only with the reviewer's signature", bank: { opening: "1000.00", closing: "1200.00", currency: "USD" }, receipt: null, entryCount: 1, leftOut: 0,
+    proposalId: "prop-1", title: "Closing 2026-11", reason: "a month is closed only with the reviewer's signature", bank: { opening: "1000.00", closing: "1200.00", currency: "USD" }, receipt: null, entryCount: 1, leftOut: 0, booked: [], bookedCount: 0,
     entries: [{ date: "2026-11-10", what: "INV-104 settled", from: "Sales", into: "Bank", amount: "300.00 USD" }], openLines: [{ line: "2026-11-20, 20.00 USD, CARD 4411", why: "No approved rule covers it" }], ...more }, ...over },
   ...(ticket && { _meta: { "closebook/screen": { ticket } } }),
 });
@@ -102,6 +102,14 @@ describe("the accountant's month", () => {
     await until(() => heard.some((h) => h.kind === "link" && h.value === "https://closebook.test/approve/a.b"));
   });
 
+  it("an app that may not sign shows the month whole, with what was recorded during it, and leads to our page", async () => {
+    const { screen } = await show("review_close", month({ booked: [{ date: "2026-11-25", what: "Metro Flour: cloths", from: "Cash", into: "Supplies", amount: "42.50 USD" }], bookedCount: 1 }, null));
+    await screen.getByRole("heading", { name: "Recorded during the month: 1" }).waitFor();
+    await screen.getByText("Metro Flour: cloths").waitFor();
+    expect(await screen.getByRole("button", { name: /Approve/ }).count()).toBe(0);
+    await screen.getByRole("button", { name: "Open our page to sign" }).waitFor();
+  });
+
   it("an old screen reads again before anyone can sign", async () => {
     const { screen, calls } = await show("review_close", month({}, "old-ticket", { readAt: new Date(Date.now() - 3_600_000).toISOString() }), () => month({ entries: [{ date: "2026-11-11", what: "newer entry", from: "Sales", into: "Bank", amount: "1.00 USD" }] }, "new-ticket"));
     await screen.getByText("newer entry").waitFor();
@@ -120,7 +128,7 @@ describe("safe, and usable by everyone", () => {
   it("text from records is shown, never run", async () => {
     for (const [tool, result] of [
       ["list_open_questions", asked([question(TRICK, { reference: TRICK, question: TRICK, suggestion: { answer: TRICK, why: TRICK }, draft: { choice: "change", text: TRICK } })])],
-      ["review_close", month({ title: TRICK, reason: TRICK, entries: [{ date: TRICK, what: TRICK, from: TRICK, into: TRICK, amount: TRICK }], openLines: [{ line: TRICK, why: TRICK }] })],
+      ["review_close", month({ title: TRICK, reason: TRICK, entries: [{ date: TRICK, what: TRICK, from: TRICK, into: TRICK, amount: TRICK }], booked: [{ date: TRICK, what: TRICK, from: TRICK, into: TRICK, amount: TRICK }], bookedCount: 1, openLines: [{ line: TRICK, why: TRICK }] })],
     ] as const) {
       const { page, screen, errors } = await show(tool, result);
       await screen.getByText("<script>window.hacked=1</script>", { exact: false }).first().waitFor();

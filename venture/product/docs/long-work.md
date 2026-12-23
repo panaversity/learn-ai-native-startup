@@ -54,9 +54,9 @@ The same moments also go by email or WhatsApp, as before. An app without Events 
 
 **The seal** (`requestState`) is signed by us. It names the company, the person, the tool, the exact arguments, the exact entries and a time: at most 20 minutes. Changing any of them makes it worthless. It isn't secret, and holds nothing private.
 
-**Without elicitation**, `approve_close` sends the person a code by email or WhatsApp, and gives the app the seal. The person types the code in the chat, and the app calls again with both. The code isn't in our answer, so a model can't confirm by itself.
+**Without elicitation**, `approve_close` sends the person a code by email, and gives the app the seal. The person types the code in the chat, and the app calls again with both. The code isn't in our answer, so a model can't confirm by itself.
 
-A month too long to show whole can only be signed on our page.
+A month too long to show whole can only be signed on our page. So can any month, in an app that the accountant didn't let sign: `approve_close` then answers with the link.
 
 The audit log says how each month was signed: `direct` on our page, `screen`, `confirmed` by the app's question, or `code`.
 

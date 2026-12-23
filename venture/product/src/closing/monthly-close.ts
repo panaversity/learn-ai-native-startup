@@ -8,6 +8,7 @@ import { openDoor, WAITS } from "../doors.ts";
 import type { Door, Outcome } from "../dsor/door.ts";
 import type { Caller, LedgerPort } from "../dsor/port.ts";
 import { recordEvent, relay } from "../events.ts";
+import { logFailure } from "../log.ts";
 import { admittedRules, type Rule } from "../rules/rules.ts";
 import { type Answers, buildMonth, type Draft } from "./build.ts";
 import { confirmed, observed, PROCESS, reported, setStatus, type Status } from "./case-file.ts";
@@ -35,7 +36,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     try {
       end = await this.close(event.payload, id, step);
     } catch (error) {
-      console.error(`close ${id} failed`, error);
+      logFailure(`close ${id} failed`, error);
       end = { status: "failed", why: "A step kept failing. Nothing more will happen until someone starts it again" };
     }
     // The status, the case file and the event are one transaction: all of them happen, or none.

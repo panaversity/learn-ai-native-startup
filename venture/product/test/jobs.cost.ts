@@ -53,7 +53,7 @@ it.each(kinds)("$name", async (kind) => {
     const add = () => { total.calls += plan.modelCalls; total.read += plan.promptChars; total.written += plan.answerChars; };
     resetPlan(kind.steps(shop));
     const start = Date.now();
-    await worker.receive("olive", { id: "m1", text: "Please do this for me", ...(kind.receipt && { receipt: { mimeType: "image/png", bytes: crypto.getRandomValues(new Uint8Array(32)) } }) });
+    await worker.receive("olive", { id: "m1", text: "Please do this for me", ...(kind.receipt && { receipt: { mimeType: "image/png", bytes: new Uint8Array([137, 80, 78, 71, ...crypto.getRandomValues(new Uint8Array(32))]) } }) });
     if (kind.then) { await worker.result("m1"); add(); resetPlan(kind.then); }
     if (kind.approve) {
       const waiting = () => rows<{ proposal_id: string; payload_hash: string; expires_at: Date }>(shop.companyId, "SELECT * FROM proposals WHERE status = 'PENDING'");

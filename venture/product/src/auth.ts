@@ -8,6 +8,7 @@ import { jwt } from "better-auth/plugins/jwt";
 import { createAccessControl } from "better-auth/plugins/access";
 import { Pool } from "pg";
 import { mail } from "./email.ts";
+import { withoutLinks } from "./no-links.ts";
 
 const ac = createAccessControl({ organization: ["update"], member: ["create", "update", "delete"], invitation: ["create", "cancel"] } as const);
 const roles = {
@@ -28,6 +29,8 @@ export function authOptions(env: Env, pool: Pool) {
     secret: env.AUTH_SECRET,
     database: pool,
     telemetry: { enabled: false },
+    // Only its own sentence: what comes after it can hold an address or a token.
+    logger: { level: "error", log: (_level, message) => console.error(JSON.stringify({ event: "failed", what: "sign-in", message: withoutLinks(message) })) },
     // No passwords: a code sent to the email address proves who it is.
     emailAndPassword: { enabled: false },
     session: { expiresIn: 7 * 24 * HOUR, updateAge: 24 * HOUR },
@@ -55,7 +58,7 @@ export function authOptions(env: Env, pool: Pool) {
       }),
       organization({
         ac, roles, creatorRole: "owner",
-        organizationLimit: 5,
+        organizationLimit: 5, invitationLimit: 20,
         disableOrganizationDeletion: true, // step 30 builds deletion, across every store
         requireEmailVerificationOnInvitation: true,
         invitationExpiresIn: 7 * 24 * HOUR,
@@ -65,7 +68,7 @@ export function authOptions(env: Env, pool: Pool) {
           beforeUpdateOrganization: async ({ organization }) => { if ("currency" in organization) throw new Error("A shop's currency can't change"); },
         },
         sendInvitationEmail: ({ id, email, role, organization }) =>
-          mail.send(env, { to: email, subject: "An invitation to CloseBook", text: `You are invited to join ${organization.name} on CloseBook as ${role}.\n\nSign in with this email address to accept:\n${env.BASE_URL}/invitation/${id}\n\nIt works for seven days.` }),
+          mail.send(env, { to: email, subject: "An invitation to CloseBook", text: `You are invited to join ${withoutLinks(organization.name.replace(/\s+/g, " "))} on CloseBook as ${role}.\n\nSign in with this email address to accept:\n${env.BASE_URL}/invitation/${id}\n\nIt works for seven days.` }),
       }),
       // AI apps, such as Claude and ChatGPT, sign a person in here and get a token for one shop.
       jwt({ disableSettingJwtHeader: true }),

@@ -1,9 +1,10 @@
 // Why: the pages of the door: sign in, open or create a shop, invite and remove people, answer questions.
 import { z } from "zod";
 import { callAuth, connectedApps, disconnectApp, mcpUrl, withAuth } from "./auth.ts";
+import { letSign } from "./app-rights.ts";
 import { answerConnect, askToConnect } from "./connect-page.ts";
 import { approvalUrl } from "./channels/send.ts";
-import { linkNumber } from "./channels/link.ts";
+import { linkNumber, unlinkMember } from "./channels/link.ts";
 import type { Work } from "./events.ts";
 import { answerQuestion } from "./closing/start.ts";
 import { database } from "./db.ts";
@@ -59,7 +60,7 @@ async function home(request: Request, env: Env, visitor: Exclude<Visitor, { kind
   const all = await withAuth(env, (auth) => auth.api.listOrganizations({ headers: request.headers }));
   const open = visitor.kind === "member" ? visitor.tenant : null;
   const others = all.filter((c) => c.id !== open?.caller.companyId).map((c) => form("/switch", `<input type="hidden" name="company" value="${escape(c.slug)}">`, `Open ${escape(c.name)}`)).join("");
-  const rest = `${others && `<h2>Your other shops</h2>${others}`}${newCompany}${form("/sign-out", "", "Sign out")}`;
+  const rest = `${others && `<h2>Your other shops</h2>${others}`}${newCompany}${form("/sign-out", "", "Sign out")}${form("/sign-out-everywhere", "", "Sign out everywhere")}`;
   if (!open) return page(200, "CloseBook", `<p>Signed in as ${escape(visitor.email)}. No shop is open.</p>${rest}`);
 
   const { companyId, memberId } = open.caller;
@@ -77,7 +78,7 @@ ${can("decide") && links.length ? `<h2>Waiting for you to check</h2><ul>${links.
 ${can("answer_question") && questions.length ? `<h2>Questions for you</h2>${questions.map((q) => form("/answer", `<input type="hidden" name="question" value="${escape(q.question_id)}"><label>${escape(q.question)} <input name="text" maxlength="2000" required></label>`, "Answer")).join("")}` : ""}
 <h2>People</h2><table>${people.map((p) => `<tr><td>${escape(p.email ?? p.member_id)}<td>${escape(p.role)}<td>${can("remove_member") && p.member_id !== memberId ? form("/remove", `<input type="hidden" name="memberId" value="${escape(p.member_id)}">`, "Remove") : ""}`).join("")}</table>
 ${can("invite") ? form("/invite", `<label>Invite, by email <input name="email" type="email" required></label><label>As <select name="role">${roleList}</select></label>`, "Invite") : ""}
-<h2>WhatsApp</h2>${phone ? `<p>Linked to the number that ends in ${escape(phone.number.slice(-4))}. Send STOP from it to end this.</p>` : `<p>Send any message to CloseBook on WhatsApp. It answers with a code. Enter it here to use that number, and to agree to get messages there.</p>${form("/whatsapp", '<label>Your number, with the country code <input name="number" inputmode="tel" required></label><label>Code <input name="code" inputmode="numeric" required></label>', "Link this number")}`}
+<h2>WhatsApp</h2>${phone ? `<p>Linked to the number that ends in ${escape(phone.number.slice(-4))}. Send STOP from it to end this. If the phone is lost, unlink it here.</p>${form("/unlink", "", "Unlink this number")}` : `<p>Send any message to CloseBook on WhatsApp. It answers with a code. Enter it here to use that number, and to agree to get messages there.</p>${form("/whatsapp", '<label>Your number, with the country code <input name="number" inputmode="tel" required></label><label>Code <input name="code" inputmode="numeric" required></label>', "Link this number")}`}
 <h2>AI apps</h2>${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
 }
@@ -106,9 +107,11 @@ const ACTIONS: Record<string, { action: string; run: Act }> = {
     return out.taken ? goTo("/") : sorry(400, out.reason);
   } },
   "/disconnect": { action: "disconnect_app", async run({ env, tenant: { caller } }, fields) {
+    await letSign(env, { ...caller, clientId: fields.clientId ?? "" }, false);
     await disconnectApp(env, { userId: caller.memberId, companyId: caller.companyId, clientId: fields.clientId ?? "" });
     return goTo("/");
   } },
+  "/unlink": { action: "link_number", run: async ({ env, tenant }) => (await unlinkMember(env, tenant.caller), goTo("/")) },
   "/whatsapp": { action: "link_number", async run({ env, tenant }, fields) {
     const [number, code] = [(fields.number ?? "").replace(/\D/g, ""), (fields.code ?? "").trim()];
     return number && (await linkNumber(env, tenant.caller, number, code)) ? goTo("/") : sorry(400, "That code isn't right for this number, or it is too old.");
@@ -131,7 +134,7 @@ async function openCompany(request: Request, env: Env, fields: Record<string, st
   return out.ok ? goTo("/", out.headers.getSetCookie()) : sorry(400, "It couldn't be opened.");
 }
 
-const PATHS = /^\/($|sign-in$|sign-out$|company$|switch$|invitation\/([\w-]+)$|invite$|remove$|answer$|whatsapp$|connect$|disconnect$)/;
+const PATHS = /^\/($|sign-in$|sign-out$|sign-out-everywhere$|unlink$|company$|switch$|invitation\/([\w-]+)$|invite$|remove$|answer$|whatsapp$|connect$|disconnect$)/;
 
 /** Null when the address isn't one of these pages. */
 export async function pages(request: Request, env: Env): Promise<Response | null> {
@@ -157,6 +160,10 @@ export async function pages(request: Request, env: Env): Promise<Response | null
     return out.ok ? goTo("/", out.headers.getSetCookie()) : sorry(403, "This invitation isn't for this email address, or it was used already.");
   }
   if (url.pathname === "/sign-out") return goTo("/sign-in", (await callAuth(env, request, "/sign-out", {})).headers.getSetCookie());
+  if (url.pathname === "/sign-out-everywhere") {
+    const out = await callAuth(env, request, "/revoke-sessions", {});
+    return out.ok ? goTo("/sign-in", (await callAuth(env, request, "/sign-out", {})).headers.getSetCookie()) : sorry(502, "That didn't work. Please try again.");
+  }
   if (url.pathname === "/company") return createCompany(request, env, fields);
   if (url.pathname === "/switch") return openCompany(request, env, fields);
   const { action, run } = ACTIONS[url.pathname]!;

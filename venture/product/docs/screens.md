@@ -40,9 +40,9 @@ If the month is too large for the screen, it says so and links to our page. Nobo
 
 Hiding a tool protects nothing. Every call is checked on the server, like any other.
 
-## Why a model can't approve
+## Who can sign from a screen
 
-`decide_close` needs a ticket. It names one person, one month and exactly the entries shown, and lasts 30 minutes. It goes to the screen in `_meta`, the part of an answer that isn't meant for the model. **We rely on the AI app for that.** An app that broke this rule could approve without a click, so the audit log says `screen` for these approvals and `direct` for the ones on our page.
+`decide_close` needs a ticket. It names one person, one month and exactly the entries shown, and lasts 30 minutes. It goes to the screen in `_meta`, the part of an answer that isn't meant for the model. **We rely on the AI app for that, and can't check it.** So a ticket goes only to an app that this accountant let sign when they connected it. In any other app the screen shows the month and leads to our page. After each signature by an app, the accountant gets an email. The audit log says `screen` for these approvals and `direct` for the ones on our page.
 
 ## The text answer
 

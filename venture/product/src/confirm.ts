@@ -1,7 +1,8 @@
 // Why: an action nobody can undo asks the signed-in person first. Their AI app asks them, or we send them a code.
 // We keep nothing in between: a seal says who was asked about exactly what, and comes back with the answer.
 import { z } from "zod";
-import { afterDecision } from "./closing/decided.ts";
+import { MAY_NOT_SIGN } from "./app-rights.ts";
+import { afterDecision, tellSigner } from "./closing/decided.ts";
 import { hmac } from "./crypto.ts";
 import { openDoor } from "./doors.ts";
 import { canonical, type Outcome } from "./dsor/door.ts";
@@ -12,10 +13,11 @@ const TEN_MINUTES = 600_000;
 export type Asked = { tool: string; args: Record<string, unknown>; payloadHash: string };
 export type Answer = { kind: "none" } | { kind: "no" } | { kind: "yes"; via: "confirmed" | "code" } | { kind: "bad"; code: string; reason: string };
 /** What came with this call from the app itself, not from the model. */
-export type FromApp = { canAsk: boolean; state?: string | undefined; responses?: Record<string, unknown> | undefined };
+export type FromApp = { canAsk: boolean; /** The person let this app sign for them. */ maySign: boolean; state?: string | undefined; responses?: Record<string, unknown> | undefined };
 export type Confirm = {
   company: string;
   canAsk: boolean;
+  maySign: boolean;
   seal(a: Asked): Promise<{ state: string; code: string; until: number }>;
   answer(a: Asked, typed: { confirmation?: string | undefined; code?: string | undefined }): Promise<Answer>;
   approve(proposalId: string, payloadHash: string, via: "confirmed" | "code"): Promise<Outcome>;
@@ -37,6 +39,7 @@ export function confirmOf(env: Env, { caller, company }: Tenant, app: FromApp): 
   return {
     company,
     canAsk: app.canAsk,
+    maySign: app.maySign,
 
     async seal({ tool, args, payloadHash }) {
       // Rounded, so that asking again soon gives the same code and sends one message.
@@ -59,7 +62,9 @@ export function confirmOf(env: Env, { caller, company }: Tenant, app: FromApp): 
 
     // The only place that makes these two callers. The door checks the role, the person and the exact content again.
     async approve(proposalId, payloadHash, via) {
+      if (!app.maySign) return openDoor(env).refuse(caller, "decide", ...MAY_NOT_SIGN);
       const out = await openDoor(env).decide({ ...caller, via }, proposalId, "approve", payloadHash);
+      await tellSigner(env, caller, proposalId, out);
       await afterDecision(env, caller, proposalId, out);
       return out;
     },

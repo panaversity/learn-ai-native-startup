@@ -13,6 +13,7 @@ import { releaseHeld, wakeSender } from "./send.ts";
 const Incoming = z.object({
   from: z.string().regex(/^\d{6,15}$/),
   id: z.string().min(1).max(300),
+  timestamp: z.string().regex(/^\d{1,12}$/), // when it was written, in seconds
   type: z.string(),
   text: z.object({ body: z.string() }).optional(),
   image: z.object({ id: z.string(), caption: z.string().optional() }).optional(),
@@ -55,6 +56,8 @@ export async function handleWhatsApp(env: Env, m: InMessage): Promise<void> {
   const db = database(env.DATABASE_URL);
 
   const seen = await db.tx(companyId, async (q) => {
+    // Written before this number was this member's: somebody else's words, or an old message sent again.
+    if ((await q("SELECT 1 FROM whatsapp_links WHERE member_id = $1 AND linked_at > to_timestamp($2) + interval '10 seconds'", [memberId, Number(m.timestamp)])).length) return true;
     if ((await q("SELECT 1 FROM events_in WHERE source = 'whatsapp' AND event_id = $1", [m.id])).length) return true;
     await q("UPDATE whatsapp_links SET last_heard_at = now() WHERE member_id = $1", [memberId]);
     await releaseHeld(q, memberId);

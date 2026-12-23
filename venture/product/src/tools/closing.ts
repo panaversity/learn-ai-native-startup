@@ -44,7 +44,7 @@ export const readCaseTool = tool({
   async run({ period }, t) {
     const out = await t.door.read(t.caller, "read_case", () => t.db.tx(t.caller.companyId, (q) => readCase(q, period)));
     if (out.status !== "OK") return refused(out.code, out.reason);
-    return { text: out.value ? JSON.stringify(out.value) : `Nobody has started the close of ${period}.` };
+    return out.value ? { text: `The case file of ${period}.`, data: out.value } : { text: `Nobody has started the close of ${period}.` };
   },
 });
 

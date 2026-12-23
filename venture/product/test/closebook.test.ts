@@ -8,6 +8,9 @@ import { signLink } from "../src/links.ts";
 import { demoShop, goodClose, rows, seed, type Shop, usd } from "./seed.ts";
 import { plan, resetPlan, type Step } from "./script.ts";
 
+/** A made-up photo: it begins as a PNG does. */
+const png = (text: string) => new Uint8Array([137, 80, 78, 71, ...new TextEncoder().encode(text)]);
+
 const say = (text: string): Step => ({ text });
 const call = (tool: string, input: unknown): Step => ({ tool, input });
 /** Uses the proposal ID the last tool result gave. */
@@ -16,7 +19,7 @@ const post: Step = { tool: "post_entries", input: (last: string) => ({ proposalI
 async function open(over: Partial<Shop> = {}) {
   const shop = await seed(demoShop("native-neon", over));
   const worker = (conversation = "chat") => env.CLOSEBOOK_WORKER.getByName(conversationName(shop.companyId, conversation));
-  const image = { mimeType: "image/png", bytes: new TextEncoder().encode(`receipt ${shop.companyId}`) };
+  const image = { mimeType: "image/png", bytes: png(`receipt ${shop.companyId}`) };
   const count = async (table: string) => Number((await rows<{ n: string }>(shop.companyId, `SELECT count(*) AS n FROM ${table}`))[0]!.n);
   const proposals = () => rows<{ proposal_id: string; status: string; reviewer_id: string; payload_hash: string; expires_at: Date }>(shop.companyId, "SELECT * FROM proposals");
   const link = async (change: object = {}) => {
@@ -106,7 +109,7 @@ describe("telling it an expense", () => {
   it("spec 8: two messages at once are handled one after the other", async () => {
     const { worker, image, count } = await open();
     resetPlan([recordFrom(), say("Done.")]);
-    const second = { ...image, bytes: new TextEncoder().encode("another receipt") };
+    const second = { ...image, bytes: png("another receipt") };
     plan.byMessage = (message) => (message.includes("second") ? [recordFrom({ supplier: "Print Shop", what: "packaging" }), say("Second done.")] : [recordFrom(), say("First done.")]);
     await Promise.all([
       worker().receive("olive", { id: "m1", text: "first", receipt: image }),

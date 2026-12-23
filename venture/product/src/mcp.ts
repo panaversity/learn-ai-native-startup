@@ -10,25 +10,29 @@ import { type Abilities, asTask, canAsk, EVENTS, knowsTasks, TASKS } from "./app
 import { type JobView, readJob } from "./closing/jobs.ts";
 import { confirmOf, type FromApp } from "./confirm.ts";
 import { canSeeAll, monthReport } from "./books.ts";
+import { maySign } from "./app-rights.ts";
 import { grantOf } from "./auth.ts";
 import { approvalUrl, wakeSender } from "./channels/send.ts";
 import { answerQuestion, startClose } from "./closing/start.ts";
 import { VIA_APP } from "./conversations.ts";
+import { coordinator } from "./coordinator.ts";
 import { hex } from "./crypto.ts";
 import { database } from "./db.ts";
 import { openDoor, WAITS } from "./doors.ts";
 import { type LedgerPort, Period } from "./dsor/port.ts";
 import { CONNECTOR_INSTRUCTIONS } from "./instructions.ts";
+import { logFailure } from "./log.ts";
 import { admittedRules } from "./rules/rules.ts";
+import { may } from "./roles.ts";
 import { type Tenant, tenantOfGrant } from "./tenant.ts";
 import { draftsOf } from "./screens/drafts.ts";
 import review from "../dist/screens/review.json" with { type: "json" };
 import { screenOf } from "./screens/ticket.ts";
 import { connectorTools } from "./tools/index.ts";
-import { forModel, runTool, type ToolContext, type ToolDef } from "./tools/tool.ts";
+import { forModel, refused, runTool, type ToolContext, type ToolDef, type ToolResult } from "./tools/tool.ts";
 import { findUpload, uploadLink } from "./upload-page.ts";
 
-type Props = { tenant: Tenant; clientId: string; correlationId: string };
+type Props = { tenant: Tenant; clientId: string; correlationId: string; maySign: boolean };
 /** Who is calling. It is set below from the token, for this request only. */
 function props(): Props {
   const found = getMcpAuthContext()?.props;
@@ -50,7 +54,7 @@ function contextFor({ tenant, clientId, correlationId }: Props, tool: string, ar
     answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
     approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
     uploads: { link: () => uploadLink(env, caller), find: (id) => findUpload(env, caller, id) },
-    drafts: draftsOf(env, caller), screen: screenOf(env, caller), confirm: confirmOf(env, tenant, app),
+    drafts: draftsOf(env, caller), screen: screenOf(env, caller, app.maySign), confirm: confirmOf(env, tenant, app),
     wakeSender: () => wakeSender(env, companyId),
     // Nothing is kept between calls, so the key comes from the call itself: the same call sent twice is one.
     memo: async (name) => `app-${await hash([companyId, memberId, tool, name, args])}`,
@@ -68,7 +72,9 @@ async function logged<T>(event: string, name: string, work: () => Promise<T>, fa
     return value;
   } catch (error) {
     write("error");
-    throw error;
+    if (error instanceof ProtocolError) throw error; // ours, and meant for the app
+    logFailure(`${event} ${name} ${correlationId}`, error);
+    throw new ProtocolError(-32603, `Something went wrong on our side. Look where it stands before you try again. Reference: ${correlationId}`);
   }
 }
 
@@ -110,8 +116,12 @@ function addTool(server: McpServer, def: ToolDef): void {
   registerAppTool(server, def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: def.annotations, _meta: { ui } }, async (args: unknown, ctx: ServerContext) => {
     const input = args ?? {};
     const able = abilities(ctx);
-    const app = { canAsk: canAsk(able), state: ctx.mcpReq.requestState<string | undefined>(), responses: ctx.mcpReq.inputResponses };
-    const out = await logged("mcp.tool", def.name, () => runTool(def, input, contextFor(props(), def.name, input, app)), (r) => "isError" in r && r.isError === true);
+    const app = { canAsk: canAsk(able), maySign: props().maySign, state: ctx.mcpReq.requestState<string | undefined>(), responses: ctx.mcpReq.inputResponses };
+    const run = async (): Promise<ToolResult> => {
+      if (!def.annotations.readOnlyHint && (await coordinator(env).paused(props().tenant.caller.companyId))) return refused("STOPPED", "CloseBook is paused");
+      return runTool(def, input, contextFor(props(), def.name, input, app));
+    };
+    const out = await logged("mcp.tool", def.name, run, (r) => "isError" in r && r.isError === true);
     if ("sleepUntil" in out) throw new Error(`${def.name} waits for a person, so it can't be offered here`);
     if ("ask" in out) return inputRequired({ requestState: out.ask.state, inputRequests: { approve: inputRequired.elicit({ message: out.ask.message, requestedSchema: YES_OR_NO }) } }) as never;
     const job = out.task && knowsTasks(able) ? await jobOf(out.task) : null;
@@ -163,6 +173,9 @@ export async function mcpDoor(request: Request, ctx: ExecutionContext): Promise<
   // The token says who signed in and which shop they chose. Whether they still belong there is asked each time.
   const tenant = await tenantOfGrant(env, grant);
   if (!tenant) return new Response("You are no longer a member of this shop", { status: 403 });
-  const mine: Props = { tenant, clientId: grant.clientId, correlationId: request.headers.get("cf-ray") ?? crypto.randomUUID() };
+  const { companyId, memberId } = tenant.caller;
+  if (!(await env.CALLS.limit({ key: `${companyId}:${memberId}` })).success) return new Response("Too many calls. Wait a minute", { status: 429, headers: { "retry-after": "60" } });
+  const signs = may(tenant.role, "approve_close") && (await maySign(env, { companyId, memberId, clientId: grant.clientId }));
+  const mine: Props = { tenant, clientId: grant.clientId, maySign: signs, correlationId: request.headers.get("cf-ray") ?? crypto.randomUUID() };
   return handler(request, env, { props: mine, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p), passThroughOnException() {} } as unknown as ExecutionContext);
 }

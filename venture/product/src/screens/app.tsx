@@ -178,7 +178,7 @@ function MonthReview({ app, month, ticket, say, refresh }: Part & { month: Month
       <h1>{approval.title}</h1>
       <ApprovalReview view={approval}>
         {approval.leftOut > 0 && <p>{`${approval.leftOut} more don't fit here. You can sign only where you see all of them.`}</p>}
-        {!ticket && <button className="main" onClick={() => void open()}>Open the full list on our page</button>}
+        {!ticket && <button className="main" onClick={() => void open()}>{approval.leftOut > 0 ? "Open the full list on our page" : "Open our page to sign"}</button>}
         {ticket && state !== "done" && (
           <>
             <label>Note<textarea rows={2} maxLength={500} value={note} disabled={state === "busy"} onChange={(e) => setNote(e.currentTarget.value)} /></label>

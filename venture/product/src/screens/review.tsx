@@ -5,7 +5,7 @@ import type { ApprovalView } from "./view.ts";
 
 /** `children` is how this face lets the person decide. */
 export function ApprovalReview({ view, children }: { view: ApprovalView; children?: ReactNode }) {
-  const { bank, openLines, entries } = view;
+  const { bank, openLines, booked, entries } = view;
   return (
     <div data-review="approval">
       <p>It needs you because: {view.reason}.</p>
@@ -20,18 +20,24 @@ export function ApprovalReview({ view, children }: { view: ApprovalView; childre
           </table>
         </section>
       )}
-      <section>
-        <h2>{`Entries: ${view.entryCount}`}</h2>
-        <table role="table">
-          <thead role="rowgroup"><tr role="row">{["Date", "What", "From", "Into", "Amount"].map((h) => <th role="columnheader" key={h}>{h}</th>)}</tr></thead>
-          <tbody role="rowgroup">
-            {entries.map((e, i) => (
-              <tr role="row" key={i}><td role="cell">{e.date}</td><td role="cell">{e.what}</td><td role="cell" data-name="From">{e.from}</td><td role="cell" data-name="Into">{e.into}</td><td role="cell" className="sum" data-name="Amount">{e.amount}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+      {booked.length > 0 && <Entries title={`Recorded during the month: ${view.bookedCount}`} note="They are in the books already. Small ones were recorded without anyone checking them." entries={booked} />}
+      <Entries title={`Entries: ${view.entryCount}`} entries={entries} />
       {children}
     </div>
   );
 }
+
+const Entries = ({ title, note, entries }: { title: string; note?: string; entries: ApprovalView["entries"] }) => (
+  <section>
+    <h2>{title}</h2>
+    {note && <p className="soft">{note}</p>}
+    <table role="table">
+      <thead role="rowgroup"><tr role="row">{["Date", "What", "From", "Into", "Amount"].map((h) => <th role="columnheader" key={h}>{h}</th>)}</tr></thead>
+      <tbody role="rowgroup">
+        {entries.map((e, i) => (
+          <tr role="row" key={i}><td role="cell">{e.date}</td><td role="cell">{e.what}</td><td role="cell" data-name="From">{e.from}</td><td role="cell" data-name="Into">{e.into}</td><td role="cell" className="sum" data-name="Amount">{e.amount}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+);

@@ -87,6 +87,7 @@ export async function api(request: Request, env: Env): Promise<Response> {
   if (visitor.kind === "stranger") return fail(401, "Sign in first");
   if (visitor.kind === "no_company") return fail(403, "You aren't a member of a company here");
   const { tenant } = visitor;
+  if (!(await env.CALLS.limit({ key: `${tenant.caller.companyId}:${tenant.caller.memberId}` })).success) return fail(429, "Too many calls. Wait a minute");
 
   const found = ROUTES.find((r) => r.method === request.method && r.path.test(path));
   if (!found) return fail(404, "Not found");

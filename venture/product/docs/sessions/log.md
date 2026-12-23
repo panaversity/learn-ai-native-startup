@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-23, step 24: the security review
+
+- **Changed:** fifteen findings fixed, permission for an app to sign, expenses on the list the accountant signs, `npm run stop`, limits, the red-team files, and the seventh migration.
+- **Tests:** 275, of which 2 are the expected failures from step 16. New ones: `test/security/`.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI made them, for the founder to argue.
+- **Unfinished:** the red-team run, a human reviewer, and the book's lists in 33.8 and 35.8.
+- **Surprises:** the page where an app is connected promised that apps can't approve, and since step 22 that was false.
+
 ## 2026-12-23, step 23: long work in the chat
 
 - **Changed:** jobs, MCP Tasks and Events, `get_job_status`, `review_close`, an `approve_close` that asks first, a close that stops when its people leave, and the sixth migration.

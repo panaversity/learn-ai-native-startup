@@ -176,7 +176,7 @@ describe("questions about money", () => {
 
 describe("telling it an expense from an AI app", () => {
   const said = { supplier: "Corner Shop", date: "2026-11-25", amount: "60.00", currency: "USD", tax: null, what: "cleaning cloths", paidFrom: "bank" };
-  const photo = (byte: number) => new File([new Uint8Array(32).fill(byte)], "receipt.png", { type: "image/png" });
+  const photo = (byte: number) => new File([new Uint8Array([137, 80, 78, 71, byte])], "receipt.png", { type: "image/png" });
   const upload = async (companyId: string, member: string, url: string, file: File) => {
     const body = new FormData();
     body.set("photo", file);

@@ -1,5 +1,6 @@
 // Why: the tools that change something or reach a person. The books are changed only through the door.
 import { z } from "zod";
+import { MAY_NOT_SIGN } from "../app-rights.ts";
 import type { Outcome } from "../dsor/door.ts";
 import { CloseMonth } from "../dsor/operations.ts";
 import { Day, Period } from "../dsor/port.ts";
@@ -127,10 +128,11 @@ export const saveReviewDraft = tool({
   },
 });
 
+const EntryOut = z.object({ date: z.string(), what: z.string(), from: z.string(), into: z.string(), amount: z.string() });
 const ApprovalOut = z.object({
   proposalId: z.string(), title: z.string(), reason: z.string(), bank: z.object({ opening: z.string(), closing: z.string(), currency: z.string() }).nullable(), receipt: z.string().nullable(),
-  entryCount: z.int(), leftOut: z.int().describe("Entries and lines that didn't fit here"),
-  openLines: z.array(z.object({ line: z.string(), why: z.string() })), entries: z.array(z.object({ date: z.string(), what: z.string(), from: z.string(), into: z.string(), amount: z.string() })),
+  entryCount: z.int(), booked: z.array(EntryOut).describe("Recorded during the month, before this close"), bookedCount: z.int(), leftOut: z.int().describe("Entries and lines that didn't fit here"),
+  openLines: z.array(z.object({ line: z.string(), why: z.string() })), entries: z.array(EntryOut),
 });
 
 /** The month that waits for this person, as they must see it before they sign. */
@@ -160,11 +162,12 @@ export const reviewClose = tool({
     const m = await monthToSign(t, period, "review_close");
     if (m.problem) return m.problem;
     const { p, view, facts, approval, whole } = m;
-    const where = whole ? "The accountant decides on the screen, or says yes here and you call approve_close, or opens this page and signs in:" : `The list is too long for a chat: ${approval.leftOut} are missing here. Open this page, sign in, and decide there:`;
+    const signs = t.confirm?.maySign === true;
+    const where = whole && !signs ? "This app may only show it. To decide, the accountant opens this page and signs in:" : whole ? "The accountant decides on the screen, or says yes here and you call approve_close, or opens this page and signs in:" : `The list is too long for a chat: ${approval.leftOut} are missing here. Open this page, sign in, and decide there:`;
     return {
       data: { ...facts, approval },
-      ...(whole && t.screen && { screenOnly: { ticket: await t.screen.ticket(p) } }),
-      text: `Nothing is approved yet. Entries to check in ${period}: ${view.entryCount}. Lines left open: ${view.openLines.length}. ${where}\n${facts.url}`,
+      ...(whole && signs && t.screen && { screenOnly: { ticket: await t.screen.ticket(p) } }),
+      text: `Nothing is approved yet. Entries to check in ${period}: ${view.entryCount}. Lines left open: ${view.openLines.length}. Recorded earlier: ${view.bookedCount}. ${where}\n${facts.url}`,
     };
   },
 });
@@ -186,6 +189,10 @@ export const approveClose = tool({
     const m = await monthToSign(t, period, "approve_close");
     if (m.problem) return m.problem;
     const { p, view, facts, whole } = m;
+    if (!t.confirm.maySign) {
+      await t.door.refuse(t.caller, "approve_close", ...MAY_NOT_SIGN, p);
+      return refused(...MAY_NOT_SIGN, ` They can sign on our own page: ${facts.url}`);
+    }
     if (p.proposalId !== proposalId) return refused("APPROVAL_MISMATCH", "This isn't the month that waits now");
     if (!whole) return { text: `This month is too long to sign in a chat. Open this page, sign in, and decide there:\n${facts.url}`, isError: true };
 
@@ -205,7 +212,7 @@ export const approveClose = tool({
     const what = `Approve ${period} for ${t.confirm.company}? ${many(view.entryCount, "entry", "entries")}, ${many(view.openLines.length, "line", "lines")} left open. This locks the month: nobody can change it afterwards.`;
     if (t.confirm.canAsk) return { ask: { message: what, state } };
     await leaveMessage(t, { id: `code-${proposalId}-${until}`, to: t.caller.memberId, kind: "code", ref: proposalId, body: `${what}\n\nTo sign, type this code in your AI app: ${fresh}\nIt works until ${new Date(until).toISOString().slice(11, 16)} UTC. If you didn't ask for it, do nothing, and nothing is signed.` });
-    return { data: { status: "NEEDS_CODE", confirmation: state }, text: `Nothing is approved yet. Ask the person: "${what}" We sent them a code, by email or WhatsApp. If they want to sign, they type it here, and you call approve_close again with the code and this confirmation.` };
+    return { data: { status: "NEEDS_CODE", confirmation: state }, text: `Nothing is approved yet. Ask the person: "${what}" We sent them a code by email. If they want to sign, they type it here, and you call approve_close again with the code and this confirmation.` };
   },
 });
 

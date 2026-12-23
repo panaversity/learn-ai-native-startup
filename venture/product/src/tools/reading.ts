@@ -57,8 +57,8 @@ export const matchLines = tool({
     if (out.status !== "OK") return refused(out.code, out.reason);
     const { lines, documents } = out.value;
     const number = (id: string) => documents.find((d) => d.id === id)?.number ?? id;
-    const text = [...matchAll(lines, documents)].map(([id, r]) => (r.kind === "match" ? `${id}: matches ${number(r.documentId)}, by ${r.basis}` : `${id}: needs a person, ${whyUnclear(r, number)}`));
-    return { text: text.join("\n") || `No bank lines for ${period}.` };
+    const matches = [...matchAll(lines, documents)].map(([id, r]) => (r.kind === "match" ? `${id}: matches ${number(r.documentId)}, by ${r.basis}` : `${id}: needs a person, ${whyUnclear(r, number)}`));
+    return matches.length ? { text: `Bank lines compared in ${period}: ${matches.length}.`, data: { matches } } : { text: `No bank lines for ${period}.` };
   },
 });
 

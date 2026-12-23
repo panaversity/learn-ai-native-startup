@@ -4,6 +4,7 @@ import { hex, hmac, sameText } from "../crypto.ts";
 import { database, type Query } from "../db.ts";
 import type { Caller } from "../dsor/port.ts";
 import { sendText } from "./graph.ts";
+import { wakeSender } from "./send.ts";
 
 const MINUTES = 10;
 const TRIES = 5;
@@ -33,13 +34,18 @@ export async function linkNumber(env: Env, { companyId, memberId }: Caller, numb
     return q<{ code_hash: string; tries: number; live: boolean }>(`UPDATE whatsapp_codes SET tries = tries + 1 WHERE number = $1 RETURNING code_hash, tries, sent_at > now() - interval '${MINUTES} minutes' AS live`, [number]);
   });
   if (!row?.live || row.tries > TRIES || !sameText(row.code_hash, given)) return false;
-  return db.tx(companyId, async (q) => {
+  const done = await db.tx(companyId, async (q) => {
     await named(q, number);
     const used = await q("DELETE FROM whatsapp_codes WHERE number = $1 AND code_hash = $2 RETURNING 1", [number, given]);
     if (!used.length) return false;
     await q("DELETE FROM whatsapp_links WHERE member_id = $1 AND company_id = $2", [memberId, companyId]); // a member has one number
-    return (await q("INSERT INTO whatsapp_links (number, company_id, member_id) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING 1", [number, companyId, memberId])).length > 0;
+    const linked = await q("INSERT INTO whatsapp_links (number, company_id, member_id) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING 1", [number, companyId, memberId]);
+    if (!linked.length) return false;
+    await q("INSERT INTO outbox (company_id, message_id, to_member, kind, ref, body) VALUES ($1, $2, $3, 'linked', $3, $4)", [companyId, `linked-${crypto.randomUUID()}`, memberId, `The WhatsApp number that ends in ${number.slice(-4)} can now write to CloseBook as you, and gets your messages. If this wasn't you, sign in, unlink it on your home page, and sign out everywhere.`]);
+    return true;
   });
+  if (done) await wakeSender(env, companyId);
+  return done;
 }
 
 export const unlinkMember = (env: Env, { companyId, memberId }: Caller) =>

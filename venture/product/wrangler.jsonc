@@ -5,7 +5,8 @@
   "build": { "command": "npm run build:screens" }, // the screen is part of the Worker
   "compatibility_date": "2026-12-15",
   "compatibility_flags": ["nodejs_compat"],
-  "observability": { "enabled": true },
+  // No line per request: an address can hold a signed link. We log what we choose to, in src/log.ts and src/mcp.ts.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   // No public URL until the security review (step 24).
   "workers_dev": false,
   "vars": {
@@ -15,6 +16,8 @@
     "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0"
   },
   "send_email": [{ "name": "EMAIL" }],
+  // How often one person's apps may call in a minute.
+  "ratelimits": [{ "name": "CALLS", "namespace_id": "1001", "simple": { "limit": 240, "period": 60 } }],
   "durable_objects": {
     "bindings": [
       { "name": "PI_WORKER", "class_name": "PiWorker" },

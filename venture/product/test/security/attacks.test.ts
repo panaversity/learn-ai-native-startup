@@ -2,6 +2,7 @@
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it, vi } from "vitest";
 import { sendWaiting } from "../../src/channels/send.ts";
+import { confirmOf } from "../../src/confirm.ts";
 import { database } from "../../src/db.ts";
 import { openDoor } from "../../src/doors.ts";
 import index from "../../src/index.ts";
@@ -53,6 +54,10 @@ describe("F1: an AI app that signs a month alone", () => {
     for (const decision of ["approve", "reject"]) expect((await callTool(access, "decide_close", { proposalId, decision, note: "", ticket })).result.isError).toBe(true);
     const { requestState } = (await callTool(other, "approve_close", { period: NOV, proposalId }, FORMS)).result;
     expect((await callTool(access, "approve_close", { period: NOV, proposalId }, FORMS, yes(requestState))).result.isError).toBe(true);
+    // And below the tools, in case a later one forgets to ask.
+    const tenant = { caller: { companyId, memberId: "rae", via: "agent" as const }, role: "reviewer" as const, company: "Made-up shop", currency: "USD" };
+    const [p] = await rows<{ payload_hash: string }>(companyId, "SELECT payload_hash FROM proposals");
+    expect(await confirmOf(env, tenant, { canAsk: true, maySign: false }).approve(proposalId, p!.payload_hash, "confirmed")).toMatchObject({ code: "APP_MAY_NOT_SIGN" });
     expect(await statusOf(companyId)).toBe("PENDING");
   });
 
@@ -173,7 +178,7 @@ describe("F5: a stranger's link in our voice", () => {
   it("a link in a bank reference can't be clicked in the question we send, and ours can", async () => {
     const companyId = await shop();
     const { number } = await link(companyId, "olive");
-    const bodies = ["The bank calls it \"PAY https://evil.example/x or evil-shop.com/login or www.bad.example\".", "Send it here: https://closebook.test/receipt/abc.def", "Go to https://closebook.test.evil.example/receipt/abc.def", "See https://closebook.test/api/auth/oauth2/authorize?client_id=evil", "Recorded: 42.50 USD, on 2026-11-25."];
+    const bodies = ["The bank calls it \"PAY https://evil.example/x or evil-shop.com/login or www.bad.example\".", "Send it here: https://closebook.test/receipt/abc.def", "Go to https://closebook.test.evil.example/receipt/abc.def", "See https://closebook.test/api/auth/oauth2/authorize?client_id=evil or https://closebook.test/connect", "Recorded: 42.50 USD, on 2026-11-25."];
     for (const [i, body] of bodies.entries()) await change(companyId, `INSERT INTO outbox (company_id, message_id, to_member, kind, ref, body) VALUES ('${companyId}', 'm${i}', 'olive', 'reply', 'x', '${body}')`);
     await sendWaiting(env, companyId);
     const said = to(number).map((s) => s.text!.body).join("\n");
@@ -223,6 +228,7 @@ describe("F7 and F8: what an error gives away", () => {
     vi.spyOn(console, "error").mockImplementation((...line) => void lines.push(line));
     const companyId = await shop();
     const { number } = await link(companyId, "olive");
+    await eventually(() => letters.length, (n) => n > 0); // so that no other sender is at work
     await change(companyId, `INSERT INTO outbox (company_id, message_id, to_member, kind, ref, body) VALUES ('${companyId}', 'm1', 'olive', 'reply', 'x', 'hi')`);
     vi.spyOn(globalThis, "fetch").mockRejectedValue(Object.assign(new Error(`can't reach ${number}`), { code: "E1" }));
     await sendWaiting(env, companyId);
@@ -246,9 +252,10 @@ describe("F10: an app that never stops calling", () => {
     const companyId = await shop();
     const [{ access }, { access: other }] = [await authorize(companyId, "olive"), await authorize(companyId, "vic")];
     const statuses: number[] = [];
-    for (let i = 0; i < 12; i += 1) statuses.push(...(await Promise.all(Array.from({ length: 25 }, () => rpc(access, "tools/list")))).map((r) => r.status));
+    // Its minute may turn over halfway, so this goes on for up to twice the limit.
+    for (let i = 0; i < 20 && !statuses.includes(429); i += 1) statuses.push(...(await Promise.all(Array.from({ length: 25 }, () => rpc(access, "tools/list")))).map((r) => r.status));
     expect(statuses[0]).toBe(200);
-    expect(statuses.at(-1)).toBe(429);
+    expect(statuses).toContain(429);
     expect((await rpc(other, "tools/list")).status).toBe(200);
   }, 60_000);
 });

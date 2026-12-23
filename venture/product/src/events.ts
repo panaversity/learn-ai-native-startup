@@ -9,6 +9,7 @@ import { startClose, wakeForPerson } from "./closing/start.ts";
 import { database, type Query } from "./db.ts";
 import { openDoor } from "./doors.ts";
 import { Day, Period } from "./dsor/port.ts";
+import { logFailure } from "./log.ts";
 import { Money } from "./money.ts";
 
 // In: the bank feed ----------------------------------------------------------
@@ -136,7 +137,7 @@ export async function consume(batch: MessageBatch<Work>, env: Env): Promise<void
       await perform(message.body, env);
       message.ack();
     } catch (error) {
-      console.error(`${message.body.kind} failed and will be tried again`, error);
+      logFailure(`${message.body.kind} failed and will be tried again`, error);
       message.retry({ delaySeconds: 30 });
     }
   };
@@ -152,7 +153,7 @@ export async function onSchedule(env: Env, cron: string, at: Date): Promise<void
   if (cron !== "0 6 * * *") {
     const all = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));
     for (const { company_id: id } of all) {
-      await relay(env, id).then(() => sendWaiting(env, id)).catch((error) => console.error(`sending for ${id} failed`, error));
+      await relay(env, id).then(() => sendWaiting(env, id)).catch((error) => logFailure(`sending for ${id} failed`, error));
     }
     return;
   }
