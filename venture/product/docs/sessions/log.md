@@ -6,7 +6,7 @@ Newest first. One short entry per session, from `template.md`.
 
 - **Changed:** the screen on `list_open_questions` and `approve_close`, drafts, tickets, the page behind approval links, checks on GitHub, and the fifth migration.
 - **Tests:** 227, of which 2 are the expected failures from step 16. Twelve run in a browser: `npm run test:screens`.
-- **Decisions:** in `venture/docs/decision-log.md`. The AI made them. Signing in the chat waits for the founder's own decision.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI made them, except signing in the chat, which the founder chose.
 - **Unfinished:** Claude and ChatGPT.
 - **Surprises:** a built file inside `src/` made `npm run dev` build for ever.
 

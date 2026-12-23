@@ -21,7 +21,7 @@ The AI made the design and wrote the code, under the founder's general go-ahead.
 
 Step 21 said that no tool approves. This step asks for an approve button in the chat, and a click there is a tool call. So `decide_close` needs a ticket that goes only to the screen. It names the person, the month and the exact entries shown, and lasts 30 minutes. The server then checks the role, the person and the entries again. The audit log says `screen`, not `direct`.
 
-**The weak point:** we rely on the AI app to keep the ticket away from its model. We can't check that from our side. If the founder doesn't accept it, the screen can show the month and leave signing to our page. This belongs in the step 24 review.
+**The weak point:** we rely on the AI app to keep the ticket away from its model. We can't check that from our side. The founder heard this and chose to keep signing in the chat, on 2026-12-23. Step 24 attacks it on purpose.
 
 ## Tests
 
@@ -78,7 +78,7 @@ Two people signed in through the real pages, with three connected apps. The scre
 ## Open, and only the founder can do it
 
 - [ ] Read `docs/screens.md`, and change what you would do differently
-- [ ] Decide: may the accountant sign in the chat, or only on our page?
+- [x] Decide: may the accountant sign in the chat, or only on our page? In the chat
 - [ ] Approve a staging deploy, then `claude.png` and `chatgpt.png`
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
