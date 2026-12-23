@@ -165,6 +165,17 @@ describe("a shop's life", () => {
     expect((await one.owner.form("/switch", { company: "somebody-else" })).status).toBe(400);
   });
 
+  it("somebody removed from one shop stays in their other shop", async () => {
+    const [one, two] = [await newShop(), await newShop()];
+    expect((await two.owner.form("/invite", { email: one.email, role: "viewer" })).status).toBe(303);
+    await one.owner.form(/\/invitation\/[\w-]+/.exec(last(one.email).text)![0], {});
+    expect((await two.owner.form("/remove", { memberId: one.me.memberId })).status).toBe(303);
+    expect((await one.owner.get("/api/v1/me")).status).toBe(403);
+    const slug = /name="company" value="([\w-]+)"/.exec(await (await one.owner.get("/")).text())![1]!;
+    await one.owner.form("/switch", { company: slug });
+    expect(await (await one.owner.get("/api/v1/me")).json()).toMatchObject({ role: "owner" });
+  });
+
   it("names are shown as text, never as code", async () => {
     const owner = await signIn(address("o"));
     await owner.form("/company", { name: "<script>alert(1)</script>", currency: "USD" });

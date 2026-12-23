@@ -7,7 +7,10 @@ import { join } from "node:path";
 export const PORT = Number(process.env.PG_PORT ?? 25431); // below 32768, where the system picks ports of its own
 export const APP_URL = `postgresql://app_worker@127.0.0.1:${PORT}/closebook`;
 export const AUTH_URL = `postgresql://app_auth@127.0.0.1:${PORT}/closebook`;
-export const OWNER_URL = `postgresql://owner@127.0.0.1:${PORT}/closebook`;
+// As on Neon, the tables' owner stands above row-level security. So the tests that prepare data use a login
+// that may do the same, but stays inside one shop.
+export const OWNER_URL = `postgresql://test_hands@127.0.0.1:${PORT}/closebook`;
+const REAL_OWNER_URL = `postgresql://owner@127.0.0.1:${PORT}/closebook`;
 
 export default function setup() {
   const bin = process.env.PG_BIN ?? execFileSync("pg_config", ["--bindir"], { encoding: "utf8" }).trim();
@@ -27,9 +30,9 @@ export default function setup() {
     rmSync(dir, { recursive: true, force: true });
   };
   try {
-    psql(`postgresql://admin@127.0.0.1:${PORT}/postgres`, "-c", "CREATE ROLE owner LOGIN CREATEROLE", "-c", "CREATE DATABASE closebook OWNER owner");
+    psql(`postgresql://admin@127.0.0.1:${PORT}/postgres`, "-c", "CREATE ROLE owner LOGIN CREATEROLE BYPASSRLS", "-c", "CREATE ROLE test_hands LOGIN IN ROLE owner", "-c", "CREATE DATABASE closebook OWNER owner");
     const files = readdirSync("migrations").filter((f) => f.endsWith(".sql")).sort();
-    for (const file of files) psql(OWNER_URL, "-f", join("migrations", file));
+    for (const file of files) psql(REAL_OWNER_URL, "-f", join("migrations", file));
   } catch (error) {
     console.error(readFileSync(join(dir, "log"), "utf8"));
     stop();
