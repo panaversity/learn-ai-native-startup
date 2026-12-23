@@ -114,7 +114,7 @@ describe("approving from the screen", () => {
     const { proposalId } = month.structuredContent.approval;
     expect((await accountant.call("decide_close", { proposalId, decision: "approve", note: "", ticket })).data).toMatchObject({ status: "APPROVED" });
     await eventually(() => rows(shop.companyId, "SELECT 1 FROM statements WHERE closed_at IS NOT NULL"), (r) => r.length === 1);
-    expect(await status()).toBe("COMMITTED");
+    expect(await eventually(status, (s) => s === "COMMITTED")).toBe("COMMITTED");
     expect(await rows(shop.companyId, "SELECT via, member_id FROM audit WHERE kind = 'transition' AND member_id = 'rae'")).toEqual([{ via: "screen", member_id: "rae" }]);
     expect((await accountant.call("decide_close", { proposalId, decision: "reject", note: "", ticket })).text).toContain("ALREADY_DECIDED");
   });

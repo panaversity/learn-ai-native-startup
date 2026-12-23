@@ -6,6 +6,7 @@ import { type BankLine, type OpenDocument, Period } from "../dsor/port.ts";
 import { Money, toMinor } from "../money.ts";
 import { categoryFor } from "../rules/rules.ts";
 import { answerFromBooks, Answer, inWords, Question } from "../books.ts";
+import { type QuestionView, thatFit } from "../screens/view.ts";
 import { refused, tool, type ToolContext } from "./tool.ts";
 
 const BankLineOut = z.object({ bankId: z.string(), date: z.string(), money: Money, direction: z.enum(["in", "out"]), reference: z.string(), isReversal: z.boolean() });
@@ -134,17 +135,49 @@ export const getCloseStatus = tool({
   },
 });
 
+const Draft = z.object({ choice: z.enum(["suggestion", "change", "unknown"]), text: z.string().nullable() });
+const QuestionOut = z.object({
+  id: z.string(), about: z.string().describe("The bank line or receipt it is about"), question: z.string(),
+  date: z.string().nullable(), amount: z.string().nullable(), currency: z.string().nullable(), reference: z.string().nullable(),
+  suggestion: z.object({ answer: z.string(), why: z.string() }).nullable().describe("What the owner said before about the same bank text. Only the owner can say that it is right this time"),
+  draft: Draft.nullable().describe("What this person chose on the screen and hasn't sent. It isn't an answer"),
+});
+type AskedRow = Omit<QuestionView, "suggestion" | "draft"> & { said: string | null; said_on: string | null };
+
+/** What the screen sends for "I don't know". It never comes back as a suggestion. */
+const UNKNOWN = "I don't know";
+// A suggestion only if every earlier answer about the same bank text, in the same direction, was the same.
+const WAITING = `
+  SELECT q.question_id AS id, q.subject AS about, q.question, to_char(l.date, 'YYYY-MM-DD') AS date, l.amount::text AS amount, l.currency, l.reference, s.said, s.said_on
+  FROM questions q
+  LEFT JOIN bank_lines l ON l.bank_id = q.subject
+  LEFT JOIN LATERAL (
+    SELECT min(a.answer) AS said, to_char(max(b.date), 'YYYY-MM-DD') AS said_on
+    FROM questions a JOIN bank_lines b ON b.bank_id = a.subject
+    WHERE a.status = 'answered' AND a.answer <> $1 AND b.reference = l.reference AND b.direction = l.direction AND b.bank_id <> l.bank_id
+    HAVING count(DISTINCT a.answer) = 1) s ON true
+  WHERE q.status = 'waiting' ORDER BY l.date, q.subject`;
+
 export const listOpenQuestions = tool({
   name: "list_open_questions",
   title: "Questions for the owner",
-  description: "List the questions that wait for the owner's answer, with their IDs. Show them to the owner, then send each answer with answer_question. For payments nobody has been asked about, use list_exceptions.",
+  description: "List the questions that wait for the owner's answer, with their IDs, on a screen where the owner answers them. In a chat without screens, show them to the owner, then send each answer with answer_question. A suggestion or a draft isn't an answer: never send one unless the owner says so. For payments nobody has been asked about, use list_exceptions.",
   input: z.strictObject({}),
-  output: z.object({ questions: z.array(z.object({ id: z.string(), about: z.string().describe("The bank line or receipt it is about"), question: z.string() })) }),
+  output: z.object({ readAt: z.string(), mayAnswer: z.boolean(), more: z.int().describe("Questions that didn't fit here"), questions: z.array(QuestionOut) }),
   annotations,
+  screen: "review",
   async run(_, t) {
-    const out = await t.door.read(t.caller, "list_open_questions", () => t.db.tx(t.caller.companyId, (q) => q<{ id: string; about: string; question: string }>("SELECT question_id AS id, subject AS about, question FROM questions WHERE status = 'waiting' ORDER BY subject")));
+    const out = await t.door.read(t.caller, "list_open_questions", () => t.db.tx(t.caller.companyId, (q) => q<AskedRow>(WAITING, [UNKNOWN])));
     if (out.status !== "OK") return refused(out.code, out.reason);
-    return { data: { questions: out.value }, text: out.value.length ? `Questions waiting for the owner: ${out.value.length}.` : "No question waits for the owner." };
+    const [drafts, role] = [out.value.length ? await t.drafts.load() : {}, await t.door.role(t.caller, t.caller.memberId)];
+    const all: QuestionView[] = out.value.map(({ said, said_on, ...q }) => ({ ...q, suggestion: said === null ? null : { answer: said, why: `The owner said this about the same bank text on ${said_on}` }, draft: drafts[q.id] ?? null }));
+    const frame = { readAt: new Date(t.now()).toISOString(), mayAnswer: role === "owner" };
+    const questions = thatFit(all, frame);
+    const more = all.length - questions.length;
+    return {
+      data: { ...frame, more, questions },
+      text: all.length ? `Questions waiting for the owner: ${all.length}.${more ? ` Here are the first ${questions.length}.` : ""} The owner answers on the screen, or tells you each answer to send with answer_question and its ID.` : "No question waits for the owner.",
+    };
   },
 });
 

@@ -6,13 +6,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "test": "vitest run",
+    "test": "vitest run && npm run test:screens",
     "cost": "vitest run --config vitest.cost.config.ts",
     "rules": "node scripts/load-rules.ts",
-    "typecheck": "wrangler types --env-file .dev.vars.example && tsc --noEmit",
+    "typecheck": "npm run build:screens && wrangler types --env-file .dev.vars.example && tsc --noEmit && tsc --noEmit -p tsconfig.screens.json",
     "eval": "npx -y promptfoo@0.128.0 eval -c eval/promptfooconfig.yaml --no-cache",
     "eval:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/tool-selection.ts",
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "test:screens": "vitest run --config vitest.screens.config.ts",
+    "build:screens": "node scripts/build-screens.ts"
   },
   "dependencies": {
     "@better-auth/mcp": "~1.7.31",

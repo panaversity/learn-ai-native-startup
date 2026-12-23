@@ -2,6 +2,7 @@
 // It has no session and no memory: each request brings a token, and everything is looked up again.
 import { env } from "cloudflare:workers";
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
 import { z } from "zod";
 import { canSeeAll, monthReport } from "./books.ts";
@@ -16,6 +17,9 @@ import { type LedgerPort, Period } from "./dsor/port.ts";
 import { CONNECTOR_INSTRUCTIONS } from "./instructions.ts";
 import { admittedRules } from "./rules/rules.ts";
 import { type Tenant, tenantOfGrant } from "./tenant.ts";
+import { draftsOf } from "./screens/drafts.ts";
+import review from "../dist/screens/review.json" with { type: "json" };
+import { screenOf } from "./screens/ticket.ts";
 import { connectorTools } from "./tools/index.ts";
 import { forModel, runTool, type ToolContext, type ToolDef } from "./tools/tool.ts";
 import { findUpload, uploadLink } from "./upload-page.ts";
@@ -41,6 +45,7 @@ function contextFor({ tenant: { caller }, clientId, correlationId }: Props, tool
     answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
     approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
     uploads: { link: () => uploadLink(env, caller), find: (id) => findUpload(env, caller, id) },
+    drafts: draftsOf(env, caller), screen: screenOf(env, caller),
     wakeSender: () => wakeSender(env, companyId),
     // Nothing is kept between calls, so the key comes from the call itself: the same call sent twice is one.
     memo: async (name) => `app-${await hash([companyId, memberId, tool, name, args])}`,
@@ -62,15 +67,18 @@ async function logged<T>(event: string, name: string, work: () => Promise<T>, fa
   }
 }
 
+const REVIEW = "ui://closebook/review.html";
+
 function addTool(server: McpServer, def: ToolDef): void {
   // The app is shown the schema, and `runTool` checks it, so that a refusal is written down like any other.
   const standard = (def.input as z.ZodObject)["~standard"];
   const shown = { "~standard": { ...standard, validate: (value: unknown) => ({ value }) } } as unknown as z.ZodObject;
-  server.registerTool(def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: def.annotations }, async (args: unknown) => {
+  const ui = { ...(def.screen && { resourceUri: REVIEW }), ...(def.hidden && { visibility: ["app" as const] }) };
+  registerAppTool(server, def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: def.annotations, _meta: { ui } }, async (args: unknown) => {
     const input = args ?? {};
     const out = await logged("mcp.tool", def.name, () => runTool(def, input, contextFor(props(), def.name, input)), (r) => "isError" in r && r.isError === true);
     if ("sleepUntil" in out) throw new Error(`${def.name} waits for a person, so it can't be offered here`);
-    return { content: forModel(out.text, out.data).map((text) => ({ type: "text" as const, text })), ...(out.data && { structuredContent: out.data }), ...(out.isError && { isError: true }) };
+    return { content: forModel(out.text, out.data).map((text) => ({ type: "text" as const, text })), ...(out.data && { structuredContent: out.data }), ...(out.screenOnly && { _meta: { "closebook/screen": out.screenOnly } }), ...(out.isError && { isError: true }) };
   });
 }
 
@@ -85,6 +93,10 @@ const asJson = (uri: URL, value: unknown) => ({ contents: [{ uri: uri.href, mime
 function createServer(): McpServer {
   const server = new McpServer({ name: "closebook", title: "CloseBook", version: "0.1.0" }, { instructions: CONNECTOR_INSTRUCTIONS });
   for (const def of connectorTools) addTool(server, def);
+
+  // The page is the same for everyone and holds no data. It asks for nothing from outside.
+  const meta = { ui: { csp: { connectDomains: [], resourceDomains: [] }, prefersBorder: true } };
+  registerAppResource(server, "review-screen", REVIEW, { title: "Review screen", description: "Where the owner answers questions and the accountant signs a month", _meta: meta }, async () => ({ contents: [{ uri: REVIEW, mimeType: RESOURCE_MIME_TYPE, text: review.html, _meta: meta }] }));
 
   server.registerResource("accounts", "closebook://accounts", { title: "Chart of accounts", description: "The categories this shop's books use", mimeType: "application/json" }, async (uri) =>
     asJson(uri, await readAs("read_accounts", async (books, { caller, role }) =>

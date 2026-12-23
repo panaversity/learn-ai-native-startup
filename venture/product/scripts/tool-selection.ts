@@ -7,7 +7,8 @@ import { CONNECTOR_INSTRUCTIONS } from "../src/instructions.ts";
 import { connectorTools } from "../src/tools/index.ts";
 
 const NEEDED = 18;
-const names = connectorTools.map((t) => t.name);
+const offered = connectorTools.filter((t) => !t.hidden); // an AI app keeps the others from its model
+const names = offered.map((t) => t.name);
 const Case = z.strictObject({
   id: z.string(), kind: z.enum(["clear", "none", "ambiguous"]), request: z.string(),
   expect: z.array(z.enum(names as [string, ...string[]]).nullable()).min(1), why: z.string().optional(),
@@ -22,7 +23,7 @@ if (process.argv.includes("--check")) {
 
 const model = process.env.EVAL_MODEL ?? "claude-opus-5-6";
 const client = new Anthropic();
-const tools = connectorTools.map((t) => {
+const tools = offered.map((t) => {
   const { $schema: _, ...schema } = z.toJSONSchema(t.input, { io: "input" });
   return { name: t.name, description: t.description, input_schema: schema as Anthropic.Tool.InputSchema };
 });

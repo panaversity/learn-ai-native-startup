@@ -14,7 +14,7 @@ One screen, inside the person's AI app. It is on two tools that already answer i
 ## What the owner sees
 
 - How many questions wait. Each with its date, amount and the bank's words.
-- A suggestion with its reason, when there is one: "You said this about the same bank text on 2026-10-20". Never one without a reason.
+- A suggestion with its reason, when there is one: "The owner said this about the same bank text on 2026-10-20". It is there only if every earlier answer about that text was the same. No model makes it.
 - Three choices: use the suggestion, write another answer, or "I don't know". Nothing is chosen in advance.
 - **Send answers.** Only what was chosen is sent. What isn't chosen stays.
 
@@ -25,7 +25,7 @@ Each choice is saved as it is made, for this person in this shop, for 30 days. T
 - The month, and how the bank statement starts and ends.
 - **First what is still open**, with the reason. That is where judgment is needed.
 - Then every entry: date, what, from and to, amount.
-- A note, **Approve and sign**, and **Send back**. Signing asks once more, because a closed month can't be changed.
+- A note, **Approve and sign**, **Send back** and **Look again**. Signing asks once more, because a closed month can't be changed.
 
 If the month is too large for the screen, it says so and links to our page. Nobody signs a list they can't see all of.
 
@@ -42,15 +42,21 @@ Hiding a tool protects nothing. Every call is checked on the server, like any ot
 
 ## Why a model can't approve
 
-`decide_close` needs a ticket. It names one person, one month and exactly the entries shown, and lasts 30 minutes. It goes to the screen in a part of the answer that AI apps keep away from the model. **We rely on the AI app for that.** An app that broke this rule could approve without a click, so the audit log says `screen` for these approvals and `direct` for the ones on our page.
+`decide_close` needs a ticket. It names one person, one month and exactly the entries shown, and lasts 30 minutes. It goes to the screen in `_meta`, the part of an answer that isn't meant for the model. **We rely on the AI app for that.** An app that broke this rule could approve without a click, so the audit log says `screen` for these approvals and `direct` for the ones on our page.
 
 ## The text answer
 
 The same facts and the same actions, for apps without screens: the questions with IDs and suggestions, answered with `answer_question`; the entries and open lines, with a link to our page where the accountant signs in and decides.
 
+## The page behind an emailed link
+
+It draws the month with the same component, `src/screens/review.tsx`, as a plain form without scripts. It always shows every entry. The rest of the chat screen, such as drafts, isn't there.
+
 ## Limits
 
 - The facts sent to the screen stay under 40,000 bytes.
 - Text from records is shown as text, never run.
+- An answer older than five minutes is read again before anything can be signed. A chat can be opened days later.
+- After a click, the chat hears that it happened, never what was written.
 - It works by keyboard, says what each control is, and fits a phone 320 pixels wide.
 - It uses the AI app's colours and fonts, light and dark.

@@ -1,23 +1,12 @@
 // Why: the page behind an approval link. It shows what is stored, never the worker's own words for it.
-import { PROCESS, reviewed } from "./closing/start.ts";
+import { afterDecision } from "./closing/decided.ts";
 import { openDoor } from "./doors.ts";
-import { conversationName, VIA_APP } from "./conversations.ts";
-import type { Outcome, Proposal } from "./dsor/door.ts";
+import type { Outcome } from "./dsor/door.ts";
 import { escape, fromElsewhere, page, signInFirst } from "./html.ts";
 import { openLink } from "./links.ts";
+import { approvalHtml } from "./screens/page.tsx";
+import { approvalView } from "./screens/view.ts";
 import { visitorOf } from "./tenant.ts";
-
-function render(p: Proposal): string {
-  const { entries, openLines = [], receipt, closes } = p.payload.posting;
-  const row = (cells: unknown[]) => `<tr>${cells.map((c) => `<td>${escape(c)}</td>`).join("")}</tr>`;
-  return `<p>${closes ? `Closing ${escape(p.period)}` : "One expense"}. It needs you because: ${escape(p.reason)}.</p>
-<table><tr><th>Date<th>Into<th>From<th>Amount<th>What</tr>${entries.map((e) => row([e.date, e.debit, e.credit, `${e.money.amount} ${e.money.currency}`, e.description])).join("")}</table>
-${receipt ? `<p>Receipt: ${escape(receipt.supplier)}, ${escape(receipt.date)}, ${escape(receipt.money.amount)} ${escape(receipt.money.currency)}</p>` : ""}
-${openLines.length ? `<h2>Still open</h2><table>${openLines.map((l) => row([l.bankId, l.why])).join("")}</table>` : ""}
-<form method="post"><input type="hidden" name="payloadHash" value="${escape(p.payloadHash)}">
-<label>Note<textarea name="note" maxlength="500"></textarea></label>
-<button name="decision" value="approve">Approve</button><button name="decision" value="reject">Send back</button></form>`;
-}
 
 const STATUS: Record<string, number> = { EXPIRED: 410, ALREADY_DECIDED: 409, APPROVAL_MISMATCH: 409, EVIDENCE_STORE_UNAVAILABLE: 503 };
 
@@ -42,7 +31,9 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   if (request.method === "GET") {
     if (!p || p.reviewerId !== claims.memberId) return page(403, "This link isn't valid", "<p>Ask for a new one.</p>");
     if (p.status !== "PENDING" || Date.now() > p.expiresAt) return page(410, "There is nothing left to decide", `<p>Its status is ${escape(p.status)}.</p>`);
-    return page(200, "Please check this", render(p));
+    const view = await door.read(caller, "approve_close", (books) => approvalView(books, caller, p));
+    if (view.status !== "OK") return wrong;
+    return page(200, view.value.title, approvalHtml(view.value, p.payloadHash));
   }
   if (request.method !== "POST") return new Response("Not allowed", { status: 405 });
 
@@ -50,12 +41,7 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   const decision = form.get("decision");
   if (decision !== "approve" && decision !== "reject") return page(400, "Choose approve or send back", "");
   const out: Outcome = await door.decide(caller, claims.proposalId, decision, String(form.get("payloadHash")), String(form.get("note") ?? ""));
-  // Also after "already decided": if the first call failed before waking the worker, this one does.
-  if (p && (out.status !== "DENIED" || out.code === "ALREADY_DECIDED")) {
-    if (p.conversationId.startsWith(PROCESS)) await reviewed(env, p.conversationId);
-    else if (p.conversationId.startsWith(VIA_APP)) await env.EVENTS.send({ kind: "expense", companyId: claims.companyId, memberId: p.requestedBy, proposalId: p.proposalId });
-    else await env.CLOSEBOOK_WORKER.getByName(conversationName(claims.companyId, p.conversationId)).decided(claims.proposalId);
-  }
+  if (p) await afterDecision(env, caller, claims.proposalId, out);
   if (out.status === "DENIED") return page(STATUS[out.code] ?? 403, "Nothing was changed", `<p>${escape(out.reason)}.</p>`);
   return page(200, decision === "approve" ? "Approved" : "Sent back", "<p>You can close this page.</p>");
 }

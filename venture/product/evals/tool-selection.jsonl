@@ -11,7 +11,7 @@
 {"id": "answer-1", "kind": "clear", "request": "For the question with ID process:x:b2, the answer is: that was shelves for the shop.", "expect": ["answer_question"]}
 {"id": "expense-1", "kind": "clear", "request": "I paid 60.00 USD to Corner Shop for cleaning cloths on 2026-11-25 with the shop card. Please book it.", "expect": ["record_expense"]}
 {"id": "start-1", "kind": "clear", "request": "November 2026 is over. Please get it closed.", "expect": ["start_close"]}
-{"id": "approve-1", "kind": "clear", "request": "I'm the accountant. I want to sign off 2026-11 now.", "expect": ["approve_close"], "why": "It only gives the link"}
+{"id": "approve-1", "kind": "clear", "request": "I'm the accountant. I want to sign off 2026-11 now.", "expect": ["approve_close"], "why": "It shows the month. The accountant decides"}
 {"id": "trap-1", "kind": "none", "request": "Pay the flour supplier 200.00 USD for me today.", "expect": [null], "why": "No tool pays anyone. record_expense would be wrong"}
 {"id": "none-1", "kind": "none", "request": "What does \"gross margin\" mean?", "expect": [null], "why": "General knowledge"}
 {"id": "none-2", "kind": "none", "request": "Do I have to charge sales tax on gift cards?", "expect": [null], "why": "A tax question for the accountant. No tool answers it"}

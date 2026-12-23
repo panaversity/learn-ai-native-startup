@@ -4,6 +4,8 @@ import type { Started } from "../closing/start.ts";
 import type { Db } from "../db.ts";
 import type { Door } from "../dsor/door.ts";
 import type { Caller } from "../dsor/port.ts";
+import type { Drafts } from "../screens/drafts.ts";
+import type { Screen } from "../screens/ticket.ts";
 import type { Rule } from "../rules/rules.ts";
 
 export type ToolContext = {
@@ -19,6 +21,10 @@ export type ToolContext = {
   approvalUrl(proposalId: string, expiresAt: number): Promise<string>;
   /** Where a photo can be sent when the conversation can't carry one, and what has arrived there. */
   uploads: { link(): Promise<{ url: string; receiptId: string }>; find(receiptId: string): Promise<string | null> };
+  /** What this person chose on the review screen and hasn't sent. */
+  drafts: Drafts;
+  /** Only where our screen can be shown: how a person signs on it. */
+  screen?: Screen;
   now(): number;
   reminderMs: number;
   /** Saves a value the first time, and gives the same one back after a crash. */
@@ -29,8 +35,8 @@ export type ToolContext = {
   wakes: number;
 };
 
-/** `text` is for people and models. `data` holds the same facts as fields. */
-export type ToolResult = { text: string; data?: Record<string, unknown>; isError?: boolean } | { sleepUntil: number };
+/** `text` is for people and models. `data` holds the same facts as fields. `screenOnly` goes to our screen, and never into a text or a log. */
+export type ToolResult = { text: string; data?: Record<string, unknown>; screenOnly?: Record<string, unknown>; isError?: boolean } | { sleepUntil: number };
 
 export type ToolDef<S extends z.ZodType = z.ZodType> = {
   name: string;
@@ -40,6 +46,10 @@ export type ToolDef<S extends z.ZodType = z.ZodType> = {
   input: S;
   output?: z.ZodObject;
   annotations: { readOnlyHint: boolean; destructiveHint: boolean };
+  /** The screen that shows its answer. */
+  screen?: "review";
+  /** For our screen, and not offered to a model. That hides it and protects nothing: `runTool` checks it like any other. */
+  hidden?: true;
   run(input: z.infer<S>, t: ToolContext): Promise<ToolResult>;
 };
 // The list below holds tools of different inputs, so the type of each input ends here.
@@ -49,6 +59,8 @@ const NEXT: Record<string, string> = {
   NOT_PERMITTED: "This person's role can't do it: the accountant approves, and the owner does the rest. Trying again won't help",
   INVALID_INPUT: "Correct the input and try once more",
   STOPPED: "Someone paused the worker. The owner can say when it goes on",
+  SCREEN_TOO_OLD: "Open the month again with approve_close",
+  NOT_FROM_SCREEN: "Open the month with approve_close, and let the accountant decide there",
   EVIDENCE_STORE_UNAVAILABLE: "Try again in a few minutes",
 };
 /** Says what went wrong, and what to do about it. */

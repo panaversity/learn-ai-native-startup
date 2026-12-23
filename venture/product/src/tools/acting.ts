@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { Outcome } from "../dsor/door.ts";
 import { CloseMonth } from "../dsor/operations.ts";
 import { Day, Period } from "../dsor/port.ts";
+import { approvalView, withinBudget } from "../screens/view.ts";
 import { refused, tool, type ToolContext, type ToolResult, leaveMessage } from "./tool.ts";
 
 const annotations = { readOnlyHint: false, destructiveHint: true };
@@ -105,25 +106,76 @@ export const answerQuestionTool = tool({
   annotations: { readOnlyHint: false, destructiveHint: false },
   async run({ questionId, answer }, t) {
     const out = await t.answer(questionId, answer);
+    if (out.taken) await t.drafts.save(questionId, null);
     return out.taken ? { text: "The answer is noted.", data: { taken: true } } : { text: `Not taken: ${out.reason}. See list_open_questions for what still waits.`, isError: true };
   },
+});
+
+export const saveReviewDraft = tool({
+  name: "save_review_draft",
+  title: "Keep a choice for later",
+  description: "For the review screen only. Keeps what the owner chose for one question and hasn't sent. It answers nothing.",
+  input: z.strictObject({ questionId: z.string().min(1).max(200), choice: z.enum(["suggestion", "change", "unknown"]).nullable(), text: z.string().max(2000).nullable() }),
+  output: z.object({ kept: z.literal(true) }),
+  annotations: { readOnlyHint: false, destructiveHint: false },
+  hidden: true,
+  async run({ questionId, choice, text }, t) {
+    const waits = await t.db.tx(t.caller.companyId, (q) => q("SELECT 1 FROM questions WHERE question_id = $1 AND status = 'waiting'", [questionId]));
+    if (!waits.length) return { text: "This question isn't waiting for an answer.", isError: true };
+    if (!(await t.drafts.save(questionId, choice && { choice, text }))) return { text: "Too many choices are kept already. Send some first.", isError: true };
+    return { text: "Kept.", data: { kept: true } };
+  },
+});
+
+const ApprovalOut = z.object({
+  proposalId: z.string(), title: z.string(), reason: z.string(), bank: z.object({ opening: z.string(), closing: z.string(), currency: z.string() }).nullable(), receipt: z.string().nullable(),
+  entryCount: z.int(), leftOut: z.int().describe("Entries and lines that didn't fit here"),
+  openLines: z.array(z.object({ line: z.string(), why: z.string() })), entries: z.array(z.object({ date: z.string(), what: z.string(), from: z.string(), into: z.string(), amount: z.string() })),
 });
 
 export const approveClose = tool({
   name: "approve_close",
   title: "Check and sign a month",
-  description: "For the accountant, when they want to check, approve or send back one month. It gives a link to the page that shows the exact entries, where they sign in and decide. It approves nothing itself, and nobody can approve in this chat. Never say that a month is approved because you called this.",
+  description: "For the accountant, when they want to check, approve or send back one month. It shows the exact entries on a screen, and gives a link to our page with the same. The accountant decides on one of the two. It approves nothing itself, and you can't approve for them. Never say that a month is approved because you called this.",
   input: z.strictObject({ period: Period }),
-  output: z.object({ period: Period, url: z.string(), expiresAt: z.string(), entries: z.int(), openLines: z.int() }),
-  annotations: { readOnlyHint: true, destructiveHint: false }, // it only gives a link
+  output: z.object({ readAt: z.string(), period: Period, url: z.string(), expiresAt: z.string(), approval: ApprovalOut }),
+  annotations: { readOnlyHint: true, destructiveHint: false }, // it only shows
+  screen: "review",
   async run({ period }, t) {
-    const out = await t.door.read(t.caller, "approve_close", () => t.db.tx(t.caller.companyId, (q) => q<{ proposal_id: string }>("SELECT proposal_id FROM proposals WHERE operation = 'close_month' AND period = $1 AND status = 'PENDING' AND reviewer_id = $2", [period, t.caller.memberId])));
+    const out = await t.door.read(t.caller, "approve_close", async (books) => {
+      const [row] = await t.db.tx(t.caller.companyId, (q) => q<{ proposal_id: string }>("SELECT proposal_id FROM proposals WHERE operation = 'close_month' AND period = $1 AND status = 'PENDING' AND reviewer_id = $2", [period, t.caller.memberId]));
+      const p = row && (await t.door.show(t.caller, row.proposal_id));
+      return p && t.now() <= p.expiresAt ? { p, view: await approvalView(books, t.caller, p) } : null;
+    });
     if (out.status !== "OK") return refused(out.code, out.reason);
-    const p = out.value[0] && (await t.door.show(t.caller, out.value[0].proposal_id));
-    if (!p || t.now() > p.expiresAt) return { text: `Nothing about ${period} waits for you. See get_close_status for where it stands.`, isError: true };
-    const { entries, openLines = [] } = p.payload.posting;
+    if (!out.value) return { text: `Nothing about ${period} waits for you. See get_close_status for where it stands.`, isError: true };
+    const { p, view } = out.value;
     const url = await t.approvalUrl(p.proposalId, p.expiresAt);
-    return { text: `Nothing is approved yet. ${period} has ${entries.length} entries to check and ${openLines.length} lines left open. Open this page, sign in, and decide there:\n${url}`, data: { period, url, expiresAt: new Date(p.expiresAt).toISOString(), entries: entries.length, openLines: openLines.length } };
+    const facts = { readAt: new Date(t.now()).toISOString(), period, url, expiresAt: new Date(p.expiresAt).toISOString() };
+    const approval = withinBudget(view, facts);
+    const whole = approval.leftOut === 0; // nobody signs a list they can't see all of
+    const where = whole ? "Decide on the screen, if your app shows one, or open this page, sign in, and decide there:" : `The list is too long for a screen: ${approval.leftOut} are missing here. Open this page, sign in, and decide there:`;
+    return {
+      data: { ...facts, approval },
+      ...(whole && t.screen && { screenOnly: { ticket: await t.screen.ticket(p) } }),
+      text: `Nothing is approved yet. Entries to check in ${period}: ${view.entryCount}. Lines left open: ${view.openLines.length}. ${where}\n${url}`,
+    };
+  },
+});
+
+export const decideClose = tool({
+  name: "decide_close",
+  title: "Sign a month or send it back",
+  description: "For the review screen only, when the accountant clicks. It needs a ticket that only the screen has.",
+  input: z.strictObject({ proposalId: z.string().min(1).max(200), decision: z.enum(["approve", "reject"]), note: z.string().max(500), ticket: z.string().min(1).max(2000) }),
+  output: z.object({ status: z.enum(["APPROVED", "REJECTED"]) }),
+  annotations: { readOnlyHint: false, destructiveHint: true },
+  hidden: true,
+  async run(decision, t) {
+    if (!t.screen) return refused("NOT_FROM_SCREEN", "There is no screen here");
+    const out = await t.screen.decide(decision);
+    if (out.status === "DENIED") return refused(out.code, out.reason);
+    return { data: { status: out.status }, text: out.status === "APPROVED" ? "Signed. It is being booked now." : "Sent back." };
   },
 });
 

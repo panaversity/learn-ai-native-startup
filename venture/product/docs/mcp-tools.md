@@ -10,7 +10,7 @@ What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The 
 - The role is checked in code on every call, from `src/roles.ts`.
 - An answer has a short text, then the same facts as fields. Text from records is marked as data.
 - An error says what to do next.
-- No tool approves, pays or sends money.
+- No tool a model is offered approves, pays or sends money.
 
 ## The tools
 
@@ -18,15 +18,19 @@ What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The 
 | --- | --- | --- | --- | --- | --- | --- |
 | `get_close_status` | "Is October done? What is it waiting for?" | You want the questions or payments themselves | month | status, open questions, unbooked lines | everyone | read-only |
 | `ask_books` | Any question about totals: spending, income, profit, cash | You want one payment | what to ask, month, and optionally a month to compare, a grouping, one thing | exact total, date read, whether closed, gaps, entries | everyone; see below | read-only |
-| `list_open_questions` | "What do you need from me?" | Nobody was asked yet: `list_exceptions` | none | questions with IDs | owner, reviewer | read-only |
+| `list_open_questions` | "What do you need from me?" | Nobody was asked yet: `list_exceptions` | none | questions with IDs, suggestions and drafts | owner, reviewer | read-only |
 | `answer_question` | The owner has answered | The owner hasn't said it | question ID, answer | taken | owner | writes |
 | `list_exceptions` | "Which payments are unclear?" | You want all payments | month | lines, with why | owner, reviewer | read-only |
 | `list_transactions` | Looking up a payment | Totals | month | statement and lines | owner, reviewer | read-only |
 | `record_expense` | The owner has paid a cost | Paying someone | the receipt's fields; null for what isn't known | status, or an upload link | owner | writes |
 | `start_close` | "Close November" | Asking how far it is | month | started or not | owner | writes |
-| `approve_close` | The accountant wants to check and sign | Anyone else | month | a link to our page | reviewer | read-only |
+| `approve_close` | The accountant wants to check and sign | Anyone else | month | the entries, open lines and a link to our page | reviewer | read-only |
+| `save_review_draft` | Our screen only: a choice not sent yet | | question ID, choice, text | kept | owner | writes |
+| `decide_close` | Our screen only: the accountant clicked | | proposal, decision, note, ticket | signed or sent back | reviewer | can't be undone |
 
-`approve_close` gives a link and nothing more. The accountant signs in on our page, sees the exact entries and decides there. A model can be talked into calling a tool, so calling one must never be the approval.
+The last two are hidden from the model. That protects nothing, so they are checked like the others.
+
+`approve_close` shows the month and approves nothing. The accountant decides on our page, after signing in, or on the review screen. `docs/screens.md` says why a model can't press that button.
 
 ## Questions about money
 

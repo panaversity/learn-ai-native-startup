@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "closebook-staging",
   "main": "src/index.ts",
+  "build": { "command": "npm run build:screens" }, // the screen is part of the Worker
   "compatibility_date": "2026-12-15",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
@@ -19,13 +20,15 @@
       { "name": "PI_WORKER", "class_name": "PiWorker" },
       { "name": "SDK_WORKER", "class_name": "SdkWorker" },
       { "name": "CLOSEBOOK_WORKER", "class_name": "CloseBookWorker" },
-      { "name": "COORDINATOR", "class_name": "Coordinator" }
+      { "name": "COORDINATOR", "class_name": "Coordinator" },
+      { "name": "REVIEW_DRAFTS", "class_name": "ReviewDrafts" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["PiWorker", "SdkWorker"] },
     { "tag": "v2", "new_sqlite_classes": ["CloseBookWorker"] },
-    { "tag": "v3", "new_sqlite_classes": ["Coordinator"] }
+    { "tag": "v3", "new_sqlite_classes": ["Coordinator"] },
+    { "tag": "v4", "new_sqlite_classes": ["ReviewDrafts"] }
   ],
   "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }],
   "queues": {

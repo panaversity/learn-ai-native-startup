@@ -16,10 +16,10 @@ export const ALLOWED: Record<string, readonly Role[]> = {
   // Talking to the worker, which then has this person's rights and no more
   send_message: everyone, link_number: everyone, connect_app: everyone, disconnect_app: everyone,
   // Running the shop's books
-  start_close: owner, note_on_case: owner, ask_owner: owner, answer_question: owner,
+  start_close: owner, note_on_case: owner, ask_owner: owner, answer_question: owner, save_review_draft: owner,
   record_expense: owner, request_approval: owner, close_month: owner, post_entries: owner, execute: owner,
   // The second pair of eyes
-  list_approvals: reviewer, approve_close: reviewer, decide: reviewer, settle: reviewer,
+  list_approvals: reviewer, approve_close: reviewer, decide: reviewer, decide_close: reviewer, settle: reviewer,
   // Running the shop's account
   change_settings: owner, invite: owner, remove_member: owner,
 };

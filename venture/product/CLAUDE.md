@@ -64,7 +64,9 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 ## How the connector works
 
 - `src/mcp.ts` only shows what `src/tools/` defines. Add a tool there, a row in `docs/mcp-tools.md` and a request in `evals/`.
-- `runTool` does the role, the input check and the refusal for both faces. No tool approves: it gives a link.
+- `runTool` does the role, the input check and the refusal for both faces. No tool offered to a model approves.
+- Screens: `docs/screens.md`. What a person signs is drawn by `src/screens/review.tsx`, in the chat and on our page. A new screen-only tool is `hidden`, and gets a role like any other.
+- The ticket for `decide_close` goes in `screenOnly`, never in a text, `data` or a log.
 - Sums about money are made in `src/books.ts`, never by a model.
 
 ## Never
@@ -101,7 +103,8 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 
 ## Commands
 
-- `npm test`: every test, in the Workers runtime
+- `npm test`: every test. `npm run test:screens`: only those in a browser
+- `npm run build:screens`: runs by itself before tests, `dev` and a deploy
 - `npm run typecheck`
 - `npm run rules`: load the rules `ksor build` admitted
 - `npm run cost`: fifty made-up jobs, for `docs/cost-report.md`

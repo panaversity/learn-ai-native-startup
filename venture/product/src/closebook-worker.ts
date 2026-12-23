@@ -22,6 +22,7 @@ import { admittedRules, type Rule } from "./rules/rules.ts";
 import { tools } from "./tools/index.ts";
 import { forModel, runTool, type ToolDef, type ToolResult } from "./tools/tool.ts";
 import { findUpload, uploadLink } from "./upload-page.ts";
+import { draftsOf } from "./screens/drafts.ts";
 import type { Work } from "./events.ts";
 import { approvalUrl, wakeSender } from "./channels/send.ts";
 
@@ -201,7 +202,7 @@ export class CloseBookWorker extends DurableObject<Env> {
             caller, conversationId, door, taskId: String(api.taskId), db: this.db(), rules: this.rules(), now: Date.now, reminderMs: this.waits().reminderMs, wakes,
             startClose: (period) => startClose(this.env, caller, period), answer: (questionId, text) => answerQuestion(this.env, caller, questionId, text),
             approvalUrl: (proposalId, expiresAt) => approvalUrl(this.env, caller.companyId, caller.memberId, proposalId, new Date(expiresAt)),
-            uploads: { link: () => uploadLink(this.env, caller), find: (id) => findUpload(this.env, caller, id) },
+            drafts: draftsOf(this.env, caller), uploads: { link: () => uploadLink(this.env, caller), find: (id) => findUpload(this.env, caller, id) },
             memo: (name, value) => api.memo(name, value, context), wakeSender: () => wakeSender(this.env, caller.companyId),
           });
           if ("sleepUntil" in result) {

@@ -33,7 +33,7 @@ async function show(tool: string, result: object, answer: (name: string, args: a
   await page.exposeFunction("heard", (kind: string, value: unknown) => void heard.push({ kind, value }));
   await page.setContent("<!doctype html><body style='margin:0'></body>");
   await page.addScriptTag({ content: hostScript });
-  await page.evaluate(([html, first, theme]) => (globalThis as any).show(html, first, theme), [readFileSync("src/screens/dist/review.html", "utf8"), { tool, args: tool === "approve_close" ? { period: "2026-11" } : {}, result }, o.theme ?? "light"] as const);
+  await page.evaluate(([html, first, theme]) => (globalThis as any).show(html, first, theme), [readFileSync("dist/screens/review.html", "utf8"), { tool, args: tool === "approve_close" ? { period: "2026-11" } : {}, result }, o.theme ?? "light"] as const);
   return { page, screen: page.frameLocator("iframe"), calls, heard, errors };
 }
 const until = async (ok: () => boolean) => { for (let i = 0; i < 100 && !ok(); i += 1) await new Promise((r) => setTimeout(r, 30)); expect(ok()).toBe(true); };

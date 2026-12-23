@@ -148,5 +148,6 @@ export class MonthlyClose extends RealMonthlyClose {
   }
 }
 export { Coordinator } from "../src/coordinator.ts";
+export { ReviewDrafts } from "../src/screens/drafts.ts";
 
 export default index;

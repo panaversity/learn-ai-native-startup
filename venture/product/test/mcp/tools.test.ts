@@ -241,7 +241,7 @@ describe("reading, asking, and the log", () => {
   it("offers the accounts, the month's report and one ready-made request", async () => {
     const { shop } = await booked();
     const { client } = await connect(shop.companyId, "olive");
-    expect((await client.listResources()).resources.map((r) => r.uri)).toEqual(["closebook://accounts"]);
+    expect((await client.listResources()).resources.map((r) => r.uri)).toEqual(["ui://closebook/review.html", "closebook://accounts"]);
     const text = async (uri: string) => (await client.readResource({ uri })).contents.map((c) => ("text" in c ? c.text : "")).join();
     expect(await text("closebook://accounts")).toContain("Ingredients");
     expect(await text(`closebook://reports/${NOV}`)).toMatch(/"profit":\s*"-225\.25"/);

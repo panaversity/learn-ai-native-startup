@@ -1,14 +1,33 @@
 {
   "compilerOptions": {
     "target": "ES2023",
-    "lib": ["ES2023"],
+    "lib": [
+      "ES2023"
+    ],
     "module": "esnext",
     "moduleResolution": "bundler",
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "skipLibCheck": true,
-    "types": ["node", "./worker-configuration.d.ts", "@cloudflare/vitest-plugin/types"]
+    "types": [
+      "node",
+      "./worker-configuration.d.ts",
+      "@cloudflare/vitest-plugin/types"
+    ],
+    "jsx": "react-jsx",
+    "resolveJsonModule": true
   },
-  "include": ["src", "test", "scripts/tool-selection.ts", "vitest.config.ts", "vitest.cost.config.ts"]
+  "include": [
+    "src",
+    "test",
+    "scripts/tool-selection.ts",
+    "vitest.config.ts",
+    "vitest.cost.config.ts"
+  ],
+  "exclude": [
+    "src/screens/app.tsx",
+    "test/screens/host.ts",
+    "test/screens/screen.browser.ts"
+  ]
 }

@@ -191,7 +191,7 @@ describe("closing the month", () => {
     const page = await exports.default.fetch(`https://closebook.test/approve/${await link()}`, { headers: { cookie: await cookieFor(shop.companyId, "rae") } });
     const html = await page.text();
     expect(html).toContain("300.00 USD");
-    expect(html).toContain("The owner hasn&#39;t said what it bought");
+    expect(html).toContain("The owner hasn&#x27;t said what it bought");
     expect(page.headers.get("referrer-policy")).toBe("no-referrer");
     expect(await proposals()).toMatchObject([{ status: "PENDING" }]);
   });

@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-23, step 22: the review screen
+
+- **Changed:** the screen on `list_open_questions` and `approve_close`, drafts, tickets, the page behind approval links, checks on GitHub, and the fifth migration.
+- **Tests:** 227, of which 2 are the expected failures from step 16. Twelve run in a browser: `npm run test:screens`.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI made them. Signing in the chat waits for the founder's own decision.
+- **Unfinished:** Claude and ChatGPT.
+- **Surprises:** a built file inside `src/` made `npm run dev` build for ever.
+
 ## 2026-12-22, step 21: the MCP connector
 
 - **Changed:** `/mcp`, nine shared tools, exact answers about money, sign-in for AI apps, the receipt page, the tool-selection eval, and the fourth migration.

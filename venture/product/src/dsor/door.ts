@@ -114,7 +114,7 @@ export class Door {
   /** The reviewer's yes or no. Only the named person, acting directly, on exactly what they were shown. */
   decide(caller: Caller, proposalId: string, decision: "approve" | "reject", payloadHash: string, note = ""): Promise<Outcome> {
     return this.guard(async () => {
-      if (caller.via !== "direct") return this.refuse(caller, "decide", "AGENT_CANNOT_APPROVE", "A person approves, never the worker");
+      if (caller.via === "agent") return this.refuse(caller, "decide", "AGENT_CANNOT_APPROVE", "A person approves, never the worker");
       const refusal = await this.unauthorized(caller, "decide");
       if (refusal) return refusal;
       const p = await this.find(caller, "proposal_id", proposalId);
