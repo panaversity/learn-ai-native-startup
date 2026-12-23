@@ -28,7 +28,7 @@ What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The 
 | `review_close` | The accountant wants to check or sign. Always first | Anyone else | month | the entries, open lines and a link to our page | reviewer | read-only |
 | `approve_close` | They saw it and said to approve | Before they saw it | month, proposal ID, and in the second call the confirmation and code | signed, not approved, or a code was sent | reviewer | can't be undone |
 | `save_review_draft` | Our screen only: a choice not sent yet | | question ID, choice, text | kept | owner | writes |
-| `decide_close` | Our screen only: the accountant clicked | | proposal, decision, note, ticket | signed or sent back | reviewer | can't be undone |
+| `decide_close` | Our screen only: the accountant clicked | | proposal, decision, note, minutes (may be empty), ticket | signed or sent back | reviewer | can't be undone |
 
 The last two are hidden from the model. That protects nothing, so they are checked like the others.
 

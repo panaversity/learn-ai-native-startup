@@ -7,7 +7,7 @@ color:var(--text);font:var(--font-text-md-size,1rem)/1.5 var(--font-sans,system-
 .cb p{margin:.25rem 0}.cb .soft{color:var(--soft)}
 .cb fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:.9rem 0;min-width:0}.cb legend{font-weight:600;padding:0;float:left;width:100%}.cb legend+*{clear:both}
 .cb label.pick{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;cursor:pointer}.cb input[type=radio]{margin:.25rem 0 0;width:1.1rem;height:1.1rem;flex:none}
-.cb textarea{display:block;width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:var(--border-radius-sm,6px);padding:.5rem;margin:.25rem 0 .5rem}
+.cb textarea,.cb input[type=number]{display:block;width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:var(--border-radius-sm,6px);padding:.5rem;margin:.25rem 0 .5rem}
 .cb button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:var(--border-radius-sm,6px);padding:.55rem 1rem;margin:.5rem .5rem 0 0;min-height:44px;cursor:pointer}
 .cb button.main{background:var(--text);color:var(--color-background-primary,light-dark(#fff,#1c1c1a));border-color:var(--text);font-weight:600}
 .cb button:disabled{opacity:.5;cursor:default}

@@ -9,7 +9,7 @@ import { refused, tool, type ToolContext, type ToolResult, leaveMessage } from "
 
 const annotations = { readOnlyHint: false, destructiveHint: true };
 
-const describe = (out: Outcome): ToolResult => (out.status === "DENIED" ? refused(out.code, out.reason) : { ...inWords(out), data: { status: out.status, proposalId: out.proposalId } });
+const describe = (out: Outcome): ToolResult => (out.status === "DENIED" ? refused(out.code, out.reason) : { ...inWords(out), data: { status: out.status, proposalId: out.proposalId }, about: out.correlationId });
 function inWords(out: Exclude<Outcome, { status: "DENIED" }>): { text: string; isError?: boolean } {
   const id = out.proposalId;
   switch (out.status) {
@@ -60,7 +60,7 @@ export const recordExpense = tool({
     }
     const key = await t.memo("key", crypto.randomUUID()); // saved before anything outside is touched
     const expense = { receiptId, supplier, date, money: { amount, currency }, ...(tax && { tax }), what, paidFrom };
-    const out = await t.door.propose(t.caller, "record_expense", expense, key, { conversationId: t.conversationId });
+    const out = await t.door.propose(t.caller, "record_expense", expense, key, { conversationId: t.conversationId, correlationId: t.correlationId });
     if (out.status === "PENDING") await askReviewer(t, out); // the chat goes on; the decision comes back as a message
     // Any other state means an earlier run got further. The door finds out how far, and never repeats it.
     return describe(out.status === "APPROVED" || out.status === "EXECUTING" ? await t.door.execute(t.caller, out.proposalId) : out);
@@ -75,14 +75,14 @@ export const requestApproval = tool({
   annotations,
   async run(input, t) {
     const key = await t.memo("key", crypto.randomUUID());
-    let out = await t.door.propose(t.caller, "close_month", input, key, { conversationId: t.conversationId, taskId: t.taskId });
+    let out = await t.door.propose(t.caller, "close_month", input, key, { conversationId: t.conversationId, taskId: t.taskId, correlationId: t.correlationId });
     if (out.status !== "PENDING") return describe(out);
     if (t.now() <= out.expiresAt) {
       await askReviewer(t, out);
       return { sleepUntil: out.expiresAt + 1 };
     }
     await t.door.expire(t.caller, out.proposalId);
-    out = await t.door.propose(t.caller, "close_month", input, key, { conversationId: t.conversationId }); // the same key: where it stands now
+    out = await t.door.propose(t.caller, "close_month", input, key, { conversationId: t.conversationId, correlationId: t.correlationId }); // the same key: where it stands now
     return describe(out);
   },
 });
@@ -108,7 +108,7 @@ export const answerQuestionTool = tool({
   async run({ questionId, answer }, t) {
     const out = await t.answer(questionId, answer);
     if (out.taken) await t.drafts.save(questionId, null);
-    return out.taken ? { text: "The answer is noted.", data: { taken: true } } : { text: `Not taken: ${out.reason}. See list_open_questions for what still waits.`, isError: true };
+    return out.taken ? { text: "The answer is noted.", data: { taken: true }, about: out.correlationId } : { text: `Not taken: ${out.reason}. See list_open_questions for what still waits.`, isError: true };
   },
 });
 
@@ -202,17 +202,17 @@ export const approveClose = tool({
       await t.door.refuse(t.caller, "approve_close", answer.code, answer.reason, p);
       return refused(answer.code, answer.reason);
     }
-    if (answer.kind === "no") return { data: { status: "NOT_APPROVED" }, text: "They didn't confirm, so nothing is approved. The month still waits." };
+    if (answer.kind === "no") return { about: p.correlationId, data: { status: "NOT_APPROVED" }, text: "They didn't confirm, so nothing is approved. The month still waits." };
     if (answer.kind === "yes") {
       const out = await t.confirm.approve(proposalId, p.payloadHash, answer.via);
-      return out.status === "DENIED" ? refused(out.code, out.reason) : { data: { status: "APPROVED" }, text: `Signed. ${period} is being booked now.` };
+      return out.status === "DENIED" ? refused(out.code, out.reason) : { about: p.correlationId, data: { status: "APPROVED" }, text: `Signed. ${period} is being booked now.` };
     }
 
     const { state, code: fresh, until } = await t.confirm.seal(asked);
     const what = `Approve ${period} for ${t.confirm.company}? ${many(view.entryCount, "entry", "entries")}, ${many(view.openLines.length, "line", "lines")} left open. This locks the month: nobody can change it afterwards.`;
-    if (t.confirm.canAsk) return { ask: { message: what, state } };
+    if (t.confirm.canAsk) return { ask: { message: what, state }, about: p.correlationId };
     await leaveMessage(t, { id: `code-${proposalId}-${until}`, to: t.caller.memberId, kind: "code", ref: proposalId, body: `${what}\n\nTo sign, type this code in your AI app: ${fresh}\nIt works until ${new Date(until).toISOString().slice(11, 16)} UTC. If you didn't ask for it, do nothing, and nothing is signed.` });
-    return { data: { status: "NEEDS_CODE", confirmation: state }, text: `Nothing is approved yet. Ask the person: "${what}" We sent them a code by email. If they want to sign, they type it here, and you call approve_close again with the code and this confirmation.` };
+    return { about: p.correlationId, data: { status: "NEEDS_CODE", confirmation: state }, text: `Nothing is approved yet. Ask the person: "${what}" We sent them a code by email. If they want to sign, they type it here, and you call approve_close again with the code and this confirmation.` };
   },
 });
 
@@ -220,7 +220,7 @@ export const decideClose = tool({
   name: "decide_close",
   title: "Sign a month or send it back",
   description: "For the review screen only, when the accountant clicks. It needs a ticket that only the screen has.",
-  input: z.strictObject({ proposalId: z.string().min(1).max(200), decision: z.enum(["approve", "reject"]), note: z.string().max(500), ticket: z.string().min(1).max(2000) }),
+  input: z.strictObject({ proposalId: z.string().min(1).max(200), decision: z.enum(["approve", "reject"]), note: z.string().max(500), minutes: z.int().min(0).max(600).nullable().optional().describe("What the accountant says checking took"), ticket: z.string().min(1).max(2000) }),
   output: z.object({ status: z.enum(["APPROVED", "REJECTED"]) }),
   annotations: { readOnlyHint: false, destructiveHint: true },
   hidden: true,
@@ -228,7 +228,7 @@ export const decideClose = tool({
     if (!t.screen) return refused("NOT_FROM_SCREEN", "There is no screen here");
     const out = await t.screen.decide(decision);
     if (out.status === "DENIED") return refused(out.code, out.reason);
-    return { data: { status: out.status }, text: out.status === "APPROVED" ? "Signed. It is being booked now." : "Sent back." };
+    return { about: out.correlationId, data: { status: out.status }, text: out.status === "APPROVED" ? "Signed. It is being booked now." : "Sent back." };
   },
 });
 

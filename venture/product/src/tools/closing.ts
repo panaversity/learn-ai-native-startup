@@ -13,10 +13,10 @@ export const startCloseTool = tool({
   output: z.object({ period: Period, started: z.boolean(), status: z.string(), jobId: z.string() }),
   annotations: { readOnlyHint: false, destructiveHint: false },
   async run({ period }, t) {
-    const { started, status, id: jobId } = await t.startClose(period);
+    const { started, status, id: jobId, correlationId } = await t.startClose(period);
     if (status === "refused") return refused("NOT_PERMITTED", "You aren't allowed to do this");
     if (status === "stopped" && !started) return refused("STOPPED", "New work is paused");
-    return { task: jobId, data: { period, started, status, jobId }, text: `${started ? `The close of ${period} has started.` : `The close of ${period} was already started. It is now: ${status}.`} ${t.confirm ? `To follow it, use get_job_status with ${jobId}.` : ""}`.trim() };
+    return { task: jobId, about: correlationId, data: { period, started, status, jobId }, text: `${started ? `The close of ${period} has started.` : `The close of ${period} was already started. It is now: ${status}.`} ${t.confirm ? `To follow it, use get_job_status with ${jobId}.` : ""}`.trim() };
   },
 });
 
@@ -31,7 +31,8 @@ export const getJobStatus = tool({
     const out = await readJob(t.door, t.db, t.caller, jobId);
     if (out.status !== "OK") return refused(out.code, out.reason);
     if (!out.value) return { text: "There is no such job. Use get_close_status with the month.", isError: true };
-    return { data: out.value, text: out.value.message };
+    const { correlationId, ...job } = out.value;
+    return { data: job, text: job.message, about: correlationId };
   },
 });
 

@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-23, step 25: measure before launch
+
+- **Changed:** targets, usage rows, one ID per job through every part and its logs, the minutes an accountant spent, `npm run report`, the survey, and the eighth migration.
+- **Tests:** 304, of which 2 are the expected failures from step 16. New ones: `test/usage/`.
+- **Decisions:** in `venture/docs/decision-log.md`. The AI made them, for the founder to argue.
+- **Unfinished:** the founder's own targets and predictions, Neon's dev branch, a real model's bill to compare with.
+- **Surprises:** none of the logs could be followed from a message to the close it started. Each part had its own ID.
+
 ## 2026-12-23, step 24: the security review
 
 - **Changed:** fifteen findings fixed, permission for an app to sign, expenses on the list the accountant signs, `npm run stop`, limits, the red-team files, and the seventh migration.

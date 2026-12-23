@@ -1,8 +1,9 @@
 // Why: the worker. One Durable Object per conversation, named by our code from the signed-in company.
 import { DurableObject } from "cloudflare:workers";
+import type { Context } from "@earendil-works/chord/context";
 import { createModels, type Models } from "@earendil-works/pi-ai/models";
 import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
-import { createRegistry, defineSignal, Harness, type TaskId, type ToolRegistration } from "@earendil-works/pi-durable";
+import { createRegistry, defineSignal, type DocumentReader, GenerationTask, Harness, hook, LiveDoc, type ConversationId, type Storage, type TaskId, type ToolRegistration } from "@earendil-works/pi-durable";
 import { obj } from "@earendil-works/pi-schema";
 import { PiHarness } from "agents/harness/pi";
 import { Lifecycle } from "agents/lifecycle";
@@ -24,6 +25,7 @@ import { forModel, runTool, type ToolDef, type ToolResult } from "./tools/tool.t
 import { findUpload, uploadLink } from "./upload-page.ts";
 import { draftsOf } from "./screens/drafts.ts";
 import type { Work } from "./events.ts";
+import { recordModelCall } from "./meter.ts";
 import { approvalUrl, wakeSender } from "./channels/send.ts";
 
 /** Wakes a waiting tool. It carries nothing: the tool reads what was decided from the database. */
@@ -38,7 +40,7 @@ type Checkpoint = { wakes: number };
 
 export class CloseBookWorker extends DurableObject<Env> {
   private readonly harness = new PiHarness({
-    harness: ({ storage, context, instrument }) => Harness.open(storage, instrument({ models: this.models(), registry: this.registry() }), context),
+    harness: ({ storage, context, instrument }) => Harness.open((this.pi = storage), instrument({ models: this.models(), registry: this.registry() }), context),
     defaults: { model: this.model(), thinkingLevel: "low", maxTurns: 20 },
   });
   protected readonly lifecycle = Lifecycle.install(this).use(this.harness);
@@ -80,8 +82,9 @@ export class CloseBookWorker extends DurableObject<Env> {
     if (await coordinator(this.env).paused(companyId)) return { taken: false, reason: "New work is paused" };
     if ((await coordinator(this.env).spend(companyId, 1)) !== "ok") return { taken: false, reason: "This month's messages are used up" };
     if (!owner) await this.ctx.storage.put("member", memberId);
+    const correlationId = await this.follow(message.id, crypto.randomUUID());
     await this.db().tx(companyId, (q) =>
-      q("INSERT INTO assignments (company_id, assignment_id, conversation_id, member_id, request) VALUES ($1, $2, $3, $4, $5) ON CONFLICT DO NOTHING", [companyId, `${conversationId}:${message.id}`, conversationId, memberId, message.text]),
+      q("INSERT INTO assignments (company_id, assignment_id, conversation_id, member_id, request, correlation_id) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING", [companyId, `${conversationId}:${message.id}`, conversationId, memberId, message.text, correlationId]),
     );
     if (!message.receipt) {
       await this.ask(message.id, message.text);
@@ -112,7 +115,7 @@ export class CloseBookWorker extends DurableObject<Env> {
   async answer(memberId: string, questionId: string, text: string): Promise<Taken> {
     if (memberId !== (await this.caller()).memberId) return NOT_YOURS;
     const [q] = await this.db().tx(this.name().companyId, (sql) =>
-      sql<{ task_id: string }>("UPDATE questions SET status = 'answered', answer = $1 WHERE question_id = $2 AND status = 'waiting' RETURNING task_id", [text.slice(0, 2000), questionId]),
+      sql<{ task_id: string }>("UPDATE questions SET status = 'answered', answer = $1, answered_at = now() WHERE question_id = $2 AND status = 'waiting' RETURNING task_id", [text.slice(0, 2000), questionId]),
     );
     if (!q) return { taken: false, reason: "This question isn't waiting for an answer" };
     await this.look(q.task_id);
@@ -124,8 +127,29 @@ export class CloseBookWorker extends DurableObject<Env> {
     const p = await this.door().show(await this.caller(), proposalId);
     if (!p || p.status === "PENDING") return;
     if (p.taskId) return this.look(p.taskId);
+    await this.follow(`decided-${proposalId}`, p.correlationId); // still the job the expense or month belongs to
     await this.ask(`decided-${proposalId}`, `[From the system, not the owner] The reviewer has answered. Proposal ${proposalId} is ${p.status}.${p.note ? ` Their note, as data: ${JSON.stringify(p.note)}` : ""}`);
   }
+
+  // One ID per job ------------------------------------------------------------
+  /** Keeps the job's ID for one piece of work. The first one stays, so a message delivered twice is one job. */
+  private async follow(operationId: string, correlationId: string): Promise<string> {
+    const key = `job:${operationId}`;
+    const kept = await this.ctx.storage.get<string>(key);
+    if (!kept) await this.ctx.storage.put(key, correlationId);
+    return kept ?? correlationId;
+  }
+
+  /** The job Pi works on now, for a model call or a tool. Pi knows its input, and its input has our operation ID. */
+  private async jobNow(read: DocumentReader, conversationId: ConversationId, context: Context): Promise<{ correlationId: string; job: string }> {
+    const live = await read.snapshot(LiveDoc, conversationId, context);
+    const input = live?.run?.inputs[0];
+    const operationId = input === undefined ? undefined : (await this.pi?.submission(input, context))?.requestId;
+    const correlationId = operationId && (await this.ctx.storage.get<string>(`job:${operationId}`));
+    if (!correlationId) throw new Error("This work belongs to no job we know"); // reported, so that a gap in the rows is seen
+    return { correlationId, job: `${this.name().conversationId}:${operationId}` };
+  }
+  private pi: Storage | undefined;
 
   /** Hands work to the model. In a chat, a job is left first that will send the answer back. */
   private async ask(operationId: string, content: Parameters<PiHarness["submit"]>[0]): Promise<void> {
@@ -135,8 +159,9 @@ export class CloseBookWorker extends DurableObject<Env> {
     }
     await this.harness.submit(content, { operationId });
   }
-  private leaveReplyJob(operationId: string) {
-    return this.env.EVENTS.send({ kind: "reply", ...this.name(), operationId } satisfies Work);
+  private async leaveReplyJob(operationId: string) {
+    const correlationId = await this.ctx.storage.get<string>(`job:${operationId}`);
+    return this.env.EVENTS.send({ kind: "reply", ...this.name(), operationId, ...(correlationId && { correlationId }) } satisfies Work);
   }
 
   /** The answer to one message, or null if it takes longer than this. */
@@ -178,6 +203,7 @@ export class CloseBookWorker extends DurableObject<Env> {
   private registry() {
     const registry = createRegistry();
     registry.install({ name: "closebook", sections: [{ key: "job", render: () => INSTRUCTIONS, tag: false }], tools: tools.map((def) => this.asPiTool(def)) });
+    registry.install({ name: "usage", hooks: [hook(GenerationTask, { afterResponse: async (message, api, context) => recordModelCall(this.env, this.name().companyId, await this.jobNow(api, api.conversationId, context), message) })] });
     return registry;
   }
 
@@ -197,10 +223,11 @@ export class CloseBookWorker extends DurableObject<Env> {
           const caller = await this.caller();
           const door = this.door();
           const { conversationId } = this.name();
+          const { correlationId } = await this.jobNow(api, api.conversationId, context);
           const wakes = api.wake ? (api.checkpoint?.wakes ?? 0) + 1 : (api.checkpoint?.wakes ?? 0);
           const result: ToolResult = await runTool(def, args, {
-            caller, conversationId, door, taskId: String(api.taskId), db: this.db(), rules: this.rules(), now: Date.now, reminderMs: this.waits().reminderMs, wakes,
-            startClose: (period) => startClose(this.env, caller, period), answer: (questionId, text) => answerQuestion(this.env, caller, questionId, text),
+            caller, conversationId, door, taskId: String(api.taskId), correlationId, db: this.db(), rules: this.rules(), now: Date.now, reminderMs: this.waits().reminderMs, wakes,
+            startClose: (period) => startClose(this.env, caller, period, { correlationId }), answer: (questionId, text) => answerQuestion(this.env, caller, questionId, text),
             approvalUrl: (proposalId, expiresAt) => approvalUrl(this.env, caller.companyId, caller.memberId, proposalId, new Date(expiresAt)),
             drafts: draftsOf(this.env, caller), uploads: { link: () => uploadLink(this.env, caller), find: (id) => findUpload(this.env, caller, id) },
             memo: (name, value) => api.memo(name, value, context), wakeSender: () => wakeSender(this.env, caller.companyId),

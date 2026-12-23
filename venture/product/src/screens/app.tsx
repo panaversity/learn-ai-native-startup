@@ -148,6 +148,7 @@ function Questions({ app, view, say, refresh }: Part & { view: QuestionsView }) 
 
 function MonthReview({ app, month, ticket, say, refresh }: Part & { month: Month; ticket: string | null }) {
   const [note, setNote] = useState("");
+  const [minutes, setMinutes] = useState("");
   const [asking, setAsking] = useState(false);
   const [state, setState] = useState<"open" | "busy" | "done">("open");
   const working = useRef(false); // a second click can come before the button is drawn as disabled
@@ -160,7 +161,7 @@ function MonthReview({ app, month, ticket, say, refresh }: Part & { month: Month
     working.current = true;
     setState("busy");
     say({});
-    const out = await call(app, "decide_close", { proposalId: approval.proposalId, decision, note: note.trim(), ticket });
+    const out = await call(app, "decide_close", { proposalId: approval.proposalId, decision, note: note.trim(), minutes: /^\d{1,3}$/.test(minutes) && Number(minutes) <= 600 ? Number(minutes) : null, ticket });
     working.current = false;
     setAsking(false);
     if (out.isError) return say({ bad: words(out) }), setState("open");
@@ -182,6 +183,7 @@ function MonthReview({ app, month, ticket, say, refresh }: Part & { month: Month
         {ticket && state !== "done" && (
           <>
             <label>Note<textarea rows={2} maxLength={500} value={note} disabled={state === "busy"} onChange={(e) => setNote(e.currentTarget.value)} /></label>
+            <label>About how many minutes did checking take? You may leave it empty.<input type="number" min={0} max={600} value={minutes} disabled={state === "busy"} onChange={(e) => setMinutes(e.currentTarget.value)} /></label>
             {asking ? (
               <div className="box" role="group" aria-label="Sign">
                 <p>{`Sign ${period}? A closed month can't be changed. ${approval.openLines.length ? `${approval.openLines.length} still open.` : "Nothing is open."}`}</p>

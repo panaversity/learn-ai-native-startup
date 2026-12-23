@@ -99,6 +99,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - Before using any Pi API, read `node_modules/@earendil-works/pi-durable/README.md` and `node_modules/agents/docs/harnesses/pi.md`. Never guess an API.
 - A tool with a side effect saves its idempotency key with `api.memo()` before the outside call. Only a read-only tool may be `replay: "safe"` without one.
 - The shop or company comes from our code, never from the model or a tool input.
+- Work for a job passes on its `correlationId`, writes its `usage` row and logs with `logJob`: `docs/usage.md`.
 - Money is counted in code, in cents, with its currency.
 - Keys go in `.dev.vars` on this computer or in Worker secrets, never in a file Git tracks.
 - Tests come first, use scripted model answers, and need no key.
@@ -107,9 +108,9 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 
 ## Commands
 
-- `npm test`: every test. `npm run test:screens`: only those in a browser
+- `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
 - `npm run build:screens`: runs by itself before tests, `dev` and a deploy
-- `npm run typecheck`
+- `npm run report`: the week's numbers. `docs/usage.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted
 - `npm run cost`: fifty made-up jobs, for `docs/cost-report.md`

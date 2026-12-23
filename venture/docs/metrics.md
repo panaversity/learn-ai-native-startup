@@ -54,3 +54,4 @@ Five shops can show that something is broken. They can't show product-market fit
 | Date | Change | Why | Users at that time |
 | --- | --- | --- | --- |
 | 2026-12-23 | First version | | 0 |
+| 2026-12-23 | No target changed. Made exact while building the report: Day 30 is judged 66 days after opening (21 and 45), and Day 60 after 96, so that lost shops and kept ones are judged on the same day. A job that was sent back at any point counts as corrected. Minutes are asked on our page and on the review screen, and not when somebody signs by a chat's question or a code. We mark by hand which shops count | The report needed one answer to each | 0 |

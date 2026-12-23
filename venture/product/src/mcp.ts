@@ -30,6 +30,7 @@ import review from "../dist/screens/review.json" with { type: "json" };
 import { screenOf } from "./screens/ticket.ts";
 import { connectorTools } from "./tools/index.ts";
 import { forModel, refused, runTool, type ToolContext, type ToolDef, type ToolResult } from "./tools/tool.ts";
+import { recordUsage } from "./meter.ts";
 import { findUpload, uploadLink } from "./upload-page.ts";
 
 type Props = { tenant: Tenant; clientId: string; correlationId: string; maySign: boolean };
@@ -48,9 +49,9 @@ function contextFor({ tenant, clientId, correlationId }: Props, tool: string, ar
   const { caller } = tenant;
   const { companyId, memberId } = caller;
   return {
-    caller, conversationId: `${VIA_APP}${clientId}`, taskId: correlationId, door: openDoor(env), db: database(env.DATABASE_URL), rules: admittedRules(),
+    caller, conversationId: `${VIA_APP}${clientId}`, taskId: correlationId, correlationId, door: openDoor(env), db: database(env.DATABASE_URL), rules: admittedRules(),
     now: Date.now, reminderMs: WAITS.reminderMs, wakes: 0,
-    startClose: (period) => startClose(env, caller, period),
+    startClose: (period) => startClose(env, caller, period, { correlationId }),
     answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
     approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
     uploads: { link: () => uploadLink(env, caller), find: (id) => findUpload(env, caller, id) },
@@ -61,19 +62,19 @@ function contextFor({ tenant, clientId, correlationId }: Props, tool: string, ar
   };
 }
 
-/** One line per call: who, what and how it went. Never what was asked or found. */
-async function logged<T>(event: string, name: string, work: () => Promise<T>, failed: (value: T) => boolean = () => false): Promise<T> {
+/** One line per call: who, what and how it went. Never what was asked or found. `correlationId` is the job's, if the call was about one. */
+async function logged<T>(event: string, name: string, work: () => Promise<T>, failed: (value: T) => boolean = () => false, about: (value: T) => string | undefined = () => undefined): Promise<T> {
   const { tenant, clientId, correlationId } = props();
   const from = Date.now();
-  const write = (outcome: string) => console.log(JSON.stringify({ event, companyId: tenant.caller.companyId, memberId: tenant.caller.memberId, clientId, name, outcome, ms: Date.now() - from, correlationId }));
+  const write = (outcome: string, job?: string) => console.log(JSON.stringify({ event, companyId: tenant.caller.companyId, memberId: tenant.caller.memberId, clientId, name, outcome, ms: Date.now() - from, correlationId: job ?? correlationId, request: correlationId }));
   try {
     const value = await work();
-    write(failed(value) ? "refused" : "ok");
+    write(failed(value) ? "refused" : "ok", about(value));
     return value;
   } catch (error) {
     write("error");
     if (error instanceof ProtocolError) throw error; // ours, and meant for the app
-    logFailure(`${event} ${name} ${correlationId}`, error);
+    logFailure(`${event} ${name}`, error, correlationId);
     throw new ProtocolError(-32603, `Something went wrong on our side. Look where it stands before you try again. Reference: ${correlationId}`);
   }
 }
@@ -92,8 +93,8 @@ function addTasksAndEvents({ server }: McpServer): void {
   const onTask = (method: string, answer: (job: JobView) => Record<string, unknown>) =>
     server.setRequestHandler(method, { params: z.object({ taskId: z.string().max(200) }) }, ({ taskId }, ctx) => logged("mcp.task", method, async () => {
       if (!knowsTasks(abilities(ctx))) throw new MissingRequiredClientCapabilityError({ requiredCapabilities: { extensions: { [TASKS]: {} } } });
-      return answer(await jobOf(taskId));
-    }));
+      return { job: await jobOf(taskId) };
+    }, undefined, ({ job }) => job.correlationId).then(({ job }) => answer(job)));
   onTask("tasks/get", asTask);
   onTask("tasks/update", () => ({})); // we ask for nothing through a task
   onTask("tasks/cancel", () => ({})); // taken, and not acted on: the close is the shop's work, not the app's
@@ -121,8 +122,13 @@ function addTool(server: McpServer, def: ToolDef): void {
       if (!def.annotations.readOnlyHint && (await coordinator(env).paused(props().tenant.caller.companyId))) return refused("STOPPED", "CloseBook is paused");
       return runTool(def, input, contextFor(props(), def.name, input, app));
     };
-    const out = await logged("mcp.tool", def.name, run, (r) => "isError" in r && r.isError === true);
+    const out = await logged("mcp.tool", def.name, run, (r) => "isError" in r && r.isError === true, (r) => ("about" in r ? r.about : undefined));
     if ("sleepUntil" in out) throw new Error(`${def.name} waits for a person, so it can't be offered here`);
+    // A look is no job. What an app does for a person is, and the person's own app pays for its model.
+    if ("text" in out && !out.isError && !def.annotations.readOnlyHint && !def.hidden) {
+      const { tenant, correlationId } = props();
+      await recordUsage(env, tenant.caller.companyId, { key: `call:${correlationId}`, correlationId: out.about ?? correlationId, job: `app:${def.name}`, part: "call", work: def.name });
+    }
     if ("ask" in out) return inputRequired({ requestState: out.ask.state, inputRequests: { approve: inputRequired.elicit({ message: out.ask.message, requestedSchema: YES_OR_NO }) } }) as never;
     const job = out.task && knowsTasks(able) ? await jobOf(out.task) : null;
     // A month that has already ended is a plain answer. Only running work becomes a task.
@@ -176,6 +182,6 @@ export async function mcpDoor(request: Request, ctx: ExecutionContext): Promise<
   const { companyId, memberId } = tenant.caller;
   if (!(await env.CALLS.limit({ key: `${companyId}:${memberId}` })).success) return new Response("Too many calls. Wait a minute", { status: 429, headers: { "retry-after": "60" } });
   const signs = may(tenant.role, "approve_close") && (await maySign(env, { companyId, memberId, clientId: grant.clientId }));
-  const mine: Props = { tenant, clientId: grant.clientId, maySign: signs, correlationId: request.headers.get("cf-ray") ?? crypto.randomUUID() };
+  const mine: Props = { tenant, clientId: grant.clientId, maySign: signs, correlationId: crypto.randomUUID() };
   return handler(request, env, { props: mine, waitUntil: (p: Promise<unknown>) => ctx.waitUntil(p), passThroughOnException() {} } as unknown as ExecutionContext);
 }

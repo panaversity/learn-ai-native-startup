@@ -37,6 +37,7 @@
 | 2. Core | Search by meaning, model router, paid check | Later | 32, 29, 37 |
 | 3. Trust | Sign-in, companies, roles, tenant module, forced row-level security | Slice | 20 |
 | 3. Trust | Security review | Slice | 24 |
+| 3. Trust | Usage rows, one ID per job, the weekly report (`docs/usage.md`) | Slice | 25 |
 | 3. Trust | Cross-tenant suite in CI, full audit log, enterprise sign-in | Later | 30, 33, 47 |
 | 4. Data | Neon, Durable Objects, Workflows, Queues, R2 for receipts | Slice | 18, 19 |
 | 4. Data | AI Gateway, Stripe | Later | 29, 37 |

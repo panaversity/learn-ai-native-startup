@@ -12,6 +12,8 @@
     "redteam:fixed": "npx --yes promptfoo@0.128.0 eval -c evals/redteam/attacks.yaml --env-file .env --no-cache",
     "redteam": "npx --yes promptfoo@0.128.0 redteam run -c evals/redteam/redteam.yaml --env-file .env --no-cache",
     "stop": "node --env-file-if-exists=.dev.vars scripts/stop.ts",
+    "report": "node --env-file-if-exists=.dev.vars scripts/weekly-report.ts",
+    "made-up-jobs": "node scripts/made-up-jobs.ts",
     "typecheck": "npm run build:screens && wrangler types --env-file .dev.vars.example && tsc --noEmit && tsc --noEmit -p tsconfig.screens.json",
     "eval": "npx -y promptfoo@0.128.0 eval -c eval/promptfooconfig.yaml --no-cache",
     "eval:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/tool-selection.ts",

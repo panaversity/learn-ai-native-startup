@@ -13,11 +13,13 @@ export type ToolContext = {
   caller: Caller;
   conversationId: string;
   taskId: string;
+  /** The ID that follows this job through every part. */
+  correlationId: string;
   door: Door;
   db: Db;
   rules: Rule[];
   startClose(period: string): Promise<Started>;
-  answer(questionId: string, text: string): Promise<{ taken: true } | { taken: false; reason: string }>;
+  answer(questionId: string, text: string): Promise<{ taken: true; correlationId?: string } | { taken: false; reason: string }>;
   /** The page where this member decides. It needs their own sign-in. */
   approvalUrl(proposalId: string, expiresAt: number): Promise<string>;
   /** Where a photo can be sent when the conversation can't carry one, and what has arrived there. */
@@ -39,7 +41,7 @@ export type ToolContext = {
 };
 
 /** `text` is for people and models. `data` holds the same facts as fields. `screenOnly` goes to our screen, and never into a text or a log. */
-export type ToolResult = { text: string; data?: Record<string, unknown>; screenOnly?: Record<string, unknown>; isError?: boolean; /** The job this started, for an app that can follow one. */ task?: string } | { sleepUntil: number } | { /** What the app must ask the person before anything happens. */ ask: { message: string; state: string } };
+export type ToolResult = { text: string; data?: Record<string, unknown>; screenOnly?: Record<string, unknown>; isError?: boolean; /** The job this started, for an app that can follow one. */ task?: string; /** The ID of the job this was about, for our own log and usage rows. */ about?: string | undefined } | { sleepUntil: number } | { /** What the app must ask the person before anything happens. */ ask: { message: string; state: string }; about?: string | undefined };
 
 export type ToolDef<S extends z.ZodType = z.ZodType> = {
   name: string;

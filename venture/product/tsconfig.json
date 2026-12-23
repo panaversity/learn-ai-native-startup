@@ -22,6 +22,8 @@
     "src",
     "test",
     "scripts/tool-selection.ts",
+    "scripts/weekly-report.ts",
+    "scripts/made-up-jobs.ts",
     "vitest.config.ts",
     "vitest.cost.config.ts"
   ],

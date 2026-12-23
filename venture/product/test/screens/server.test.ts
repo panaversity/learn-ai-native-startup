@@ -112,7 +112,8 @@ describe("approving from the screen", () => {
     const { ticket } = month._meta["closebook/screen"];
     expect(JSON.stringify([month.content, month.structuredContent])).not.toContain(ticket); // the model never gets it
     const { proposalId } = month.structuredContent.approval;
-    expect((await accountant.call("decide_close", { proposalId, decision: "approve", note: "", ticket })).data).toMatchObject({ status: "APPROVED" });
+    expect((await accountant.call("decide_close", { proposalId, decision: "approve", note: "", minutes: 25, ticket })).data).toMatchObject({ status: "APPROVED" });
+    expect(await rows(shop.companyId, "SELECT outcome, review_minutes FROM usage WHERE part = 'review'")).toEqual([{ outcome: "accepted", review_minutes: 25 }]);
     await eventually(() => rows(shop.companyId, "SELECT 1 FROM statements WHERE closed_at IS NOT NULL"), (r) => r.length === 1);
     expect(await eventually(status, (s) => s === "COMMITTED")).toBe("COMMITTED");
     expect(await rows(shop.companyId, "SELECT via, member_id FROM audit WHERE kind = 'transition' AND member_id = 'rae'")).toEqual([{ via: "screen", member_id: "rae" }]);

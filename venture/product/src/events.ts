@@ -11,6 +11,7 @@ import { openDoor } from "./doors.ts";
 import { Day, Period } from "./dsor/port.ts";
 import { logFailure } from "./log.ts";
 import { Money } from "./money.ts";
+import { insertUsage, type Usage } from "./usage.ts";
 
 // In: the bank feed ----------------------------------------------------------
 
@@ -62,8 +63,9 @@ export type Work =
   | ({ kind: "event" } & OurEvent)
   | { kind: "start_close"; companyId: string; memberId: string; period: string }
   | { kind: "whatsapp"; message: InMessage }
-  | { kind: "reply"; companyId: string; conversationId: string; operationId: string }
-  | { kind: "expense"; companyId: string; memberId: string; proposalId: string }
+  | { kind: "reply"; companyId: string; conversationId: string; operationId: string; correlationId?: string }
+  | { kind: "expense"; companyId: string; memberId: string; proposalId: string; correlationId?: string }
+  | { kind: "usage"; companyId: string; row: Usage }
   | { kind: "people_changed"; companyId: string; memberId: string }
   | { kind: "send"; companyId: string };
 
@@ -114,13 +116,14 @@ async function perform(work: Work, env: Env): Promise<void> {
       await deliver(env, work);
       return wakeSender(env, work.companyId);
     case "start_close":
-      await startClose(env, { companyId: work.companyId, memberId: work.memberId, via: "agent" }, work.period, { again: false });
+      await startClose(env, { companyId: work.companyId, memberId: work.memberId, via: "agent" }, work.period, { again: false, byPerson: false });
       return;
     case "whatsapp": return handleWhatsApp(env, work.message);
     case "expense":
       await finishExpense(env, work);
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
+    case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
       const state = await env.CLOSEBOOK_WORKER.getByName(conversationName(work.companyId, work.conversationId)).reply(work.operationId);
@@ -131,13 +134,17 @@ async function perform(work: Work, env: Env): Promise<void> {
   }
 }
 
+/** The job this work belongs to, if it belongs to one. */
+const jobIn = (work: Work): string | undefined =>
+  "correlationId" in work ? work.correlationId : work.kind === "usage" ? work.row.correlationId : work.kind === "event" && "correlationId" in work.payload ? work.payload.correlationId : undefined;
+
 export async function consume(batch: MessageBatch<Work>, env: Env): Promise<void> {
   const one = async (message: Message<Work>) => {
     try {
       await perform(message.body, env);
       message.ack();
     } catch (error) {
-      logFailure(`${message.body.kind} failed and will be tried again`, error);
+      logFailure(`${message.body.kind} failed and will be tried again`, error, jobIn(message.body));
       message.retry({ delaySeconds: 30 });
     }
   };

@@ -36,7 +36,7 @@ If the month is too large for the screen, it says so and links to our page. Nobo
 | Open, refresh | `list_open_questions`, `review_close` | owner or reviewer; reviewer | yes |
 | Choose or write | `save_review_draft` | owner | no |
 | Send answers | `answer_question`, once for each | owner | yes |
-| Approve, send back | `decide_close` | reviewer | no |
+| Approve, send back, and about how many minutes it took, if they want to say | `decide_close` | reviewer | no |
 
 Hiding a tool protects nothing. Every call is checked on the server, like any other.
 

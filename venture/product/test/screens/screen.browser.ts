@@ -85,11 +85,12 @@ describe("the accountant's month", () => {
     const [open, entry] = await Promise.all([screen.getByText("No approved rule covers it").boundingBox(), screen.getByText("INV-104 settled").boundingBox()]);
     expect(open!.y).toBeLessThan(entry!.y);
     await screen.getByRole("textbox", { name: /note/i }).fill("fine");
+    await screen.getByRole("spinbutton", { name: /how many minutes/i }).fill("25");
     await screen.getByRole("button", { name: "Approve and sign" }).click();
     expect(calls).toEqual([]);
     await screen.getByRole("button", { name: /Yes, sign 2026-11/ }).dblclick();
     await screen.getByRole("status").getByText(/approved/i).waitFor();
-    expect(calls).toEqual([{ name: "decide_close", args: { proposalId: "prop-1", decision: "approve", note: "fine", ticket: "the-ticket" } }]);
+    expect(calls).toEqual([{ name: "decide_close", args: { proposalId: "prop-1", decision: "approve", note: "fine", minutes: 25, ticket: "the-ticket" } }]);
     expect(await screen.getByRole("button", { name: /sign|Send back/ }).count()).toBe(0);
     await page.close();
   });

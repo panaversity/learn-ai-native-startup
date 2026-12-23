@@ -7,6 +7,7 @@ import { openLink } from "./links.ts";
 import { approvalHtml } from "./screens/page.tsx";
 import { approvalView } from "./screens/view.ts";
 import { visitorOf } from "./tenant.ts";
+import { minutesFrom } from "./usage.ts";
 
 const STATUS: Record<string, number> = { EXPIRED: 410, ALREADY_DECIDED: 409, APPROVAL_MISMATCH: 409, EVIDENCE_STORE_UNAVAILABLE: 503 };
 
@@ -40,7 +41,7 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   const form = await request.formData();
   const decision = form.get("decision");
   if (decision !== "approve" && decision !== "reject") return page(400, "Choose approve or send back", "");
-  const out: Outcome = await door.decide(caller, claims.proposalId, decision, String(form.get("payloadHash")), String(form.get("note") ?? ""));
+  const out: Outcome = await door.decide(caller, claims.proposalId, decision, String(form.get("payloadHash")), String(form.get("note") ?? ""), minutesFrom(form.get("minutes")));
   if (p) await afterDecision(env, caller, claims.proposalId, out);
   if (out.status === "DENIED") return page(STATUS[out.code] ?? 403, "Nothing was changed", `<p>${escape(out.reason)}.</p>`);
   return page(200, decision === "approve" ? "Approved" : "Sent back", "<p>You can close this page.</p>");

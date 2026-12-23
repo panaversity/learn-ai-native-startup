@@ -6,7 +6,7 @@ import type { Db, Query } from "./db.ts";
 import { may } from "./roles.ts";
 import type { Tenant } from "./tenant.ts";
 
-export type CloseNews = { period: string; jobId: string; count?: number; reviewerId?: string; status?: string };
+export type CloseNews = { period: string; jobId: string; count?: number; reviewerId?: string; status?: string; correlationId?: string };
 type AppEvent = { title: string; description: string; summary(n: CloseNews): string };
 
 /** The role for each is in `roles.ts`. A summary is ours: it never holds an amount, a name or a record's text. */

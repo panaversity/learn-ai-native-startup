@@ -15,6 +15,7 @@ CloseBook helps a shop close its books each month. An AI does the preparation, a
 | Names of your customers and suppliers in those papers | They come with the papers | With them | The same |
 | Names, emails and WhatsApp numbers of your team | To sign in, and to send messages | Our database | While they are in your team. We remove them when you ask |
 | Messages with CloseBook | To do what you asked, and to find mistakes | Cloudflare | [12 months] |
+| How much work each job took: its kind, the AI's use and cost, the minutes your accountant tells us, and whether they accepted it | To set a fair price, and to find mistakes. It holds no text of yours | Our database | With the books |
 | Who approved what, and when | To show who decided | Our database | With the books |
 
 Please don't send bank passwords, card numbers, or anything about staff pay or health. If it arrives, we delete it and tell you.

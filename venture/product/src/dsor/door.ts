@@ -4,18 +4,19 @@ import { type Db, type Query, StoreUnavailable } from "../db.ts";
 import type { Applied, Rule } from "../rules/rules.ts";
 import { may, type Role } from "../roles.ts";
 import { Denied, type Operation, type Posting, prepare, type Prepared } from "./operations.ts";
+import { insertUsage } from "../usage.ts";
 import { type BankLine, type Caller, type LedgerPort, Refused } from "./port.ts";
 
 export type ProposalStatus = "PENDING" | "APPROVED" | "REJECTED" | "EXPIRED" | "EXECUTING" | "COMMITTED" | "FAILED" | "INVALIDATED" | "OUTCOME_UNKNOWN";
 export type Outcome =
-  | { status: ProposalStatus; proposalId: string; reviewerId: string; expiresAt: number; reason: string; note?: string }
+  | { status: ProposalStatus; proposalId: string; reviewerId: string; expiresAt: number; reason: string; note?: string; correlationId: string }
   | { status: "DENIED"; code: string; reason: string };
 
 export type Proposal = {
   proposalId: string; key: string; operation: Operation; period: string;
   payload: { input: unknown; posting: Posting; needs: string[] };
   payloadHash: string; requestedBy: string; reason: string; status: ProposalStatus;
-  reviewerId: string; expiresAt: number; note: string | null; conversationId: string; taskId: string | null;
+  reviewerId: string; expiresAt: number; note: string | null; conversationId: string; taskId: string | null; correlationId: string;
 };
 
 type Options = {
@@ -29,6 +30,9 @@ type Options = {
 type AuditRow = { kind: "decision" | "intent" | "outcome" | "transition"; operation: string; outcome: string; reason?: string; proposal?: Proposal | undefined; controls?: Applied[] };
 
 const denied = (code: string, reason: string): Outcome => ({ status: "DENIED", code, reason });
+
+/** Where the work is: the close it belongs to, or the conversation. */
+const jobOf = (p: Proposal) => p.conversationId.replace(/^process:/, "");
 
 /** The same value always gives the same text, whatever order its fields came in. */
 export function canonical(value: unknown): string {
@@ -64,7 +68,7 @@ export class Door {
   }
 
   /** Decides on a command and records the decision. It never touches the books. */
-  propose(caller: Caller, operation: Operation, input: unknown, key: string, origin: { conversationId: string; taskId?: string }): Promise<Outcome> {
+  propose(caller: Caller, operation: Operation, input: unknown, key: string, origin: { conversationId: string; taskId?: string; correlationId?: string }): Promise<Outcome> {
     return this.guard(async () => {
       const refusal = await this.unauthorized(caller, operation);
       if (refusal) return refusal;
@@ -85,7 +89,7 @@ export class Door {
         proposalId: `prop-${crypto.randomUUID()}`, key, operation, period: prepared.posting.period, payload,
         payloadHash: await sha256(canonical(payload)), requestedBy: caller.memberId,
         reason: prepared.needs.join("; "), status: waits ? "PENDING" : "APPROVED", reviewerId: "",
-        expiresAt: this.o.now() + this.o.approvalMs, note: null, conversationId: origin.conversationId, taskId: origin.taskId ?? null,
+        expiresAt: this.o.now() + this.o.approvalMs, note: null, conversationId: origin.conversationId, taskId: origin.taskId ?? null, correlationId: origin.correlationId ?? crypto.randomUUID(),
       };
 
       const stored = await this.o.db.tx(caller.companyId, async (q) => {
@@ -95,9 +99,9 @@ export class Door {
         const p = proposal;
         // The insert is the claim: of two calls with one key, or two closes of one month, one gets in.
         const claimed = await q(
-          `INSERT INTO proposals (company_id, proposal_id, idempotency_key, operation, period, payload, payload_hash, requested_by, reason, status, reviewer_id, expires_at, conversation_id, task_id)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, to_timestamp($12 / 1000.0), $13, $14) ON CONFLICT DO NOTHING RETURNING 1`,
-          [caller.companyId, p.proposalId, key, operation, p.period, JSON.stringify(payload), p.payloadHash, p.requestedBy, p.reason, p.status, p.reviewerId, p.expiresAt, p.conversationId, p.taskId]);
+          `INSERT INTO proposals (company_id, proposal_id, idempotency_key, operation, period, payload, payload_hash, requested_by, reason, status, reviewer_id, expires_at, conversation_id, task_id, correlation_id)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, to_timestamp($12 / 1000.0), $13, $14, $15) ON CONFLICT DO NOTHING RETURNING 1`,
+          [caller.companyId, p.proposalId, key, operation, p.period, JSON.stringify(payload), p.payloadHash, p.requestedBy, p.reason, p.status, p.reviewerId, p.expiresAt, p.conversationId, p.taskId, p.correlationId]);
         if (claimed.length === 0) return "TAKEN" as const;
         await this.audit(q, caller, { kind: "decision", operation, outcome: waits ? "REQUIRE_APPROVAL" : "ALLOW", reason: p.reason, proposal, controls: prepared.controls });
         return "STORED" as const;
@@ -112,7 +116,7 @@ export class Door {
   }
 
   /** The reviewer's yes or no. Only the named person, acting directly, on exactly what they were shown. */
-  decide(caller: Caller, proposalId: string, decision: "approve" | "reject", payloadHash: string, note = ""): Promise<Outcome> {
+  decide(caller: Caller, proposalId: string, decision: "approve" | "reject", payloadHash: string, note = "", minutes: number | null = null): Promise<Outcome> {
     return this.guard(async () => {
       if (caller.via === "agent") return this.refuse(caller, "decide", "AGENT_CANNOT_APPROVE", "A person approves, never the worker");
       const refusal = await this.unauthorized(caller, "decide");
@@ -127,7 +131,8 @@ export class Door {
       }
       if (payloadHash !== p.payloadHash) return refuse("APPROVAL_MISMATCH", "This isn't what was shown");
       const to = decision === "approve" ? "APPROVED" : "REJECTED";
-      const moved = await this.move(caller, p, ["PENDING"], to, { kind: "transition", reason: note.slice(0, 500) }, note.slice(0, 500));
+      const moved = await this.move(caller, p, ["PENDING"], to, { kind: "transition", reason: note.slice(0, 500) }, note.slice(0, 500),
+        (q) => insertUsage(q, caller.companyId, { key: `review:${proposalId}`, correlationId: p.correlationId, job: jobOf(p), part: "review", work: p.operation, review: { outcome: to === "APPROVED" ? "accepted" : "corrected", minutes } }));
       if (!moved) return refuse("ALREADY_DECIDED", "This was already decided");
       return this.view({ ...p, status: to, note });
     });
@@ -294,15 +299,16 @@ export class Door {
   }
 
   private view(p: Proposal): Outcome {
-    const { proposalId, status, reviewerId, expiresAt, reason, note } = p;
-    return { status, proposalId, reviewerId, expiresAt, reason, ...(note && { note }) };
+    const { proposalId, status, reviewerId, expiresAt, reason, note, correlationId } = p;
+    return { status, proposalId, reviewerId, expiresAt, reason, correlationId, ...(note && { note }) };
   }
 
   /** Changes the status only from one of the expected ones, and records it in the same transaction. */
-  private move(caller: Caller, p: Proposal, from: ProposalStatus[], to: ProposalStatus, entry: Pick<AuditRow, "kind" | "reason">, note?: string): Promise<boolean> {
+  private move(caller: Caller, p: Proposal, from: ProposalStatus[], to: ProposalStatus, entry: Pick<AuditRow, "kind" | "reason">, note?: string, also?: (q: Query) => Promise<void>): Promise<boolean> {
     return this.o.db.tx(caller.companyId, async (q) => {
       const moved = await q("UPDATE proposals SET status = $1, note = COALESCE($2, note) WHERE proposal_id = $3 AND status = ANY($4) RETURNING 1", [to, note || null, p.proposalId, from]);
       if (moved.length) await this.audit(q, caller, { ...entry, operation: p.operation, outcome: to, proposal: p });
+      if (moved.length) await also?.(q);
       return moved.length > 0;
     });
   }
@@ -315,7 +321,7 @@ export class Door {
     return {
       proposalId: p.proposal_id!, key: p.idempotency_key!, operation: p.operation!, period: p.period!, payload: p.payload!, payloadHash: p.payload_hash!,
       requestedBy: p.requested_by!, reason: p.reason!, status: p.status!, reviewerId: p.reviewer_id!, expiresAt: p.expires_at.getTime(),
-      note: p.note!, conversationId: p.conversation_id!, taskId: p.task_id!,
+      note: p.note!, conversationId: p.conversation_id!, taskId: p.task_id!, correlationId: p.correlation_id!,
     };
   }
 

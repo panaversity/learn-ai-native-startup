@@ -10,6 +10,7 @@ export const approvalHtml = (view: ApprovalView, payloadHash: string): string =>
       <form method="post">
         <input type="hidden" name="payloadHash" value={payloadHash} />
         <label>Note<textarea name="note" maxLength={500} /></label>
+        <label>About how many minutes did checking take? You may leave it empty.<input type="number" name="minutes" min={0} max={600} /></label>
         <button className="main" name="decision" value="approve">Approve and sign</button>
         <button name="decision" value="reject">Send back</button>
       </form>
