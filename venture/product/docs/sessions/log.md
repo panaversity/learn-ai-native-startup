@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, the rules of ChatGPT's directory
+
+- Read, now that the pages can be opened: OpenAI's rules, and the book's lessons 37.6, 37.7 and 37.9.
+- Changed: `/plans` for AI apps, an explicit `openWorldHint`, `npm run reference`, the ChatGPT listing, the build-or-rent page.
+- Open: a password for reviewers, and signing by code inside ChatGPT.
+
 ## 2026-12-25, step 50, the story
 
 - Written: a memo for a first accountant, a data room, a portfolio and where to go next. The case study is an empty frame.

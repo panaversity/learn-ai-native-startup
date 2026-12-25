@@ -21,7 +21,7 @@ import { type LedgerPort, Period } from "./dsor/port.ts";
 import { CONNECTOR_INSTRUCTIONS } from "./instructions.ts";
 import { logFailure, logJob } from "./log.ts";
 import { may } from "./roles.ts";
-import { refuseUnpaid } from "./billing/page.ts";
+import { plansAddress, refuseUnpaid } from "./billing/page.ts";
 import { type Tenant, tenantOfGrant, unpaid } from "./tenant.ts";
 import review from "../dist/screens/review.json" with { type: "json" };
 import { contextOutside } from "./tools/context.ts";
@@ -89,7 +89,7 @@ function addTool(server: McpServer, def: ToolDef): void {
   const standard = (def.input as z.ZodObject)["~standard"];
   const shown = { "~standard": { ...standard, validate: (value: unknown) => ({ value }) } } as unknown as z.ZodObject;
   const ui = { ...(def.screen && { resourceUri: REVIEW }), ...(def.hidden && { visibility: ["app" as const] }) };
-  registerAppTool(server, def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: def.annotations, _meta: { ui } }, async (args: unknown, ctx: ServerContext) => {
+  registerAppTool(server, def.name, { title: def.title, description: def.description, inputSchema: shown, ...(def.output && { outputSchema: def.output }), annotations: { ...def.annotations, openWorldHint: false }, _meta: { ui } }, async (args: unknown, ctx: ServerContext) => {
     const input = args ?? {};
     const able = abilities(ctx);
     const app = { canAsk: canAsk(able), maySign: props().maySign, state: ctx.mcpReq.requestState<string | undefined>(), responses: ctx.mcpReq.inputResponses };
@@ -106,9 +106,9 @@ function addTool(server: McpServer, def: ToolDef): void {
       const { tenant, correlationId } = props();
       await recordUsage(env, tenant.caller.companyId, { key: `call:${correlationId}`, correlationId: out.about ?? correlationId, job: `app:${def.name}`, part: "call", work: def.name });
     }
-    // Paying happens on our own site. An app that can open a page asks the person to go there, once; the others get the same link in words.
+    // An app that can open a page offers the one that explains the plans, once; the others get the same link in words.
     if ("unpaid" in out && able?.elicitation?.url && app.responses === undefined) {
-      return inputRequired({ inputRequests: { pay: inputRequired.elicitUrl({ url: `${env.BASE_URL}/billing`, message: `${props().tenant.company} has no paid plan now. Choose one on CloseBook's own site, then ask again. Never type a card into a chat.` }) } }) as never;
+      return inputRequired({ inputRequests: { pay: inputRequired.elicitUrl({ url: plansAddress(env), message: `${props().tenant.company} has no plan now, so new work can't start. Its books stay open to read. This page explains the plans. Never type a card into a chat.` }) } }) as never;
     }
     if ("ask" in out) return inputRequired({ requestState: out.ask.state, inputRequests: { approve: inputRequired.elicit({ message: out.ask.message, requestedSchema: YES_OR_NO }) } }) as never;
     const job = out.task && knowsTasks(able) ? await jobOf(out.task) : null;

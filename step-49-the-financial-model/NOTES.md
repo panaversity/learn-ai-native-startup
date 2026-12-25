@@ -11,7 +11,9 @@
 - `venture/product/reports/financial-model.ts`, run with `npm run finance`.
 - `venture/docs/finance/`: plan, fleet and price, raising, reference worker.
 
-**Not read:** the book's lessons 37.6, 37.7 and 37.9. The site can't be opened from where the AI works.
+- `npm run reference`: one command for everything the reference worker proves.
+
+The book's lessons 37.6, 37.7 and 37.9 were read on 2026-12-25, after a first draft without them.
 
 ## Tests
 
@@ -21,7 +23,7 @@
 
 - **The accountant's hours, not customers, end the growth.** The usual startup model has no line for that.
 - At $150 and ten shops nearly nothing is left. The price holds only if checking gets shorter.
-- Renting the harness would be cheaper. We stay because the move costs more than it saves.
+- **By the book's own test we should have rented the harness.** Owning never pays on cost at our numbers. We stay because moving costs more than it saves.
 - By our own list, all four signs say not to raise.
 
 ## Tenant isolation
@@ -35,7 +37,7 @@ The step changes nothing in the product. The model reads no customer's data.
 | The sums | 9 | Tests, worked out by hand |
 | The assumptions | 2 | None is measured |
 | Honest about limits | 9 | One table shows what breaks the plan |
-| Fleet, price, build or rent | 5 | The method was drafted without the book's pages |
+| Fleet, price, build or rent | 7 | The book's method, on assumed numbers |
 
 ## Open, and only the founder can do it
 
@@ -43,7 +45,7 @@ The step changes nothing in the product. The model reads no customer's data.
 - [ ] Run the model with your own cash and pay. Keep the output private
 - [ ] Time an accountant on one made-up month
 - [ ] Decide: our own money or an investor's, and the day on which you would stop
-- [ ] Read lessons 37.6, 37.7 and 37.9, and correct two pages
+- [ ] Read lessons 37.6, 37.7 and 37.9, and argue with our two pages
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
 

@@ -11,6 +11,8 @@ A made-up company in the real product. **No customer's data, and no way to any.*
 | Wall | the same as for every shop: `product/test/cross-tenant/`. The reviewer's shop has no special right |
 | After the review | close its sessions. Empty and fill it again before the next one |
 
+**OpenAI won't take that** (read on 2026-12-25): their reviewers need a name and a password, and no code by email. *Proposed:* a password for the two people of this one shop, on a sign-in page of its own, off when no review runs. It isn't built, because it opens a new way in: the founder decides first.
+
 ## Steps for the reviewer
 
 1. Connect CloseBook, sign in as the owner, choose the shop. *You see its name.*

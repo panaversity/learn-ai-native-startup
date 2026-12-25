@@ -22,6 +22,8 @@ A shop pays for a month its accountant signed. The plan, the prices and why: `ve
 | A chat message, WhatsApp too | `receive` in `src/closebook-worker.ts` |
 | A process, whoever starts it, the schedule too | `startClose` |
 
+In an AI app the refusal links to `/plans`, which explains and sells nothing: OpenAI's directory forbids a link to a page where one buys. Our own pages and API link to `/billing`.
+
 Only new work is stopped: `NEW_WORK` in `src/billing/plans.ts`. **A new tool that costs money goes in there.** Bank lines still come in, because they are the shop's records.
 
 ## When an answer from Stripe gets lost

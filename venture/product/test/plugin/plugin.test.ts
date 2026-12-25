@@ -50,7 +50,7 @@ describe("a shop without a plan", () => {
       const { result: out } = await callTool(access, name, INPUT[name]!);
       const said = JSON.stringify(out ?? {});
       expect([name, said]).not.toEqual([name, expect.stringContaining("INVALID_INPUT")]);
-      if (paidOnes.includes(name)) expect([name, out.isError, said.includes("https://closebook.test/billing")]).toEqual([name, true, true]);
+      if (paidOnes.includes(name)) expect([name, out.isError, said.includes("https://closebook.test/plans")]).toEqual([name, true, true]);
       else expect([name, said.includes("PAYMENT_NEEDED")]).toEqual([name, false]);
     }
     expect(await rows(companyId, "SELECT 1 FROM jobs")).toEqual([]);

@@ -38,6 +38,7 @@
     "disputes": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/disputes.ts",
     "contribution": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/contribution.ts",
     "sensitivity": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars reports/sensitivity.ts",
+    "reference": "vitest run test/closebook.test.ts test/closing.test.ts test/door.test.ts test/deletion.test.ts test/cross-tenant test/learning test/platform test/usage test/reports test/billing && npm run test:lab",
     "finance": "node --experimental-transform-types --disable-warning=ExperimentalWarning reports/financial-model.ts",
     "status": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/status-page.ts",
     "trace": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/trace.ts",

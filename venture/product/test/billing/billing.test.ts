@@ -14,7 +14,7 @@ import { onSchedule, consume, type Work } from "../../src/events.ts";
 import { makeKey } from "../../src/platform/keys.ts";
 import { authorize } from "../mcp/connect.ts";
 import { callTool } from "../long-work/rpc.ts";
-import { as } from "../people.ts";
+import { as, browser } from "../people.ts";
 import { appDb, demoShop, goodClose, rows, seed, TEST_RULES } from "../seed.ts";
 import { fakeStripe } from "./fake-stripe.ts";
 
@@ -201,14 +201,19 @@ describe("a shop that doesn't pay", () => {
     expect(await rows(shop.companyId, "SELECT to_member FROM outbox WHERE kind = 'billing'")).toEqual([{ to_member: "olive" }]);
 
     const asked = await callTool(access, "start_close", { period: NOV }, { elicitation: { url: {} } });
-    expect(asked.result).toMatchObject({ resultType: "input_required", inputRequests: { pay: { method: "elicitation/create", params: { mode: "url", url: "https://closebook.test/billing" } } } });
+    expect(asked.result).toMatchObject({ resultType: "input_required", inputRequests: { pay: { method: "elicitation/create", params: { mode: "url", url: "https://closebook.test/plans" } } } });
     expect(JSON.stringify(asked)).not.toMatch(/requestedSchema|stripe\.com/);
     // They said yes, and haven't paid: the app's word changes nothing, and it isn't asked for ever.
     const after = await callTool(access, "start_close", { period: NOV }, { elicitation: { url: {} } }, { inputResponses: { pay: { action: "accept" } } });
     expect(after.result).toMatchObject({ isError: true });
     // An app that can't open a page gets the same link in words.
     const words = await callTool(access, "start_close", { period: NOV });
-    expect(words.result.content[0].text).toContain("https://closebook.test/billing");
+    expect(words.result.content[0].text).toContain("https://closebook.test/plans");
+    // OpenAI's directory refuses an app that leads to a page where a person buys: the page explains, and nothing more.
+    expect(JSON.stringify([asked, words])).not.toContain("/billing");
+    const plans = await (await browser().get("/plans")).text();
+    expect(plans).toContain("What CloseBook costs");
+    expect(plans).not.toMatch(/<form|<button|\/billing|stripe/i);
     // Paid: the same call works.
     await shop.pays();
     expect((await callTool(access, "start_close", { period: NOV })).result.isError).toBeUndefined();

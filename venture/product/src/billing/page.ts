@@ -12,15 +12,26 @@ import { customerOf, ensureCustomer } from "./billing.ts";
 import { BANDS, CURRENCY, standingOf, UNPAID } from "./plans.ts";
 import { managePage, payPage, stripeFor } from "./stripe.ts";
 
-/** Written down like any refusal, with the way to our own page. The page asks for a sign-in, so the link alone is worth nothing. */
+/** What an AI app may show: OpenAI's directory allows a page that explains plans, and no link to one where a person buys. */
+export const plansAddress = (env: Env) => `${env.BASE_URL}/plans`;
+
+/** Written down like any refusal, with the page that explains the plans. */
 export async function refuseUnpaid(env: Env, caller: Caller, action: string): Promise<ToolResult> {
   const out = await openDoor(env).refuse(caller, action, ...UNPAID);
-  return refused(...UNPAID, out.status === "DENIED" ? ` ${env.BASE_URL}/billing` : "");
+  return refused(...UNPAID, out.status === "DENIED" ? ` ${plansAddress(env)}` : "");
 }
 
 const home = '<p><a href="/">Home</a></p>';
 const day = (d: Date | null) => d?.toISOString().slice(0, 10) ?? "";
 const Form = z.discriminatedUnion("do", [z.strictObject({ do: z.literal("pay") }), z.strictObject({ do: z.literal("manage") }), z.strictObject({ do: z.literal("dispute"), period: Period, note: z.string().trim().min(1).max(1000) })]);
+
+const prices = () => `<p>You pay for a month when your accountant has signed it. A month they send back costs nothing.</p>
+<table><tr><th>Bank lines in the month<th>Price${BANDS.map((b, i) => `<tr><td>${b.upTo === Infinity ? `more than ${BANDS[i - 1]!.upTo}` : `up to ${b.upTo}`}<td>${b.amount} ${CURRENCY}`).join("")}</table>`;
+
+/** For anybody, without a sign-in. Nothing here buys, and nothing here leads to a page that does. */
+export const plansPage = () => page(200, "What CloseBook costs", `${prices()}
+<h2>Without a plan</h2><p>Your books stay open to read, and a month that has begun goes on. No new month starts, and no new cost is recorded.</p>
+<h2>Who can change it</h2><p>The shop's owner, signed in to CloseBook, under "Plan and payment". Nobody is ever asked for a card in a chat.</p>`);
 
 export async function billingPage(request: Request, env: Env): Promise<Response> {
   if (request.method !== "GET" && request.method !== "POST") return new Response("Not allowed", { status: 405 });
@@ -72,8 +83,7 @@ export async function billingPage(request: Request, env: Env): Promise<Response>
   const button = (what: string, label: string) => `<form method="post"><input type="hidden" name="do" value="${what}"><button>${label}</button></form>`;
   const state = (m: (typeof months)[number]) => (m.dispute_outcome === "upheld" ? "you don't pay for it" : m.dispute_outcome === "refused" ? "we looked, and the charge stays" : m.disputed_at ? "we are looking at it" : "");
   return page(200, "Plan and payment", `<p>For <strong>${escape(visitor.tenant.company)}</strong>. ${words}</p>
-<h2>What a month costs</h2><p>You pay for a month when your accountant has signed it. A month they send back costs nothing.</p>
-<table><tr><th>Bank lines in the month<th>Price${BANDS.map((b, i) => `<tr><td>${b.upTo === Infinity ? `more than ${BANDS[i - 1]!.upTo}` : `up to ${b.upTo}`}<td>${b.amount} ${CURRENCY}`).join("")}</table>
+<h2>What a month costs</h2>${prices()}
 ${paying ? button("manage", "Card, invoices, or end the plan") : button("pay", "Choose this plan")}
 <h2>Your months</h2>${months.length ? `<table><tr><th>Month<th>Lines<th>Price<th>${months.map((m) => `<tr><td>${m.period}<td>${m.bank_lines}<td>${m.amount} ${m.currency}<td>${state(m)}${m.dispute_answer ? `: ${escape(m.dispute_answer)}` : ""}`).join("")}</table>
 <h3>Was a month wrong?</h3><form method="post"><input type="hidden" name="do" value="dispute"><label>Month <select name="period">${months.filter((m) => !m.disputed_at).map((m) => `<option>${m.period}</option>`).join("")}</select></label><label>What was wrong? <textarea name="note" maxlength="1000" required></textarea></label><button>Tell us</button></form><p>A person looks at it, and answers you. Until then we don't charge a month that isn't charged yet.</p>` : "<p>None yet.</p>"}${home}`);

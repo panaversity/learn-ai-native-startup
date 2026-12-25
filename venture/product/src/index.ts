@@ -18,7 +18,7 @@ import { keysPage } from "./platform/keys-page.ts";
 import { aiAppsPage } from "./skills/page.ts";
 import { publicApi } from "./platform/public-api.ts";
 import { stripeWebhook } from "./billing/billing.ts";
-import { billingPage } from "./billing/page.ts";
+import { billingPage, plansPage } from "./billing/page.ts";
 import { accessPage } from "./access.ts";
 import { health } from "./alerts.ts";
 import { StoreUnavailable } from "./db.ts";
@@ -48,6 +48,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/ops/erase") return opsErase(request, env);
   if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
   if (pathname === "/documents") return documentsPage(request, env);
+  if (pathname === "/plans") return plansPage();
   if (pathname === "/billing") return billingPage(request, env);
   if (pathname === "/events/stripe") return stripeWebhook(request, env);
   if (pathname === "/access") return accessPage(request, env);

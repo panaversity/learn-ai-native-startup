@@ -38,7 +38,7 @@ describe("one definition, two faces", () => {
     for (const def of connectorTools) {
       const tool = shown.find((t) => t.name === def.name)!;
       expect(tool.description).toBe(def.description);
-      expect(tool.annotations).toMatchObject(def.annotations);
+      expect(tool.annotations).toEqual({ ...def.annotations, openWorldHint: false });
       expect(Object.keys(tool.inputSchema.properties ?? {})).toEqual(Object.keys((z.toJSONSchema(def.input, { io: "input" }).properties ?? {}) as object));
       expect(tool.inputSchema.additionalProperties).toBe(false);
       expect(tool.outputSchema).toBeTruthy();
