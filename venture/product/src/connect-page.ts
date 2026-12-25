@@ -2,6 +2,7 @@
 // it sends here, and checks it again when we answer, so nobody can change the app or its address on the way.
 import { letSign } from "./app-rights.ts";
 import { appName, callAuth } from "./auth.ts";
+import { mayConnect, NOT_LET_IN } from "./connect-rules.ts";
 import { escape, goTo, page } from "./html.ts";
 import { may } from "./roles.ts";
 import type { Visitor } from "./tenant.ts";
@@ -15,6 +16,7 @@ export async function askToConnect(env: Env, visitor: Exclude<Visitor, { kind: "
   if (name === null || !address) return failed("We don't know this request.");
   if (visitor.kind !== "member") return page(200, "Open a shop first", '<p>An AI app is connected to one shop, and none is open.</p><p><a href="/">Open or create one</a>, then start again from your AI app.</p>');
   const { tenant } = visitor;
+  if (!(await mayConnect(env, tenant))) return page(403, "Not allowed", `<p>${NOT_LET_IN} Ask them.</p>`);
   const signer = may(tenant.role, "approve_close");
   return page(200, "Connect an AI app?", `<p>An app that calls itself <strong>${escape(name)}</strong> asks to use <strong>${escape(tenant.company)}</strong> as you, ${escape(visitor.email)} (${tenant.role}).</p>
 <p>It will be sent to <strong>${escape(address.host || address.protocol)}</strong>. The name is the app's own claim, so check that address. If you didn't start this, don't allow it.</p>
@@ -27,6 +29,7 @@ export async function answerConnect(request: Request, env: Env, visitor: Exclude
   const accept = fields.decision === "allow";
   // The shop shown must still be the open one: it may have been switched in another tab.
   if (visitor.kind !== "member" || fields.shop !== visitor.tenant.caller.companyId) return failed("The open shop has changed.");
+  if (accept && !(await mayConnect(env, visitor.tenant))) return page(403, "Not allowed", `<p>${NOT_LET_IN} Ask them.</p>`);
   const out = await callAuth(env, request, "/oauth2/consent", { accept, oauth_query: fields.oauth_query ?? "" });
   const { url } = out.ok ? ((await out.json()) as { url?: string }) : {};
   if (!url || !URL.canParse(url, env.BASE_URL)) return failed("This request is too old, or was changed.");

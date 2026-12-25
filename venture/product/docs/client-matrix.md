@@ -10,7 +10,7 @@
 | Events: the app hears that a month waits | unconfirmed, probably not | unconfirmed | needs a webhook, which we don't offer (risk A10) | send an email or WhatsApp |
 | Elicitation: the app asks the person before signing | [reported as missing](https://dev.to/serverdex/which-mcp-clients-support-which-features-i-read-the-docs-59kb) | reported as missing | [reported as partial](https://mcpclients.dev/), unconfirmed | send a code by email, which the person types. Without the accountant's permission: only a link to our page |
 | A question before a tool that writes | expected | expected | [yes, by default](https://developers.openai.com/api/docs/guides/developer-mode) | don't rely on it. Our own checks are in code |
-| Skills over MCP | unconfirmed | unconfirmed | reported as partial | don't offer any yet: step 39 |
+| Skills over MCP | unconfirmed | unconfirmed | reported as partial | do nothing: every tool works without them. `skills-over-mcp.md` |
 
 Every fallback has a test with an app that lacks the feature: `test/mcp/`, `test/long-work/`, `test/screens/`.
 

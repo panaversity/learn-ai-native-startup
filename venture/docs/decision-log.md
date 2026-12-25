@@ -91,6 +91,8 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **Which parts can a screen have?** | a figure, comparison, trend, status board, list to do; also unpaid invoices; a map of all shops | **open: mine.** Built with the first five as a default I can change | They answer the questions the AI could think of | none: no customer has asked anything | what pilot owners ask that none of the five answers |
 | 2026-12-25 | Fixed parts, not screens written by the model | approved parts; HTML from the model | academy rail and default I kept | A record can carry HTML, and a model can invent a number | tests with HTML in a supplier's name | nothing |
 | 2026-12-25 | One page for the overview and the review screen | one page; two pages with a link between them | AI, technical | A click on a question opens it in the same place, with a way back | 6 browser tests | if the page gets slow: it is 554 KiB |
+| 2026-12-25 | **Which skills do we share, and which do we keep?** | share the method; per company only; keep all | **open: mine.** Default I can change: per company now, one shared after the expert, matching stays inside | A skill can be copied by anyone who connects | none | what an app does better with it, on staging |
+| 2026-12-25 | Who may connect an app is asked on every call | only at sign-in; on every call | AI, technical | A person who loses the right would stay in through an old app | a test | nothing |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

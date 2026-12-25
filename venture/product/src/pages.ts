@@ -19,7 +19,7 @@ const sorry = (status: number, why: string) => page(status, "That didn't work", 
 const Email = z.string().trim().toLowerCase().pipe(z.email());
 
 /** Only our own pages that need a sign-in. Anything else is dropped, so a link can't send people elsewhere. */
-const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|keys|billing|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
+const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|keys|ai-apps|billing|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
 
 /** An AI app sent them here. After signing in they go back to the app's own request, which is then checked from the start. */
 function whereNext(params: URLSearchParams): string {
@@ -86,7 +86,7 @@ ${can("import_records") ? '<h2>Records</h2><p><a href="/records">Bring in a mont
 ${can("read_access") ? '<h2>Access</h2><p><a href="/access">Who can get in, and who did</a></p>' : ""}
 ${can("manage_billing") ? '<h2>Plan and payment</h2><p><a href="/billing">Your plan, your months and what they cost</a></p>' : ""}
 ${can("manage_keys") ? '<h2>Your own software</h2><p><a href="/keys">Keys, addresses we tell, and our workers</a></p>' : ""}
-<h2>AI apps</h2>${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
+<h2>AI apps</h2>${can("manage_ai_apps") ? '<p><a href="/ai-apps">What apps are told about this shop, and who may connect one</a></p>' : ""}${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
 }
 

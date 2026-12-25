@@ -24,9 +24,11 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `app_rights`, `api_keys`, `webhooks`, `webhook_messages`, `connections` | What an app, a key or an address may do. Keys as hashes, a connection's secret encrypted | shop |
 | `workers`, `usage`, `feedback` | Which workers a shop has, what they cost, and what people told us about the product | shop |
 | `subscriptions`, `charges` | Whether a shop may start new work, its customer ID at Stripe, and one line for each month it owes, with a dispute in its own words. No card and no invoice | shop |
+| `company_skills`, `connect_rules` | What the shop's own AI apps are told about its books, in every version the owner made, with the owner's own rules. Who may connect an app: roles and member IDs | shop |
 | `files` | Which conversation each file came from: the lineage that a deletion follows | chat |
 | `documents`, `passages` | A shop's own papers, whole, and the same cut into passages with their numbers | the shop, or one paper on `/documents` |
 | `knowledge_passages` | The rules our expert approved, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
+| `shared_skills` | Our method, as the expert approved it, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
 | `placeholders` | What stands behind `[PERSON_1]` in a conversation: names and numbers we kept from the model | chat, or 30 days after it was last used |
 | `access_log` | Who got in, who changed what somebody may do, and what we did: IDs, times, and no name. The rows of `all` are ours, for every shop | shop, or when the period the founder set is over |
 | `access_reviews` | Which list of people and roles an owner confirmed, for which month | shop |

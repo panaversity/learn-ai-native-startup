@@ -5,6 +5,8 @@ import { inputRequired, McpServer, MissingRequiredClientCapabilityError, Protoco
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";
 import { createMcpHandler, getMcpAuthContext } from "agents/mcp/server";
 import { z } from "zod";
+import { mayConnect, NOT_LET_IN } from "./connect-rules.ts";
+import { skillsFor } from "./skills/serve.ts";
 import { listEvents, pollEvents, PollParams } from "./app-events.ts";
 import { type Abilities, asTask, canAsk, EVENTS, knowsTasks, TASKS } from "./app-tasks.ts";
 import { type JobView, readJob } from "./closing/jobs.ts";
@@ -129,6 +131,8 @@ function createServer(): McpServer {
   addTasksAndEvents(server);
   for (const def of connectorTools) addTool(server, def);
 
+  skillsFor(database(env.DATABASE_URL), props().tenant).attach(server);
+
   // The page is the same for everyone and holds no data. It asks for nothing from outside.
   const meta = { ui: { csp: { connectDomains: [], resourceDomains: [] }, prefersBorder: true } };
   registerAppResource(server, "review-screen", REVIEW, { title: "Review screen", description: "Where the owner answers questions and the accountant signs a month", _meta: meta }, async () => ({ contents: [{ uri: REVIEW, mimeType: RESOURCE_MIME_TYPE, text: review.html, _meta: meta }] }));
@@ -158,6 +162,7 @@ export async function mcpDoor(request: Request, ctx: ExecutionContext): Promise<
   // The token says who signed in and which shop they chose. Whether they still belong there is asked each time.
   const tenant = await tenantOfGrant(env, grant);
   if (!tenant) return new Response("You are no longer a member of this shop", { status: 403 });
+  if (!(await mayConnect(env, tenant))) return new Response(NOT_LET_IN, { status: 403 });
   const { companyId, memberId } = tenant.caller;
   if (!(await env.CALLS.limit({ key: `${companyId}:${memberId}` })).success) return new Response("Too many calls. Wait a minute", { status: 429, headers: { "retry-after": "60" } });
   const signs = may(tenant.role, "approve_close") && (await maySign(env, { companyId, memberId, clientId: grant.clientId }));

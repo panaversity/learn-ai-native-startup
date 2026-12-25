@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 39
+
+- Serve skills through MCP's own extension: one per shop, approved by its owner. The shared one waits for the expert.
+- Owners say who may connect an app, on `/ai-apps`.
+- Next: step 40, the plugin and the listing packages.
+
 ## 2026-12-25, step 38
 
 - Built `show_dashboard`: five approved parts, values read by the server. Twenty intents in the Promptfoo set.

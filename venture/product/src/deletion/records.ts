@@ -16,7 +16,7 @@ export const ERASED = "[erased]";
 const LIVE = "('PENDING', 'APPROVED', 'EXECUTING', 'OUTCOME_UNKNOWN')";
 
 /** Every table with a shop's rows, in the order they can go. A test compares it with the database. */
-export const TABLES = ["charges", "subscriptions", "webhook_messages", "webhooks", "api_keys", "workers", "connections", "files", "placeholders", "passages", "documents", "feedback", "usage", "app_rights", "member_events", "case_records", "jobs", "matters", "events_out", "events_in",
+export const TABLES = ["company_skills", "connect_rules", "charges", "subscriptions", "webhook_messages", "webhooks", "api_keys", "workers", "connections", "files", "placeholders", "passages", "documents", "feedback", "usage", "app_rights", "member_events", "case_records", "jobs", "matters", "events_out", "events_in",
   "whatsapp_links", "receipts", "entries", "postings", "open_documents", "bank_lines", "statements", "accounts", "audit", "proposals", "outbox", "questions", "steps", "assignments", "close_schedule", "company_ids", "members", "access_reviews", "access_log", "companies"] as const;
 
 const KEPT_OF_A_CHAT = [

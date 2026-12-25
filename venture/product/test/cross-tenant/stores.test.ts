@@ -54,7 +54,7 @@ describe("Postgres", () => {
   it("every table with a shop's rows has a wall that even its owner must pass", async () => {
     const all = await tables();
     expect(all.filter((t) => !t.rls || !t.forced)).toEqual([]);
-    expect(all.filter((t) => !t.keyed).map((t) => t.t)).toEqual(["knowledge_passages", "retention", "whatsapp_codes"]); // rules and periods that are the same for all, and a number before it belongs to any shop
+    expect(all.filter((t) => !t.keyed).map((t) => t.t)).toEqual(["knowledge_passages", "retention", "shared_skills", "whatsapp_codes"]); // rules and periods that are the same for all, and a number before it belongs to any shop
   });
   it("signed in to one shop, no table shows, changes, takes or loses a row of the other", async () => {
     const [a, b] = [await busy(), await busy()];
