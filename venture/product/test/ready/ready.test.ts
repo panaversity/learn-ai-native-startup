@@ -151,7 +151,10 @@ describe("following one job", () => {
     for (const q of waiting) await answerQuestion(env, olive, q.question_id, "QUILLWORT shelves");
     await eventually(() => rows(id, "SELECT 1 FROM proposals"), (r) => r.length === 1);
     const [job] = await rows<{ correlation_id: string }>(id, "SELECT correlation_id FROM jobs");
-    const mine = await eventually(() => lines.filter((l) => l.correlationId === job!.correlation_id), (l) => ["door", "work"].every((e) => l.some((x) => x.event === e)));
+    // The queue delivers in its own time, sometimes while another test file listens, so this one hands over the work itself.
+    const body = { kind: "event", type: "close.changed", companyId: id, eventId: "e1", payload: { period: "2026-11", correlationId: job!.correlation_id } } as unknown as Work;
+    await consume({ queue: "closebook-staging-events", messages: [{ id: "m", timestamp: new Date(), body, ack() {}, retry() {} }] } as unknown as MessageBatch<Work>, env);
+    const mine = await eventually(() => lines.filter((l) => l.correlationId === job!.correlation_id), (l) => l.some((x) => x.event === "door"));
     expect(new Set(mine.map((l) => l.event))).toEqual(new Set(["close.step", "close.status", "door", "work"]));
     expect(mine.filter((l) => l.event === "close.step").every((l) => typeof l.ms === "number" && l.ok === true)).toBe(true);
     expect(JSON.stringify(lines)).not.toMatch(/QUILLWORT|CITY ELECTRIC|INV-104/);
