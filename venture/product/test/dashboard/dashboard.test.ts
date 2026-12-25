@@ -6,6 +6,7 @@ import { monthsTo } from "../../src/dashboard.ts";
 import { NativeNeonLedger } from "../../src/dsor/native-neon.ts";
 import { BUDGET } from "../../src/screens/view.ts";
 import { connect } from "../mcp/connect.ts";
+import { eventually } from "../people.ts";
 import { appDb, demoShop, line, rows, seed, usd } from "../seed.ts";
 
 const [OCT, NOV] = ["2026-10", "2026-11"];
@@ -69,6 +70,7 @@ describe("what the server fills in", () => {
     const { shop, show } = await shopWith([]);
     const owner = await connect(shop.companyId, "olive");
     await owner.call("start_close", { period: NOV });
+    await eventually(() => rows(shop.companyId, "SELECT 1 FROM questions"), (r) => r.length > 0); // the close asks a moment later
     const { data, text } = await owner.call("show_dashboard", parts({ part: "status_board", show: "closes", to: NOV, months: 2 }, { part: "to_do", show: "open_questions" }));
     expect(data.parts[0].months.map((m: { period: string }) => m.period)).toEqual([OCT, NOV]);
     expect(data.parts[0].months[0]).toMatchObject({ status: "not_started", jobId: null });
