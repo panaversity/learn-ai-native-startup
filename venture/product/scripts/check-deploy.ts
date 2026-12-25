@@ -13,7 +13,7 @@ const wrong = (when: unknown, what: string) => { if (when) problems.push(what); 
 /** Everything the code reaches: what it calls it, and what it really is. */
 const parts = (c: ReturnType<typeof load>): [kind: string, binding: string, real: string][] => [
   ...c.queues.producers!.map((q) => ["queue", q.binding, q.queue] as [string, string, string]),
-  ...c.queues.consumers!.flatMap((q, i) => [["consumer", `${i}`, q.queue], ["failed", `${i}`, q.dead_letter_queue ?? ""]] as [string, string, string][]),
+  ...c.queues.consumers!.flatMap((q, i) => [["consumer", `${i}`, q.queue], ...(q.dead_letter_queue ? [["failed", `${i}`, q.dead_letter_queue]] : [])] as [string, string, string][]),
   ...c.r2_buckets.map((b) => ["bucket", b.binding, b.bucket_name ?? ""] as [string, string, string]),
   ...c.workflows.map((w) => ["workflow", w.binding, w.name] as [string, string, string]),
   ...c.ratelimits.map((r) => ["limit", r.name, r.namespace_id] as [string, string, string]),
@@ -40,6 +40,9 @@ if (only !== "--config-only") {
   wrong(true, "the privacy filter isn't bound yet, so the worker would take no message: docs/personal-data-flows.md, at the end"); // take this out with the binding
   wrong(!c.vars.CLOUDFLARE_ACCOUNT_ID || !c.vars.CLOUDFLARE_GATEWAY_ID, "CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_GATEWAY_ID: every model call goes through AI Gateway. docs/platform.md says how to set it up");
   wrong(!EMAIL_FROM || /example\.com$/.test(EMAIL_FROM), "EMAIL_FROM must be an address on a domain you own and have set up for sending");
+  wrong(!c.vars.ALERT_EMAIL, "ALERT_EMAIL is empty: nobody would hear that something is wrong");
+  const heard = new Set(c.queues.consumers!.map((q) => q.queue));
+  wrong(c.queues.consumers!.some((q) => q.dead_letter_queue && !heard.has(q.dead_letter_queue)), "nobody reads the queue for work that failed");
   wrong(!c.workers_dev && !c.routes?.length && !c.route, "there is no public address: add a route for your domain, or set workers_dev for staging");
   if (which === "production") {
     const review = readFileSync("../docs/security-review.md", "utf8");

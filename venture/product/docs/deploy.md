@@ -87,6 +87,7 @@ The same, later: Neon's `production` branch, a second Anthropic key, `npm run se
 | 6a | People's questions still reach the right tool | `npm run eval:connector`, `npm run gate:connector` | "Passed". Then the manual pass, if a screen or a tool changed: `client-matrix.md` |
 | 7 | One made-up shop, from invitation to a signed month | `venture/docs/onboarding.md` | it closes |
 | 8 | The same from 3 to 6 for production, **after a second yes** | with `--env production` | the same |
+| 8a | Somebody would hear of trouble | open `/health` | `{"ok":true}`, after the first ten minutes |
 | 9 | Read the logs for ten minutes | `npx wrangler tail --env production` | no line says `failed` |
 
 Migrations run before the deploy, so each one must also work with the code that is still running. Adding is safe. Taking away needs two deploys.
@@ -103,9 +104,19 @@ On Mondays and Thursdays it also asks production's test shop, and GitHub emails 
 
 ## If it goes wrong
 
+**Follow `runbook.md`.** In short:
+
 1. Stop new work, for everyone: `npm run stop -- stop all`
 2. Go back: `npx wrangler rollback --env production`. **It doesn't take back a migration, or what Pi has written.** After a change of Pi's version, going back isn't possible: see `CLAUDE.md`.
 3. If a shop's data may have been seen by someone else, the notice in `venture/docs/privacy-notice.md` starts to count.
+
+## Who wakes whom
+
+1. `ALERT_EMAIL` in `wrangler.jsonc`, for each environment: the address our alarms go to. **It is in the repo, so take one that names no person,** such as `alerts@your-domain`. `check:deploy` stops without it.
+2. A watcher outside Cloudflare that asks `/health` every few minutes and phones when it isn't 200 twice. Without one, nobody hears when Cloudflare itself is down.
+3. The status page: `venture/status/README.md`.
+
+**A new key for links:** `npx wrangler secret put LINK_SECRET --env production` with `new,old`. After a week, again with `new` alone.
 
 ## The bill
 
@@ -118,5 +129,6 @@ After the first week, and then monthly, write down what Cloudflare, Neon and Ant
 - [ ] Each accepted risk in `security-review.md` has the founder's yes, A3 above all
 - [ ] The red team has run on staging
 - [ ] A lawyer has read the privacy notice and the pilot terms
+- [ ] The load test has run on staging, a restore on Neon, and one drill with a second person: `load-report.md`, `restore-drill.md`, `incident-drill.md`
 - [ ] The expert has approved the first rules. Without them every line becomes a question
 - [ ] The accountant has signed the review contract

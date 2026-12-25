@@ -30,8 +30,8 @@
 | CC6.7: data is protected on its way and when stored | HTTPS only `src/front.ts:22`, and the hosts' own encryption | Partly. Checked on no deployed copy |
 | CC6.8: no harmful software | Locked versions, `npm audit`, GitHub Actions by commit | Partly |
 | CC7.1: weaknesses are looked for | `npm audit`, and the step 24 review | Partly. No regular date |
-| CC7.2: something odd is noticed | The access log `migrations/016_who_got_in.sql`, the door's audit `migrations/001_core.sql` | **Gap.** Written down, and nobody is woken. Step 35 |
-| CC7.3 to CC7.5: we answer, and recover | A stop switch `src/ops.ts:39` | **Gap.** No practised plan, and no restore ever tried. Step 35 |
+| CC7.2: something odd is noticed | The access log `migrations/016_who_got_in.sql`, the door's audit `migrations/001_core.sql`, alarms `src/alerts.ts` | Partly. Trouble a customer would feel rings. Odd sign-ins don't |
+| CC7.3 to CC7.5: we answer, and recover | A stop switch `src/ops.ts:39`, `product/docs/runbook.md`, `product/docs/restore-drill.md` | Partly. A plan, and a restore rehearsed with made-up data. No drill with people, and none with Neon |
 | CC8.1: changes are checked before they go live | Tests, `product/docs/deploy.md`, `npm run check:deploy` | Partly. No second person |
 | CC9.2: suppliers are looked at | `subprocessors.md` | Partly. Their terms weren't read in full |
 | Confidentiality: data is deleted when its time is over | Deletion `src/deletion/`, periods `src/retention.ts` | Built. **Gap:** no period is decided |

@@ -2,7 +2,7 @@
 // tool of its own: `runTool` and the door check a key's call like any other.
 import { z } from "zod";
 import { coordinator } from "../coordinator.ts";
-import { database } from "../db.ts";
+import { database, StoreUnavailable } from "../db.ts";
 import { logFailure, logJob } from "../log.ts";
 import { recordUsage } from "../meter.ts";
 import { tenantOfKey } from "../tenant.ts";
@@ -47,6 +47,7 @@ export async function publicApi(request: Request, env: Env): Promise<Response> {
     return Response.json({ text: out.text, ...(out.data && { data: out.data }) });
   } catch (error) {
     logFailure(`api.tool ${name}`, error, correlationId);
+    if (error instanceof StoreUnavailable) return fail(503, "EVIDENCE_STORE_UNAVAILABLE", `Our records can't be reached. Send the same call again in a minute. Reference: ${correlationId}`, { "retry-after": "60" });
     return fail(500, "OUR_FAULT", `Something went wrong on our side. Reference: ${correlationId}`);
   }
 }

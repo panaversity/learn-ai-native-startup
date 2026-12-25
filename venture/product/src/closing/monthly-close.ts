@@ -9,7 +9,7 @@ import type { Door, Outcome } from "../dsor/door.ts";
 import { MONTH_HOLDS } from "../dsor/operations.ts";
 import type { Caller, LedgerPort } from "../dsor/port.ts";
 import { recordEvent, relay } from "../events.ts";
-import { logFailure, logJob } from "../log.ts";
+import { logFailure, logJob, timed } from "../log.ts";
 import { actingAs, assign, definition } from "../platform/workers.ts";
 import { insertUsage } from "../usage.ts";
 import { admittedRules, type Rule } from "../rules/rules.ts";
@@ -32,8 +32,9 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
   protected waits() { return WAITS; }
   protected post(door: Door, caller: Caller, proposalId: string): Promise<Outcome> { return door.execute(caller, proposalId); }
 
-  override async run(event: Readonly<WorkflowEvent<CloseParams>>, step: WorkflowStep): Promise<{ status: Status }> {
+  override async run(event: Readonly<WorkflowEvent<CloseParams>>, steps: WorkflowStep): Promise<{ status: Status }> {
     const { companyId, period, correlationId } = event.payload;
+    const step = watched(steps, { companyId, correlationId });
     const id = event.instanceId;
     let end: End;
     try {
@@ -271,6 +272,15 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     }
     return { status: p.status, note: p.note ?? "" };
   }
+}
+
+/** The same steps, and each writes down how long it took. A step that is skipped because its result was saved writes nothing. */
+function watched(step: WorkflowStep, job: { companyId: string; correlationId: string }): WorkflowStep {
+  const run = (name: string, ...rest: unknown[]) => {
+    const work = rest.pop() as () => Promise<unknown>;
+    return (step.do as (...args: unknown[]) => Promise<unknown>)(name, ...rest, () => timed("close.step", { ...job, name }, work));
+  };
+  return { do: run, sleep: (name: string, ms: number) => step.sleep(name, ms), waitForEvent: (name: string, o: Parameters<WorkflowStep["waitForEvent"]>[1]) => step.waitForEvent(name, o) } as unknown as WorkflowStep;
 }
 
 const message = (q: Query, companyId: string, m: { id: string; to: string; kind: string; ref: string; body: string }) =>

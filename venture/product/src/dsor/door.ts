@@ -4,6 +4,7 @@ import { type Db, type Query, StoreUnavailable } from "../db.ts";
 import type { Applied, Rule } from "../rules/rules.ts";
 import { may, type Role } from "../roles.ts";
 import { Denied, type Operation, type Posting, prepare, type Prepared } from "./operations.ts";
+import { logJob } from "../log.ts";
 import { insertUsage } from "../usage.ts";
 import { type BankLine, type Caller, type LedgerPort, Refused } from "./port.ts";
 
@@ -52,9 +53,15 @@ export class Door {
 
   /** A read passes the same identity and permission checks. A refusal is recorded. */
   async read<T>(caller: Caller, operation: string, work: (ledger: LedgerPort) => Promise<T>): Promise<{ status: "OK"; value: T } | Extract<Outcome, { status: "DENIED" }>> {
-    const refusal = await this.guard(() => this.unauthorized(caller, operation));
-    if (refusal) return refusal as Extract<Outcome, { status: "DENIED" }>;
-    return { status: "OK", value: await work((await this.company(caller)).ledger) };
+    // Who they are and which books it is come in one question: a read is by far the most frequent thing we do.
+    const known = await this.guard(async () => {
+      const [c] = await this.o.db.tx(caller.companyId, (q) => q<{ adapter: string; role: Role | null }>("SELECT adapter, (SELECT role FROM members WHERE member_id = $1 AND active) AS role FROM companies", [caller.memberId]));
+      return (await this.unauthorized(caller, operation, c?.role ?? null)) ?? { status: "KNOWN" as const, adapter: c!.adapter };
+    });
+    if (known.status !== "KNOWN") return known as Extract<Outcome, { status: "DENIED" }>;
+    const ledger = this.o.ledgers[known.adapter];
+    if (!ledger) throw new Error("This company has no books connected");
+    return { status: "OK", value: await work(ledger) };
   }
 
   /** Writes down a refusal that happened outside the door, such as a tool input we don't accept. */
@@ -234,9 +241,9 @@ export class Door {
     return p.payload.needs.length > 0 && this.o.now() > p.expiresAt;
   }
 
-  private async unauthorized(caller: Caller, operation: string): Promise<Outcome | null> {
+  private async unauthorized(caller: Caller, operation: string, now?: Role | null): Promise<Outcome | null> {
     if (caller.within && !caller.within.may.includes(operation)) return this.refuse(caller, operation, "NOT_IN_CONTRACT", `${caller.within.name} doesn't do this`);
-    const role = await this.role(caller, caller.memberId);
+    const role = now === undefined ? await this.role(caller, caller.memberId) : now;
     if (role && may(role, operation)) return null;
     return this.refuse(caller, operation, "NOT_PERMITTED", "You aren't allowed to do this");
   }
@@ -332,6 +339,7 @@ export class Door {
       `INSERT INTO audit (company_id, kind, operation, outcome, member_id, via, proposal_id, idempotency_key, payload_hash, reason, controls, contract)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
       [caller.companyId, row.kind, row.operation, row.outcome, caller.memberId, caller.via, row.proposal?.proposalId ?? null, row.proposal?.key ?? null, row.proposal?.payloadHash ?? null, row.reason || null, JSON.stringify(row.controls ?? []), caller.within?.name ?? null]);
+    if (row.proposal) logJob("door", { companyId: caller.companyId, correlationId: row.proposal.correlationId, name: `${row.kind} ${row.operation}`, outcome: row.outcome });
   }
 
   /** If our own records can't be written, nothing goes ahead. */

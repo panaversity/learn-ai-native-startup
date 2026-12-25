@@ -22,8 +22,8 @@ The migration, `011_retry_later.sql`, adds two columns with constant values. Tha
 
 | # | Sprint | With |
 | --- | --- | --- |
-| D9 Three connections for one read | 2 | Step 35, when the load test shows what it costs |
-| D7 Nobody hears about lost work | 2 | Step 35, alerts |
+| D9 Three connections for one read | 2 | Done in step 35: two, and a full database is asked again. `load-report.md` |
+| D7 Nobody hears about lost work | 2 | Done in step 35: it rings, and the work is tried every three hours |
 | D15 A budget in dollars | 2 | Done in step 29 |
 | D16 Nothing is deleted | 2 | Done in step 30, except by age: that waits for the retention periods |
 | D18 The lab ships with the product | 2 | Done in step 29: it is in `lab/`, with its own settings |

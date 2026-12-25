@@ -6,7 +6,8 @@ import { emailOTP } from "better-auth/plugins/email-otp";
 import { organization } from "better-auth/plugins/organization";
 import { jwt } from "better-auth/plugins/jwt";
 import { createAccessControl } from "better-auth/plugins/access";
-import { Pool } from "pg";
+import type { Pool } from "pg";
+import { PatientPool } from "./db.ts";
 import { mail } from "./email.ts";
 import { withoutLinks } from "./no-links.ts";
 
@@ -97,7 +98,7 @@ const open = (env: Env, pool: Pool) => betterAuth(authOptions(env, pool));
 
 /** A connection belongs to one request in a Worker, so it is opened and closed around the work. */
 export async function withAuth<T>(env: Env, work: (auth: Auth) => Promise<T>): Promise<T> {
-  const pool = new Pool({ connectionString: env.AUTH_DATABASE_URL, max: 3, connectionTimeoutMillis: 5_000 });
+  const pool = new PatientPool({ connectionString: env.AUTH_DATABASE_URL, max: 3, connectionTimeoutMillis: 5_000 });
   pool.on("error", () => {}); // a dropped connection also fails its query
   try {
     return await work(open(env, pool));

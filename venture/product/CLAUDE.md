@@ -77,7 +77,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - Screens: `docs/screens.md`. What a person signs is drawn by `src/screens/review.tsx`, in the chat and on our page. A new screen-only tool is `hidden`, and gets a role like any other.
 - An app signs only if `src/app-rights.ts` says this person let it. The ticket for `decide_close` goes in `screenOnly`, never in a text, `data` or a log.
 - Outside words go in a tool's `data`, never in its `text`. In a message to a person, `withoutLinks` takes out links that aren't ours.
-- Log an error with `logFailure`, never with its own words.
+- Log an error with `logFailure`, never with its own words. What a customer would feel rings: `src/alerts.ts`, with a chapter in `docs/runbook.md`.
 - Sums about money are made in `src/books.ts`, in cents with their currency, never by a model.
 
 ## Never
@@ -113,7 +113,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run delete:conversation`, `delete:company`, `export:company`, `retention`, `expire:conversations`: `docs/deletion.md`
-- `npm run stop -- stop all`: stop new work for everyone, now
+- `npm run stop -- stop all`: stop new work for everyone, now. `trace`, `service-levels`, `status`, `check:restore`, `load`: `docs/service-levels.md`, `docs/runbook.md`
 - `npm run rules`, `knowledge`: load the rules `ksor build` admitted, and make them searchable
 - `npm run eval:tools`, `eval:connector`, `gate:connector`: do people's questions reach the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`. `eval:privacy`, `record:retrieval`: `docs/privacy-filter-eval.md`, step 32's notes
 

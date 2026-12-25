@@ -66,9 +66,10 @@ async function answerProcess(env: Env, caller: Caller, questionId: string, text:
     const [row] = await q<{ conversation_id: string }>(
       "UPDATE questions SET status = 'answered', answer = $1, answered_at = now() WHERE question_id = $2 AND status = 'waiting' AND conversation_id LIKE 'process:%' RETURNING conversation_id", [text.slice(0, 2000), questionId]);
     if (!row) return null;
-    const left = await q("SELECT 1 FROM questions WHERE conversation_id = $1 AND status = 'waiting'", [row.conversation_id]);
     const id = row.conversation_id.slice(PROCESS.length);
-    const [job] = await q<{ correlation_id: string }>("SELECT correlation_id FROM jobs WHERE job_id = $1", [id]);
+    // Locked before counting. Two answers at the same moment each saw the other's question still open, and nobody woke the close.
+    const [job] = await q<{ correlation_id: string }>("SELECT correlation_id FROM jobs WHERE job_id = $1 FOR UPDATE", [id]);
+    const left = await q("SELECT 1 FROM questions WHERE conversation_id = $1 AND status = 'waiting'", [row.conversation_id]);
     return { id, done: left.length === 0, ...(job && { correlationId: job.correlation_id }) };
   });
   if (!asked) return { taken: false, reason: "This question isn't waiting for an answer" };

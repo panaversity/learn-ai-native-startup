@@ -78,6 +78,10 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **The target for the connector's eval** | 90%; higher; a different one for each kind | **open: mine. 90% is the AI's** |  | `step-34-every-client-every-release/NOTES.md` |  |
 | 2026-12-25 | CI checks a recording on every push, and a real model is asked before a release and twice a week | A real model on every push | the co-founder, for me to overrule | About $2 a run, and most pushes change no tool | `product/evals/README.md` | Misses that a recording didn't show |
 | 2026-12-25 | A tool that nobody reaches stops a release, whatever the total is | Only the total | the co-founder | With one tool broken the rest still made 91% | `step-34-every-client-every-release/NOTES.md` | It stops releases for nothing |
+| 2026-12-25 | **The service levels** | 15 minutes and 99%, three promises; closed by the fifth working day; none yet | **open: mine. The numbers are the AI's** |  | `product/docs/service-levels.md` |  |
+| 2026-12-25 | Alarms only for what a customer would feel, one email per kind and hour | An alarm for each error; a dashboard to look at | the co-founder, for me to overrule | Somebody who is woken for nothing stops reading | `product/src/alerts.ts` | A customer tells us of trouble before an alarm does |
+| 2026-12-25 | Our own log lines make the trace, and Cloudflare's tracing stays off | Cloudflare's tracing; an OpenTelemetry library | the co-founder | Some of our addresses hold a signed link, and a close lasts for days | `product/docs/service-levels.md` | It can leave addresses out |
+| 2026-12-25 | A full database is asked again for six seconds, and no Hyperdrive yet | Hyperdrive now; a queue before the database | the co-founder | Neon's pooler is already between us, and only staging shows the real limit | `product/docs/load-report.md` | Staging runs out of connections |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

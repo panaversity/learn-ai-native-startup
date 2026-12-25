@@ -62,7 +62,7 @@ console.log(`Setting up ${which}: ${config.name}\n`);
 if (/not authenticated/i.test(wrangler(["whoami"]).out)) throw new Error("First sign in: npx wrangler login");
 
 for (const queue of [config.queues.consumers![0]!.dead_letter_queue!, config.queues.producers![0]!.queue]) {
-  if (!wrangler(["queues", "info", queue]).ok) must(["queues", "create", queue]);
+  if (!wrangler(["queues", "info", queue]).ok) must(["queues", "create", queue, "--message-retention-period-secs", "1209600"]); // 14 days: what failed is tried again for twelve
   console.log(`Queue ${queue}: there`);
 }
 const bucket = config.r2_buckets[0]!.bucket_name!;

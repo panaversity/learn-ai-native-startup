@@ -66,13 +66,13 @@ export const FELL_BACK = "closebook.fallback";
 type Target = { provider: string; id: string };
 
 /** One provider for Pi, which tries the allowed models in order. It moves on only when a model is down and has said nothing yet. */
-export function routed(inner: Models, activity: Activity, targets: readonly Target[], about: Record<string, string> = {}): Models {
+export function routed(inner: Models, activity: Activity, targets: readonly Target[], about: () => Record<string, string> = () => ({})): Models {
   const found = targets.map((t) => inner.getModel(t.provider, t.id)).filter((m) => m !== undefined);
   if (!found.length) throw new Error(`No model is set up for ${activity}`);
-  const headers = {
+  const headers = () => ({
     "cf-aig-collect-log-payload": "false", // the gateway's log keeps the counts, and never what was said
-    "cf-aig-metadata": JSON.stringify({ ...about, activity }),
-  };
+    "cf-aig-metadata": JSON.stringify({ ...about(), activity }),
+  });
   const run = (_: Model<string>, context: Context, options?: SimpleStreamOptions) => {
     const out = createAssistantMessageEventStream();
     void (async () => {
@@ -81,7 +81,7 @@ export function routed(inner: Models, activity: Activity, targets: readonly Targ
         const last = i === found.length - 1;
         const held: AssistantMessageEvent[] = [];
         let spoke = false;
-        for await (const event of inner.streamSimple(model, context, { ...options, headers: { ...options?.headers, ...headers } })) {
+        for await (const event of inner.streamSimple(model, context, { ...options, headers: { ...options?.headers, ...headers() } })) {
           if (event.type === "error" && !spoke && !last && event.reason === "error" && isRetryableAssistantError(event.error)) {
             why ||= `${model.id} was down`;
             break;

@@ -13,6 +13,7 @@
     "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
     "BASE_URL": "http://localhost:8787", // the public address, once there is one
     "EMAIL_FROM": "closebook@example.com",
+    "ALERT_EMAIL": "", // who is woken when something is wrong. Empty: it only goes in the log
     "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0",
     "PRIVACY_FILTER_URL": "" // only on our own computer. In the cloud it is a container: docs/personal-data-flows.md
   },
@@ -35,7 +36,8 @@
   "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-staging-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }],
   "queues": {
     "producers": [{ "binding": "EVENTS", "queue": "closebook-staging-events" }],
-    "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" }]
+    "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" },
+      { "queue": "closebook-staging-events-failed", "max_batch_timeout": 0, "max_retries": 100 }]
   },
   // 06:00 UTC: start the closes that are due. Every ten minutes: send events a crash left behind.
   "triggers": { "crons": ["0 6 * * *", "*/10 * * * *"] },
@@ -50,6 +52,7 @@
         "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
         "BASE_URL": "", // the public address, once there is one
         "EMAIL_FROM": "",
+        "ALERT_EMAIL": "",
         "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0", "PRIVACY_FILTER_URL": ""
       },
       "ai": { "binding": "AI" },
@@ -70,7 +73,8 @@
       "workflows": [{ "name": "closebook-prod-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-prod-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }],
       "queues": {
         "producers": [{ "binding": "EVENTS", "queue": "closebook-prod-events" }],
-        "consumers": [{ "queue": "closebook-prod-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-prod-events-failed" }]
+        "consumers": [{ "queue": "closebook-prod-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-prod-events-failed" },
+      { "queue": "closebook-prod-events-failed", "max_batch_timeout": 0, "max_retries": 100 }]
       },
       "triggers": { "crons": ["0 6 * * *", "*/10 * * * *"] },
       "r2_buckets": [{ "binding": "RECEIPTS", "bucket_name": "closebook-prod-receipts" }]

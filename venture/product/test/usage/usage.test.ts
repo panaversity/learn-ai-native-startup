@@ -183,7 +183,7 @@ describe("one ID through every part", () => {
     const ids = new Set(all.map((r) => r.correlation_id));
     expect(ids.size).toBe(1);
     const mine = logged().filter((l) => l.correlationId === [...ids][0]);
-    expect(new Set(mine.map((l) => l.event))).toEqual(new Set(["model.call", "close.status", "decision"]));
+    expect(new Set(mine.map((l) => l.event))).toEqual(new Set(["model.call", "close.status", "decision", "close.step", "door", "work"]));
     expect(mine.every((l) => l.companyId === companyId)).toBe(true);
   });
 

@@ -63,7 +63,7 @@ export class CloseBookWorker extends DurableObject<Env> {
 
   private router(): Models {
     const { models, provider } = this.reach();
-    return routed(models, ACTIVITY, this.route().map((id) => ({ provider, id })), { worker: "bookkeeper", company: this.name().companyId });
+    return routed(models, ACTIVITY, this.route().map((id) => ({ provider, id })), () => ({ worker: "bookkeeper", company: this.name().companyId, ...(this.jobInHand && { job: this.jobInHand }) }));
   }
 
   // Who this conversation belongs to ------------------------------------------
@@ -183,6 +183,7 @@ export class CloseBookWorker extends DurableObject<Env> {
     return { correlationId, job: `${this.name().conversationId}:${operationId}` };
   }
   private pi: Storage | undefined;
+  private jobInHand: string | undefined; // for the gateway's log. One conversation asks one thing at a time
 
   /** The text as the model may see it. */
   private hidden(text: string): Promise<string> { const { companyId, conversationId } = this.name(); return hide(this.env, companyId, conversationId, text); }
@@ -247,7 +248,7 @@ export class CloseBookWorker extends DurableObject<Env> {
   private registry() {
     const registry = createRegistry();
     registry.install({ name: "closebook", sections: [{ key: "job", render: () => INSTRUCTIONS, tag: false }, { key: "shop_now", render: async () => (await this.ctx.storage.get<Planned>("context"))?.text || undefined }], tools: tools.map((def) => this.asPiTool(def)) });
-    registry.install({ name: "usage", hooks: [hook(GenerationTask, { afterResponse: async (message, api, context) => recordModelCall(this.env, this.name().companyId, await this.jobNow(api, api.conversationId, context), message, { ...(await this.worker()).by, activity: ACTIVITY }) })] });
+    registry.install({ name: "usage", hooks: [hook(GenerationTask, { beforeRequest: async (_, api, context) => { this.jobInHand = (await this.jobNow(api, api.conversationId, context)).correlationId; return undefined; }, afterResponse: async (message, api, context) => recordModelCall(this.env, this.name().companyId, await this.jobNow(api, api.conversationId, context), message, { ...(await this.worker()).by, activity: ACTIVITY }) })] });
     return registry;
   }
 

@@ -26,8 +26,8 @@
 | 20 | How do you keep passwords and keys? | Built. In the host's secret store, never in our code | `docs/deploy.md` |
 | 21 | How do changes reach production? | Tests on each push, then a list to go through. **Gap:** one person does both | `docs/deploy.md` |
 | 22 | Do you look for known weaknesses in what you use? | `npm audit` found none on 2026-12-23. **Gap:** no regular date | `venture/docs/security-review.md` |
-| 23 | Do you have backups, and have you restored one? | **Gap.** Never tried. Step 35 | |
-| 24 | What is your plan for an incident? | **Gap.** We can stop all work at once. The plan is step 35's | `src/ops.ts:39` |
+| 23 | Do you have backups, and have you restored one? | Partly. Our database host keeps a history we can go back to. We rehearsed going back to one exact moment with made-up data, and everything was there. **Not yet with the real host** | `product/docs/restore-drill.md` |
+| 24 | What is your plan for an incident? | A runbook for the five most likely ones: find, stop, fix, tell you. We can stop all work at once. **No drill with a second person yet** | `product/docs/runbook.md`, `src/ops.ts:39` |
 | 25 | How fast do you tell us of a breach? | **Gap.** The draft says 72 hours. A lawyer hasn't confirmed it | `venture/docs/privacy-notice.md` |
 | 26 | Who works there, and were they checked? | One founder. No checks | |
 | 27 | Are you insured? | **Gap.** No | |

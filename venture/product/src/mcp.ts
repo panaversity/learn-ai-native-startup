@@ -17,7 +17,7 @@ import { database } from "./db.ts";
 import { openDoor } from "./doors.ts";
 import { type LedgerPort, Period } from "./dsor/port.ts";
 import { CONNECTOR_INSTRUCTIONS } from "./instructions.ts";
-import { logFailure } from "./log.ts";
+import { logFailure, logJob } from "./log.ts";
 import { may } from "./roles.ts";
 import { type Tenant, tenantOfGrant } from "./tenant.ts";
 import review from "../dist/screens/review.json" with { type: "json" };
@@ -38,7 +38,7 @@ function props(): Props {
 async function logged<T>(event: string, name: string, work: () => Promise<T>, failed: (value: T) => boolean = () => false, about: (value: T) => string | undefined = () => undefined): Promise<T> {
   const { tenant, clientId, correlationId } = props();
   const from = Date.now();
-  const write = (outcome: string, job?: string) => console.log(JSON.stringify({ event, companyId: tenant.caller.companyId, memberId: tenant.caller.memberId, clientId, name, outcome, ms: Date.now() - from, correlationId: job ?? correlationId, request: correlationId }));
+  const write = (outcome: string, job?: string) => logJob(event, { companyId: tenant.caller.companyId, memberId: tenant.caller.memberId, clientId, name, outcome, ms: Date.now() - from, correlationId: job ?? correlationId, request: correlationId });
   try {
     const value = await work();
     write(failed(value) ? "refused" : "ok", about(value));

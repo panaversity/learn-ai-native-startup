@@ -18,6 +18,8 @@
 
 **How long we keep it, and deletion.** *The periods aren't decided.* Ask, and we delete a conversation or your whole shop, look in every place again, and give you a list of what was deleted and what stayed. Our hosts' backups hold it for a while longer.
 
+**If something breaks.** We look every ten minutes for what you would notice, such as a late message or a stuck close. We have a plan for the most likely troubles, and we tried bringing back a backup with made-up data. *Not yet with real people, or at our real host.* What is happening now is on our status page: *[address]*.
+
 **Who else handles it:** `subprocessors.md`.
 
 **What we don't have.** No certificate, and no audit by an outside firm. *No independent person has reviewed our code yet.*

@@ -9,12 +9,15 @@ import { startClose, wakeForPerson } from "./closing/start.ts";
 import { database, type Query } from "./db.ts";
 import { openDoor } from "./doors.ts";
 import { Day, Period } from "./dsor/port.ts";
-import { logFailure } from "./log.ts";
+import { logFailure, timed } from "./log.ts";
+import { coordinator } from "./coordinator.ts";
 import { Money } from "./money.ts";
 import { connectionOf } from "./platform/connections.ts";
 import { actingAs, definition } from "./platform/workers.ts";
 import { forgetOld } from "./privacy/privacy.ts";
 import { askForReview } from "./access.ts";
+import { EVERYONE } from "./access-log.ts";
+import { lookAt, tell } from "./alerts.ts";
 import { expire, expireSignIns } from "./retention.ts";
 import { forWebhooks, sendWebhooks } from "./platform/webhooks.ts";
 import { insertUsage, type Usage } from "./usage.ts";
@@ -134,7 +137,7 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => expire(env, work.companyId));
+    case "sweep": return relay(env, work.companyId).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
     case "webhooks": return sendWebhooks(env, work.companyId);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
@@ -150,14 +153,21 @@ async function perform(work: Work, env: Env): Promise<void> {
 const jobIn = (work: Work): string | undefined =>
   "correlationId" in work ? work.correlationId : work.kind === "usage" ? work.row.correlationId : work.kind === "event" && "correlationId" in work.payload ? work.payload.correlationId : undefined;
 
+const companyIn = (work: Work): string => ("companyId" in work ? work.companyId : EVERYONE);
+const LATER_S = 3 * 3_600;
+
 export async function consume(batch: MessageBatch<Work>, env: Env): Promise<void> {
+  // What failed six times waits in a queue of its own, and is tried again for twelve days: each kind of work may run twice.
+  const lost = batch.queue.endsWith("-failed");
   const one = async (message: Message<Work>) => {
     try {
-      await perform(message.body, env);
+      const correlationId = jobIn(message.body);
+      await (correlationId ? timed("work", { companyId: companyIn(message.body), correlationId, name: message.body.kind }, () => perform(message.body, env)) : perform(message.body, env));
       message.ack();
     } catch (error) {
       logFailure(`${message.body.kind} failed and will be tried again`, error, jobIn(message.body));
-      message.retry({ delaySeconds: 30 });
+      if (lost) await tell(env, companyIn(message.body), ["lost_work"]).catch((e: unknown) => logFailure("nobody could be told about lost work", e));
+      message.retry({ delaySeconds: lost ? LATER_S : 30 });
     }
   };
   const isReply = (m: Message<Work>) => m.body.kind === "reply"; // these may wait for the model, so they don't hold up the rest
@@ -170,7 +180,13 @@ export async function consume(batch: MessageBatch<Work>, env: Env): Promise<void
 
 export async function onSchedule(env: Env, cron: string, at: Date): Promise<void> {
   if (cron !== "0 6 * * *") {
-    const all = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));
+    await coordinator(env).beat();
+    const read = () => database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));
+    const all = await read().catch(() => scheduler.wait(5_000).then(read)).catch(async (error: unknown) => { // one hiccup wakes nobody
+      await tell(env, EVERYONE, ["database"]);
+      throw error;
+    });
+    await tell(env, EVERYONE, [], ["database"]);
     // Each shop is work of its own: one that fails, or a long list, holds up nobody.
     for (let from = 0; from < all.length; from += 100) await env.EVENTS.sendBatch(all.slice(from, from + 100).map((c) => ({ body: { kind: "sweep", companyId: c.company_id } satisfies Work })));
     return;

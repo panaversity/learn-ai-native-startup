@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 35: production ready
+
+- **Changed:** `src/alerts.ts`, `src/trace.ts`, `src/service-levels.ts`, `/health`, the queue of failed work, two link keys at once, connections in `src/db.ts`, and seven scripts.
+- **Tests:** `test/ready/`, and `test/load/` by hand.
+- **Decisions:** the service levels are open.
+- **Unfinished:** nothing ran on staging, on Neon or with a second person. The status page isn't online.
+- **Surprises:** two answers in one moment, and a close slept for days.
+
 ## 2026-12-25, step 34: every client, every release
 
 - **Changed:** `evals/connector/`, `scripts/connector-gate.ts`, `docs/client-matrix.md`, `release.yml` (off), and `ksor build` in CI.

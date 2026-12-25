@@ -46,7 +46,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `EVENTS`, a Queue, and its dead letters | IDs, and a WhatsApp message until it is read | the shop's ID in each message. A WhatsApp message has none: its number decides | by itself, within 4 days |
 | The privacy filter, a container | Nothing: it reads a text, answers with positions, and keeps and logs neither | none needed: it can't tell shops apart, and has nothing to mix up | |
 | Workers' logs | Kinds, IDs, counts, times. Never words | the shop's ID on each line about a job | by itself, within 7 days |
-| AI Gateway | Counts, cost, model. Not the words: we send `cf-aig-collect-log-payload: false` | `company` in its metadata, an ID that means nothing outside | by hand, in the dashboard |
+| AI Gateway | Counts, cost, model. Not the words: we send `cf-aig-collect-log-payload: false` | `company` and `job` in its metadata, IDs that mean nothing outside | by hand, in the dashboard |
 | Caches | Nothing. Every page and answer says `no-store`, and gateway caching stays off | none needed | |
 | MCP server and API | Nothing: they keep no state | the shop is in the token or the key | |
 

@@ -105,7 +105,7 @@ The AI proposes these. **They count only when the founder has confirmed them.**
 | A5 | The model provider sees receipts and bank text | The product can't work without it. The privacy notice says so | Step 31 |
 | A6 | ~~A wrong expense can't be corrected in the product~~ | **Fixed in step 26:** the owner takes it back under "Records", the accountant agrees, and an opposite entry is posted. Nothing is removed | Done |
 | A7 | ~~GitHub Actions are named by version tag, not by exact commit~~ **Fixed in step 28** | | |
-| A8 | Changing the link key breaks every open link | Links last days, and a new one can be sent | Step 35 |
+| A8 | Closed in step 35. The link key can be changed without breaking open links: `LINK_SECRET` may hold two | | |
 | A9 | Whoever holds a linked phone can read the books and record small expenses until it is unlinked | It can't sign, the owner can cut it off, and the accountant sees each expense | After the first pilot |
 | A10 | No webhook for events, so ChatGPT misses them | Our server would call any address a stranger names. Looked at in step 34: they hear by email instead | When a customer misses it |
 

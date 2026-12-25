@@ -14,6 +14,9 @@ import { documentsPage } from "./search/documents-page.ts";
 import { keysPage } from "./platform/keys-page.ts";
 import { publicApi } from "./platform/public-api.ts";
 import { accessPage } from "./access.ts";
+import { health } from "./alerts.ts";
+import { StoreUnavailable } from "./db.ts";
+import { logFailure } from "./log.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
@@ -30,6 +33,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/channels/whatsapp") return whatsappWebhook(request, env);
   if (pathname === "/mcp") return mcpDoor(request, ctx);
   if (forAiApps(pathname)) return authorizeApp(request, env);
+  if (pathname === "/health") return health(env);
   if (pathname === "/ops/switch") return opsSwitch(request, env);
   if (pathname === "/ops/erase") return opsErase(request, env);
   if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
@@ -51,10 +55,18 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   return new Response("Not found", { status: 404 });
 }
 
+/** Whatever a door didn't catch itself. Software reads 503 as "try again", and 500 as "don't". We never claim that nothing was done. */
+function ourFault(error: unknown): Response {
+  logFailure("front door", error);
+  return error instanceof StoreUnavailable
+    ? new Response("CloseBook can't reach its records right now. Please try again in a minute.", { status: 503, headers: { "retry-after": "60" } })
+    : new Response("Something went wrong on our side.", { status: 500 });
+}
+
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const whole = await readWithin(request);
-    return guarded(whole ? await route(whole, env, ctx) : new Response("That is too large", { status: 413 }));
+    return guarded(whole ? await route(whole, env, ctx).catch(ourFault) : new Response("That is too large", { status: 413 }));
   },
   queue: (batch, env) => consume(batch, env),
   scheduled: (event, env) => onSchedule(env, event.cron, new Date(event.scheduledTime)),

@@ -18,6 +18,9 @@ export type ConfirmClaims = z.infer<typeof Confirmation>;
 const base64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 const fromBase64url = (text: string) => Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
 
+/** To change the secret without breaking the links people hold, set "new,old". The first signs, and each may open. */
+const secrets = (all: string) => all.split(",");
+
 function key(secret: string): Promise<CryptoKey> {
   if (secret.length < 32) throw new Error("LINK_SECRET must be at least 32 characters");
   return crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
@@ -25,7 +28,7 @@ function key(secret: string): Promise<CryptoKey> {
 
 export async function signLink(secret: string, claims: LinkClaims | UploadClaims | TicketClaims | ConfirmClaims): Promise<string> {
   const body = base64url(new TextEncoder().encode(JSON.stringify(claims)));
-  const signature = await crypto.subtle.sign("HMAC", await key(secret), new TextEncoder().encode(body));
+  const signature = await crypto.subtle.sign("HMAC", await key(secrets(secret)[0]!), new TextEncoder().encode(body));
   return `${body}.${base64url(new Uint8Array(signature))}`;
 }
 
@@ -40,8 +43,10 @@ async function open<T>(secret: string, token: string, claims: z.ZodType<T>): Pro
   const [body, signature, ...rest] = token.split(".");
   if (!body || !signature || rest.length) return null;
   try {
-    const good = await crypto.subtle.verify("HMAC", await key(secret), fromBase64url(signature), new TextEncoder().encode(body));
-    return good ? claims.parse(JSON.parse(new TextDecoder().decode(fromBase64url(body)))) : null;
+    for (const s of secrets(secret)) {
+      if (await crypto.subtle.verify("HMAC", await key(s), fromBase64url(signature), new TextEncoder().encode(body))) return claims.parse(JSON.parse(new TextDecoder().decode(fromBase64url(body))));
+    }
+    return null;
   } catch (error) {
     if (error instanceof Error && error.message.startsWith("LINK_SECRET")) throw error;
     return null;

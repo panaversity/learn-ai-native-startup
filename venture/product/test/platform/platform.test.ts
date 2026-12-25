@@ -186,7 +186,7 @@ describe("when a model is down", () => {
     }) as never);
     const inner = createModels();
     inner.setProvider(faux.provider);
-    const router = routed(inner, "converse", [{ provider: "faux", id: "one" }, { provider: "faux", id: "two" }], { worker: "bookkeeper" });
+    const router = routed(inner, "converse", [{ provider: "faux", id: "one" }, { provider: "faux", id: "two" }], () => ({ worker: "bookkeeper" }));
     const ask = () => router.completeSimple(router.getModel(ROUTER, "converse")!, { messages: [{ role: "user", content: "Hi", timestamp: 0 }] });
     return { asked, ask };
   };

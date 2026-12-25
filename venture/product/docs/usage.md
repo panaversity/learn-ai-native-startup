@@ -13,7 +13,7 @@ The table `usage` (`migrations/008_usage.sql`) is where the weekly report gets i
 
 A message, a close, or an app's call starts a job and gives it a `correlation_id`. Whatever follows takes it over: the close a message started, the expense that waits for the accountant, the decision, the worker's answer afterwards. A month that is sent back and started again is a new job.
 
-To follow one job, search the logs for its ID, or ask the table:
+To follow one job through every part: `npm run trace -- <ID> <log file>`, in `service-levels.md`. Or ask the table:
 
 ```sql
 SELECT at, part, work, cost_usd, outcome FROM usage WHERE correlation_id = '...' ORDER BY at;

@@ -183,7 +183,7 @@ describe("logs, caches and the gateway", () => {
   });
   it("the gateway is told which shop, and to keep none of the words", async () => {
     const { companyId } = await busy();
-    expect(JSON.parse(String(plan.headers["cf-aig-metadata"]))).toEqual({ worker: "bookkeeper", company: companyId, activity: "converse" });
+    expect(JSON.parse(String(plan.headers["cf-aig-metadata"]))).toEqual({ worker: "bookkeeper", company: companyId, activity: "converse", job: expect.stringMatching(/^[0-9a-f-]{36}$/) }); // the job's ID, to follow it in the gateway's own log
     expect(plan.headers["cf-aig-collect-log-payload"]).toBe("false");
   });
 });
