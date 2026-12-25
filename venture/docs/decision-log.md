@@ -93,6 +93,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | One page for the overview and the review screen | one page; two pages with a link between them | AI, technical | A click on a question opens it in the same place, with a way back | 6 browser tests | if the page gets slow: it is 554 KiB |
 | 2026-12-25 | **Which skills do we share, and which do we keep?** | share the method; per company only; keep all | **open: mine.** Default I can change: per company now, one shared after the expert, matching stays inside | A skill can be copied by anyone who connects | none | what an app does better with it, on staging |
 | 2026-12-25 | Who may connect an app is asked on every call | only at sign-in; on every call | AI, technical | A person who loses the right would stay in through an old app | a test | nothing |
+| 2026-12-25 | The plugin asks for the address | write it in; ask | AI, technical | We have no domain. It also lets us test on staging | the checker allows it | our own domain |
+| 2026-12-25 | **In which order do we publish?** | address, plugin, Claude, ChatGPT; all at once; no listing | **open: mine.** Proposed: the address first | Reviewers need a server in production | none | where my pilots work |
+| 2026-12-25 | The plugin goes without "business or personal" | ship the draft; leave it out | an academy rail | No qualified person approved it | a test refuses it | the expert's approval |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

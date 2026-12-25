@@ -86,7 +86,7 @@ ${can("import_records") ? '<h2>Records</h2><p><a href="/records">Bring in a mont
 ${can("read_access") ? '<h2>Access</h2><p><a href="/access">Who can get in, and who did</a></p>' : ""}
 ${can("manage_billing") ? '<h2>Plan and payment</h2><p><a href="/billing">Your plan, your months and what they cost</a></p>' : ""}
 ${can("manage_keys") ? '<h2>Your own software</h2><p><a href="/keys">Keys, addresses we tell, and our workers</a></p>' : ""}
-<h2>AI apps</h2>${can("manage_ai_apps") ? '<p><a href="/ai-apps">What apps are told about this shop, and who may connect one</a></p>' : ""}${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
+<h2>AI apps</h2><p>To connect one, give it this address: <code>${env.BASE_URL}/mcp</code></p>${can("manage_ai_apps") ? '<p><a href="/ai-apps">What apps are told about this shop, and who may connect one</a></p>' : ""}${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
 }
 

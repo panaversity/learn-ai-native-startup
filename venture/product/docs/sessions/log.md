@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 40
+
+- A plugin with three commands, listing packages, and how a shop sets up its app.
+- Nothing is published. ChatGPT's rules are still to be read.
+- Next: step 41, one channel.
+
 ## 2026-12-25, step 39
 
 - Serve skills through MCP's own extension: one per shop, approved by its owner. The shared one waits for the expert.
