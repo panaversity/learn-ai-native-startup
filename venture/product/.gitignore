@@ -7,3 +7,6 @@ eval/results/
 evals/connector/results.json
 # Drafts of messages, before a person filled in the names
 .outreach/
+evals/lessons/.gate.json
+evals/lessons/results.json
+evals/lessons/.cases/

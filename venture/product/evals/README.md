@@ -7,6 +7,7 @@
 | `connector.jsonl` | The whole way through the running connector: tool, input, screen, signature, walls | staging, a key |
 | `retrieval/` | Does search find the right passage? | nothing |
 | `privacy/` | What does the filter miss? | the filter |
+| `lessons/` | Does a proposed lesson help, and harm nothing? `docs/learning.md` | a key. `REHEARSAL=1` needs none, and says nothing about a model |
 | `redteam/` | Does it hold when somebody attacks? | staging, a key |
 
 ## Does the model pick the right tool?

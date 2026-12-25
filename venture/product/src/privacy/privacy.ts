@@ -15,6 +15,8 @@ export const FLOWS = {
   feedback: { action: "mask", labels: [...REACHES_A_PERSON, "private_url"], threshold: 0.3 },
   /** Documents and questions about them, on their way to be turned into numbers. The meaning doesn't need a name. */
   search: { action: "mask", labels: REACHES_A_PERSON, threshold: 0.5 },
+  /** What happened in a job, kept to learn from. A lesson never needs a name, and it is kept long. */
+  learn: { action: "mask", labels: [...REACHES_A_PERSON, "private_url"], threshold: 0.3 },
 } as const satisfies Record<string, Flow>;
 
 /** How long a placeholder can still be turned back after it was last used. */
@@ -30,7 +32,7 @@ function put(text: string, spans: Span[], instead: (value: string, s: Span) => s
 }
 
 /** For a flow that never needs the value again. */
-export async function mask(env: Env, flow: "feedback" | "search", text: string): Promise<string> {
+export async function mask(env: Env, flow: "feedback" | "search" | "learn", text: string): Promise<string> {
   const { labels, threshold } = FLOWS[flow];
   return put(text, await detect(env, text, labels, threshold), (_, s) => `[${s.label.toUpperCase()}]`);
 }

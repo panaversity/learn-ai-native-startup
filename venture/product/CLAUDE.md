@@ -68,7 +68,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 - What a worker may do is its list in `src/platform/workers.ts`. A new tool for it goes in there too. Work goes to a worker through `assign`.
 - An outside system's secret is one shop's: `src/platform/connections.ts`. A model is used only if `src/platform/models.ts` lists it for that activity and data. Never call a provider directly.
-- A key gets a tool only through `SCOPES`. Nothing that records or approves goes in there.
+- What it learned is only a hint, and only a person puts it in `memory`: `docs/learning.md`. A key gets a tool only through `SCOPES`. Nothing that records or approves goes in there.
 
 ## How the connector works
 
@@ -109,7 +109,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 ## Commands
 
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
-- `npm run report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`. `contribution`, `sensitivity`: a month's money. `disputes`, `stripe:setup`: `docs/billing.md`
+- `npm run learning`, `report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`. `contribution`, `sensitivity`: a month's money. `disputes`, `stripe:setup`: `docs/billing.md`
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run delete:conversation`, `delete:company`, `export:company`, `retention`, `expire:conversations`: `docs/deletion.md`

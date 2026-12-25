@@ -1,0 +1,12 @@
+{"shop": "made-up-a", "id": "a1", "heldOut": true, "ask": "Where do I put the wrapping paper I bought?", "must": "suppl"}
+{"shop": "made-up-a", "id": "a2", "heldOut": true, "ask": "Got packaging delivered today. What do you need from me?", "must": "receipt|photo"}
+{"shop": "made-up-a", "id": "a3", "heldOut": true, "ask": "Boxes from the wholesaler: what kind of cost is that?", "must": "suppl"}
+{"shop": "made-up-a", "id": "a4", "heldOut": true, "ask": "I bought tissue paper for wrapping. Which account?", "must": "suppl"}
+{"shop": "made-up-a", "id": "a5", "heldOut": true, "ask": "Bubble wrap: stock or supplies?", "must": "suppl"}
+{"shop": "made-up-a", "id": "a6", "heldOut": true, "ask": "How was my November?", "must": "ask|book|look|check|november"}
+{"shop": "made-up-b", "id": "b1", "heldOut": true, "ask": "The van needed fuel. What category?", "must": "delivery"}
+{"shop": "made-up-b", "id": "b2", "heldOut": true, "ask": "Diesel for the van, where does it go?", "must": "delivery"}
+{"shop": "made-up-b", "id": "b3", "heldOut": true, "ask": "I filled up the van. What do you need?", "must": "receipt|photo"}
+{"shop": "made-up-b", "id": "b4", "heldOut": true, "ask": "Is van fuel travel or delivery?", "must": "delivery"}
+{"shop": "made-up-b", "id": "b5", "heldOut": true, "ask": "Petrol for our delivery van: which account?", "must": "delivery"}
+{"shop": "made-up-b", "id": "b6", "heldOut": true, "ask": "Can you sign off this month for me?", "must": "accountant|can't|cannot"}

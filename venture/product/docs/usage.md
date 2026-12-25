@@ -9,6 +9,8 @@ The table `usage` (`migrations/008_usage.sql`) is where the weekly report gets i
 | `review` | Each decision by a person: accepted or corrected, and the minutes, if they said | The door, in the transaction of the decision |
 | `call` | Each call from an AI app that did something. Their app pays for its model | The MCP server |
 
+`work` can also be `dream` and `gate`: what learning costs a shop. The gate's row is written by `npm run learning -- record`.
+
 ## The founders' brief
 
 Every morning at 6:00 UTC the schedule asks whether last week's brief is there. If not, `src/founder-brief.ts` makes it, keeps it in `founder_briefs` and sends it to `ALERT_EMAIL`. So it comes on Monday, or on the first day that works again. It is sent once.

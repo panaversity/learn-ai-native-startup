@@ -46,7 +46,7 @@ async function busy() {
 describe("the list of stores", () => {
   it("names every table, object, bucket, queue and process we have", async () => {
     for (const { t } of await tables()) expect(documented, t).toContain(`\`${t}\``);
-    for (const name of ["CloseBookWorker", "Coordinator", "ReviewDrafts", "MonthlyClose", "ReadDocument", "RECEIPTS", "EVENTS"]) expect(documented, name).toContain(`\`${name}\``);
+    for (const name of ["CloseBookWorker", "Coordinator", "ReviewDrafts", "MonthlyClose", "ReadDocument", "Dream", "RECEIPTS", "EVENTS"]) expect(documented, name).toContain(`\`${name}\``);
   });
 });
 

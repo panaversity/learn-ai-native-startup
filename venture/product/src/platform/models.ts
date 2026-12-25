@@ -9,7 +9,7 @@ import { cloudflareAIGatewayProvider } from "@earendil-works/pi-ai/providers/clo
 
 /** The kinds of data. A receipt or a chat with an owner is always the last two. */
 export type DataClass = "public" | "customer-financial" | "personal";
-export type Activity = "converse" | "open-weight-trial";
+export type Activity = "converse" | "open-weight-trial" | "dream" | "judge";
 
 export type RegisteredModel = {
   id: string;
@@ -33,6 +33,10 @@ export const MODELS: readonly RegisteredModel[] = [
 /** Each activity: what data it carries, and its models, the first choice first. The rest are for when that one is down. */
 export const ACTIVITIES: Record<Activity, { data: readonly DataClass[]; models: readonly string[] }> = {
   converse: { data: ["customer-financial", "personal"], models: ["claude-sonnet-5-5", "claude-haiku-5-5"] },
+  /** Proposes lessons from masked experience. The cheapest we have: no qualifying eval has been run yet. */
+  dream: { data: ["customer-financial", "personal"], models: ["claude-haiku-5-5"] },
+  /** Judges a lesson in the gate. Never a model that dreams. */
+  judge: { data: ["customer-financial", "personal"], models: ["claude-sonnet-5-5"] },
   "open-weight-trial": { data: ["public"], models: ["@cf/openai/gpt-oss-120b", "claude-haiku-5-5"] },
 };
 

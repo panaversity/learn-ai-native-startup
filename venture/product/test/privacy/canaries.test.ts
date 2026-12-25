@@ -7,6 +7,8 @@ import table from "../../docs/personal-data-flows.md?raw";
 import { conversationName } from "../../src/conversations.ts";
 import { database } from "../../src/db.ts";
 import { FilterDown, seam } from "../../src/privacy/filter.ts";
+import { collect } from "../../src/learning/experience.ts";
+import { refusal } from "../../src/learning/rules.ts";
 import { FLOWS, forgetOld, hide, KEEP_DAYS, restore } from "../../src/privacy/privacy.ts";
 import { as } from "../people.ts";
 import { plan, resetPlan } from "../script.ts";
@@ -167,6 +169,24 @@ describe("what stands behind placeholders", () => {
     await age(EMAIL, KEEP_DAYS - 1);
     await forgetOld(env, companyId);
     expect(await rows(companyId, "SELECT value FROM placeholders")).toEqual([{ value: EMAIL }]);
+  });
+});
+
+describe("what we keep to learn from", () => {
+  it("experience, a dream and memory hold no name, and a job waits while the filter is down", async () => {
+    const { companyId, chat } = await shop();
+    resetPlan([{ text: `Noted for ${PERSON}.` }]);
+    await chat().receive("olive", { id: "m1", text: `${PERSON} at ${EMAIL} is always supplies` });
+    await chat().result("m1");
+    down();
+    await expect(collect(env, companyId)).rejects.toThrow(FilterDown);
+    expect(await rows(companyId, "SELECT 1 FROM experience")).toEqual([]);
+    seam.ask = found;
+    expect(await collect(env, companyId)).toBe(1);
+    const kept = JSON.stringify(await rows(companyId, "SELECT * FROM experience"));
+    expect(kept).toContain("is always supplies");
+    expect(planted(kept)).toEqual([]);
+    expect(refusal({ kind: "lesson", text: `Payments to ${EMAIL} are supplies`, evidence: ["a", "b", "c"] }, ["a", "b", "c"].map((id) => ({ experience_id: id, correlation_id: id, work: "message", judged: "accepted", signals: [] })))).toMatch(/about a person/);
   });
 });
 

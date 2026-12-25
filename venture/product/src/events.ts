@@ -1,4 +1,7 @@
 // Why: events from outside, checked and taken once; and our own, never lost and acted on once.
+import { collect } from "./learning/experience.ts";
+import { learning } from "./learning/rules.ts";
+import { startDream } from "./learning/dream.ts";
 import { tellFounders, weekToTell } from "./founder-brief.ts";
 import { z } from "zod";
 import { handleWhatsApp, type InMessage } from "./channels/whatsapp.ts";
@@ -78,6 +81,7 @@ export type Work =
   | { kind: "sweep"; companyId: string }
   | { kind: "webhooks"; companyId: string }
   | { kind: "send"; companyId: string }
+  | { kind: "dream"; companyId: string; week: string }
   | { kind: "founder_brief"; week: string };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
@@ -140,8 +144,9 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
+    case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => collect(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
     case "webhooks": return sendWebhooks(env, work.companyId);
+    case "dream": return startDream(env, { companyId: work.companyId, week: work.week });
     case "founder_brief": return tellFounders(env, work.week);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
@@ -198,6 +203,10 @@ export async function onSchedule(env: Env, cron: string, at: Date): Promise<void
   await expireSignIns(env).catch((error) => logFailure("old sign-ins couldn't be deleted", error)); // it must not hold up a close
   const shops = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string; member_id: string; close_day: number }>("SELECT company_id, member_id, close_day FROM close_schedule"));
   await env.EVENTS.send({ kind: "founder_brief", week: weekToTell(at) } satisfies Work);
+  if (learning(env) && at.getUTCDay() === 1) {
+    const all = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));
+    for (const c of all) await env.EVENTS.send({ kind: "dream", companyId: c.company_id, week: at.toISOString().slice(0, 10) } satisfies Work);
+  }
   const last = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
   // "Has come", not "is today": a day we missed is caught up. Starting twice starts it once.
   for (const s of shops.filter((s) => s.close_day <= at.getUTCDate())) {

@@ -26,6 +26,8 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `subscriptions`, `charges` | Whether a shop may start new work, its customer ID at Stripe, and one line for each month it owes, with a dispute in its own words. No card and no invoice | shop |
 | `company_skills`, `connect_rules` | What the shop's own AI apps are told about its books, in every version the owner made, with the owner's own rules. Who may connect an app: roles and member IDs | shop |
 | `files` | Which conversation each file came from: the lineage that a deletion follows | chat |
+| `experience` | What happened in each finished job, with names masked | chat. shop: all |
+| `dreams`, `candidates`, `memory` | What a dream proposed, and the lessons a person approved, for this shop alone. The Worker can't write `memory` | shop |
 | `documents`, `passages` | A shop's own papers, whole, and the same cut into passages with their numbers | the shop, or one paper on `/documents` |
 | `knowledge_passages` | The rules our expert approved, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
 | `shared_skills` | Our method, as the expert approved it, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
@@ -45,6 +47,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `ReviewDrafts`, a Durable Object | One person's unsent answers to a month | `org:<id>:user:<id>` | shop, or 30 days |
 | `Coordinator`, a Durable Object | One for everybody: stop switch, locks, counts. No records | each entry's name has the shop's ID | shop |
 | `ReadDocument`, a Workflow | The reading of one paper: two IDs and counts, no words | its ID has the shop's, and a random part | by itself, after 1 day (7 if it failed) |
+| `Dream`, a Workflow | A week's look at what could be learned: an ID, a date and counts, no words | its ID has the shop's. We never look one up by it | by itself, after 7 days |
 | `MonthlyClose`, a Workflow | One close, and what each of its steps returned: lines and entries too | its ID has the shop's, and a random part. We look it up only through the shop's own `jobs` | shop, or 7 days after it ended (30 if it failed) |
 | `RECEIPTS`, an R2 bucket | Photos of receipts, and files a shop imported | `company/<id>/` | chat: photos nothing in the books rests on. shop: all |
 | `EVENTS`, a Queue, and its dead letters | IDs, and a WhatsApp message until it is read | the shop's ID in each message. A WhatsApp message has none: its number decides | by itself, within 4 days |

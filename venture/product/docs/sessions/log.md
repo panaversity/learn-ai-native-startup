@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 43, the worker that learns
+
+- Built: experience from every finished job, masked; a weekly dream that only proposes; checks in code; a gate in Promptfoo; memory for one shop, found by meaning.
+- Off until the founder dates `docs/learning-rules.md`. The rules were committed before the code.
+- Rehearsed for two made-up shops with a stand-in for the model. No model has dreamt or judged.
+- A test on the overview failed once by chance: it looked before the close had asked its questions. It waits now.
+- Next: step 44.
+
 ## 2026-12-25, step 42
 
 - The founders' brief comes by itself every week. Our week, spec template and bug rules are written.

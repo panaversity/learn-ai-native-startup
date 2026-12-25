@@ -24,7 +24,8 @@ Every way in which a customer's words leave us, or are kept longer than the job 
 | Eval sets | Made-up texts only | none | No | refuse | not affected |
 | `search` | To the embedder, in our own Cloudflare account: a shop's documents and the questions about them | names of staff | No: a meaning doesn't need them | mask | A document waits and is tried again for some hours. A question is searched by its words, inside our own database |
 | The text of those documents | Stays in our database, whole, so that a quote is exact | names of staff | It is their own paper | pass. In a chat the quote goes through `converse` | not affected |
-| Memory | No such thing yet. Step 43 | | | open | |
+| `learn` | What happened in a finished job, kept to learn from: what was asked, what the worker did, what people said. And from there to the model that dreams, and into memory | names in requests, answers and bank lines | No: a lesson is about the shop, never a person | mask | The job waits, and is written down when the filter is back |
+| Memory | Lessons made from the row above. One that holds something about a person is refused in code (`src/learning/rules.ts`) | none that the filter finds | No | mask | not affected |
 
 Dates and links aren't hidden from the model: it can't match a payment without its date.
 

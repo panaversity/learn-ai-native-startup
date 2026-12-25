@@ -31,6 +31,8 @@
     "eval": "npx -y promptfoo@0.128.0 eval -c lab/promptfooconfig.yaml --no-cache",
     "eval:trial": "npx -y promptfoo@0.128.0 eval -c evals/model-trial/promptfooconfig.yaml --env-file .dev.vars --no-cache",
     "eval:connector": "npx --yes promptfoo@0.128.0 eval -c evals/connector/promptfooconfig.yaml --env-file .env --no-cache -o evals/connector/results.json",
+    "eval:lessons": "npx --yes promptfoo@0.128.0 eval -c evals/lessons/promptfooconfig.yaml --env-file .env --no-cache -o evals/lessons/results.json",
+    "learning": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/learning.ts",
     "check:restore": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/check-restore.ts",
     "stripe:setup": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/stripe-setup.ts",
     "disputes": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/disputes.ts",

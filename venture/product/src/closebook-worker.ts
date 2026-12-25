@@ -27,6 +27,7 @@ import { findUpload, uploadLink } from "./upload-page.ts";
 import { draftsOf } from "./screens/drafts.ts";
 import type { Work } from "./events.ts";
 import { logFailure } from "./log.ts";
+import { asContext, recall } from "./learning/memory.ts";
 import { recordModelCall } from "./meter.ts";
 import { type Planned, planContext } from "./platform/context.ts";
 import { ACTIVITIES, type Activity, gateway, ROUTER, routed, routeFor } from "./platform/models.ts";
@@ -110,6 +111,11 @@ export class CloseBookWorker extends DurableObject<Env> {
       if (!(error instanceof FilterDown)) throw error;
       logFailure("a message wasn't taken: the privacy filter is down", error);
       return { taken: false, reason: "Our check for personal details is down. Please try again in a few minutes" };
+    }
+    const lessons = await recall(this.env, companyId, message.text);
+    if (lessons.length) {
+      ready.context.text += asContext(lessons);
+      ready.context.told.push(...lessons.map((l) => `lesson ${l.memory_id}`));
     }
     if ((await coordinator(this.env).spend(companyId, 1)) !== "ok") return { taken: false, reason: "This month's messages are used up" };
     await this.ctx.storage.put({ worker: ready.by, context: ready.context });

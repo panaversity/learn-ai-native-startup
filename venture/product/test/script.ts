@@ -25,3 +25,6 @@ export const plan = {
 export function resetPlan(steps: Step[], options: Options = {}) {
   Object.assign(plan, { steps, byMessage: null, whilePosting: null, options, kills: 0, modelCalls: 0, toolResults: [], promptChars: 0, prompt: "", headers: {}, answerChars: 0, atOnce: 0 });
 }
+
+/** What the scripted dreamer was shown, and what it says. */
+export const dreams = { shown: [] as string[], says: (_shown: string): string => "[]" };

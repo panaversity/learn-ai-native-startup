@@ -11,6 +11,7 @@
   "workers_dev": false,
   "vars": {
     "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
+    "LEARNING": "", // "on" only after the founder dated docs/learning-rules.md
     "BASE_URL": "http://localhost:8787", // the public address, once there is one
     "EMAIL_FROM": "closebook@example.com",
     "ALERT_EMAIL": "", // who is woken when something is wrong. Empty: it only goes in the log
@@ -33,7 +34,7 @@
     { "tag": "v3", "new_sqlite_classes": ["Coordinator"] },
     { "tag": "v4", "new_sqlite_classes": ["ReviewDrafts"] }
   ],
-  "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-staging-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }],
+  "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-staging-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }, { "name": "closebook-staging-dream", "binding": "DREAM", "class_name": "Dream" }],
   "queues": {
     "producers": [{ "binding": "EVENTS", "queue": "closebook-staging-events" }],
     "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" },
@@ -50,7 +51,7 @@
       "workers_dev": false,
       "vars": {
         "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
-        "BASE_URL": "", // the public address, once there is one
+        "LEARNING": "", "BASE_URL": "", // the public address, once there is one
         "EMAIL_FROM": "",
         "ALERT_EMAIL": "",
         "STRIPE_PRICES": "", "STRIPE_LIVE": "", "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0", "PRIVACY_FILTER_URL": ""
@@ -70,7 +71,7 @@
         { "tag": "v3", "new_sqlite_classes": ["Coordinator"] },
         { "tag": "v4", "new_sqlite_classes": ["ReviewDrafts"] }
       ],
-      "workflows": [{ "name": "closebook-prod-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-prod-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }],
+      "workflows": [{ "name": "closebook-prod-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-prod-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }, { "name": "closebook-prod-dream", "binding": "DREAM", "class_name": "Dream" }],
       "queues": {
         "producers": [{ "binding": "EVENTS", "queue": "closebook-prod-events" }],
         "consumers": [{ "queue": "closebook-prod-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-prod-events-failed" },

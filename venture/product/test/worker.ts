@@ -3,11 +3,12 @@ import { createModels, type Models } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
 import { CloseBookWorker as RealCloseBookWorker } from "../src/closebook-worker.ts";
 import { MonthlyClose as RealMonthlyClose } from "../src/closing/monthly-close.ts";
+import { Dream as RealDream } from "../src/learning/dream.ts";
 import { ReadDocument as RealReadDocument } from "../src/search/read-document.ts";
 import type { Db } from "../src/db.ts";
 import type { LedgerPort } from "../src/dsor/port.ts";
 import index from "../src/index.ts";
-import { plan } from "./script.ts";
+import { dreams, plan } from "./script.ts";
 import { TEST_RULES } from "./seed.ts";
 
 /** The real CloseBook worker, with a scripted model, made-up rules, short waits, and a crash on request. */
@@ -71,6 +72,22 @@ export class CloseBookWorker extends RealCloseBookWorker {
 /** The real process, with made-up rules, short waits, and a step that dies after posting on request. */
 export class ReadDocument extends RealReadDocument {
   protected override retry() { return { retries: { limit: 2, delay: 20 } }; }
+}
+/** The real dream, with a scripted model. */
+export class Dream extends RealDream {
+  protected override route() { return ["dreamer"]; }
+  protected override on() { return true; }
+  protected override reach() {
+    const faux = fauxProvider({ provider: "faux", models: [{ id: "dreamer" }] });
+    faux.setResponses([async (context: { messages: readonly { role: string; content: unknown }[] }) => {
+      const shown = JSON.stringify(context.messages.findLast((m) => m.role === "user")?.content);
+      dreams.shown.push(shown);
+      return fauxAssistantMessage(dreams.says(shown));
+    }]);
+    const models = createModels();
+    models.setProvider(faux.provider);
+    return { models, provider: "faux" };
+  }
 }
 export class MonthlyClose extends RealMonthlyClose {
   protected override rules() {

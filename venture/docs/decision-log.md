@@ -101,6 +101,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **The Launch gate: go on, or stay?** | Scale; stay in Launch | **open: mine.** The AI proposes "stay" | `launch-gate.md`: none of the three parts has real evidence | none | a paying shop, and staging |
 | 2026-12-25 | Our week, the bug rules and the spec template | longer sprints; no template | the co-founder's suggestion, *not accepted by me yet* | A month's close sets the rhythm | none | two weeks of working by it |
 | 2026-12-25 | The brief goes to the alarm address | an address of its own; a page | AI, technical | One more setting less, and the same person reads both | a test | a second founder |
+| 2026-12-25 | **What may become a lesson** (step 43) | three jobs, two or five; documents count, or don't; shared between shops, or one shop only | **open: mine.** The rules in the code are the co-founder's suggestion | Proposed: three different jobs in which a person said so, never from a document alone, one shop only | A supplier writes documents, and one shop's habit isn't another's | Too few lessons pass, or one that passed does harm |
+| 2026-12-25 | Which model dreams (step 43) | Haiku 5.5, Sonnet 5.5, an open-weight model | **open: mine,** after the qualifying eval | Default: the cheapest we have, `claude-haiku-5-5` | No eval was run: it needs a key | The eval shows that it proposes rubbish |
+| 2026-12-25 | The gate is started by a person, not by the Workflow (step 43) | a Workflow that calls out to a runner; a gate in our own code | the co-founder's suggestion, not yet accepted | Promptfoo needs Node, and the part that proposes shouldn't start its own test | Checked while building | Many shops: then a runner in CI |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

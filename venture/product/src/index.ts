@@ -24,6 +24,7 @@ import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
 export { MonthlyClose } from "./closing/monthly-close.ts";
+export { Dream } from "./learning/dream.ts";
 export { ReadDocument } from "./search/read-document.ts";
 export { Coordinator } from "./coordinator.ts";
 export { ReviewDrafts } from "./screens/drafts.ts";

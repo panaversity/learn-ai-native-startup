@@ -15,7 +15,7 @@
 ## Tests
 
 - `test/dashboard/`: 10. `test/screens/overview.browser.ts`: 6, in a real browser: keyboard, focus, names, a phone 320 pixels wide, HTML in a record.
-- Four parts broken on purpose. Three were caught at once: the role behind money, the limit on months, and refusing silently. **One wasn't:** a list that asked for the wrong role. No test looked at an owner asking for the accountant's list. One does now.
+- Three parts broken on purpose. Two were caught at once: the role behind money, and the limit on months. **One wasn't:** a list that asked for the wrong role. No test looked at an owner asking for the accountant's list. One does now.
 - `overview-test-window.png` and `overview-phone-test-window.png` are from **our own test window** with a made-up shop. They are not Claude or ChatGPT.
 
 **The intent score: none.** No model was asked. The file is checked in CI, and nothing more.

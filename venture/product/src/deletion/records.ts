@@ -16,13 +16,14 @@ export const ERASED = "[erased]";
 const LIVE = "('PENDING', 'APPROVED', 'EXECUTING', 'OUTCOME_UNKNOWN')";
 
 /** Every table with a shop's rows, in the order they can go. A test compares it with the database. */
-export const TABLES = ["company_skills", "connect_rules", "charges", "subscriptions", "webhook_messages", "webhooks", "api_keys", "workers", "connections", "files", "placeholders", "passages", "documents", "feedback", "usage", "app_rights", "member_events", "case_records", "jobs", "matters", "events_out", "events_in",
+export const TABLES = ["memory", "candidates", "dreams", "experience", "company_skills", "connect_rules", "charges", "subscriptions", "webhook_messages", "webhooks", "api_keys", "workers", "connections", "files", "placeholders", "passages", "documents", "feedback", "usage", "app_rights", "member_events", "case_records", "jobs", "matters", "events_out", "events_in",
   "whatsapp_links", "receipts", "entries", "postings", "open_documents", "bank_lines", "statements", "accounts", "audit", "proposals", "outbox", "questions", "steps", "assignments", "close_schedule", "company_ids", "members", "access_reviews", "access_log", "companies"] as const;
 
 const KEPT_OF_A_CHAT = [
   "Entries in the books, their receipts and the approval behind each: they are the shop's accounts",
   "That something was proposed, decided or refused, by which ID and when, without its content",
   "Usage counts and costs, which hold no words",
+  "A lesson that a person approved from several jobs, without names. An owner can ask us to retire it",
 ];
 const KEPT_OF_A_SHOP = ["This record: IDs, counts and times, and nobody's name"];
 
@@ -72,6 +73,7 @@ const words = (conversationId: string): { store: string; where: string; erase: s
     { store: "Postgres: people's words in the case file", where: `case_records WHERE company_id = $1 AND $2 <> '' AND starts_with(record_key, $3) AND (origin IN ('reported', 'confirmed') OR topic = 'status') AND body NOT LIKE '%${ERASED}'`, erase: `UPDATE case_records SET body = CASE WHEN topic = 'status' THEN split_part(body, ':', 1) || ': ' ELSE '' END || '${ERASED}'`, more: process },
     { store: "Postgres: why a close ended", where: `jobs WHERE company_id = $1 AND $2 <> '' AND job_id || ':' = $3 AND why NOT IN ('', '${ERASED}')`, erase: `UPDATE jobs SET why = '${ERASED}'`, more: process },
     { store: "Postgres: what stands behind placeholders", where: "placeholders WHERE company_id = $1 AND conversation_id = $2", erase: "DELETE FROM placeholders" },
+    { store: "Postgres: what we would learn from it", where: "experience WHERE company_id = $1 AND (starts_with(experience_id, 'message:' || $2 || ':') OR experience_id = 'close:' || substr($2, length('process:') + 1))", erase: "DELETE FROM experience" },
     { store: "Postgres: where files came from", where: "files WHERE company_id = $1 AND conversation_id = $2", erase: "DELETE FROM files" },
   ];
 };
