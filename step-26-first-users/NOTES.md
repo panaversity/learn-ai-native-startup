@@ -17,7 +17,7 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 
 ## Tests
 
-339 tests: 337 pass, and 2 are step 16's expected failures. Most of the new ones are in `test/pilot/`. The first of them were committed before the code, and failed then. The ones for the report and for both ledgers came after it.
+342 tests: 340 pass, and 2 are step 16's expected failures. Most of the new ones are in `test/pilot/`. The first of them were committed before the code, and failed then. The ones for the report and for both ledgers came after it.
 
 **Broken on purpose:** twelve protections, one at a time. All twelve were noticed.
 
@@ -30,6 +30,8 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 **`npm run setup`** ran twice against a local Postgres with passwords, with a stand-in for Cloudflare's command. It has never spoken to Cloudflare or Neon.
 
 **A free demo,** since 2026-12-25: `npm run demo` closes a made-up month from sign-in to signature, with no account. See `venture/product/docs/demo.md`. It isn't production, and doesn't count as it.
+
+**Found by the founder, in the first minute of using it:** every form on our own pages was refused in a real browser, sign-in too, since step 20. The tests made their own requests, so none of them saw it. A test in a real browser now does, and failed first.
 
 ## Known gaps
 

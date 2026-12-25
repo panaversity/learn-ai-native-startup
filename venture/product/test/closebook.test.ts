@@ -195,7 +195,7 @@ describe("closing the month", () => {
     const html = await page.text();
     expect(html).toContain("300.00 USD");
     expect(html).toContain("The owner hasn&#x27;t said what it bought");
-    expect(page.headers.get("referrer-policy")).toBe("no-referrer");
+    expect(page.headers.get("referrer-policy")).toBe("same-origin");
     expect(await proposals()).toMatchObject([{ status: "PENDING" }]);
   });
 

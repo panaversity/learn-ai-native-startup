@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 26: our own forms were refused
+
+- **Changed:** our pages now send `referrer-policy: same-origin`.
+- **Tests:** 342, of which 2 are the expected failures from step 16. New: `test/screens/forms.browser.ts`, which failed first.
+- **Decisions:** none.
+- **Unfinished:** Claude and ChatGPT with the public link.
+- **Surprises:** the founder opened the demo, and the first form was refused. With `no-referrer`, a browser sends `Origin: null`. So since step 20, no person could have signed in. Every test had made its own request, and set the origin by hand.
+
 ## 2026-12-25, step 26: a free demo
 
 - **Changed:** `npm run demo` runs the product, a database of its own and a free public link, with no account. New dependency for development: `embedded-postgres`.

@@ -2,7 +2,7 @@
 
 It shows the whole product for nothing: no Cloudflare or Neon account, no domain, no card. For a hackathon, a video or a first look. **Made-up shops only.** A real shop needs `deploy.md`.
 
-**Tried on 2026-12-25** on Linux, from sign-in to a closed month, through the connector too. Not tried yet: the public link itself, Windows, a Mac, and Claude or ChatGPT.
+**Tried on 2026-12-25** on Linux, from sign-in to a closed month, through the connector too. The founder opened the public link the same day, and all pages were then gone through in a real browser. Not tried yet: a Mac, and Claude or ChatGPT.
 
 ## Start it
 

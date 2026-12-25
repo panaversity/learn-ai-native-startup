@@ -2,7 +2,9 @@
 const HEADERS = {
   "content-type": "text/html; charset=utf-8",
   "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'",
-  "referrer-policy": "no-referrer", // some addresses hold a signed link, which mustn't travel to other sites
+  // Some addresses hold a signed link, which mustn't travel to other sites. "no-referrer" would also hide from
+  // ourselves where our own forms come from, and then every one of them is refused.
+  "referrer-policy": "same-origin",
   "cache-control": "no-store",
   "x-content-type-options": "nosniff",
 };
@@ -13,7 +15,7 @@ export const page = (status: number, title: string, body: string) =>
 <h1>${escape(title)}</h1>${body}</html>`, { status, headers: HEADERS });
 
 export const goTo = (path: string, cookies: string[] = []) => {
-  const headers = new Headers({ location: path, "cache-control": "no-store", "referrer-policy": "no-referrer" });
+  const headers = new Headers({ location: path, "cache-control": "no-store", "referrer-policy": "same-origin" });
   for (const cookie of cookies) headers.append("set-cookie", cookie);
   return new Response(null, { status: 303, headers });
 };
