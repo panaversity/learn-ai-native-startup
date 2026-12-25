@@ -51,5 +51,6 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
 - `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval
 - `venture/toolkit/`: practice code from steps 2 to 6, and `demo-shops/` (made-up data, never evidence)
+- `venture/docs/founder-list.md`: what waits for the founder in steps 1 to 35. `idea-gate.md`: a frame, no decision
 - `venture/founder-bio.md`: one page on me
 - `step-NN-.../NOTES.md`: notes for each step
