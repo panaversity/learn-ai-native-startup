@@ -4,7 +4,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 - **The slice:** one shop's month, from bank lines to a close an accountant signed, plus telling it an expense and asking it a question.
 - **What to build:** `spec.md`. **What not to build:** `venture/docs/scope.md`. **How the parts fit:** `docs/architecture.md`.
-- **Each session:** start from `docs/sessions/template.md`, end with an entry in `docs/sessions/log.md`.
+- **Each session:** start from `docs/sessions/template.md`, end with an entry in `docs/sessions/log.md`. **What we promise customers:** `venture/docs/security/`.
 
 ## Architecture decisions
 
@@ -32,8 +32,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 ## Trade-offs we accept
 
 - We run more ourselves, in return for choosing any model and keeping records in our own account
-- An unsure line goes to a person, even when a guess would usually be right
-- One country and one currency per shop at first
+- An unsure line goes to a person, even when a guess would usually be right. One country and currency per shop
 
 ## How the door works
 
@@ -62,6 +61,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - A new place for data gets a line in `docs/stores.md`, a test in `test/cross-tenant/stores.test.ts`, and a place in `src/deletion/`. A file is noted with `noteFile` before it is written.
 - Words on their way to a model, an embedder or us go through `src/privacy/privacy.ts` first. A new flow gets a line in `docs/personal-data-flows.md` and a canary.
 - An outside system's secret is stored for one shop with `src/platform/connections.ts`, never for all.
+- What changes who may get in must show in `access_log`: a trigger in a migration, or `noteAccess`. Actions on the books are in the door's audit already.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
 ## How the platform works: `docs/platform.md`
@@ -112,7 +112,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - `npm run report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
-- `npm run delete:conversation`, `delete:company`, `export:company`: `docs/deletion.md`
+- `npm run delete:conversation`, `delete:company`, `export:company`, `retention`, `expire:conversations`: `docs/deletion.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`, `knowledge`: load the rules `ksor build` admitted, and make them searchable
 - `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`. `eval:privacy`, `record:retrieval`: `docs/privacy-filter-eval.md`, step 32's notes

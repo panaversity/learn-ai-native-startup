@@ -46,6 +46,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/contract-of-success.md`, `onboarding.md`: how a pilot starts. `venture/evidence/pilots/`: what happened, written by the founder first
 - `venture/docs/pmf-verdict.md`: a frame without numbers. Never fill it from made-up shops
 - `venture/docs/data-permission.md`: the data we touch and how we ask for it
+- `venture/docs/security/`: what we tell customers about security, and the gaps. Preparation, never a certificate
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
 - `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval

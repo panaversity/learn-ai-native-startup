@@ -14,6 +14,8 @@ import { Money } from "./money.ts";
 import { connectionOf } from "./platform/connections.ts";
 import { actingAs, definition } from "./platform/workers.ts";
 import { forgetOld } from "./privacy/privacy.ts";
+import { askForReview } from "./access.ts";
+import { expire, expireSignIns } from "./retention.ts";
 import { forWebhooks, sendWebhooks } from "./platform/webhooks.ts";
 import { insertUsage, type Usage } from "./usage.ts";
 
@@ -132,7 +134,7 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => {});
+    case "sweep": return relay(env, work.companyId).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => expire(env, work.companyId));
     case "webhooks": return sendWebhooks(env, work.companyId);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
@@ -173,6 +175,7 @@ export async function onSchedule(env: Env, cron: string, at: Date): Promise<void
     for (let from = 0; from < all.length; from += 100) await env.EVENTS.sendBatch(all.slice(from, from + 100).map((c) => ({ body: { kind: "sweep", companyId: c.company_id } satisfies Work })));
     return;
   }
+  await expireSignIns(env).catch((error) => logFailure("old sign-ins couldn't be deleted", error)); // it must not hold up a close
   const shops = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string; member_id: string; close_day: number }>("SELECT company_id, member_id, close_day FROM close_schedule"));
   const last = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
   // "Has come", not "is today": a day we missed is caught up. Starting twice starts it once.

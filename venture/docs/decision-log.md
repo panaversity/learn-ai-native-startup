@@ -72,6 +72,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **How close a passage must be, and the two targets** | 0.50; 0.55; higher | **open: mine. 0.50, 90% and 80% are the AI's** |  | `step-32-search-by-meaning/NOTES.md` |  |
 | 2026-12-25 | No index over the vectors | An approximate index | the co-founder | Exact, and one shop has few passages | `product/migrations/015_documents.sql` | A shop with tens of thousands of passages |
 | 2026-12-25 | Names are hidden from the embedder, and the passage is kept whole | Hide in both; hide in neither | the co-founder, for me to overrule | A quote must be exact, and a meaning needs no name | `product/docs/personal-data-flows.md` | Search gets worse by it |
+| 2026-12-25 | **Which framework we prepare for** | SOC 2's criteria; GDPR or another data-protection law; none until a buyer asks | **open: mine. SOC 2 is the AI's stand-in** |  | `docs/security/framework-review.md` |  |
+| 2026-12-25 | The access log is written by the database, not by our pages | A line in each page's code | the co-founder | A page can forget it, and a change past the pages would be invisible | `product/test/access/` | A change the database can't see |
+| 2026-12-25 | Nothing is deleted by date until I set the periods | Start with the AI's suggestions | the co-founder | It can't be undone, and the law of the country counts | `product/docs/deletion.md` | The periods are decided |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

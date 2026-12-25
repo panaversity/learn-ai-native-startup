@@ -28,7 +28,7 @@ ${all.length ? `<table>${all.map((d) => `<tr><td>${escape(d.name)}<td>${d.day}<t
   const form = await request.formData();
   const said = (n: string) => { const v = form.get(n); return typeof v === "string" ? v : ""; };
   if (said("remove")) {
-    await db.tx(companyId, (q) => q("DELETE FROM documents WHERE document_id = $1", [said("remove")])); // its passages go with it
+    await db.tx(companyId, (q) => q("DELETE FROM documents WHERE document_id = $1", [said("remove")]), memberId); // its passages go with it
     return page(200, "Taken out", `<p>It isn't searched any more, and we don't keep it.</p>${back}`);
   }
   const file = form.get("file");

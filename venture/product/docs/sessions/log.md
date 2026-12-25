@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 33: security as product
+
+- **Changed:** `access_log`, `access_reviews` and `retention` (the sixteenth migration), `/access`, `src/retention.ts`, `npm run retention` and `expire:conversations`, and `venture/docs/security/`.
+- **Tests:** `test/access/`.
+- **Decisions:** the framework and the periods are open.
+- **Unfinished:** what our own staff read isn't logged.
+- **Surprises:** the log itself can leak: a sign-in may tell one shop about another.
+
 ## 2026-12-25, step 32: search by meaning
 
 - **Changed:** `src/search/`, three tables (the fifteenth migration), a second Workflow, the `AI` binding, `/documents` and `search_documents`.

@@ -3,6 +3,9 @@
 import { z } from "zod";
 import { coordinator } from "./coordinator.ts";
 import { eraseStores, Order as Erase } from "./deletion/stores.ts";
+import { EVERYONE, noteAccess, US } from "./access-log.ts";
+import { database } from "./db.ts";
+import { logFailure } from "./log.ts";
 import { hex, hmac, sameText } from "./crypto.ts";
 
 const FRESH_MS = 5 * 60_000;
@@ -41,5 +44,7 @@ export async function opsSwitch(request: Request, env: Env): Promise<Response> {
   const { whom, stop } = order.data;
   await (stop ? coordinator(env).stop(whom) : coordinator(env).resume(whom));
   console.log(JSON.stringify({ event: "ops.switch", whom, stop }));
-  return Response.json({ whom, stopped: stop });
+  // After it, and never in its way: the switch must work when the database doesn't.
+  const noted = await database(env.DATABASE_URL).tx(whom, (q) => noteAccess(q, whom === "all" ? EVERYONE : whom, US, stop ? "work_stopped" : "work_resumed")).then(() => true, (error) => (logFailure("the stop switch couldn't be noted", error), false));
+  return Response.json({ whom, stopped: stop, noted });
 }

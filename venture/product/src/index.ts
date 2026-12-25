@@ -13,6 +13,7 @@ import { recordsPage } from "./records-page.ts";
 import { documentsPage } from "./search/documents-page.ts";
 import { keysPage } from "./platform/keys-page.ts";
 import { publicApi } from "./platform/public-api.ts";
+import { accessPage } from "./access.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
@@ -33,6 +34,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/ops/erase") return opsErase(request, env);
   if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
   if (pathname === "/documents") return documentsPage(request, env);
+  if (pathname === "/access") return accessPage(request, env);
   if (pathname === "/feedback") return feedbackPage(request, env);
   const shown = await pages(request, env);
   if (shown) return shown;

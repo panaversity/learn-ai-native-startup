@@ -80,6 +80,7 @@ The same, later: Neon's `production` branch, a second Anthropic key, `npm run se
 | 1 | What is committed is what is deployed | `git status` | nothing is listed |
 | 2 | All tests, the walls between shops among them | `npm test` | only step 16's two expected failures |
 | 3 | Settings | `npm run check:deploy -- staging` | nothing says STOP |
+| 3a | What we promise customers | read the change with `venture/docs/security/` open | the security page, the list of companies and the questionnaire are still true. A new company, a new kind of data or a new way in means: change them first |
 | 4 | Migrations | `npm run migrate`, then `-- --apply` | "Up to date", and the walls are whole |
 | 5 | Deploy to staging, **after the founder's yes** | `npx wrangler deploy` | it prints the address |
 | 6 | The walls, from outside, with two test addresses of your own | `npm run check:walls -- https://... a@... b@...` | "All held" |

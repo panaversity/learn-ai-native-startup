@@ -3,6 +3,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { noteAccess, US } from "../src/access-log.ts";
 import { database } from "../src/db.ts";
 
 const { values } = parseArgs({ options: { company: { type: "string" }, to: { type: "string" } } });
@@ -24,6 +25,7 @@ const QUERIES = {
 mkdirSync(to, { recursive: true, mode: 0o700 });
 await database(process.env.DATABASE_URL).tx(values.company, async (q) => {
   if (!(await q("SELECT 1 FROM companies")).length) throw new Error("There is no such company");
+  await noteAccess(q, values.company!, US, "exported"); // in the same transaction: no copy without a line
   for (const [file, sql] of Object.entries(QUERIES)) {
     const rows = await q(sql);
     const head = Object.keys(rows[0] ?? {});

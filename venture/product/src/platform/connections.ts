@@ -21,8 +21,8 @@ export async function connect(env: Env, companyId: string, memberId: string, kin
   });
   return secret;
 }
-export const disconnect = (env: Env, companyId: string, kind: Kind): Promise<boolean> =>
-  database(env.DATABASE_URL).tx(companyId, async (q) => (await q("DELETE FROM connections WHERE kind = $1 RETURNING 1", [kind])).length > 0);
+export const disconnect = (env: Env, companyId: string, kind: Kind, memberId: string): Promise<boolean> =>
+  database(env.DATABASE_URL).tx(companyId, async (q) => (await q("DELETE FROM connections WHERE kind = $1 RETURNING 1", [kind])).length > 0, memberId);
 export const connected = (env: Env, companyId: string): Promise<{ kind: Kind; made_at: Date }[]> =>
   database(env.DATABASE_URL).tx(companyId, (q) => q("SELECT kind, made_at FROM connections"));
 

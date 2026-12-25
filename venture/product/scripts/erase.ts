@@ -6,7 +6,7 @@ import { database } from "../src/db.ts";
 import { type AskedBy, erase, NotNow, type Remote } from "../src/deletion/records.ts";
 
 /** Asks the Worker for its part, signed like the emergency stop. */
-const remote = (base: string, secret: string): Remote => async (order) => {
+export const remote = (base: string, secret: string): Remote => async (order) => {
   const [body, at] = [JSON.stringify(order), Date.now()];
   const signature = `t=${at},v1=${createHmac("sha256", secret).update(`ops:${at}.${body}`).digest("hex")}`;
   const r = await fetch(`${base}/ops/erase`, { method: "POST", headers: { "x-closebook-signature": signature }, body });

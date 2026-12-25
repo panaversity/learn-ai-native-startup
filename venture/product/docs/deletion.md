@@ -31,15 +31,19 @@ If it breaks off, run the same command again. It goes on with the same plan.
 
 ## How long we keep what
 
-**This is the founder's decision, with a lawyer and the accountant.** The step asks the founder to decide first. Nothing below is decided, and no script deletes by date.
+**This is the founder's decision, with a lawyer and the accountant. Nothing is decided, so nothing is deleted by date.** The machine is ready and waits for a number. The one exception is `placeholders`: 30 days, set by the AI in step 31.
 
-| Record | Question to settle | The AI's suggestion, to argue with |
-| --- | --- | --- |
-| The books and receipts, after a shop leaves | Who must keep them by law: the shop, we, or both? For how many years? | The shop gets its copy and keeps it. We keep ours for 30 days, in case the copy is bad, and then delete |
-| Approvals and the audit | Would we need them in a dispute with the shop, or would the accountant? | As long as the books |
-| Conversations | Does anybody need them once the month is closed? | 12 months, then delete them |
-| Usage | Is it part of an invoice? | Until the invoice can't be questioned any more |
-| The record of a deletion | How long must we be able to prove it? | As long as the law gives somebody to complain |
+| Class | What goes | How | The AI's suggestion, to argue with |
+| --- | --- | --- | --- |
+| `conversations` | A chat nobody has used for that long | a person runs `npm run expire:conversations`, monthly | 365 days: does anybody need it once the year is over? |
+| `messages` | The words of messages already sent. The line stays, so nothing is sent twice | by itself, every ten minutes | 365 days |
+| `feedback` | What people told us | by itself | 365 days |
+| `access_log` | Who got in, and what changed | by itself | as long as the books. A dispute may come late |
+| `sign_ins` | Ended sessions with their internet addresses, and unused codes | by itself, once a day | 30 days |
+| Books, receipts, approvals, the audit, case files | **Never by date** | with the shop | The law says who keeps them, and for how long. After a shop leaves: 30 days, in case its copy is bad |
+| Usage | Never by date | with the shop | until an invoice can't be questioned any more |
+
+Decide one with `npm run retention -- --class feedback --days 365`. At least 30 days, and `--days never` stops it. It needs the tables' owner's login, and the decision shows in every owner's access log. **What has gone can't come back.**
 
 An auditor or a court may order that something is kept. Then don't run the script, and write down why.
 

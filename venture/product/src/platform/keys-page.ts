@@ -65,7 +65,7 @@ ${form("feed", "", feed ? "Make a new secret, and end the old one" : "Connect it
       await wakeSender(env, companyId);
       return page(200, "Your new key", `<p>Copy it now. We can't show it again.</p><p><code>${made.key}</code></p><p>Keep it where your software keeps its secrets, and never in an email or a chat.</p>${home}`);
     }
-    case "revoke": return (await db.tx(companyId, (q) => revokeKey(q, field("id")))) ? goTo("/keys") : sorry("There is no such key.");
+    case "revoke": return (await db.tx(companyId, (q) => revokeKey(q, field("id")), memberId)) ? goTo("/keys") : sorry("There is no such key.");
     case "tell": {
       const problem = badAddress(field("url"), env.BASE_URL);
       if (problem) return sorry(`${problem}.`);
@@ -79,8 +79,8 @@ ${form("feed", "", feed ? "Make a new secret, and end the old one" : "Connect it
       await wakeSender(env, companyId);
       return page(200, "Bank feed", `<p>Give this secret to the service that sends the bank lines. Copy it now. We don't show it again.</p><p><code>${secret}</code></p><p>Address: <code>${escape(`${env.BASE_URL}/events/${companyId}/bank-feed`)}</code></p>${home}`);
     }
-    case "feed-off": return (await disconnect(env, companyId, "bank-feed")) ? goTo("/keys") : sorry("It isn't connected.");
-    case "silence": return (await db.tx(companyId, (q) => endWebhook(q, field("id"), "An owner ended it"))) ? goTo("/keys") : sorry("There is no such address.");
+    case "feed-off": return (await disconnect(env, companyId, "bank-feed", memberId)) ? goTo("/keys") : sorry("It isn't connected.");
+    case "silence": return (await db.tx(companyId, (q) => endWebhook(q, field("id"), "An owner ended it"), memberId)) ? goTo("/keys") : sorry("There is no such address.");
     case "worker": {
       const status = z.enum(["active", "suspended"]).safeParse(field("status"));
       return status.success && (await db.tx(companyId, (q) => setStatus(q, companyId, memberId, field("name"), status.data))) ? goTo("/keys") : sorry("There is no such worker.");

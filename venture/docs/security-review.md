@@ -101,7 +101,7 @@ The AI proposes these. **They count only when the founder has confirmed them.**
 | A1 | Even an allowed app may sign without really asking | The accountant chose that app, was told this, and gets an email | 2027-01-31, or before the first pilot signs in a chat |
 | A2 | Any AI app may register itself | Claude and ChatGPT need it. It gives nothing until a person signs in and agrees | Step 34 |
 | A3 | An owner can invite their own second address as the accountant | We can't know who is behind an address. The pilot terms forbid it, and we name the accountant with each pilot shop | Before the first pilot |
-| A4 | No timed deletion | Step 30 builds it. Until then we delete a pilot's data by hand | Step 30 |
+| A4 | Timed deletion is built and waits for the founder's periods | Until then we delete by hand | Before the first real shop |
 | A5 | The model provider sees receipts and bank text | The product can't work without it. The privacy notice says so | Step 31 |
 | A6 | ~~A wrong expense can't be corrected in the product~~ | **Fixed in step 26:** the owner takes it back under "Records", the accountant agrees, and an opposite entry is posted. Nothing is removed | Done |
 | A7 | ~~GitHub Actions are named by version tag, not by exact commit~~ **Fixed in step 28** | | |

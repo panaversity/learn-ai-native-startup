@@ -23,6 +23,6 @@ export const ALLOWED: Record<string, readonly Role[]> = {
   // What a person's AI app may be told about
   "close.waiting_for_you": owner, "close.ready_to_approve": reviewer, "close.ended": owner,
   // Running the shop's account
-  manage_documents: books, change_settings: owner, manage_keys: owner, invite: owner, remove_member: owner,
+  manage_documents: books, change_settings: owner, manage_keys: owner, invite: owner, remove_member: owner, read_access: owner,
 };
 export const may = (role: Role, action: string): boolean => ALLOWED[action]?.includes(role) ?? false;

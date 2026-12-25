@@ -27,6 +27,9 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `documents`, `passages` | A shop's own papers, whole, and the same cut into passages with their numbers | the shop, or one paper on `/documents` |
 | `knowledge_passages` | The rules our expert approved, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
 | `placeholders` | What stands behind `[PERSON_1]` in a conversation: names and numbers we kept from the model | chat, or 30 days after it was last used |
+| `access_log` | Who got in, who changed what somebody may do, and what we did: IDs, times, and no name. The rows of `all` are ours, for every shop | shop, or when the period the founder set is over |
+| `access_reviews` | Which list of people and roles an owner confirmed, for which month | shop |
+| `retention` | How long each kind of data is kept. The same for every shop, and no shop's data | not at all: written only by the tables' owner |
 | `erasures` | What was deleted, where, when and at whose request. No words | stays |
 | schema `auth`: users, sessions, shops, invitations, apps and their tokens | Sign-in. Another login than the Worker's own, and neither can read the other's | shop. A person who is in another shop too stays |
 

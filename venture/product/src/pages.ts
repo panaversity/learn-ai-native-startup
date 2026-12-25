@@ -1,4 +1,5 @@
 // Why: the pages of the door: sign in, open or create a shop, invite and remove people, answer questions.
+import { noteAccess } from "./access-log.ts";
 import { z } from "zod";
 import { callAuth, connectedApps, disconnectApp, mcpUrl, withAuth } from "./auth.ts";
 import { letSign } from "./app-rights.ts";
@@ -82,6 +83,7 @@ ${can("invite") ? form("/invite", `<label>Invite, by email <input name="email" t
 <h2>WhatsApp</h2>${phone ? `<p>Linked to the number that ends in ${escape(phone.number.slice(-4))}. Send STOP from it to end this. If the phone is lost, unlink it here.</p>${form("/unlink", "", "Unlink this number")}` : `<p>Send any message to CloseBook on WhatsApp. It answers with a code. Enter it here to use that number, and to agree to get messages there.</p>${form("/whatsapp", '<label>Your number, with the country code <input name="number" inputmode="tel" required></label><label>Code <input name="code" inputmode="numeric" required></label>', "Link this number")}`}
 ${can("manage_documents") ? '<h2>Documents</h2><p><a href="/documents">Your shop\'s own rules, such as an expense policy</a></p>' : ""}
 ${can("import_records") ? '<h2>Records</h2><p><a href="/records">Bring in a month from your bank, or take back a wrong expense</a></p>' : ""}
+${can("read_access") ? '<h2>Access</h2><p><a href="/access">Who can get in, and who did</a></p>' : ""}
 ${can("manage_keys") ? '<h2>Your own software</h2><p><a href="/keys">Keys, addresses we tell, and our workers</a></p>' : ""}
 <h2>AI apps</h2>${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
@@ -96,11 +98,14 @@ const ACTIONS: Record<string, { action: string; run: Act }> = {
     const input = z.strictObject({ email: Email, role: z.enum(ROLES) }).safeParse(fields);
     if (!input.success) return sorry(400, "Give an email address and one role.");
     const out = await callAuth(env, request, "/organization/invite-member", { ...input.data, organizationId: tenant.caller.companyId });
+    if (out.ok) await database(env.DATABASE_URL).tx(tenant.caller.companyId, (q) => noteAccess(q, tenant.caller.companyId, tenant.caller.memberId, "invited", "", input.data.role));
     return out.ok ? goTo("/") : sorry(400, "They couldn't be invited. They may be a member already.");
   } },
   "/remove": { action: "remove_member", async run({ request, env, tenant }, fields) {
     const [member] = await database(env.DATABASE_URL).tx(tenant.caller.companyId, (q) => q<{ email: string }>("SELECT email FROM members WHERE member_id = $1 AND active", [fields.memberId ?? ""]));
     if (!member) return sorry(400, "There is no such member in this shop.");
+    // Before it, so that a removal nobody asked for on this page stands out.
+    await database(env.DATABASE_URL).tx(tenant.caller.companyId, (q) => noteAccess(q, tenant.caller.companyId, tenant.caller.memberId, "asked_to_remove", fields.memberId));
     const out = await callAuth(env, request, "/organization/remove-member", { memberIdOrEmail: member.email, organizationId: tenant.caller.companyId });
     if (out.ok) await env.EVENTS.send({ kind: "people_changed", companyId: tenant.caller.companyId, memberId: fields.memberId! } satisfies Work);
     return out.ok ? goTo("/") : sorry(400, "They couldn't be removed. A shop needs an owner.");
