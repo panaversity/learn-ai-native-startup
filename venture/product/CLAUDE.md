@@ -108,9 +108,9 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - Never set `LAB` on a deployed Worker.
 
 ## Commands
-
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
 - `npm run report`, `npm run feedback`: the week's numbers and words. `docs/usage.md`
+- `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted

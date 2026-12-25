@@ -57,6 +57,7 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-23 | A wrong expense is taken back by an opposite entry, once the accountant agrees. | Delete it; let the owner do it alone | the co-founder, on the academy rail that a record isn't edited | It was accepted risk A6, due before the first pilot | Step 26 tests | Owners who need it every week |
 | 2026-12-23 | Feedback keeps the role and the job, and not the person. | Keep who said it; an email address only | the academy's step asks for no names. Leaving out the member's ID too is the co-founder's | With three people in a shop, an ID is a name | Step 26 tests | We can't answer someone who needs help |
 | 2026-12-23 | Production and staging share nothing: Worker, branch, queues, bucket, secrets. | One Worker with a switch | an academy rail for the two Workers and branches; the co-founder for the check that compares them | A test must never touch a real shop | `npm run check:deploy` | Not mine to change |
+| 2026-12-25 | No domain, no paid plan and no deploy for now. A free demo from the founder's computer instead. | Pay for a domain and Cloudflare's plan now; Vercel; `workers.dev` without email | me. The way it is built is the co-founder's | This is for a hackathon, and no shop waits | `npm run demo` | The first shop that says yes |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

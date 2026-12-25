@@ -1,0 +1,60 @@
+# The free demo
+
+It shows the whole product for nothing: no Cloudflare or Neon account, no domain, no card. For a hackathon, a video or a first look. **Made-up shops only.** A real shop needs `deploy.md`.
+
+**Tried on 2026-12-25** on Linux, from sign-in to a closed month, through the connector too. Not tried yet: the public link itself, Windows, a Mac, and Claude or ChatGPT.
+
+## Start it
+
+You need [Node 24](https://nodejs.org) and this folder, `venture/product`, on your computer. Then, in a terminal there:
+
+```bash
+npm ci
+```
+
+```bash
+npm run demo
+```
+
+The first time takes a few minutes. It brings its own database, and gets Cloudflare's small tunnel program. Then it prints a link that works anywhere, and one for an AI app.
+
+- **The link lives as long as the terminal.** Each start makes a new one, so connect the AI app again then. The made-up shops stay. `npm run demo -- --fresh` forgets them.
+- **Emails show in the terminal** instead of being sent. So a judge who has the link can look at the sign-in page, and only you can sign in.
+- **Without the internet,** `npm run demo -- --local`.
+- **If something goes wrong,** look in `.demo/log.txt`. It holds sign-in codes of the demo, so don't post it whole.
+
+## The walk-through, about five minutes
+
+Use two browser windows, one of them private, because there are two people.
+
+| # | Who | Do | Say |
+| --- | --- | --- | --- |
+| 1 | Olive, the owner | Sign in as `olive@example.com` with the code in the terminal. Add a shop, in USD | "A shop opens its own account. No password." |
+| 2 | Olive | On the home page, invite `rae@example.com` as reviewer | "She brings her own accountant." |
+| 3 | Rae, the accountant | In the private window, open the invitation from the terminal and sign in | |
+| 4 | Olive | "Records": month `2026-11`, start `2000.00`, end `5322.20`, and the three files from `demo/` | "Change one amount and it refuses all of it. It never guesses." |
+| 5 | Rae | Open the link from the terminal, look, approve | "The AI can't let anything into the books by itself." |
+| 6 | Olive | In Claude or ChatGPT: "Start the close of November 2026" | "She only talks." |
+| 7 | Olive | "What still waits for me?", then answer the four questions | "It asks what only she can know." |
+| 8 | Rae | Open the new link in the terminal, check, sign | "A person signs. That is the product." |
+| 9 | Olive | Ask again: the month is closed | |
+
+**Practise it twice before you show it,** and record a video as a spare: a free link can fail on the day.
+
+## Connect Claude
+
+In Claude's settings, under connectors, add a custom one with the link that ends in `/mcp`. Claude's free plan [allows one](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp). Sign in as Olive with the code from the terminal, choose the shop, and allow it. The AI app does the thinking, so this needs no Anthropic key.
+
+## What the free way can't do
+
+| | Why |
+| --- | --- |
+| Stay up when the computer sleeps | It runs on it |
+| Hold a real shop | No backups, no real email, and a link that changes |
+| Read a receipt photo or a chat message | That needs an Anthropic key with credit, in `.dev.vars` |
+| Show answers that arrive bit by bit | Cloudflare's free link [doesn't pass them on](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/). `scripts/demo.ts` turns most into one whole answer |
+| Count for step 26 | It asks for production and two real shops |
+
+## Why not Vercel?
+
+CloseBook remembers each conversation in Durable Objects, runs the monthly close as a Cloudflare Workflow, and sends its events through Cloudflare Queues. Vercel has none of these three, so moving there means writing those parts again. It would also not solve the one thing that needs a domain, which is email.

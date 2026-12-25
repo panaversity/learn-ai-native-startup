@@ -29,6 +29,8 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 
 **`npm run setup`** ran twice against a local Postgres with passwords, with a stand-in for Cloudflare's command. It has never spoken to Cloudflare or Neon.
 
+**A free demo,** since 2026-12-25: `npm run demo` closes a made-up month from sign-in to signature, with no account. See `venture/product/docs/demo.md`. It isn't production, and doesn't count as it.
+
 ## Known gaps
 
 - **`check:walls` has only run against this computer.** The checklist asks for production.
@@ -51,7 +53,8 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 - [ ] Predictions in step 25's notes, before the first shop
 - [ ] A person who reviews the code, a lawyer for the two texts, and a yes or no to each risk in `security-review.md`
 - [ ] The accountant: approve the first rules, sign the review contract
-- [ ] The seven steps and three commands in `venture/product/docs/deploy.md` for staging, and later for production
+- [ ] Run `npm run demo` on your own computer, go through it with Claude or ChatGPT, and take screenshots
+- [ ] When a shop says yes: the seven steps and three commands in `venture/product/docs/deploy.md` for staging, and later for production
 - [ ] Find two shops and a sponsor in each, and agree on the contract of success. Commit redacted copies
 - [ ] Sit next to both while they start
 - [ ] Each week, `week-NN.md`: your reading first, then the AI's

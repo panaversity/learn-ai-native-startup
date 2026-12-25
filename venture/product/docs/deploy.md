@@ -1,5 +1,7 @@
 # Deploying
 
+**Only to show it? `demo.md` costs nothing.** On 2026-12-25 the founder chose that for now, and left this page for later.
+
 **Nothing has been deployed yet.** There is no Cloudflare or Neon project behind this file. The local parts were tried on 2026-12-23: `npm run setup` against a local Postgres, with a stand-in for Cloudflare's command. The rest follows the makers' documentation.
 
 The founder runs each command that touches an account. An AI prepares, explains and asks first.

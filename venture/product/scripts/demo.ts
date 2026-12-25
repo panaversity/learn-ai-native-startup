@@ -1,0 +1,136 @@
+// Why: shows the whole product for nothing: no account, no domain, no card. Made-up shops only.
+//   npm run demo                a free public link from Cloudflare, new each time, for as long as this runs
+//   npm run demo -- --local     only on this computer
+//   npm run demo -- --fresh     forgets the made-up shops of last time first
+// Emails aren't sent: this terminal shows them. So nobody else can sign in, also when they have the link.
+import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { randomBytes } from "node:crypto";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createServer, request as call } from "node:http";
+import { parseArgs } from "node:util";
+import EmbeddedPostgres from "embedded-postgres";
+
+const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, url: { type: "string" } } });
+const [DOOR, WORKER, POSTGRES] = [8790, 8791, 25490];
+const DIR = ".demo"; // Git ignores it
+if (values.fresh) rmSync(DIR, { recursive: true, force: true });
+mkdirSync(DIR, { recursive: true });
+
+// Passwords and secrets for this computer only. They open nothing else.
+const KEPT = `${DIR}/secrets.json`;
+const NAMES = ["admin", "owner", "app_worker", "app_auth", "LINK_SECRET", "EVENT_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const;
+if (!existsSync(KEPT)) writeFileSync(KEPT, JSON.stringify(Object.fromEntries(NAMES.map((n) => [n, randomBytes(32).toString("hex")]))), { mode: 0o600 });
+const secret = JSON.parse(readFileSync(KEPT, "utf8")) as Record<(typeof NAMES)[number], string>;
+
+const children: ChildProcess[] = [];
+const LOG = `${DIR}/log.txt`; // what each part said, for when something goes wrong
+writeFileSync(LOG, "", { mode: 0o600 });
+const note = (m: unknown) => appendFileSync(LOG, String(m));
+const pg = new EmbeddedPostgres({
+  databaseDir: `${process.cwd()}/${DIR}/postgres`, user: "admin", password: secret.admin, port: POSTGRES, persistent: true, authMethod: "scram-sha-256",
+  createPostgresUser: process.getuid?.() === 0, initdbFlags: ["--encoding=UTF8", "--locale=C"], postgresFlags: ["-c", "listen_addresses=127.0.0.1"],
+  onLog: note, onError: note,
+});
+let stopping = false;
+async function stop(code: number) {
+  if (stopping) return;
+  stopping = true;
+  for (const c of children) c.kill();
+  await pg.stop().catch(() => {});
+  process.exit(code);
+}
+process.on("SIGINT", () => void stop(0));
+process.on("SIGTERM", () => void stop(0));
+
+/** Runs our own copy of wrangler, and gives back what it says. */
+function wrangler(args: string[], hear: (all: string) => void) {
+  const child = spawn(process.execPath, ["node_modules/wrangler/bin/wrangler.js", ...args], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, WRANGLER_SEND_METRICS: "false", CI: "1", NO_COLOR: "1" } });
+  children.push(child);
+  let all = "";
+  for (const out of [child.stdout, child.stderr]) out.on("data", (d: Buffer) => { all += d; note(d); hear(all); });
+  child.on("exit", () => { if (!stopping) { console.error(`\nThis part stopped: wrangler ${args[0]}\n${all.slice(-1500)}`); void stop(1); } });
+}
+const hearing = (args: string[], what: RegExp, seconds: number, also: (all: string) => void = () => {}) =>
+  new Promise<string>((found, failed) => {
+    const timer = setTimeout(() => failed(new Error(`No answer after ${seconds} seconds from: wrangler ${args[0]}`)), seconds * 1000);
+    wrangler(args, (all) => { also(all); const m = what.exec(all); if (m) { clearTimeout(timer); found(m[0]); } });
+  });
+
+async function database() {
+  if (!existsSync(`${DIR}/postgres/PG_VERSION`)) await pg.initialise();
+  await pg.start();
+  const db = pg.getPgClient("postgres", "127.0.0.1");
+  await db.connect();
+  try {
+    if (!(await db.query("SELECT 1 FROM pg_roles WHERE rolname = 'owner'")).rowCount) await db.query(`CREATE ROLE owner LOGIN CREATEROLE BYPASSRLS PASSWORD '${secret.owner}'`);
+    if (!(await db.query("SELECT 1 FROM pg_database WHERE datname = 'closebook'")).rowCount) await db.query("CREATE DATABASE closebook OWNER owner");
+    const done = spawnSync(process.execPath, ["scripts/migrate.ts", "--apply"], { encoding: "utf8", env: { ...process.env, OWNER_URL: at("owner") } });
+    if (done.status !== 0) throw new Error(`The database couldn't be made ready:\n${done.stdout}${done.stderr}`);
+    for (const role of ["app_worker", "app_auth"] as const) await db.query(`ALTER ROLE ${role} PASSWORD '${secret[role]}'`);
+  } finally {
+    await db.end();
+  }
+}
+const at = (role: "owner" | "app_worker" | "app_auth") => `postgresql://${role}:${secret[role]}@127.0.0.1:${POSTGRES}/closebook`;
+
+/**
+ * Stands between the link and the Worker. Wrangler's own tools under /cdn-cgi/ can read every shop, so they
+ * never go out. And Cloudflare's free link holds back a streamed answer, so one that holds a single message
+ * goes out as plain JSON, which MCP allows.
+ */
+function door(host: string) {
+  return createServer((req, res) => {
+    const path = new URL(req.url ?? "/", "http://x").pathname;
+    let plain = "/cdn-cgi"; // what can't be read is refused
+    try { plain = decodeURIComponent(path).replaceAll("\\", "/"); } catch {}
+    if (/^\/+(cdn-cgi|lab|ops)(\/|$)/i.test(plain)) return void res.writeHead(404).end("Not found");
+    const on = call({ host: "127.0.0.1", port: WORKER, method: req.method, path: req.url, headers: { ...req.headers, host } }, (answer) => {
+      const headers = { ...answer.headers };
+      if (!/^text\/event-stream/.test(headers["content-type"] ?? "")) return void answer.pipe(res.writeHead(answer.statusCode!, headers));
+      const parts: Buffer[] = [];
+      answer.on("data", (d: Buffer) => parts.push(d));
+      answer.on("end", () => {
+        const text = Buffer.concat(parts).toString("utf8");
+        const messages = text.split(/\r?\n\r?\n/).map((e) => e.split(/\r?\n/).filter((l) => l.startsWith("data:")).map((l) => l.slice(5).trimStart()).join("\n")).filter(Boolean);
+        delete headers["transfer-encoding"];
+        delete headers["content-length"];
+        const one = messages.length === 1;
+        res.writeHead(answer.statusCode!, one ? { ...headers, "content-type": "application/json" } : headers).end(one ? messages[0] : text);
+      });
+    });
+    on.on("error", () => { if (!res.headersSent) res.writeHead(502); res.end("Not ready yet"); });
+    req.on("aborted", () => on.destroy());
+    req.pipe(on);
+  });
+}
+
+const shown = new Set<string>();
+/** Wrangler keeps each email in a file, and names it. */
+function letters(all: string) {
+  for (const [, to, subject, file] of all.matchAll(/To: ([^\r\n]+)\r?\nSubject: ([^\r\n]+)[\s\S]*?Text: ([^\r\n]+\.txt)\r?\n/g)) {
+    if (shown.has(file!)) continue;
+    shown.add(file!);
+    console.log(`\n--- Email to ${to}: ${subject}\n${readFileSync(file!, "utf8").trim()}\n---`);
+  }
+}
+
+try {
+  console.log("Starting. The first time takes a few minutes.");
+  await database();
+  let link = values.url ?? `http://localhost:${DOOR}`;
+  if (!values.local && !values.url) link = await hearing(["tunnel", "quick-start", `http://127.0.0.1:${DOOR}`], /https:\/\/[\w-]+\.trycloudflare\.com/, 90);
+  await new Promise<void>((ready, failed) => door(new URL(link).host).on("error", failed).listen(DOOR, "127.0.0.1", ready));
+
+  const key = existsSync(".dev.vars") ? /^ANTHROPIC_API_KEY=.+$/m.exec(readFileSync(".dev.vars", "utf8"))?.[0] : undefined;
+  const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, ...(["LINK_SECRET", "EVENT_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
+  writeFileSync(`${DIR}/vars`, vars.join("\n"), { mode: 0o600 });
+  await hearing(["dev", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 90, letters);
+
+  console.log(`\nCloseBook is running.\n\n  Open:                       ${link}\n  Connector for an AI app:    ${link}/mcp\n
+Every email shows here instead of being sent. Use any made-up address, such as olive@example.com.
+Use made-up data only. ${key ? "" : "There is no Anthropic key, so messages and receipts aren't read. All else works.\n"}The walk-through: docs/demo.md. To stop: Ctrl+C.`);
+} catch (error) {
+  console.error(error instanceof Error ? error.message : "The database didn't start");
+  console.error(`More is in ${LOG}`);
+  await stop(1);
+}

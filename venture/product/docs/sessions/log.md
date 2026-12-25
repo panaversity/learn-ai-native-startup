@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 26: a free demo
+
+- **Changed:** `npm run demo` runs the product, a database of its own and a free public link, with no account. New dependency for development: `embedded-postgres`.
+- **Tests:** none new. A whole month was closed through it by a script, on Linux.
+- **Decisions:** no domain and no paid plan for now, by the founder.
+- **Unfinished:** the public link was never opened from here, and Windows, a Mac and a real AI app are untried.
+- **Surprises:** wrangler's own tools can read every shop, so the demo keeps them away from the link.
+
 ## 2026-12-23, step 26: staging prepared
 
 - **Changed:** `npm run setup` makes everything an environment needs, and the tenth migration.
