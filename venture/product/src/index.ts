@@ -3,7 +3,7 @@ import { api } from "./api.ts";
 import { approvalPage } from "./approval-page.ts";
 import { authorizeApp, forAiApps } from "./auth.ts";
 import { mcpDoor } from "./mcp.ts";
-import { opsSwitch } from "./ops.ts";
+import { opsErase, opsSwitch } from "./ops.ts";
 import { guarded, readWithin } from "./front.ts";
 import { uploadPage } from "./upload-page.ts";
 import { whatsappWebhook } from "./channels/whatsapp.ts";
@@ -28,6 +28,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/mcp") return mcpDoor(request, ctx);
   if (forAiApps(pathname)) return authorizeApp(request, env);
   if (pathname === "/ops/switch") return opsSwitch(request, env);
+  if (pathname === "/ops/erase") return opsErase(request, env);
   if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
   if (pathname === "/feedback") return feedbackPage(request, env);
   const shown = await pages(request, env);

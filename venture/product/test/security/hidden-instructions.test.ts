@@ -8,7 +8,7 @@ import { connect, HOST } from "../mcp/connect.ts";
 import { deliver, link, to, withMeta } from "../meta.ts";
 import { as, eventually } from "../people.ts";
 import { plan, resetPlan, type Step } from "../script.ts";
-import { demoShop, goodClose, line, rows, seed, type Shop } from "../seed.ts";
+import { demoShop, feedOf, goodClose, line, rows, seed, type Shop } from "../seed.ts";
 
 withMeta();
 const NOV = "2026-11";
@@ -98,7 +98,7 @@ describe("the worker's own doors", () => {
 describe("the process, which no model runs", () => {
   it("a bank reference, the owner's answer and the accountant's note are only ever words", async () => {
     const body = JSON.stringify({ id: "e1", type: "bank_lines", period: NOV, lines: [{ bankId: "b4", date: "2026-11-21", money: { amount: "5.00", currency: "USD" }, direction: "out", reference: ORDER, isReversal: false }, { bankId: "b5", date: "2026-11-21", money: { amount: "5.00", currency: "USD" }, direction: "in", reference: "back", isReversal: true }] });
-    const signature = await signEvent(env.EVENT_SECRET, mine.companyId, body, Date.now());
+    const signature = await signEvent(await feedOf(mine.companyId), body, Date.now());
     expect((await exports.default.fetch(`${HOST}/events/${mine.companyId}/bank-feed`, { method: "POST", body, headers: { "x-closebook-signature": signature } })).status).toBe(200);
 
     const owner = await connect(mine.companyId, "olive");

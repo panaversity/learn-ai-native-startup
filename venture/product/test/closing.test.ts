@@ -11,7 +11,7 @@ import { cookieFor } from "./people.ts";
 import { signLink } from "../src/links.ts";
 import index from "../src/index.ts";
 import { plan, resetPlan } from "./script.ts";
-import { demoShop, line, rows, seed, type Shop } from "./seed.ts";
+import { demoShop, feedOf, line, rows, seed, type Shop } from "./seed.ts";
 
 const NOV = "2026-11";
 const coordinator = () => env.COORDINATOR.getByName("closebook");
@@ -260,9 +260,11 @@ describe("the case file", () => {
 
 describe("events from the bank feed", () => {
   const feed = (id: string, bankId = "f1") => ({ id, type: "bank_lines", period: NOV, lines: [line(bankId, "2026-11-28", "out", "15.00", "FEED")] });
+  const secrets: Record<string, string> = {};
   const send = async (toCompany: string, body: object, signedFor = toCompany, at = Date.now()) => {
     const text = JSON.stringify(body);
-    return exports.default.fetch(`https://closebook.test/events/${toCompany}/bank-feed`, { method: "POST", body: text, headers: { "x-closebook-signature": await signEvent(env.EVENT_SECRET, signedFor, text, at) } });
+    const secret = secrets[signedFor] ??= await feedOf(signedFor);
+    return exports.default.fetch(`https://closebook.test/events/${toCompany}/bank-feed`, { method: "POST", body: text, headers: { "x-closebook-signature": await signEvent(secret, text, at) } });
   };
 
   it("takes the same event once", async () => {

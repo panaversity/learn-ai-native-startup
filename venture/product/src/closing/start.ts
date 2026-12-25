@@ -38,7 +38,7 @@ export async function startClose(env: Env, caller: Caller, period: string, { aga
   const { id } = matter;
   if (matter.status !== "starting") return { started: false, id, status: matter.status, correlationId: matter.correlationId };
   try {
-    await env.MONTHLY_CLOSE.create({ id, params: { companyId: caller.companyId, memberId: matter.member_id, period, run: matter.run, correlationId: matter.correlationId, workerVersion: matter.workerVersion } satisfies CloseParams });
+    await env.MONTHLY_CLOSE.create({ id, retention: { successRetention: "7 days", errorRetention: "30 days" }, params: { companyId: caller.companyId, memberId: matter.member_id, period, run: matter.run, correlationId: matter.correlationId, workerVersion: matter.workerVersion } satisfies CloseParams });
     return { started: true, id, status: "starting", correlationId: matter.correlationId };
   } catch (error) {
     // It may exist already: a crash after creating it, or another call a moment ago.

@@ -1,5 +1,6 @@
 // Why: one made-up shop, given to either adapter, so that both face the same month.
 import { env } from "cloudflare:workers";
+import { connect } from "../src/platform/connections.ts";
 import { database, type Db } from "../src/db.ts";
 import type { Account, BankLine, OpenDocument } from "../src/dsor/port.ts";
 import type { Rule } from "../src/rules/rules.ts";
@@ -43,6 +44,9 @@ export function demoShop(adapter = "native-neon", over: Partial<Shop> = {}): Sho
     ...over,
   };
 }
+
+/** Connects the shop's bank feed. Gives its secret. */
+export const feedOf = (companyId: string) => connect(env, companyId, "olive", "bank-feed");
 
 export const appDb = (): Db => database(env.DATABASE_URL);
 

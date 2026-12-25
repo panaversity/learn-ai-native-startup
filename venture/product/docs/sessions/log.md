@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 30: walls and deletion
+
+- **Changed:** `connections`, `files` and `erasures` (the thirteenth migration), a secret for each shop's bank feed, three scripts, `/ops/erase`, and the shop's ID in the gateway's metadata. `test/tenant/` is now `test/cross-tenant/`.
+- **Tests:** `test/cross-tenant/stores.test.ts` and `test/deletion.test.ts` are new.
+- **Decisions:** retention is open.
+- **Unfinished:** photos in the shop's copy, and deletion by age.
+- **Surprises:** a wall can also stop a deletion, and a person's words travel further than the list says.
+
 ## 2026-12-25, step 29: the platform
 
 - **Changed:** a registry of workers and of models, contracts at the door, fallback, a context plan, a budget in dollars, keys, a public API, webhooks, the page `/keys`, the twelfth migration. The step 16 lab moved to `lab/`.

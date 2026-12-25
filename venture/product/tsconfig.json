@@ -25,6 +25,10 @@
     "scripts/tool-selection.ts",
     "scripts/weekly-report.ts",
     "scripts/made-up-jobs.ts",
+    "scripts/erase.ts",
+    "scripts/delete-company.ts",
+    "scripts/delete-conversation.ts",
+    "scripts/export-company.ts",
     "scripts/routing-report.ts",
     "vitest.config.ts",
     "vitest.cost.config.ts"

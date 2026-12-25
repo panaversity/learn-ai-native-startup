@@ -4,7 +4,7 @@ import { canonical } from "./dsor/door.ts";
 
 const Claims = z.strictObject({ companyId: z.string(), proposalId: z.string(), memberId: z.string(), expiresAt: z.number() });
 export type LinkClaims = z.infer<typeof Claims>;
-const Upload = z.strictObject({ companyId: z.string(), memberId: z.string(), uploadId: z.string(), expiresAt: z.number() });
+const Upload = z.strictObject({ companyId: z.string(), memberId: z.string(), uploadId: z.string(), conversationId: z.string(), expiresAt: z.number() });
 export type UploadClaims = z.infer<typeof Upload>;
 
 /** Lets the review screen sign exactly what it showed. No `expiresAt`, so it never passes for a link. */

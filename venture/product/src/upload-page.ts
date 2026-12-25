@@ -4,16 +4,16 @@ import { openDoor } from "./doors.ts";
 import type { Caller } from "./dsor/port.ts";
 import { escape, fromElsewhere, page, signInFirst } from "./html.ts";
 import { openUpload, signLink } from "./links.ts";
-import { keepReceipt } from "./receipts.ts";
+import { keepReceipt, noteFile } from "./receipts.ts";
 import { visitorOf } from "./tenant.ts";
 
 const HOUR_MS = 3_600_000;
 const MAX_BYTES = 10_000_000; // a phone's photo. This one isn't kept in a conversation, so it can be larger
 const keyFor = (c: Pick<Caller, "companyId" | "memberId">, uploadId: string) => `company/${c.companyId}/uploads/${c.memberId}/${uploadId}`;
 
-export async function uploadLink(env: Env, { companyId, memberId }: Caller): Promise<{ url: string; receiptId: string }> {
+export async function uploadLink(env: Env, { companyId, memberId }: Caller, conversationId: string): Promise<{ url: string; receiptId: string }> {
   const uploadId = `up-${crypto.randomUUID()}`;
-  return { receiptId: uploadId, url: `${env.BASE_URL}/receipt/${await signLink(env.LINK_SECRET, { companyId, memberId, uploadId, expiresAt: Date.now() + HOUR_MS })}` };
+  return { receiptId: uploadId, url: `${env.BASE_URL}/receipt/${await signLink(env.LINK_SECRET, { companyId, memberId, uploadId, conversationId, expiresAt: Date.now() + HOUR_MS })}` };
 }
 
 /** The receipt that arrived for this link, or null. It looks only among this member's own. */
@@ -44,10 +44,11 @@ export async function uploadPage(request: Request, env: Env, token: string): Pro
   if (!photo || typeof photo === "string") return page(400, "Send a receipt", form("Choose a photo."));
   let sha256: string;
   try {
-    sha256 = await keepReceipt(env.RECEIPTS, claims.companyId, { mimeType: photo.type, bytes: new Uint8Array(await photo.arrayBuffer()) }, MAX_BYTES);
+    sha256 = await keepReceipt(env, claims.companyId, claims.conversationId, { mimeType: photo.type, bytes: new Uint8Array(await photo.arrayBuffer()) }, MAX_BYTES);
   } catch (error) {
     return page(400, "Send a receipt", form(error instanceof Error ? error.message : "It couldn't be read."));
   }
+  await noteFile(env, claims.companyId, `uploads/${claims.memberId}/${claims.uploadId}`, claims.conversationId);
   // Written only if nothing is there, so a second photo can't replace the first.
   const kept = await env.RECEIPTS.put(keyFor(claims, claims.uploadId), sha256, { onlyIf: { etagDoesNotMatch: "*" } });
   return kept ? page(200, "Thank you", "<p>The photo has arrived. Go back to your chat and say that you sent it.</p>") : page(409, "A photo was already sent", "<p>For another receipt, ask for a new link.</p>");

@@ -21,13 +21,14 @@ export class ReviewDrafts extends DurableObject<Env> {
     await this.ctx.storage.setAlarm(Date.now() + KEEP_MS);
     return true;
   }
-  override async alarm(): Promise<void> {
-    await this.ctx.storage.deleteAll();
-  }
+  override async alarm(): Promise<void> { await this.erase(); }
+  async erase(): Promise<void> { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); }
+  async holdsAnything(): Promise<boolean> { return [...this.kv.list()].length > 0; }
 }
 
 export type Drafts = { load(): Promise<Record<string, Draft>>; save(questionId: string, draft: Draft | null): Promise<boolean> };
+export const draftsObject = (env: Env, companyId: string, memberId: string) => env.REVIEW_DRAFTS.getByName(`org:${companyId}:user:${memberId}`);
 export function draftsOf(env: Env, { companyId, memberId }: Caller): Drafts {
-  const mine = env.REVIEW_DRAFTS.getByName(`org:${companyId}:user:${memberId}`);
+  const mine = draftsObject(env, companyId, memberId);
   return { load: () => mine.load(), save: (questionId, draft) => mine.save(questionId, draft) };
 }

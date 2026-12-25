@@ -6,6 +6,7 @@ import { openDoor } from "../doors.ts";
 import { escape, fromElsewhere, goTo, page, signInFirst } from "../html.ts";
 import { may } from "../roles.ts";
 import { visitorOf } from "../tenant.ts";
+import { connect, connected, disconnect } from "./connections.ts";
 import { isScope, listKeys, makeKey, revokeKey, SCOPES, type Scope } from "./keys.ts";
 import { addWebhook, badAddress, endWebhook, listWebhooks, webhookSecret } from "./webhooks.ts";
 import { listWorkers, setStatus } from "./workers.ts";
@@ -34,6 +35,7 @@ export async function keysPage(request: Request, env: Env): Promise<Response> {
   const db = database(env.DATABASE_URL);
   if (request.method === "GET") {
     const { keys, hooks, workers } = await db.tx(companyId, async (q) => ({ keys: await listKeys(q), hooks: await listWebhooks(q), workers: await listWorkers(q) }));
+    const feed = (await connected(env, companyId)).some((c) => c.kind === "bank-feed");
     return page(200, "Keys for your own software", `
 <h2>Keys</h2><p>A key works for you, in this shop only. It can never approve, record or pay anything. It ends when you leave the shop.</p>
 ${keys.map((k) => `<p>${escape(k.name)}: ${k.scopes.map((s) => SCOPES[s].words).join(". ")}.${k.made_by === memberId ? "" : " Made by another owner."}</p>${form("revoke", hidden("id", k.id), "End this key")}`).join("") || "<p>None yet.</p>"}
@@ -41,6 +43,8 @@ ${keys.map((k) => `<p>${escape(k.name)}: ${k.scopes.map((s) => SCOPES[s].words).
 <h2>Tell my software when a month moves</h2><p>We send the month and its status, and no record.</p>
 ${hooks.map((h) => `<p>${escape(h.url)}</p>${form("silence", hidden("id", h.id), "Stop telling it")}`).join("")}
 ${form("tell", '<label>Address, starting with https:// <input name="url" type="url" maxlength="500" required></label>', "Add it")}
+<h2>Bank feed</h2><p>${feed ? "Connected, with a secret that is only this shop's." : "Not connected."} It sends us bank lines, and can do nothing else.</p>
+${form("feed", "", feed ? "Make a new secret, and end the old one" : "Connect it")}${feed ? form("feed-off", "", "Disconnect it") : ""}
 <h2>Workers</h2>${workers.map((w) => `<p><strong>${w.name}</strong>, version ${w.version}, ${w.status}. ${escape(w.job)}.</p>${w.status === "retired" ? "" : form("worker", hidden("name", w.name) + hidden("status", w.status === "active" ? "suspended" : "active"), w.status === "active" ? "Pause it" : "Let it work again")}`).join("")}
 <p>How to use a key: <a href="/api/v1/openapi.json">the description for your developer</a>.</p><p><a href="/">Home</a></p>`);
   }
@@ -69,6 +73,13 @@ ${form("tell", '<label>Address, starting with https:// <input name="url" type="u
       if (!id) return sorry("This shop has five addresses. End one first.");
       return page(200, "We will tell it", `<p>Your software checks our signature with this secret. Copy it now. We don't show it again.</p><p><code>${await webhookSecret(env.EVENT_SECRET, companyId, id)}</code></p>${home}`);
     }
+    case "feed": {
+      const secret = await connect(env, companyId, memberId, "bank-feed");
+      await db.tx(companyId, (q) => tellOwners(q, `feed-${crypto.randomUUID()}`, "Your shop's bank feed got a new secret. The old one no longer works. If no owner did this, disconnect it on the page for keys."));
+      await wakeSender(env, companyId);
+      return page(200, "Bank feed", `<p>Give this secret to the service that sends the bank lines. Copy it now. We don't show it again.</p><p><code>${secret}</code></p><p>Address: <code>${escape(`${env.BASE_URL}/events/${companyId}/bank-feed`)}</code></p>${home}`);
+    }
+    case "feed-off": return (await disconnect(env, companyId, "bank-feed")) ? goTo("/keys") : sorry("It isn't connected.");
     case "silence": return (await db.tx(companyId, (q) => endWebhook(q, field("id"), "An owner ended it"))) ? goTo("/keys") : sorry("There is no such address.");
     case "worker": {
       const status = z.enum(["active", "suspended"]).safeParse(field("status"));

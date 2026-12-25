@@ -57,9 +57,11 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 - `src/tenant.ts` is the only place that decides the person, company and role: from a session, an AI app's token, or a linked number.
 - Every new tool, route or process start gets a line in `src/roles.ts`. What isn't listed is refused.
-- Inputs are strict Zod objects with no company field. A new route gets a test in `test/tenant/`.
+- Inputs are strict Zod objects with no company field. A new route gets a test in `test/cross-tenant/`.
 - `/api/auth` is closed, except the few addresses in `OPEN` (`src/auth.ts`) that AI apps need. Pages call it through `callAuth`, so that its limits count.
 - Many rows go in one statement, and work for every shop goes to the queue shop by shop. Known debt: `docs/debt-plan.md`.
+- A new place for data gets a line in `docs/stores.md`, a test in `test/cross-tenant/stores.test.ts`, and a place in `src/deletion/`. A file is noted with `noteFile` before it is written.
+- An outside system's secret is stored for one shop with `src/platform/connections.ts`, never for all.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
 ## How the platform works: `docs/platform.md`
@@ -110,6 +112,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - `npm run report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
+- `npm run delete:conversation`, `delete:company`, `export:company`: `docs/deletion.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted
 - `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`

@@ -39,7 +39,8 @@
 | 3. Trust | Security review | Slice | 24 |
 | Channels | Our own pages: records in, an expense taken back, feedback | Slice | 26 |
 | 3. Trust | Usage rows, one ID per job, the weekly report (`docs/usage.md`) | Slice | 25 |
-| 3. Trust | Cross-tenant suite in CI, full audit log, enterprise sign-in | Later | 30, 33, 47 |
+| 3. Trust | Cross-tenant suite in CI (`docs/stores.md`), deletion with proof (`docs/deletion.md`) | Slice | 30 |
+| 3. Trust | Full audit log, enterprise sign-in | Later | 33, 47 |
 | 4. Data | Neon, Durable Objects, Workflows, Queues, R2 for receipts | Slice | 18, 19 |
 | 2. Core | Workers with contracts, the model registry, the budget (`docs/platform.md`) | Slice | 29 |
 | Channels | Public API with keys, webhooks, for a shop's own software | Slice | 29 |

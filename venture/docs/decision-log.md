@@ -64,6 +64,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **Which model may see which data** | Claude for all; open weights for some; none for personal data | **open: mine.** Until then the co-founder's draft holds: only Claude sees customer data | The strictest rule that still works | `product/docs/platform-policy.md` | My reading of each provider's terms |
 | 2026-12-25 | `converse` stays on Sonnet, although Haiku costs a twentieth | Move it now; try both on real jobs | the co-founder's suggestion, for me to overrule | No evidence yet that Haiku picks our tools as well | Two decided made-up jobs, so none | The tool eval with both, and thirty decided jobs |
 | 2026-12-25 | A key can read and start a close, and can never record or approve | Keys with every tool; no API yet | the co-founder, on an academy rail | A leaked key must not touch the books | None yet: nobody asked for it | A customer who needs to send expenses from a till |
+| 2026-12-25 | **How long we keep each kind of record after a shop leaves** | See the table in `product/docs/deletion.md` | **open: mine, with a lawyer and the accountant** |  |  |  |
+| 2026-12-25 | A deletion is a script run by us, and not a button | A button for owners; a script | the co-founder, for me to overrule | A stolen session must not be able to delete a shop's books | `product/docs/deletion.md` | So many requests that we can't answer them by hand |
+| 2026-12-25 | Expenses in the books stay when a chat is deleted, with their receipt and approval | Delete them too; keep all | the co-founder, on an academy rail: history isn't rewritten | They are the shop's accounts, and the accountant signed them | `test/deletion.test.ts` | What the lawyer says |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

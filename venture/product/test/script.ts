@@ -16,11 +16,12 @@ export const plan = {
   toolResults: [] as string[],
   promptChars: 0,
   prompt: "",
+  headers: {} as Record<string, unknown>,
   answerChars: 0,
   /** The most messages ever being worked on at the same time. */
   atOnce: 0,
 };
 
 export function resetPlan(steps: Step[], options: Options = {}) {
-  Object.assign(plan, { steps, byMessage: null, whilePosting: null, options, kills: 0, modelCalls: 0, toolResults: [], promptChars: 0, prompt: "", answerChars: 0, atOnce: 0 });
+  Object.assign(plan, { steps, byMessage: null, whilePosting: null, options, kills: 0, modelCalls: 0, toolResults: [], promptChars: 0, prompt: "", headers: {}, answerChars: 0, atOnce: 0 });
 }

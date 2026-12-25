@@ -77,7 +77,7 @@ async function bringIn(env: Env, tenant: Tenant, form: FormData): Promise<Respon
   if (before.length) return page(200, "This was done before", `<p>These records are in your books already.</p>${back}`);
   const read = readRecords(files, { ...was, currency }, known.value.filter((a) => a.kind !== "bank" && a.kind !== "cash").map((a) => a.code));
   if ("problems" in read) return refuse(read.problems);
-  for (const f of kept) await keepFile(env.RECEIPTS, caller.companyId, f.sha256, f.bytes);
+  for (const f of kept) await keepFile(env, caller.companyId, f.sha256, f.bytes);
   return ask(env, caller, "import_records", { ...read.records, files: kept.map(({ name, sha256 }) => ({ name, sha256 })) }, key);
 }
 

@@ -58,7 +58,7 @@ export class CloseBookWorker extends DurableObject<Env> {
 
   private router(): Models {
     const { models, provider } = this.reach();
-    return routed(models, ACTIVITY, this.route().map((id) => ({ provider, id })), { worker: "bookkeeper" });
+    return routed(models, ACTIVITY, this.route().map((id) => ({ provider, id })), { worker: "bookkeeper", company: this.name().companyId });
   }
 
   // Who this conversation belongs to ------------------------------------------
@@ -109,7 +109,7 @@ export class CloseBookWorker extends DurableObject<Env> {
       return { taken: true };
     }
     const { mimeType, bytes } = message.receipt;
-    const sha256 = await keepReceipt(this.env.RECEIPTS, companyId, message.receipt);
+    const sha256 = await keepReceipt(this.env, companyId, conversationId, message.receipt);
     await this.ask(
       message.id,
       [
@@ -210,6 +210,14 @@ export class CloseBookWorker extends DurableObject<Env> {
     for (const key of (await this.ctx.storage.list({ prefix: "reply:" })).keys()) await this.leaveReplyJob(key.slice("reply:".length));
   }
 
+  /** Forgets this conversation, and ends this object, so that nothing in its memory is written back. */
+  async erase(): Promise<void> {
+    await this.ctx.storage.deleteAlarm();
+    await this.ctx.storage.deleteAll();
+    this.ctx.abort("This conversation was erased");
+  }
+  async holdsAnything(): Promise<boolean> { return (await this.ctx.storage.get("member")) !== undefined; }
+
   /** What is going on in here: calls that sleep until a person answers, and calls that run. */
   async state(): Promise<{ waiting: number; running: number }> {
     const { waiting, running } = this.calls;
@@ -247,7 +255,7 @@ export class CloseBookWorker extends DurableObject<Env> {
             caller, conversationId, door, taskId: String(api.taskId), correlationId, db: this.db(), rules: this.rules(), now: Date.now, reminderMs: this.waits().reminderMs, wakes,
             startClose: (period) => startClose(this.env, caller, period, { correlationId }), answer: (questionId, text) => answerQuestion(this.env, caller, questionId, text),
             approvalUrl: (proposalId, expiresAt) => approvalUrl(this.env, caller.companyId, caller.memberId, proposalId, new Date(expiresAt)),
-            drafts: draftsOf(this.env, caller), uploads: { link: () => uploadLink(this.env, caller), find: (id) => findUpload(this.env, caller, id) },
+            drafts: draftsOf(this.env, caller), uploads: { link: () => uploadLink(this.env, caller, conversationId), find: (id) => findUpload(this.env, caller, id) },
             memo: (name, value) => api.memo(name, value, context), wakeSender: () => wakeSender(this.env, caller.companyId),
           });
           if ("sleepUntil" in result) {

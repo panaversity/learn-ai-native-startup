@@ -23,7 +23,7 @@ export function contextOutside(env: Env, tenant: Tenant, { tool, args, correlati
     startClose: (period) => startClose(env, caller, period, { correlationId }),
     answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
     approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
-    uploads: { link: () => uploadLink(env, caller), find: (id) => findUpload(env, caller, id) },
+    uploads: { link: () => uploadLink(env, caller, conversationId), find: (id) => findUpload(env, caller, id) },
     drafts: draftsOf(env, caller), ...(app && { screen: screenOf(env, caller, app.maySign), confirm: confirmOf(env, tenant, app) }),
     wakeSender: () => wakeSender(env, companyId),
     // Nothing is kept between calls, so the key comes from the call itself: the same call sent twice is one.

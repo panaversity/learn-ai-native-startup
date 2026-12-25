@@ -1,0 +1,60 @@
+# Deleting a shop's data
+
+What we can delete, how we show it, and what we can't. Every place the data is: `stores.md`.
+
+## How a customer asks
+
+- **One conversation:** the member, by email or in the chat. We check that it is theirs: they give the day and what it was about, and we answer to their account's address.
+- **The whole shop:** an owner, signed in to the address we know. With two owners, both must agree.
+- **What we promise about time:** *(open: the founder and a lawyer. The draft privacy notice may not promise less than the law does where the shop is)*
+
+There is no button for it yet. A person here runs a script, so a stolen session can't delete a shop.
+
+## What we do
+
+| | One conversation | The whole shop |
+| --- | --- | --- |
+| Command | `npm run delete:conversation -- --company <ID> --conversation <ID> --asked-by member` | `npm run delete:company -- --company <ID> --asked-by owner --handed-over` |
+| Before | nothing in it may wait for a decision | the shop has its copy: `npm run export:company -- --company <ID> --to <folder>` |
+| Goes | messages, answers, tool results, notes, photos no entry rests on, the worker's memory of it, expenses that were never booked | everything, sign-ins too, except for people who are in another shop |
+| Stays | entries in the books, their receipts and approvals, and that something was decided, without its words | the record of the deletion |
+
+1. The plan is written in `erasures`: which conversations, processes and files. Only the tables' owner can write one, and the Worker deletes nothing without one. So neither the ops key nor the Worker's login is enough.
+2. New work for the shop stops.
+3. Processes, conversations, drafts and files go, then the rows.
+4. **Every store is looked at again.** Only when nothing is left does the record say that it is done.
+5. The record is printed: for each store, what was found and what is left. Keep it outside the database.
+
+If it breaks off, run the same command again. It goes on with the same plan.
+
+**The case file isn't rewritten in silence.** People's words are replaced by `[erased]`, and a new record says when and at whose request. Its shape, its times, its decisions and their IDs stay.
+
+## How long we keep what
+
+**This is the founder's decision, with a lawyer and the accountant.** The step asks the founder to decide first. Nothing below is decided, and no script deletes by date.
+
+| Record | Question to settle | The AI's suggestion, to argue with |
+| --- | --- | --- |
+| The books and receipts, after a shop leaves | Who must keep them by law: the shop, we, or both? For how many years? | The shop gets its copy and keeps it. We keep ours for 30 days, in case the copy is bad, and then delete |
+| Approvals and the audit | Would we need them in a dispute with the shop, or would the accountant? | As long as the books |
+| Conversations | Does anybody need them once the month is closed? | 12 months, then delete them |
+| Usage | Is it part of an invoice? | Until the invoice can't be questioned any more |
+| The record of a deletion | How long must we be able to prove it? | As long as the law gives somebody to complain |
+
+An auditor or a court may order that something is kept. Then don't run the script, and write down why.
+
+## What deletion doesn't cover
+
+- **Neon's history.** Neon can bring the database back to an earlier moment, for as long as the plan keeps it. Deleted rows are in there until that time has passed. **After any restore, run every deletion since that moment again,** from the records kept outside.
+- **Claude.** Anthropic may keep what was sent for as long as its commercial terms say. We can't call it back.
+- **WhatsApp.** The person has the chat on their phone, and Meta keeps what its terms allow. We can't delete either.
+- **Email,** in the inbox it went to. **AI apps:** the answers they got from us are in the person's own chats there.
+- **AI Gateway's counts,** until somebody deletes them in the dashboard: filter by `company`. They hold no words.
+- **Logs,** for up to 7 days: IDs and counts. **Queue messages,** for up to 4 days.
+- **The harness.** We delete all that Pi keeps in a conversation's object. Cloudflare can also restore an object to a moment in the last 30 days. We have no tool that does so, and we can't switch it off.
+- **Refusals that belong to no proposal.** They stay in the audit until the shop goes. They hold an ID and our own words.
+- **The export has no photos.** It lists their fingerprints. Until a shop can download them itself, we would have to fetch them by hand.
+
+## Tested
+
+`test/deletion.test.ts`, on made-up shops: it looks into each store itself and doesn't rely on the script's report. **Not yet run on a Neon branch, or on real Cloudflare:** there is no account.

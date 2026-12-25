@@ -18,7 +18,7 @@ mkdirSync(DIR, { recursive: true });
 
 // Passwords and secrets for this computer only. They open nothing else.
 const KEPT = `${DIR}/secrets.json`;
-const NAMES = ["admin", "owner", "app_worker", "app_auth", "LINK_SECRET", "EVENT_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const;
+const NAMES = ["admin", "owner", "app_worker", "app_auth", "LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const;
 if (!existsSync(KEPT)) writeFileSync(KEPT, JSON.stringify(Object.fromEntries(NAMES.map((n) => [n, randomBytes(32).toString("hex")]))), { mode: 0o600 });
 const secret = JSON.parse(readFileSync(KEPT, "utf8")) as Record<(typeof NAMES)[number], string>;
 
@@ -122,7 +122,7 @@ try {
   await new Promise<void>((ready, failed) => door(new URL(link).host).on("error", failed).listen(DOOR, "127.0.0.1", ready));
 
   const key = existsSync(".dev.vars") ? /^ANTHROPIC_API_KEY=.+$/m.exec(readFileSync(".dev.vars", "utf8"))?.[0] : undefined;
-  const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, ...(["LINK_SECRET", "EVENT_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
+  const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, ...(["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
   writeFileSync(`${DIR}/vars`, vars.join("\n"), { mode: 0o600 });
   await hearing(["dev", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 90, letters);
 

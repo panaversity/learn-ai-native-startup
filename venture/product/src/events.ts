@@ -11,6 +11,7 @@ import { openDoor } from "./doors.ts";
 import { Day, Period } from "./dsor/port.ts";
 import { logFailure } from "./log.ts";
 import { Money } from "./money.ts";
+import { connectionOf } from "./platform/connections.ts";
 import { actingAs, definition } from "./platform/workers.ts";
 import { forWebhooks, sendWebhooks } from "./platform/webhooks.ts";
 import { insertUsage, type Usage } from "./usage.ts";
@@ -25,17 +26,14 @@ const BankFeed = z.strictObject({
   lines: z.array(z.strictObject({ bankId: z.string().min(1).max(200), date: Day, money: Money, direction: z.enum(["in", "out"]), reference: z.string().max(500), isReversal: z.boolean() })).max(1000),
 });
 
-/** Each company has its own key, made from the secret and its ID, so one shop's feed can't sign for another. */
-export async function signEvent(secret: string, companyId: string, body: string, at: number): Promise<string> {
-  if (secret.length < 32) throw new Error("EVENT_SECRET must be at least 32 characters");
-  const companyKey = await hmac(secret, `company:${companyId}`);
-  return `t=${at},v1=${hex(await hmac(companyKey, `${at}.${body}`))}`;
-}
+/** Each company's feed has a secret of its own (src/platform/connections.ts), so one shop's feed can't sign for another. */
+export const signEvent = async (secret: string, body: string, at: number): Promise<string> => `t=${at},v1=${hex(await hmac(secret, `${at}.${body}`))}`;
 
 async function signatureFits(env: Env, companyId: string, body: string, header: string): Promise<boolean> {
   const at = Number(/^t=(\d{1,16}),v1=[0-9a-f]+$/.exec(header)?.[1]);
   if (!at || Math.abs(Date.now() - at) > TOLERANCE_MS) return false;
-  return sameText(await signEvent(env.EVENT_SECRET, companyId, body, at), header);
+  const secret = await connectionOf(env, companyId, "bank-feed");
+  return secret !== null && sameText(await signEvent(secret, body, at), header);
 }
 
 export async function bankFeed(request: Request, env: Env, companyId: string): Promise<Response> {

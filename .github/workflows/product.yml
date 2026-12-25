@@ -30,9 +30,9 @@ jobs:
       - name: The tool-selection eval, from recorded answers
         run: npm run eval:tools -- --check
       - name: The walls between shops
-        run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run test/tenant
+        run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run test/cross-tenant
       - name: Tests in the Workers runtime, with a local Postgres
-        run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run --exclude "test/tenant/**"
+        run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run --exclude "test/cross-tenant/**"
       - name: The step 16 lab
         run: npm run test:lab
       - run: npx playwright install --with-deps chromium

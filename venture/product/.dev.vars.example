@@ -9,6 +9,8 @@ DATABASE_URL=
 LINK_SECRET=
 # Signs events that reach us, such as a bank feed. Made the same way.
 EVENT_SECRET=
+# Encrypts what shops connect with. If it is lost or changed, every shop must connect again.
+CONNECTION_SECRET=
 # The app_auth role on the same database. It holds sign-ins, and can't read the books.
 AUTH_DATABASE_URL=
 # Signs sessions. Made the same way as LINK_SECRET.

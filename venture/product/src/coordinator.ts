@@ -32,6 +32,13 @@ export class Coordinator extends DurableObject<Env> {
     if (this.kv.get<{ holder: string }>(key)?.holder === holder) this.kv.delete(key);
   }
 
+  /** What is kept about one shop: its stop switch, locks and counts. */
+  private about(companyId: string): string[] {
+    return [...this.kv.list()].map(([key]) => key).filter((key) => key.split(":")[1] === companyId);
+  }
+  async remembers(companyId: string): Promise<number> { return this.about(companyId).length; }
+  async forget(companyId: string): Promise<void> { for (const key of this.about(companyId)) this.kv.delete(key); }
+
   /** Takes what a model call cost off this month's budget. The call is done, so this never refuses: the next message is. */
   async charge(companyId: string, usd: number): Promise<void> {
     const month = new Date().toISOString().slice(0, 7);

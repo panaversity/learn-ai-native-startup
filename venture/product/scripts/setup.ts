@@ -97,7 +97,7 @@ if (!have.has("CLOUDFLARE_API_KEY")) {
   if (!key || key.startsWith("sk-ant-")) throw new Error("That is no Cloudflare token. An Anthropic key goes into the gateway, never into the Worker. Nothing was given to the Worker");
   secrets.CLOUDFLARE_API_KEY = key;
 }
-for (const name of ["LINK_SECRET", "EVENT_SECRET", "AUTH_SECRET", "OPS_SECRET"]) if (!have.has(name)) secrets[name] = randomBytes(32).toString("hex");
+for (const name of ["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"]) if (!have.has(name)) secrets[name] = randomBytes(32).toString("hex");
 
 if (Object.keys(secrets).length) must(["secret", "bulk", ...inEnv], JSON.stringify(secrets));
 console.log(`Secrets: ${Object.keys(secrets).length ? `set ${Object.keys(secrets).join(", ")}` : "all there already"}`);

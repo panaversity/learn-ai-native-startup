@@ -17,11 +17,12 @@ export class CloseBookWorker extends RealCloseBookWorker {
   protected override reach(): { models: Models; provider: string } {
     const faux = fauxProvider({ provider: "faux", models: [{ id: "scripted" }, { id: "spare" }] });
     let working = 0;
-    const answer = async (context: { messages: readonly { role: string; content: unknown }[] }, _options: unknown, _state: unknown, model: { id: string }) => {
+    const answer = async (context: { messages: readonly { role: string; content: unknown }[] }, options: unknown, _state: unknown, model: { id: string }) => {
       if (model.id === "scripted" && plan.options.firstModelDown) return fauxAssistantMessage("", { stopReason: "error", errorMessage: "529 overloaded_error" });
       working += 1;
       plan.atOnce = Math.max(plan.atOnce, working);
       plan.modelCalls += 1;
+      plan.headers = (options as { headers?: Record<string, unknown> }).headers ?? {};
       plan.prompt = JSON.stringify(context);
       plan.promptChars += JSON.stringify(context, (key, value) => (key === "data" ? undefined : value)).length;
       const from = context.messages.findLastIndex((m) => m.role === "user");
