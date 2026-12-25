@@ -7,6 +7,9 @@ import { Money, toMinor } from "../money.ts";
 import { categoryFor } from "../rules/rules.ts";
 import { answerFromBooks, Answer, inWords, Question } from "../books.ts";
 import { type QuestionView, thatFit } from "../screens/view.ts";
+import { dashboardInWords, fill, tooMany } from "../dashboard.ts";
+import { Dashboard, Layout } from "../screens/layout.ts";
+import { MEANING } from "./meaning.ts";
 import { refused, tool, type ToolContext } from "./tool.ts";
 
 const BankLineOut = z.object({ bankId: z.string(), date: z.string(), money: Money, direction: z.enum(["in", "out"]), reference: z.string(), isReversal: z.boolean() });
@@ -120,16 +123,6 @@ type Asked = { question_id: string; subject: string; question: string; status: s
 const questionsAbout = (t: ToolContext, subjects: string[]) =>
   t.db.tx(t.caller.companyId, (q) => q<Asked>("SELECT question_id, subject, question, status FROM questions WHERE subject = ANY($1)", [subjects]));
 
-const MEANING: Record<string, string> = {
-  not_started: "Nobody has started this month. The owner can start it with start_close",
-  starting: "It has just started", matching: "Payments are being matched",
-  waiting_owner: "It waits for the owner's answers. See list_open_questions",
-  waiting_review: "It waits for the accountant to check and sign",
-  posting: "It is signed and being booked", closed: "It is closed and signed",
-  sent_back: "The accountant sent it back. The owner can start it again", expired: "Nobody signed in time. The owner can start it again",
-  stopped: "It was stopped", needs_person: "A person must look at it", failed: "It failed. The owner can start it again",
-};
-
 export const getCloseStatus = tool({
   name: "get_close_status",
   title: "How far is the month?",
@@ -221,5 +214,24 @@ export const listExceptions = tool({
       return r.kind === "match" ? [] : [{ ...l, why: whyUnclear(r, (id) => documents.find((d) => d.id === id)?.number ?? id), asked: asked.find((a) => a.subject === l.bankId)?.status ?? "no" }];
     });
     return { data: { period, exceptions }, text: statement ? `Bank lines in ${period} that need a person: ${exceptions.length}, of ${lines.length}.` : `There is no bank statement for ${period}, so I can't say.` };
+  },
+});
+
+export const showDashboard = tool({
+  name: "show_dashboard",
+  title: "Show an overview",
+  description: "Show a screen made for one question that needs more than one number: where money goes, how something changes over months, which months are done, or what waits for this person. You choose one to four parts and what each shows. The server fills in every value, so never put an amount or a name in the input. Not for one simple fact: use ask_books or get_close_status. Not for answering questions or signing: use list_open_questions or review_close.",
+  input: Layout,
+  output: Dashboard,
+  annotations,
+  screen: "review",
+  async run(layout, t) {
+    if (tooMany(layout.parts)) {
+      const why = "The parts look at more than 24 months together";
+      await t.door.refuse(t.caller, "show_dashboard", "INVALID_INPUT", why);
+      return refused("INVALID_INPUT", why);
+    }
+    const data = await fill(layout, t);
+    return { data, text: dashboardInWords(data), ...(data.parts.every((p) => p.part === "not_shown") && { isError: true }) };
   },
 });

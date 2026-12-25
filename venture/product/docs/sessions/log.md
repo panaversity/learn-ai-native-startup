@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 38
+
+- Built `show_dashboard`: five approved parts, values read by the server. Twenty intents in the Promptfoo set.
+- Not done: no model was asked, and no real AI app has shown it.
+- Next: step 39, skills over MCP.
+
 ## 2026-12-25, steps 36 and 37: numbers and payment
 
 - **Changed:** `subscriptions` and `charges` (the seventeenth migration), `src/billing/`, `/billing`, `/events/stripe`, the paid check at every way in, `reports/`, and four scripts.

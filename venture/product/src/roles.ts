@@ -11,7 +11,7 @@ const books: readonly Role[] = ["owner", "reviewer"];
 /** Anything not listed is refused. */
 export const ALLOWED: Record<string, readonly Role[]> = {
   // Reading
-  ask_books: everyone, get_close_status: everyone, read_accounts: everyone, suggest_category: everyone,
+  ask_books: everyone, show_dashboard: everyone, get_close_status: everyone, read_accounts: everyone, suggest_category: everyone,
   list_transactions: books, search_documents: books, match_lines: books, read_case: books, list_questions: books, list_open_questions: books, list_exceptions: books, read_report: books, get_job_status: books,
   // Talking to the worker, which then has this person's rights and no more
   send_feedback: everyone, send_message: everyone, link_number: everyone, connect_app: everyone, disconnect_app: everyone,

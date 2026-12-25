@@ -2,12 +2,14 @@
 import { type App, useApp, useHostStyles } from "@modelcontextprotocol/ext-apps/react";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { type Open, Overview } from "./dashboard.tsx";
+import type { Dashboard } from "./layout.ts";
 import { ApprovalReview } from "./review.tsx";
 import type { ApprovalView, Choice, Draft, QuestionsView, QuestionView } from "./view.ts";
 
 type Result = Awaited<ReturnType<App["callServerTool"]>>;
 type Month = { readAt: string; period: string; url: string; approval: ApprovalView };
-type Data = { kind: "questions"; view: QuestionsView } | { kind: "month"; view: Month; ticket: string | null } | { kind: "message"; text: string };
+type Data = { kind: "questions"; view: QuestionsView } | { kind: "month"; view: Month; ticket: string | null } | { kind: "overview"; view: Dashboard } | { kind: "message"; text: string };
 type Say = { done?: string | undefined; bad?: string | undefined };
 
 const OLD_MS = 5 * 60_000; // a chat can be opened again days later, with the answer it had then
@@ -15,10 +17,11 @@ const SAVE_MS = 500;
 const words = (r: Result) => (r.content[0]?.type === "text" ? r.content[0].text : "Something went wrong.");
 
 function read(r: Result): Data {
-  const facts = r.structuredContent as Partial<QuestionsView & Month> | undefined;
+  const facts = r.structuredContent as Partial<QuestionsView & Month & Dashboard> | undefined;
   if (r.isError || !facts) return { kind: "message", text: words(r) };
   if (facts.questions) return { kind: "questions", view: facts as QuestionsView };
   if (facts.approval) return { kind: "month", view: facts as Month, ticket: (r._meta?.["closebook/screen"] as { ticket?: string } | undefined)?.ticket ?? null };
+  if (facts.parts) return { kind: "overview", view: facts as Dashboard };
   return { kind: "message", text: words(r) };
 }
 
@@ -36,13 +39,38 @@ function Screen() {
   const [data, setData] = useState<Data | null>(null);
   const [say, setSay] = useState<Say>({});
   const [first, setFirst] = useState<Result | null>(null);
+  const [overview, setOverview] = useState<Dashboard | null>(null); // where someone came from, to go back to
+  const [busy, setBusy] = useState(false);
+  const top = useRef<HTMLElement>(null);
   const { app, error } = useApp({ appInfo: { name: "closebook-review", version: "1.0.0" }, capabilities: {}, onAppCreated: (a) => { a.addEventListener("toolresult", (r) => setFirst(r as Result)); } });
   useHostStyles(app, app?.getHostContext());
 
-  const refresh = async (from: Data) => {
-    if (!app || from.kind === "message") return;
-    setData(read(from.kind === "questions" ? await call(app, "list_open_questions", {}) : await call(app, "review_close", { period: from.view.period })));
+  const load = async (from: Data): Promise<Data> =>
+    from.kind === "message" || !app ? from
+      : read(from.kind === "questions" ? await call(app, "list_open_questions", {}) : from.kind === "month" ? await call(app, "review_close", { period: from.view.period }) : await call(app, "show_dashboard", from.view.asked));
+  const refresh = async (from: Data) => setData(await load(from));
+  /** Goes to another screen. The keyboard and a screen reader go with it. */
+  const go = async (next: () => Promise<Data>, from: Dashboard | null) => {
+    setBusy(true);
+    setSay({});
+    const got = await next();
+    setBusy(false);
+    if (got.kind === "message") return setSay({ bad: got.text });
+    setOverview(from);
+    setData(got);
+    top.current?.focus();
   };
+  const openFrom = (view: Dashboard): Open => ({
+    questions: () => void go(async () => read(await call(app!, "list_open_questions", {})), view),
+    month: (period) => void go(async () => read(await call(app!, "review_close", { period })), view),
+    job: async (jobId) => {
+      setBusy(true);
+      setSay({});
+      const out = await call(app!, "get_job_status", { jobId });
+      setSay(out.isError ? { bad: words(out) } : { done: String((out.structuredContent as { message?: string }).message ?? words(out)) });
+      setBusy(false);
+    },
+  });
   useEffect(() => {
     if (!app || !first) return;
     const got = read(first);
@@ -51,9 +79,17 @@ function Screen() {
   }, [app, first]);
 
   return (
-    <main className="cb">
+    <main className="cb" ref={top} tabIndex={-1}>
+      {overview && data?.kind !== "overview" && <button disabled={busy} onClick={() => void go(() => load({ kind: "overview", view: overview }), null)}>Back to the overview</button>}
       {error ? <p>This screen couldn't start. Ask in the chat instead.</p> : !data || !app ? <p>Loading…</p>
         : data.kind === "message" ? <p>{data.text}</p>
+        : data.kind === "overview" ? (
+          <>
+            <h1>Overview</h1>
+            <Overview view={data.view} open={openFrom(data.view)} busy={busy} />
+            <button disabled={busy} onClick={() => void go(() => load(data), null)}>Look again</button>
+          </>
+        )
         : data.kind === "questions" ? <Questions app={app} view={data.view} say={setSay} refresh={() => refresh(data)} />
         : <MonthReview key={data.view.approval.proposalId} app={app} month={data.view} ticket={data.ticket} say={setSay} refresh={() => refresh(data)} />}
       <div role="status">{say.done && <p>{say.done}</p>}</div>

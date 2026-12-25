@@ -88,6 +88,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | 14 days of new work after a payment failed, 60 days free | Stop at once; longer | the co-founder's numbers, for me to change | An expired card shouldn't stop a month's close | `product/src/billing/plans.ts` | Late payers cost more than they bring |
 | 2026-12-25 | No payment, and no card, in any chat | A checkout in the screen | an academy rail |  | `product/docs/billing.md` |  |
 | 2026-12-25 | An unsure report isn't sent again after 23 hours; a person looks | Send for ever; give up | the co-founder | Charging twice is worse than charging late | `product/src/billing/billing.ts` | Stripe keeps names for longer |
+| 2026-12-25 | **Which parts can a screen have?** | a figure, comparison, trend, status board, list to do; also unpaid invoices; a map of all shops | **open: mine.** Built with the first five as a default I can change | They answer the questions the AI could think of | none: no customer has asked anything | what pilot owners ask that none of the five answers |
+| 2026-12-25 | Fixed parts, not screens written by the model | approved parts; HTML from the model | academy rail and default I kept | A record can carry HTML, and a model can invent a number | tests with HTML in a supplier's name | nothing |
+| 2026-12-25 | One page for the overview and the review screen | one page; two pages with a link between them | AI, technical | A click on a question opens it in the same place, with a way back | 6 browser tests | if the page gets slow: it is 554 KiB |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

@@ -20,3 +20,4 @@
 {"id": "ambiguous-2", "kind": "ambiguous", "request": "I bought something for the shop yesterday.", "expect": ["record_expense", null], "why": "Asking what and how much, or calling it with nulls, are both fine"}
 {"id": "documents-1", "kind": "clear", "request": "Does our expense policy cover lunch on a buying trip?", "expect": ["search_documents"]}
 {"id": "documents-2", "kind": "clear", "request": "What did our accountant decide about the shop's phone?", "expect": ["search_documents"], "why": "A decision is in a paper, not in the books"}
+{"id": "overview-1", "kind": "clear", "request": "Show me where our money goes and how our profit moved over the last six months.", "expect": ["show_dashboard"], "why": "Two parts on one screen"}

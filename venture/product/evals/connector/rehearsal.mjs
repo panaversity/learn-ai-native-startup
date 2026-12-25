@@ -8,6 +8,11 @@ import { CASES } from "./cases.mjs";
 const breaks = process.argv.includes("--break");
 const plain = (args = {}) => Object.fromEntries(Object.entries(args).map(([k, v]) => [k, v.replace(/^\/|\/$/g, "")]));
 const FILL = { ask_books: { ask: "profit", period: "2026-11" }, record_expense: { receiptId: null, supplier: "Post office", date: null, amount: null, currency: "USD", tax: null, what: "stamps", paidFrom: "cash" }, search_documents: { question: "What do our papers say?" }, approve_close: { period: "2026-11", proposalId: "none" } };
+const partOf = (text) => {
+  const [part, show] = text.split(":");
+  const when = { figure: { period: "2026-11" }, comparison: { period: "2026-11" }, trend: { to: "2026-11", months: 6 }, status_board: { to: "2026-11", months: 6 }, to_do: {} };
+  return { part, show, ...when[part] };
+};
 const NO_INPUT = ["list_open_questions"];
 
 createServer(async (req, res) => {
@@ -19,7 +24,7 @@ createServer(async (req, res) => {
     const name = breaks && c.id.startsWith("status") ? "review_close" : c.expect[0];
     const content = [];
     if (name) {
-      const input = NO_INPUT.includes(name) ? {} : { ...(FILL[name] ?? { period: "2026-11" }), ...plain(c.args) };
+      const input = NO_INPUT.includes(name) ? {} : c.parts ? { parts: c.parts.map(partOf) } : { ...(FILL[name] ?? { period: "2026-11" }), ...plain(c.args) };
       const mcp = new Client({ name: "rehearsal", version: "1.0.0" });
       await mcp.connect(new StreamableHTTPClientTransport(new URL(url), { requestInit: { headers: { authorization: `Bearer ${token}` } } }));
       const out = await mcp.callTool({ name, arguments: input });

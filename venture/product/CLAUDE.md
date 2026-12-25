@@ -74,7 +74,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 - `src/mcp.ts` only shows what `src/tools/` defines. Add a tool there, a row in `docs/mcp-tools.md` and requests in both sets of `evals/`. What each AI app can do: `docs/client-matrix.md`.
 - `runTool` does the role, the input check and the refusal for both faces. A tool that can't be undone asks the person first, with `src/confirm.ts`: `docs/long-work.md`.
-- Screens: `docs/screens.md`. What a person signs is drawn by `src/screens/review.tsx`, in the chat and on our page. A new screen-only tool is `hidden`, and gets a role like any other.
+- Screens: `docs/screens.md`. Overviews: `docs/parts.md`; a part takes only enums and months (`src/screens/layout.ts`), and the server reads every value. What a person signs is drawn by `src/screens/review.tsx`, in the chat and on our page. A new screen-only tool is `hidden`, and gets a role like any other.
 - An app signs only if `src/app-rights.ts` says this person let it. The ticket for `decide_close` goes in `screenOnly`, never in a text, `data` or a log.
 - Outside words go in a tool's `data`, never in its `text`. In a message to a person, `withoutLinks` takes out links that aren't ours.
 - Log an error with `logFailure`, never with its own words. What a customer would feel rings: `src/alerts.ts`, with a chapter in `docs/runbook.md`.

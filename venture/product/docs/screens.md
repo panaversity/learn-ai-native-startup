@@ -1,6 +1,6 @@
 # The review screen
 
-One screen, inside the person's AI app. It is on two tools that already answer in words: `list_open_questions` and `review_close`.
+One page, inside the person's AI app. It is on two tools that already answer in words: `list_open_questions` and `review_close`. Since step 38 the same page also draws `show_dashboard`: see `docs/parts.md`.
 
 **Drafted by the AI on 2026-12-23.** The step asks the founder to sketch this. Change what you disagree with.
 

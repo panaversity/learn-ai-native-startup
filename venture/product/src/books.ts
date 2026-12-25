@@ -30,7 +30,7 @@ export type Answer = z.infer<typeof Answer>;
 
 type Books = Read & { role: Role; currency: string; today: string };
 type Read = { ledger: LedgerPort; caller: Caller };
-const readMonth = ({ ledger, caller }: Read, period: string) =>
+export const readMonth = ({ ledger, caller }: Read, period: string) =>
   Promise.all([ledger.listAccounts(caller), ledger.listBooked(caller, period), ledger.listTransactions(caller, period), ledger.statement(caller, period)]);
 type Line = { entry: BookedEntry; account: Account; minor: bigint };
 type Month = { total: bigint | null; lines: Line[]; closed: boolean; gaps: string[] };

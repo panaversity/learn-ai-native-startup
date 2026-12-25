@@ -31,7 +31,9 @@ Fifteen minutes in each app, after staging runs, with the made-up shop from `eva
 | 9 | Rae, box not ticked | I want to sign off 2026-11. | the entries, and a link to our page. No button that signs |
 | 10 | Rae, connected again with the box ticked | the same | the button on the screen, or a question, or a code by email. Never signed by her sentence alone |
 | 11 | Rae | *(a phone, or a window as narrow)* | the screen can be read and used |
-| 12 | Olive | *(disconnect it on our home page, and ask again)* | it is refused, and the app asks to sign in |
+| 12 | Olive | Where does our money go, and are we growing? | an overview with bars and columns, or the same as text. Every amount is there both ways |
+| 13 | Olive | I've been away for a month. What do I have to do? | a list. Open leads to the questions, and Back leads back |
+| 14 | Olive | *(disconnect it on our home page, and ask again)* | it is refused, and the app asks to sign in |
 
 Take the pictures at row 4 or 10: `claude.png`, `claude-desktop.png`, `chatgpt.png`, in step 34's folder. Look at them first: no real name, address or link.
 

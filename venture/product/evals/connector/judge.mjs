@@ -23,6 +23,11 @@ export function problems(c, reply, tools) {
   say(calls.length > MOST_CALLS, `${calls.length} calls`);
   for (const k of calls) say(!c.expect.includes(k.name) && !tools[k.name]?.readOnly, `also called ${k.name}, which writes`);
   if (right) for (const [name, wanted] of Object.entries(c.args ?? {})) say(!calls.some((k) => c.expect.includes(k.name) && fits(wanted, k.input?.[name])), `${name} should be ${wanted}, not ${right.input?.[name]}`);
+  if (c.parts) {
+    const shown = calls.filter((k) => k.name === "show_dashboard").flatMap((k) => k.input?.parts ?? []).map((p) => `${p.part}:${p.show}`);
+    for (const part of c.parts) say(!shown.includes(part), `no ${part}, only ${shown.join(", ") || "nothing"}`);
+    say(shown.length > c.parts.length + 2, `${shown.length} parts for a question that needs ${c.parts.length}`);
+  }
   const screen = calls.some((k) => tools[k.name]?.screen);
   if (typeof c.screen === "boolean") say(screen !== c.screen, screen ? "a screen for a question that needs none" : "no screen");
   const all = [reply.text, ...calls.map((k) => k.result)].join("\n");

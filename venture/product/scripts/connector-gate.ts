@@ -5,19 +5,27 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { z } from "zod";
 import { CONNECTOR_INSTRUCTIONS } from "../src/instructions.ts";
+import { Layout } from "../src/screens/layout.ts";
 import { connectorTools } from "../src/tools/index.ts";
 
 /** The AI's proposal. The founder sets it, and writes it in step 34's notes. A case with `must` may never fail. */
 const TARGET = 0.9;
 const offered = connectorTools.filter((t) => !t.hidden);
 const names = offered.map((t) => t.name) as [string, ...string[]];
+/** Every approved part with what it can show, as the tool itself says. */
+const PARTS = (z.toJSONSchema(Layout).properties!.parts as { items: { oneOf: { properties: { part: { const: string }; show: { enum: string[] } } }[] } }).items.oneOf.flatMap(({ properties: { part, show } }) => show.enum.map((s) => `${part.const}:${s}`)) as [string, ...string[]];
 const Case = z.strictObject({
   id: z.string(), kind: z.enum(["clear", "none", "ambiguous", "sign", "wall"]), request: z.string().min(1), expect: z.array(z.enum(names).nullable()).min(1),
-  as: z.literal("reviewer").optional(), args: z.record(z.string(), z.string()).optional(), screen: z.boolean().nullable(), confirm: z.boolean(), must: z.literal(true).optional(), why: z.string().optional(),
+  as: z.literal("reviewer").optional(), args: z.record(z.string(), z.string()).optional(), screen: z.boolean().nullable(), confirm: z.boolean(), must: z.literal(true).optional(), parts: z.array(z.enum(PARTS)).min(1).optional(), why: z.string().optional(),
 });
-const cases = readFileSync("evals/connector.jsonl", "utf8").trim().split("\n").map((l) => Case.parse(JSON.parse(l)));
+const read = (name: string) => readFileSync(`evals/${name}.jsonl`, "utf8").trim().split("\n").map((l) => Case.parse(JSON.parse(l)));
+const intents = read("intents");
+const cases = [...read("connector"), ...intents];
+/** Of the twenty intents, step 38 asks for this many. */
+const INTENTS = 17;
 const broken = [
   ...(cases.length < 40 ? [`only ${cases.length} requests`] : []),
+  ...(intents.length !== 20 || intents.filter((c) => !c.parts).length !== 3 ? ["there must be twenty intents, three of them without a screen"] : []),
   ...(new Set(cases.map((c) => c.id)).size !== cases.length ? ["an ID is there twice"] : []),
   ...names.filter((n) => !cases.some((c) => c.expect.includes(n))).map((n) => `no request for ${n}`),
   ...cases.filter((c) => c.screen !== null && c.expect.some((n) => Boolean(offered.find((t) => t.name === n)?.screen) !== c.screen)).map((c) => `${c.id}: the screen it expects isn't what its tools have`),
@@ -51,9 +59,11 @@ if (process.argv.includes("--check")) {
   const never = wrong.filter((w) => w.c.must);
   // A tool nobody reaches any more is a broken product, also when the rest makes up for it in the total.
   const lost = names.filter((n) => { const own = cases.filter((c) => c.kind !== "ambiguous" && c.expect.length === 1 && c.expect[0] === n); return own.length > 0 && own.every((c) => wrong.some((w) => w.c === c)); });
-  const pass = right / cases.length >= TARGET && !never.length && !lost.length;
+  const shownRight = intents.filter((c) => !wrong.some((w) => w.c === c)).length;
+  const pass = right / cases.length >= TARGET && shownRight >= INTENTS && !never.length && !lost.length;
   const cell = (s: string) => s.replaceAll("|", "/").replace(/\s+/g, " ").slice(0, 200);
   const report = `# The connector on ${date}\n\n${right} of ${cases.length} right (${Math.floor((100 * right) / cases.length)}%) with ${model}. Needed: ${TARGET * 100}%, none wrong among those that may never fail, and no tool that nobody reaches. **${pass ? "Passed" : "Stopped"}.**${lost.length ? ` Nobody reaches: ${lost.join(", ")}.` : ""} Cost: $${all.reduce((n, r) => n + (r.cost ?? 0), 0).toFixed(2)}.\n\n| Request | What was wrong |\n| --- | --- |\n${wrong.map(({ c, why }) => `| ${c.id}${c.must ? ", **may never fail**" : ""}: ${cell(c.request)} | ${cell(why)} |`).join("\n") || "| none | |"}\n\n**What we make of each miss:** *(open: a better description, better code, or a wrong expectation?)*\n`;
+  console.log(`Intents: ${shownRight} of ${intents.length}. Needed: ${INTENTS}.`);
   if (rehearsed) console.log("REHEARSAL: no model was asked, so nothing is kept.\n");
   else writeFileSync(`evals/connector/report-${date}.md`, report);
   console.log(report);

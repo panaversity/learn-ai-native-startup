@@ -3,6 +3,7 @@
 | Set | What it asks | Needs |
 | --- | --- | --- |
 | `tool-selection.jsonl` | Which tool would a model take, shown our tools only? | a key |
+| `intents.jsonl` | Which parts would a model put on a screen for this question? Runs with the next one | staging, a key |
 | `connector.jsonl` | The whole way through the running connector: tool, input, screen, signature, walls | staging, a key |
 | `retrieval/` | Does search find the right passage? | nothing |
 | `privacy/` | What does the filter miss? | the filter |
@@ -10,14 +11,14 @@
 
 ## Does the model pick the right tool?
 
-`tool-selection.jsonl` has twenty-two requests a shop owner or accountant might make: seventeen clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
+`tool-selection.jsonl` has twenty-three requests a shop owner or accountant might make: eighteen clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
 
 **Not run yet:** it needs an Anthropic key with credit.
 
 1. Put the key in `.dev.vars`.
 2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`.
 
-It needs 20 of 22. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.
+It needs 21 of 23. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.
 
 ## Does it work through the connector?
 
@@ -25,7 +26,9 @@ It needs 20 of 22. For each miss, change that tool's description in `src/tools/`
 
 Anthropic calls our staging address from outside, as for a customer. `connector/judge.mjs` checks each answer in code. No model judges.
 
-**The gate stops a release** if fewer than 90% are right, if one of the 12 that may never fail is wrong, or if a tool is reached by nobody any more. We added the last rule after breaking `get_close_status` on purpose: the rest still made 91%.
+`intents.jsonl` adds twenty questions for step 38: seventeen that need a screen, with the parts that must be on it, and three that need none. The parts a model chose are compared in code. It needs 17 of 20. Extra parts count as a miss when there are more than two. Not run yet either.
+
+**The gate stops a release** if fewer than 17 of the 20 intents are right, fewer than 90% are right, if one of the 12 that may never fail is wrong, or if a tool is reached by nobody any more. We added the last rule after breaking `get_close_status` on purpose: the rest still made 91%.
 
 **What it can't see:** the Claude API's connector shows no screens and passes no questions to a person. So "a screen" means that the model took a tool that has one, and the asking is checked in the answer's words. The rest is the manual pass: `docs/client-matrix.md`. And ChatGPT's model isn't in it.
 
@@ -35,7 +38,7 @@ Anthropic calls our staging address from outside, as for a customer. `connector/
 2. In `.env`, which Git ignores: `TARGET_URL`, `ANTHROPIC_API_KEY`, and the `Cookie` header of each one's signed-in browser as `EVAL_OWNER_SESSION` and `EVAL_REVIEWER_SESSION`. A session ends after seven days without use.
 3. `npm run eval:connector`, then `npm run gate:connector`. It writes `connector/report-<date>.md`, and `connector/recorded.json` if it passed. Commit both. From then on CI fails when a tool's words change without a new run.
 
-**Cost of one run, an estimate:** 48 requests, about 7,000 tokens in and 800 out each, because the tools are read twice. With Opus at $4 and $20 a million: **about $2.10.** With `EVAL_MODEL=claude-sonnet-5-6`: about $1.05. The report says what it really was. Twice a week and at each release: about $20 a month.
+**Cost of one run, an estimate:** 68 requests, about 7,600 tokens in and 800 out each, because the tools are read twice. With Opus at $4 and $20 a million: **about $3.15.** With `EVAL_MODEL=claude-sonnet-5-6`: about $1.60. The report says what it really was. Twice a week and at each release: about $30 a month.
 
 ### Rehearse it for nothing
 
