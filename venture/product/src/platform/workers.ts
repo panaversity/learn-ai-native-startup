@@ -4,7 +4,7 @@ import type { Query } from "../db.ts";
 import type { Caller } from "../dsor/port.ts";
 import type { Activity } from "./models.ts";
 
-export type Work = "message" | "close"; // the kinds of assignment there are
+export type Work = "message" | "close" | "report" | "renewal"; // the kinds of assignment there are
 export type WorkerDef = {
   name: string;
   version: number;
@@ -16,6 +16,8 @@ export type WorkerDef = {
   activity: Activity | null;
   /** All it may do, whoever it works for. The person's role is checked as well, and can only take away. */
   may: readonly string[];
+  /** It works in our own company, and no shop is shown it: src/company/desk.ts. */
+  ours?: true;
 };
 
 export const WORKERS: readonly WorkerDef[] = [
@@ -29,6 +31,16 @@ export const WORKERS: readonly WorkerDef[] = [
     name: "closer", version: 1, life: "live", takes: "close", activity: null,
     job: "Closes one month: matches, asks the owner, sends it to the accountant, and posts what they signed",
     may: ["list_transactions", "match_lines", "close_month", "execute"],
+  },
+  {
+    name: "triager", version: 1, life: "live", takes: "report", activity: "triage", ours: true,
+    job: "Sorts a customer's report by how urgent it is, and calls a person of ours",
+    may: ["sort_report", "file_ticket"],
+  },
+  {
+    name: "renewer", version: 1, life: "live", takes: "renewal", activity: null, ours: true,
+    job: "Sees that a shop's time runs out, and calls a person of ours before it does",
+    may: ["file_ticket"],
   },
 ];
 
@@ -68,7 +80,7 @@ export async function setStatus(q: Query, companyId: string, memberId: string, n
   await q("INSERT INTO workers (company_id, worker, version) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING", [companyId, def.name, def.version]);
   return (await q("UPDATE workers SET status = $1, changed_by = $2, changed_at = now() WHERE worker = $3 AND status <> 'retired' RETURNING 1", [status, memberId, name])).length > 0;
 }
-export const listWorkers = async (q: Query, list = WORKERS) => {
+export const listWorkers = async (q: Query, list = WORKERS.filter((d) => !d.ours)) => {
   const rows = await q<{ worker: string; version: number; status: Status }>("SELECT worker, version, status FROM workers");
   return [...new Set(list.map((d) => d.name))].map((name) => {
     const row = rows.find((r) => r.worker === name);

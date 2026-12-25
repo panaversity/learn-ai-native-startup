@@ -4,6 +4,7 @@ import { learning } from "./learning/rules.ts";
 import { watchCanary } from "./learning/releases.ts";
 import { startDream } from "./learning/dream.ts";
 import { tellFounders, weekToTell } from "./founder-brief.ts";
+import { reported, watchRenewal } from "./company/desk.ts";
 import { z } from "zod";
 import { handleWhatsApp, type InMessage } from "./channels/whatsapp.ts";
 import { sendWaiting, wakeSender } from "./channels/send.ts";
@@ -83,6 +84,7 @@ export type Work =
   | { kind: "webhooks"; companyId: string }
   | { kind: "send"; companyId: string }
   | { kind: "dream"; companyId: string; week: string }
+  | { kind: "report"; companyId: string; feedbackId: string }
   | { kind: "founder_brief"; week: string };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
@@ -145,9 +147,10 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => collect(env, work.companyId)).then(() => watchCanary(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
+    case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => collect(env, work.companyId)).then(() => watchCanary(env, work.companyId)).then(() => watchRenewal(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
     case "webhooks": return sendWebhooks(env, work.companyId);
     case "dream": return startDream(env, { companyId: work.companyId, week: work.week });
+    case "report": return reported(env, work.companyId, work.feedbackId);
     case "founder_brief": return tellFounders(env, work.week);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {

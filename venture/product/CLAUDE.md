@@ -66,7 +66,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 ## How the platform works: `docs/platform.md`
 
-- What a worker may do is its list in `src/platform/workers.ts`. A new tool for it goes in there too. Work goes to a worker through `assign`.
+- What a worker may do is its list in `src/platform/workers.ts`. A new tool for it goes in there too. Work goes to a worker through `assign`. Our own company's two are in `src/company/`: `docs/internal-workers.md`.
 - An outside system's secret is one shop's: `src/platform/connections.ts`. A model is used only if `src/platform/models.ts` lists it for that activity and data. Never call a provider directly.
 - What it learned is only a hint. Only a person puts it in `memory` and in a release: `docs/learning.md`, `docs/releases.md`. A key gets a tool only through `SCOPES`. Nothing that records or approves goes in there.
 

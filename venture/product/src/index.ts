@@ -9,6 +9,7 @@ import { uploadPage } from "./upload-page.ts";
 import { whatsappWebhook } from "./channels/whatsapp.ts";
 import { pages } from "./pages.ts";
 import { feedbackPage } from "./feedback.ts";
+import { deskPage } from "./company/desk-page.ts";
 import { recordsPage } from "./records-page.ts";
 import { documentsPage } from "./search/documents-page.ts";
 import { quickBooksPage } from "./dsor/quickbooks/connect-page.ts";
@@ -49,6 +50,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/events/stripe") return stripeWebhook(request, env);
   if (pathname === "/access") return accessPage(request, env);
   if (pathname === "/feedback") return feedbackPage(request, env);
+  if (pathname === "/desk") return deskPage(request, env);
   const shown = await pages(request, env);
   if (shown) return shown;
 

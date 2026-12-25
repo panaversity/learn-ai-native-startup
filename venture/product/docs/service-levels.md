@@ -32,6 +32,8 @@ Every ten minutes the worker looks for what a customer would feel, shop by shop.
 | `unknown_result` | we don't know whether something was booked | 3 |
 | `no_approvals` | an accountant was refused three times | 3 |
 | `dear_jobs` | jobs cost three times what they cost last week | 4 |
+| `worse_release` | people corrected a new set of lessons more often, and code took it back | 5 |
+| `late_ticket` | nobody of ours took what our own workers handed over, in time | 6 |
 
 **What doesn't ring:** a single error in a log, a retry that worked, an owner who doesn't answer. Those need no person at night.
 

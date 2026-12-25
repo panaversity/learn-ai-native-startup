@@ -20,6 +20,8 @@ export const ALLOWED: Record<string, readonly Role[]> = {
   record_expense: owner, request_approval: owner, close_month: owner, post_entries: owner, execute: owner,
   // The second pair of eyes
   list_approvals: reviewer, review_close: reviewer, approve_close: reviewer, decide: reviewer, decide_close: reviewer, settle: reviewer,
+  // In our own company only: src/company/. Its workers sort and call, and a person takes it
+  sort_report: owner, file_ticket: owner, work_desk: books,
   // What a person's AI app may be told about
   "close.waiting_for_you": owner, "close.ready_to_approve": reviewer, "close.ended": owner,
   // Running the shop's account

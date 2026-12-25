@@ -13,6 +13,7 @@
     "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
     "LEARNING": "", // "on" only after the founder dated docs/learning-rules.md
     "QUICKBOOKS": "", // "sandbox" or "production". Empty: nobody can connect it. docs/quickbooks.md
+    "OUR_COMPANY": "", // the ID of our own company here, for our own workers. Empty: they don't run. docs/internal-workers.md
     "BASE_URL": "http://localhost:8787", // the public address, once there is one
     "EMAIL_FROM": "closebook@example.com",
     "ALERT_EMAIL": "", // who is woken when something is wrong. Empty: it only goes in the log
@@ -52,7 +53,7 @@
       "workers_dev": false,
       "vars": {
         "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
-        "LEARNING": "", "QUICKBOOKS": "", "BASE_URL": "", // the public address, once there is one
+        "LEARNING": "", "QUICKBOOKS": "", "OUR_COMPANY": "", "BASE_URL": "", // the public address, once there is one
         "EMAIL_FROM": "",
         "ALERT_EMAIL": "",
         "STRIPE_PRICES": "", "STRIPE_LIVE": "", "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0", "PRIVACY_FILTER_URL": ""

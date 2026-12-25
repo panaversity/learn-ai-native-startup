@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 46, our own workers
+
+- Built: our company as a tenant, `triager` and `renewer`, a desk and an alarm for what nobody took.
+- Waits: the week away, and a second person.
+- Next: step 47.
+
 ## 2026-12-25, step 45, the moat
 
 - Built: QuickBooks Online behind the same port, with sign-in for each shop, and the contract and wall tests against a stand-in. 25 edge cases, all drafts.

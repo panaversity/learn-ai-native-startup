@@ -8,8 +8,10 @@
 | --- | --- | --- | --- | --- |
 | `bookkeeper` 1 | Talks with one member: records an expense, answers questions about money, starts a close | The twelve in `src/tools/index.ts`, called `tools`, and the steps they need at the door | Yes, `converse` | Customer-financial, personal |
 | `closer` 1 | Closes one month: matches, asks, sends to the accountant, posts what they signed | Read the month, match, propose the close, post what was approved | None. It is code | Customer-financial, personal |
+| `triager` 1, ours | Sorts one report from a customer | Sort it, write it on our desk | Yes, `triage` | One masked report at a time |
+| `renewer` 1, ours | Sees that a shop's time runs out | Write it on our desk | None. It is code | A shop's ID and a date |
 
-What neither may ever do: approve, settle an unknown posting, answer its own question, bring records in, take an expense back, invite or remove a person, make a key.
+What none may ever do: approve, settle an unknown posting, answer its own question, bring records in, take an expense back, invite or remove a person, make a key.
 
 ## The data
 

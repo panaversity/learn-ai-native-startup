@@ -48,9 +48,11 @@ export async function feedbackPage(request: Request, env: Env): Promise<Response
   }
   const taken = await db.tx(caller.companyId, async (q) => {
     const today = await q("SELECT 1 FROM feedback WHERE at > now() - interval '1 day'");
-    if (today.length >= A_DAY) return false;
-    await q("INSERT INTO feedback (company_id, kind, role, correlation_id, body) VALUES ($1, $2, $3, $4, $5)", [caller.companyId, kind, role, job || null, body.slice(0, 1000)]);
-    return true;
+    if (today.length >= A_DAY) return null;
+    const [kept] = await q<{ id: string }>("INSERT INTO feedback (company_id, kind, role, correlation_id, body) VALUES ($1, $2, $3, $4, $5) RETURNING feedback_id AS id", [caller.companyId, kind, role, job || null, body.slice(0, 1000)]);
+    return kept!.id;
   });
-  return taken ? page(200, "Thank you", `<p>We read everything once a week. If something is urgent, write to the person who set you up.</p>${home}`) : page(429, "Tell us", `<p>That is a lot for one day. Please write to us directly.</p>${home}`);
+  // Sorted within minutes. If the queue is down, the report is kept all the same, and is in the week's list.
+  if (taken && env.OUR_COMPANY) await env.EVENTS.send({ kind: "report", companyId: caller.companyId, feedbackId: taken }).catch((e: unknown) => logFailure("a report wasn't handed to our desk", e));
+  return taken ? page(200, "Thank you", `<p>${env.OUR_COMPANY ? "We look at it today if it sounds urgent, and at everything once a week." : "We read everything once a week. If something is urgent, write to the person who set you up."}</p>${home}`) : page(429, "Tell us", `<p>That is a lot for one day. Please write to us directly.</p>${home}`);
 }

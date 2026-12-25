@@ -85,6 +85,14 @@ SELECT job_id, status, why, correlation_id FROM jobs WHERE company_id = '...' OR
 - **Lessons, not code:** if one shop's worker got worse after it learned something, `npm run learning -- rollback --company <shop>` puts the release before back, from the next job on. If code did it already, read why with `npm run learning -- list`.
 - **Good when:** a test shows the hole, and it is closed.
 
+## 6. Something at our own desk wasn't taken in time
+
+- **You see:** `late_ticket`. One of our own workers called a person, and nobody pressed "I have it" in time.
+- **Find:** `/desk`, signed in to our own company. The words of a report: `npm run feedback`.
+- **Stop:** nothing, unless the report says that shops see each other's data. Then chapter 5.
+- **Fix:** take it, or have somebody with the role `owner` take it. If the person it went to is away, that is the real fault: add a second one in our company.
+- **Good when:** nothing on `/desk` is past its time.
+
 ## Tell customers
 
 **Within half an hour, also if you know little.** What they notice, whether their records are safe, what they should do, and when they hear from you next. Never guess a cause. Never name a shop.

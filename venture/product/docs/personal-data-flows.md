@@ -13,7 +13,7 @@ Every way in which a customer's words leave us, or are kept longer than the job 
 | Flow | What goes | Personal data in it | Does the other side need it? | Action | If the filter is down |
 | --- | --- | --- | --- | --- | --- |
 | `converse` | To the model: the owner's words, our tools' answers, the reviewer's note | names, phone numbers, accounts | It must see that a payment was wages, not whose | mask and restore | A message isn't taken, and the owner is asked to try again. A tool's answer is held back. A decision goes on without the reviewer's words |
-| `feedback` | To us: what people tell us about the product, read once a week | whatever they type | No | mask | Not kept, and the person is told |
+| `feedback` | To us: what people tell us about the product, read once a week. The masked text goes to a model too, which only sorts it by urgency (`internal-workers.md`) | whatever they type | No | mask | Not kept, and the person is told |
 | Photos of receipts | To the model, as pictures | names, card endings, addresses | Yes, to read them | pass, and route: a model is used only if `src/platform/models.ts` lists it for receipts | not affected |
 | Our logs and traces | IDs, counts and codes | none: no words are logged (`src/log.ts`) | No | refuse | not affected |
 | AI Gateway's log | Counts. The words are switched off for each call | none | No | refuse | not affected |
