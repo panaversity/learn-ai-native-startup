@@ -44,6 +44,8 @@
     "load": "node --experimental-transform-types --disable-warning=ExperimentalWarning test/load/load.ts",
     "rehearse:connector": "node evals/connector/rehearsal.mjs",
     "gate:connector": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/connector-gate.ts",
+    "eval:edge": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/edge-cases.ts",
+    "books": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/books.ts",
     "eval:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/tool-selection.ts",
     "dev": "wrangler dev",
     "test:screens": "vitest run --config vitest.screens.config.ts",

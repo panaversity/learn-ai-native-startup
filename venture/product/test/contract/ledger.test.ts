@@ -1,8 +1,11 @@
 // Why: every adapter must behave the same, so the same tests run against each.
+import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { FakeLedger } from "../../src/dsor/fake.ts";
 import { NativeNeonLedger } from "../../src/dsor/native-neon.ts";
+import { CONNECTOR, QuickBooksLedger } from "../../src/dsor/quickbooks/ledger.ts";
 import type { Caller, LedgerPort } from "../../src/dsor/port.ts";
+import { theirs } from "../quickbooks/stand-in.ts";
 import { appDb, demoShop, line, seed, type Shop, usd } from "../seed.ts";
 
 const as = (shop: Shop): Caller => ({ companyId: shop.companyId, memberId: "olive", via: "agent" });
@@ -10,10 +13,15 @@ const entry = { date: "2026-11-14", debit: "electricity", credit: "bank", money:
 
 const adapters: [string, (...shops: Shop[]) => Promise<LedgerPort>][] = [
   ["native-neon", async (...shops) => (await Promise.all(shops.map(seed)), new NativeNeonLedger(appDb()))],
+  // Against a stand-in, not their sandbox: test/quickbooks/stand-in.ts says what that is worth.
+  ["quickbooks-online", async (...shops) => { for (const s of shops) { await seed(s); await theirs(s); } return new QuickBooksLedger(appDb(), env); }],
   ["fake", async (...shops) => new FakeLedger(shops)],
 ];
 
-describe.each(adapters)("the %s adapter", (_name, open) => {
+/** What an adapter declares that it can't do. Everything else must pass. */
+const cannot = (name: string, gap: string) => name === "quickbooks-online" && gap in CONNECTOR.gaps;
+
+describe.each(adapters)("the %s adapter", (name, open) => {
   it("reads back exact amounts", async () => {
     const shop = demoShop();
     const ledger = await open(shop);
@@ -83,7 +91,7 @@ describe.each(adapters)("the %s adapter", (_name, open) => {
     expect(await ledger.listEntries(as(shop), "2026-11")).toHaveLength(2);
   });
 
-  it("brings a shop's records in once, all or nothing", async () => {
+  it.skipIf(cannot(name, "import_accounts_and_documents"))("brings a shop's records in once, all or nothing", async () => {
     const shop = demoShop();
     const ledger = await open(shop);
     const records = {

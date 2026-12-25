@@ -40,7 +40,7 @@ export type Imported = { statement: { opening: string; closing: string } | null;
 
 /** The books refused, and nothing changed. Any other error means that the outcome isn't known. */
 export class Refused extends Error {
-  constructor(readonly code: "PERIOD_CLOSED" | "ALREADY_BOOKED" | "ALREADY_THERE" | "UNKNOWN_ACCOUNT" | "DUPLICATE_RECEIPT", message: string) {
+  constructor(readonly code: "PERIOD_CLOSED" | "ALREADY_BOOKED" | "ALREADY_THERE" | "UNKNOWN_ACCOUNT" | "DUPLICATE_RECEIPT" | "NOT_ACCEPTED", message: string) {
     super(message);
   }
 }

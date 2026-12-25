@@ -26,3 +26,7 @@ OPS_SECRET=
 STRIPE_KEY=
 # From the webhook you make for /events/stripe
 STRIPE_WEBHOOK_SECRET=
+
+# QuickBooks Online: the two keys of your app at developer.intuit.com, for its sandbox. Also set QUICKBOOKS to "sandbox" here.
+QUICKBOOKS_CLIENT_ID=
+QUICKBOOKS_CLIENT_SECRET=

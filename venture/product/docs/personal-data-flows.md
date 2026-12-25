@@ -45,3 +45,5 @@ Dates and links aren't hidden from the model: it can't match a payment without i
 1. Put the model's commit in `MODEL_REVISION`, the same one that was measured.
 2. Bind the container beside the Worker, on staging first. Start with `standard-1` (4 GB), and measure its memory, its start and its cost.
 3. Send the Worker's question there in `ask`, in `src/privacy/filter.ts`. It must never get a public address.
+
+**To QuickBooks, for a shop that chose it (step 45):** the entries of its own books go into its own company there: amounts, accounts, and our description with the supplier's name. No chat, no person's name from us. The owner connected it. Nothing goes there for other shops.

@@ -28,6 +28,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `files` | Which conversation each file came from: the lineage that a deletion follows | chat |
 | `experience` | What happened in each finished job, with names masked | chat. shop: all |
 | `dreams`, `candidates`, `memory` | What a dream proposed, and the lessons a person approved, for this shop alone. The Worker can't write `memory` | shop |
+| `outside_claims` | For books kept in another system: which bank lines, documents and entries were used once | shop |
 | `releases` | Which lessons this shop's worker reads, word for word, in numbered sets that never change | shop |
 | `documents`, `passages` | A shop's own papers, whole, and the same cut into passages with their numbers | the shop, or one paper on `/documents` |
 | `knowledge_passages` | The rules our expert approved, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |

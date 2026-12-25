@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 45, the moat
+
+- Built: QuickBooks Online behind the same port, with sign-in for each shop, and the contract and wall tests against a stand-in. 25 edge cases, all drafts.
+- Not true yet: anything about the real QuickBooks, or about a moat.
+- Next: step 46.
+
 ## 2026-12-25, step 44, releases and typed tools
 
 - Built: numbered releases that never change, a canary on one job in ten, going back by code and by hand, `find_double_payments`.

@@ -18,7 +18,7 @@
       KSoR: rules     SSoR: case file      DSoR: governed door
       (knows)         (tracks)             (acts)
                                                  |
-                                native-neon | later: QuickBooks, Xero
+                                native-neon | quickbooks-online | later: Xero
 ```
 
 ## The four layers
@@ -66,7 +66,7 @@ Until step 20 there is one fixed test company and made-up data. No real shop's d
 
 **SSoR, the case file.** For one shop's month: what arrived, what was asked and answered, what we believe and why, each decision with the rule versions it used, and what is still open. Each record has an origin that the server sets (observed, confirmed, reported or inferred) and two times. Corrections are new records. A case file never gives permission to act.
 
-**DSoR, the door.** One port, `LedgerPort`, in `src/dsor/`.
+**DSoR, the door.** One port, `LedgerPort`, in `src/dsor/`. For books in QuickBooks (step 45), their records are the truth and are read live. We keep no copy, so nothing goes stale: `docs/quickbooks.md`.
 
 - **Operations:** bring a shop's records in, take an expense back, list accounts, list transactions, post entries, attach a document, close a period
 - **Checks, in order:** who is asking; which company; role, read fresh from the database; permission, denied unless given; the idempotency key; the current state; the rules; the decision recorded, refusals too; a record of intent; then the action

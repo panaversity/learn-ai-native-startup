@@ -11,6 +11,7 @@ import { pages } from "./pages.ts";
 import { feedbackPage } from "./feedback.ts";
 import { recordsPage } from "./records-page.ts";
 import { documentsPage } from "./search/documents-page.ts";
+import { quickBooksPage } from "./dsor/quickbooks/connect-page.ts";
 import { keysPage } from "./platform/keys-page.ts";
 import { aiAppsPage } from "./skills/page.ts";
 import { publicApi } from "./platform/public-api.ts";
@@ -32,6 +33,7 @@ export { ReviewDrafts } from "./screens/drafts.ts";
 async function route(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const { pathname } = new URL(request.url);
   if (pathname.startsWith("/api/v1/tools/") || pathname === "/api/v1/openapi.json") return publicApi(request, env);
+  if (pathname === "/quickbooks" || pathname === "/quickbooks/back") return quickBooksPage(request, env);
   if (pathname === "/keys") return keysPage(request, env);
   if (pathname === "/ai-apps") return aiAppsPage(request, env);
   if (pathname.startsWith("/api/v1/")) return api(request, env);

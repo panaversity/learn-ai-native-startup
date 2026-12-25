@@ -40,7 +40,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - A command is proposed, decided on, then executed. `prepare` runs again before posting, and any change voids the approval.
 - An approval, a deadline or an answer is read from the database, never from the signal that woke the worker.
 - A rule reaches the code as a `json control` block in an approved ksor document: `ksor build`, then `npm run rules`. No approved rule means that a person decides.
-- A new adapter passes `test/contract/` unchanged. Tests need a local Postgres, and no key.
+- A new adapter passes `test/contract/` unchanged, or declares the gap. QuickBooks: `docs/quickbooks.md`. Tests need a local Postgres, and no key.
 
 ## How a close works
 
@@ -109,7 +109,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 ## Commands
 
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
-- `npm run learning`, `report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`. `contribution`, `sensitivity`: a month's money. `disputes`, `stripe:setup`: `docs/billing.md`
+- `npm run books`: which system holds a shop's books. `eval:edge`: `docs/edge-cases.md`. `learning`, `report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`. `contribution`, `sensitivity`: a month's money. `disputes`, `stripe:setup`: `docs/billing.md`
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run delete:conversation`, `delete:company`, `export:company`, `retention`, `expire:conversations`: `docs/deletion.md`

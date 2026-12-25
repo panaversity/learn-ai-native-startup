@@ -1,6 +1,7 @@
 // Why: one place that connects the governed door to our database, the books and the receipts.
 import { database, type Db } from "./db.ts";
 import { Door } from "./dsor/door.ts";
+import { QuickBooksLedger } from "./dsor/quickbooks/ledger.ts";
 import { NativeNeonLedger } from "./dsor/native-neon.ts";
 import type { LedgerPort } from "./dsor/port.ts";
 import { hasFile, hasReceipt } from "./receipts.ts";
@@ -13,7 +14,7 @@ export function openDoor(env: Env, o: { rules?: Rule[]; ledger?: (db: Db) => Led
   const db = database(env.DATABASE_URL);
   return new Door({
     db,
-    ledgers: { "native-neon": o.ledger?.(db) ?? new NativeNeonLedger(db) },
+    ledgers: { "native-neon": o.ledger?.(db) ?? new NativeNeonLedger(db), "quickbooks-online": new QuickBooksLedger(db, env) },
     rules: o.rules ?? admittedRules(),
     hasReceipt: (caller, sha256) => hasReceipt(env.RECEIPTS, caller.companyId, sha256),
     hasFile: (caller, sha256) => hasFile(env.RECEIPTS, caller.companyId, sha256),

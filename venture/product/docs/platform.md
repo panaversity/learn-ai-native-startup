@@ -45,6 +45,8 @@ On a public address every model call goes through it, and the Worker refuses to 
 
 ## Webhooks
 
+**For an accountant who looks after many shops:** `close.ready_to_approve` tells their own software that a month waits for a signature. Each shop's owner adds the address.
+
 - Three events: `close.waiting_for_you`, `close.ready_to_approve`, `close.ended`. The month, the job and its status, and no record.
 - Signed as [Standard Webhooks](https://www.standardwebhooks.com/) describes, so its libraries can check them. Each address has its own secret.
 - **For the receiver:** check the signature, refuse a timestamp older than five minutes, and ignore an ID you have seen. We may send one twice.

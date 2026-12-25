@@ -6,6 +6,7 @@ import { openDoor } from "../doors.ts";
 import { escape, fromElsewhere, goTo, page, signInFirst } from "../html.ts";
 import { may } from "../roles.ts";
 import { visitorOf } from "../tenant.ts";
+import { quickBooksOn } from "../dsor/quickbooks/client.ts";
 import { connect, connected, disconnect } from "./connections.ts";
 import { isScope, listKeys, makeKey, revokeKey, SCOPES, type Scope } from "./keys.ts";
 import { addWebhook, badAddress, endWebhook, listWebhooks, webhookSecret } from "./webhooks.ts";
@@ -35,7 +36,8 @@ export async function keysPage(request: Request, env: Env): Promise<Response> {
   const db = database(env.DATABASE_URL);
   if (request.method === "GET") {
     const { keys, hooks, workers } = await db.tx(companyId, async (q) => ({ keys: await listKeys(q), hooks: await listWebhooks(q), workers: await listWorkers(q) }));
-    const feed = (await connected(env, companyId)).some((c) => c.kind === "bank-feed");
+    const kinds = (await connected(env, companyId)).map((c) => c.kind);
+    const [feed, books] = [kinds.includes("bank-feed"), kinds.includes("quickbooks")];
     return page(200, "Keys for your own software", `
 <h2>Keys</h2><p>A key works for you, in this shop only. It can never approve, record or pay anything. It ends when you leave the shop.</p>
 ${keys.map((k) => `<p>${escape(k.name)}: ${k.scopes.map((s) => SCOPES[s].words).join(". ")}.${k.made_by === memberId ? "" : " Made by another owner."}</p>${form("revoke", hidden("id", k.id), "End this key")}`).join("") || "<p>None yet.</p>"}
@@ -45,6 +47,7 @@ ${hooks.map((h) => `<p>${escape(h.url)}</p>${form("silence", hidden("id", h.id),
 ${form("tell", '<label>Address, starting with https:// <input name="url" type="url" maxlength="500" required></label>', "Add it")}
 <h2>Bank feed</h2><p>${feed ? "Connected, with a secret that is only this shop's." : "Not connected."} It sends us bank lines, and can do nothing else.</p>
 ${form("feed", "", feed ? "Make a new secret, and end the old one" : "Connect it")}${feed ? form("feed-off", "", "Disconnect it") : ""}
+${quickBooksOn(env) ? `<h2>QuickBooks</h2><p>${books ? "Connected. We tell you when your books move there." : "Not connected."}</p><form method="post" action="/quickbooks"><input type="hidden" name="do" value="${books ? "end" : "begin"}"><button>${books ? "Disconnect it" : "Connect it"}</button></form>` : ""}
 <h2>Workers</h2>${workers.map((w) => `<p><strong>${w.name}</strong>, version ${w.version}, ${w.status}. ${escape(w.job)}.</p>${w.status === "retired" ? "" : form("worker", hidden("name", w.name) + hidden("status", w.status === "active" ? "suspended" : "active"), w.status === "active" ? "Pause it" : "Let it work again")}`).join("")}
 <p>How to use a key: <a href="/api/v1/openapi.json">the description for your developer</a>.</p><p><a href="/">Home</a></p>`);
   }

@@ -15,6 +15,10 @@ export type TicketClaims = z.infer<typeof Ticket>;
 const Confirmation = z.strictObject({ companyId: z.string(), memberId: z.string(), tool: z.string(), args: z.string(), payloadHash: z.string(), confirmUntil: z.number() });
 export type ConfirmClaims = z.infer<typeof Confirmation>;
 
+/** Sent to QuickBooks and back, so that what comes back is what this owner began. */
+const QuickBooksState = z.strictObject({ companyId: z.string(), memberId: z.string(), quickBooksUntil: z.number() });
+export type QuickBooksState = z.infer<typeof QuickBooksState>;
+
 const base64url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 const fromBase64url = (text: string) => Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
 
@@ -26,7 +30,7 @@ function key(secret: string): Promise<CryptoKey> {
   return crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
 
-export async function signLink(secret: string, claims: LinkClaims | UploadClaims | TicketClaims | ConfirmClaims): Promise<string> {
+export async function signLink(secret: string, claims: LinkClaims | UploadClaims | TicketClaims | ConfirmClaims | QuickBooksState): Promise<string> {
   const body = base64url(new TextEncoder().encode(JSON.stringify(claims)));
   const signature = await crypto.subtle.sign("HMAC", await key(secrets(secret)[0]!), new TextEncoder().encode(body));
   return `${body}.${base64url(new Uint8Array(signature))}`;
@@ -37,6 +41,7 @@ export const openLink = (secret: string, token: string) => open(secret, token, C
 export const openUpload = (secret: string, token: string) => open(secret, token, Upload);
 export const openConfirmation = (secret: string, token: string) => open(secret, token, Confirmation);
 export const sealConfirmation = (secret: string, { args, ...claims }: Omit<ConfirmClaims, "args"> & { args: Record<string, unknown> }) => signLink(secret, { ...claims, args: canonical(args) });
+export const openQuickBooksState = (secret: string, token: string) => open(secret, token, QuickBooksState);
 export const openTicket = (secret: string, token: string) => open(secret, token, Ticket);
 
 async function open<T>(secret: string, token: string, claims: z.ZodType<T>): Promise<T | null> {
