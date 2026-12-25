@@ -1,6 +1,7 @@
 // Why: events from outside, checked and taken once; and our own, never lost and acted on once.
 import { collect } from "./learning/experience.ts";
 import { learning } from "./learning/rules.ts";
+import { watchCanary } from "./learning/releases.ts";
 import { startDream } from "./learning/dream.ts";
 import { tellFounders, weekToTell } from "./founder-brief.ts";
 import { z } from "zod";
@@ -144,7 +145,7 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => collect(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
+    case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => collect(env, work.companyId)).then(() => watchCanary(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
     case "webhooks": return sendWebhooks(env, work.companyId);
     case "dream": return startDream(env, { companyId: work.companyId, week: work.week });
     case "founder_brief": return tellFounders(env, work.week);

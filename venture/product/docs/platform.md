@@ -40,7 +40,7 @@ On a public address every model call goes through it, and the Worker refuses to 
 
 | Scope | Tools |
 | --- | --- |
-| `books:read` | `get_close_status`, `ask_books`, `list_transactions`, `list_exceptions`, `list_open_questions`, `get_job_status` |
+| `books:read` | `get_close_status`, `ask_books`, `list_transactions`, `list_exceptions`, `find_double_payments`, `list_open_questions`, `get_job_status` |
 | `close:start` | `start_close` |
 
 ## Webhooks

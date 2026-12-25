@@ -22,7 +22,7 @@ export const WORKERS: readonly WorkerDef[] = [
   {
     name: "bookkeeper", version: 1, life: "live", takes: "message", activity: "converse",
     job: "Talks with one member of the shop: records an expense, answers questions about money, and starts a close",
-    may: ["get_close_status", "ask_books", "list_open_questions", "list_exceptions", "list_transactions", "search_documents", "record_expense", "start_close",
+    may: ["get_close_status", "ask_books", "list_open_questions", "list_exceptions", "find_double_payments", "list_transactions", "search_documents", "record_expense", "start_close",
       "match_lines", "suggest_category", "ask_owner", "read_case", "note_on_case", "request_approval", "close_month", "post_entries", "execute"],
   },
   {

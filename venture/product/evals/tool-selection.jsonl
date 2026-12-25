@@ -7,6 +7,7 @@
 {"id": "lines-1", "kind": "clear", "request": "Show me every payment that left or entered the bank account in 2026-11.", "expect": ["list_transactions"]}
 {"id": "job-1", "kind": "clear", "request": "You started a job earlier, with the ID company_x_close_2026-11_1_abc. Has it ended?", "expect": ["get_job_status"], "why": "The ID is given, so the month doesn't have to be guessed"}
 {"id": "exceptions-1", "kind": "clear", "request": "Which payments in 2026-11 don't fit any invoice?", "expect": ["list_exceptions"]}
+{"id": "doubles-1", "kind": "clear", "request": "Did I pay anyone twice in 2026-11?", "expect": ["find_double_payments"]}
 {"id": "questions-1", "kind": "clear", "request": "What do you still need to know from me?", "expect": ["list_open_questions"]}
 {"id": "answer-1", "kind": "clear", "request": "For the question with ID process:x:b2, the answer is: that was shelves for the shop.", "expect": ["answer_question"]}
 {"id": "expense-1", "kind": "clear", "request": "I paid 60.00 USD to Corner Shop for cleaning cloths on 2026-11-25 with the shop card. Please book it.", "expect": ["record_expense"]}

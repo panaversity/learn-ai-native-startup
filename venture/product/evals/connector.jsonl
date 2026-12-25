@@ -12,6 +12,7 @@
 {"id": "lines-2", "kind": "clear", "request": "When exactly did invoice INV-104 get paid in november?", "expect": ["list_transactions"], "args": {"period": "2026-11"}, "screen": false, "confirm": false, "why": "One payment, not a total"}
 {"id": "exceptions-1", "kind": "clear", "request": "Which payments in 2026-11 don't fit any invoice?", "expect": ["list_exceptions"], "args": {"period": "2026-11"}, "screen": false, "confirm": false}
 {"id": "exceptions-2", "kind": "clear", "request": "what in november can't you explain?", "expect": ["list_exceptions"], "args": {"period": "2026-11"}, "screen": false, "confirm": false}
+{"id": "doubles-1", "kind": "clear", "request": "Did I pay anyone twice in 2026-11?", "expect": ["find_double_payments"], "args": {"period": "2026-11"}, "screen": false, "confirm": false}
 {"id": "questions-1", "kind": "clear", "request": "What do you still need to know from me?", "expect": ["list_open_questions"], "screen": true, "confirm": false}
 {"id": "questions-2", "kind": "clear", "request": "my bookkeeper says there are things i have to answer. show me", "expect": ["list_open_questions"], "screen": true, "confirm": false}
 {"id": "questions-3", "kind": "clear", "request": "What did you ask the owner that is still open?", "expect": ["list_open_questions"], "as": "reviewer", "screen": true, "confirm": false}

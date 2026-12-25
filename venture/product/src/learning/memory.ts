@@ -9,21 +9,21 @@ import { mask } from "../privacy/privacy.ts";
 export type Lesson = { memory_id: string; version: number; body: string };
 const MOST = 3;
 
-/** At most three lessons that fit this text. No embedder: those that share a word with it. */
-export async function recall(env: Env, companyId: string, text: string): Promise<Lesson[]> {
+/** At most three lessons that fit this text, of those in the release that does this job. No embedder: those that share a word with it. */
+export async function recall(env: Env, companyId: string, text: string, from: readonly Lesson[]): Promise<Lesson[]> {
   const db = database(env.DATABASE_URL);
-  const any = await db.tx(companyId, (q) => q("SELECT 1 FROM memory WHERE company_id = $1 AND status = 'active' LIMIT 1", [companyId]));
-  if (!any.length) return []; // most shops, for a long time: nothing is asked of an embedder
+  if (!from.length) return []; // most shops, for a long time: nothing is asked of an embedder
+  const ids = from.map((l) => `${l.memory_id}@${l.version}`);
   let near: string | null = null;
   try {
     const [v] = (await seam.embed(env, [await mask(env, "search", text)])) ?? [];
     near = v ? vector(v) : null;
   } catch (error) { logFailure("lessons were looked up by words only", error); }
   return db.tx(companyId, (q) => (near
-    ? q<Lesson>(`WITH ours AS MATERIALIZED (SELECT * FROM memory WHERE company_id = $1 AND status = 'active')
-        SELECT memory_id, version, body FROM ours WHERE 1 - (embedding <=> $2::vector) >= ${CLOSE_ENOUGH} ORDER BY embedding <=> $2::vector, memory_id LIMIT ${MOST}`, [companyId, near])
-    : q<Lesson>(`WITH ours AS MATERIALIZED (SELECT * FROM memory WHERE company_id = $1 AND status = 'active')
-        SELECT memory_id, version, body FROM (SELECT o.*, (SELECT count(*) FROM unnest($2::text[]) w WHERE o.words @@ phraseto_tsquery('simple', w)) AS hits FROM ours o) x WHERE hits > 0 ORDER BY hits DESC, memory_id LIMIT ${MOST}`, [companyId, wordsOf(text)])));
+    ? q<Lesson>(`WITH ours AS MATERIALIZED (SELECT * FROM memory WHERE company_id = $1 AND status = 'active' AND memory_id || '@' || version = ANY($3))
+        SELECT memory_id, version, body FROM ours WHERE 1 - (embedding <=> $2::vector) >= ${CLOSE_ENOUGH} ORDER BY embedding <=> $2::vector, memory_id LIMIT ${MOST}`, [companyId, near, ids])
+    : q<Lesson>(`WITH ours AS MATERIALIZED (SELECT * FROM memory WHERE company_id = $1 AND status = 'active' AND memory_id || '@' || version = ANY($3))
+        SELECT memory_id, version, body FROM (SELECT o.*, (SELECT count(*) FROM unnest($2::text[]) w WHERE o.words @@ phraseto_tsquery('simple', w)) AS hits FROM ours o) x WHERE hits > 0 ORDER BY hits DESC, memory_id LIMIT ${MOST}`, [companyId, wordsOf(text), ids])));
 }
 
 export const asContext = (lessons: readonly Lesson[]): string => (lessons.length

@@ -15,6 +15,7 @@ export const ALARMS = {
   failed_close: { says: "A month stopped because of a fault of ours", see: 3 },
   unknown_result: { says: "We don't know whether something was booked", see: 3 },
   no_approvals: { says: "An accountant tries to decide, and is refused again and again", see: 3 },
+  worse_release: { says: "People corrected a new release of lessons more often, and code took it back", see: 5 },
   dear_jobs: { says: "A job costs over three times what it did last week", see: 4 },
 } as const;
 export type Alarm = keyof typeof ALARMS;
@@ -26,6 +27,7 @@ const FOUND: Record<Exclude<Alarm, "database" | "lost_work">, string> = {
   failed_close: "SELECT 1 FROM jobs WHERE status = 'failed' AND changed_at > now() - interval '1 day'",
   unknown_result: "SELECT 1 FROM proposals p WHERE status IN ('EXECUTING', 'OUTCOME_UNKNOWN') AND NOT EXISTS (SELECT 1 FROM audit a WHERE a.proposal_id = p.proposal_id AND a.at > now() - interval '1 hour')",
   no_approvals: "SELECT 1 FROM audit WHERE operation = 'decide' AND outcome = 'DENY' AND at > now() - interval '1 hour' OFFSET 2",
+  worse_release: "SELECT 1 FROM releases WHERE status = 'rolled_back' AND ended_by = 'code' AND ended_at > now() - interval '1 day'",
   // Five jobs at least, so that one long talk isn't an alarm.
   dear_jobs: `SELECT 1 FROM (SELECT at > now() - interval '1 day' AS fresh, sum(cost_usd) / count(DISTINCT job) AS each, count(DISTINCT job) AS n FROM usage WHERE part = 'model' AND at > now() - interval '8 days' GROUP BY 1) d
     HAVING max(each) FILTER (WHERE fresh AND n >= 5) > 3 * max(each) FILTER (WHERE NOT fresh AND n >= 5)`,

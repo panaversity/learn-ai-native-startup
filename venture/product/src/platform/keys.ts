@@ -5,7 +5,7 @@ import { hex } from "../crypto.ts";
 
 /** What a key can be given. Nothing here approves, records or changes money. */
 export const SCOPES = {
-  "books:read": { words: "Read totals, months and payments", may: ["get_close_status", "ask_books", "list_transactions", "list_exceptions", "list_open_questions", "get_job_status"] },
+  "books:read": { words: "Read totals, months and payments", may: ["get_close_status", "ask_books", "list_transactions", "list_exceptions", "find_double_payments", "list_open_questions", "get_job_status"] },
   "close:start": { words: "Start the close of a month", may: ["start_close"] },
 } as const;
 export type Scope = keyof typeof SCOPES;

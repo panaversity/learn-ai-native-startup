@@ -2,6 +2,13 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 44, releases and typed tools
+
+- Built: numbered releases that never change, a canary on one job in ten, going back by code and by hand, `find_double_payments`.
+- The gate from step 43 now ends in "approved", and only a release brings a lesson to the worker.
+- Measured: what the typed tool spares the model. Nothing about quality or autonomy, since there are no real jobs.
+- Next: step 45.
+
 ## 2026-12-25, step 43, the worker that learns
 
 - Built: experience from every finished job, masked; a weekly dream that only proposes; checks in code; a gate in Promptfoo; memory for one shop, found by meaning.

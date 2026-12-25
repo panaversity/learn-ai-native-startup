@@ -18,8 +18,10 @@ Set `OWNER_URL` and, for the gate, `ANTHROPIC_API_KEY` in `.env`. `--company` na
 
 1. `npm run learning -- list`: what was proposed, from how many jobs, and what code refused and why.
 2. `npm run learning -- prepare`, `npm run eval:lessons`, `npm run learning -- record`.
-3. `npm run learning -- approve --id <candidate>`, or leave it.
-4. `retire --id` takes a lesson back. `go-on` lets a shop dream again after three empty dreams. `draft --id` prints a way of working for the expert. We never put it in the KSoR.
+3. `npm run learning -- approve --id <candidate>`, or leave it. The worker still doesn't read it.
+4. `release --why "..."`, `compare`, then `promote` or `rollback`: `releases.md`.
+5. `retire --id` takes a lesson back. `go-on` lets a shop dream again after three empty dreams. `draft --id` prints a way of working for the expert. We never put it in the KSoR.
+`npm run learning -- repeats` shows what a shop's worker does again and again, and what it costs: the start of a typed tool (`typed-tools/`).
 
 A real shop's cases are its data: put them in `evals/lessons/.cases/<shop>.jsonl`, which Git ignores. Take them from held-out jobs, or write them.
 

@@ -28,6 +28,7 @@ import { draftsOf } from "./screens/drafts.ts";
 import type { Work } from "./events.ts";
 import { logFailure } from "./log.ts";
 import { asContext, recall } from "./learning/memory.ts";
+import { releaseFor } from "./learning/releases.ts";
 import { recordModelCall } from "./meter.ts";
 import { type Planned, planContext } from "./platform/context.ts";
 import { ACTIVITIES, type Activity, gateway, ROUTER, routed, routeFor } from "./platform/models.ts";
@@ -103,7 +104,7 @@ export class CloseBookWorker extends DurableObject<Env> {
     const ready = await this.db().tx(companyId, async (q) => {
       const worker = await assign(q, companyId, "message");
       const [member] = await q<{ role: Role }>("SELECT role FROM members WHERE member_id = $1 AND active", [memberId]);
-      return worker && member ? { by: worker.by, context: await planContext(q, member.role) } : null;
+      return worker && member ? { by: worker.by, context: await planContext(q, member.role), release: await releaseFor(q, companyId, `${conversationId}:${message.id}`) } : null;
     });
     if (!ready) return { taken: false, reason: "This worker is paused for your shop" };
     let text: string;
@@ -112,7 +113,7 @@ export class CloseBookWorker extends DurableObject<Env> {
       logFailure("a message wasn't taken: the privacy filter is down", error);
       return { taken: false, reason: "Our check for personal details is down. Please try again in a few minutes" };
     }
-    const lessons = await recall(this.env, companyId, message.text);
+    const lessons = await recall(this.env, companyId, message.text, ready.release?.lessons ?? []);
     if (lessons.length) {
       ready.context.text += asContext(lessons);
       ready.context.told.push(...lessons.map((l) => `lesson ${l.memory_id}`));
@@ -122,7 +123,7 @@ export class CloseBookWorker extends DurableObject<Env> {
     if (!owner) await this.ctx.storage.put("member", memberId);
     const correlationId = await this.follow(message.id, crypto.randomUUID());
     await this.db().tx(companyId, (q) =>
-      q("INSERT INTO assignments (company_id, assignment_id, conversation_id, member_id, request, correlation_id, worker, worker_version, context) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT DO NOTHING", [companyId, `${conversationId}:${message.id}`, conversationId, memberId, message.text, correlationId, ready.by.worker, ready.by.workerVersion, JSON.stringify({ told: ready.context.told, left: ready.context.left, tokens: ready.context.tokens })]),
+      q("INSERT INTO assignments (company_id, assignment_id, conversation_id, member_id, request, correlation_id, worker, worker_version, context, release) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT DO NOTHING", [companyId, `${conversationId}:${message.id}`, conversationId, memberId, message.text, correlationId, ready.by.worker, ready.by.workerVersion, JSON.stringify({ told: ready.context.told, left: ready.context.left, tokens: ready.context.tokens }), ready.release?.release ?? null]),
     );
     if (!message.receipt) {
       await this.ask(message.id, text);

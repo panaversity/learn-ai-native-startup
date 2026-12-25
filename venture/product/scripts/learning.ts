@@ -2,15 +2,18 @@
 //   npm run learning -- <what> --company <ID> [--id <candidate>]      docs/learning.md
 // It needs OWNER_URL, the tables' owner's login: the Worker's own can't write memory.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { database } from "../src/db.ts";
 import { type Experience, type Tried, verdict } from "../src/learning/rules.ts";
 import { approve, Not, retire } from "../src/learning/memory.ts";
+import { compare, finding, make, promote, rollBack } from "../src/learning/releases.ts";
+import { admittedRules } from "../src/rules/rules.ts";
 import { insertUsage } from "../src/usage.ts";
 import { workersAi } from "./workers-ai.ts";
 
-const { positionals: [what], values: { company = "", id = "" } } = parseArgs({ allowPositionals: true, options: { company: { type: "string" }, id: { type: "string" } } });
+const { positionals: [what], values: { company = "", id = "", why = "" } } = parseArgs({ allowPositionals: true, options: { company: { type: "string" }, id: { type: "string" }, why: { type: "string" } } });
 const { OWNER_URL } = process.env;
 if (!OWNER_URL || !company) throw new Error("Set OWNER_URL, and name a shop with --company");
 const db = database(OWNER_URL);
@@ -64,8 +67,27 @@ const does: Record<string, () => Promise<void>> = {
       console.log(`${c.candidate_id}: ${out.passed ? "passed" : "FAILED"}. ${out.why}`);
     }
   },
-  async approve() { await db.tx(company, (q) => approve(q, company, id, "founder", workersAi)); console.log(`${id} is in this shop's memory`); },
+  async approve() { await db.tx(company, (q) => approve(q, company, id, "founder", workersAi)); console.log(`${id} is in this shop's memory. The worker reads it once it is in a release`); },
   async retire() { await db.tx(company, (q) => retire(q, company, id)); console.log(`${id} is retired. No new chat reads it`); },
+  /** The approved lessons as the next release. One job in ten gets it. */
+  async release() { const n = await db.tx(company, (q) => make(q, company, "founder", why, admittedRules().map((r) => `${r.document}@${r.version}`))); console.log(`Release ${n} is tried on some jobs. See how it does: npm run learning -- compare --company ${company}`); },
+  async compare() {
+    const seen = await db.tx(company, (q) => compare(q, company));
+    if (!seen) return console.log("No release is being tried");
+    const line = (name: string, s: typeof seen.canary) => `${name}: ${s.jobs} jobs, ${s.judged} judged, ${s.corrected} corrected, ${s.usdEach === null ? "cost unknown" : `$${s.usdEach.toFixed(4)} each`}`;
+    console.log(`${line(`Release ${seen.release}`, seen.canary)}\n${line("The rest", seen.rest)}\nSo far: ${finding(seen)}`);
+  },
+  /** Runs the privacy canaries now, on this computer, and gives the release to every job only if they pass. */
+  async promote() {
+    const { status } = spawnSync("npx", ["vitest", "run", "test/privacy"], { stdio: "inherit" });
+    console.log(`Release ${await db.tx(company, (q) => promote(q, company, status === 0))} does all the work now`);
+  },
+  async rollback() { console.log(await db.tx(company, (q) => rollBack(q, company))); },
+  /** What the worker does again and again. A plain function may do some of it: docs/typed-tools/ */
+  async repeats() {
+    console.table(await db.tx(company, (q) => q(`SELECT s.tool, count(*)::int AS calls, count(DISTINCT s.conversation_id)::int AS chats FROM steps s WHERE s.company_id = $1 GROUP BY 1 ORDER BY 2 DESC LIMIT 15`, [company])));
+    console.table(await db.tx(company, (q) => q(`SELECT u.work, count(*)::int AS "model calls", round(sum(u.cost_usd), 4)::text AS usd, round(sum(u.cost_usd) / nullif(count(DISTINCT u.correlation_id), 0), 4)::text AS "usd for a job" FROM usage u WHERE u.company_id = $1 AND u.part = 'model' GROUP BY 1 ORDER BY 2 DESC`, [company])));
+  },
   /** A way of working, as a draft for the expert. It is printed, and never put in the KSoR by us. */
   async draft() {
     const c = (await candidates()).find((x) => x.candidate_id === id && x.kind === "procedure" && x.status !== "refused");

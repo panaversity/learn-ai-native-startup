@@ -7,7 +7,7 @@ import { conversationName } from "../../src/conversations.ts";
 import { database, type Query } from "../../src/db.ts";
 import { collect, heldOut } from "../../src/learning/experience.ts";
 import { whyNot } from "../../src/learning/dream.ts";
-import { approve, Not, recall, retire } from "../../src/learning/memory.ts";
+import { approve, type Lesson, Not, recall, retire } from "../../src/learning/memory.ts";
 import { type Experience, LEARN, refusal, type Tried, verdict } from "../../src/learning/rules.ts";
 import { seam } from "../../src/search/embed.ts";
 import { eventually } from "../people.ts";
@@ -164,6 +164,7 @@ describe("the gate", () => {
   });
 });
 
+const all = (companyId: string) => rows<Lesson>(companyId, "SELECT memory_id, version, body FROM memory");
 describe("memory", () => {
   const numbers = (x: number) => Array.from({ length: 1024 }, (_, i) => (i === 0 ? 1 : i === 1 ? x : 0));
   async function learned(companyId: string, body: string, near: number | null) {
@@ -178,17 +179,20 @@ describe("memory", () => {
       await learned(a, "Quillwort paper is supplies", 0);
       await learned(b, "Cleaning is supplies", 3);
       seam.embed = async (_, texts) => texts.map(() => numbers(0));
-      expect((await recall(env, a, "Quillwort paper is supplies")).map((l) => l.body)).toEqual(["Quillwort paper is supplies"]);
-      expect(await recall(env, b, "Quillwort paper is supplies")).toEqual([]);
+      expect((await recall(env, a, "Quillwort paper is supplies", await all(a))).map((l) => l.body)).toEqual(["Quillwort paper is supplies"]);
+      expect(await recall(env, b, "Quillwort paper is supplies", await all(b))).toEqual([]);
+      expect(await recall(env, b, "Quillwort paper is supplies", await all(a))).toEqual([]); // even when told of the other shop's
+      expect(await recall(env, a, "Quillwort paper is supplies", [])).toEqual([]); // approved, and in no release
       seam.embed = noNumbers;
-      expect((await recall(env, a, "quillwort?")).map((l) => l.body)).toEqual(["Quillwort paper is supplies"]);
-      expect(JSON.stringify(await recall(env, b, "Quillwort paper is supplies"))).not.toContain("Quillwort");
+      expect((await recall(env, a, "quillwort?", await all(a))).map((l) => l.body)).toEqual(["Quillwort paper is supplies"]);
+      expect(JSON.stringify(await recall(env, b, "Quillwort paper is supplies", await all(b)))).not.toContain("Quillwort");
     } finally { seam.embed = real; }
   });
 
   it("the worker reads a lesson that fits as a hint, and no longer once it is retired", async () => {
     const companyId = await shop();
     await learned(companyId, WRAP, null);
+    await owner(companyId, (q) => q("INSERT INTO releases (company_id, release, manifest, status, approved_by) VALUES ($1, 1, $2, 'current', 'founder')", [companyId, JSON.stringify({ lessons: [{ memory_id: WRAP, version: 1, body: WRAP }] })]));
     resetPlan([{ text: "Supplies." }]);
     // A new chat each time: an old one still knows what it was told.
     const ask = async (id: string, text: string) => { const chat = env.CLOSEBOOK_WORKER.getByName(conversationName(companyId, id)); await chat.receive("olive", { id, text }); await chat.result(id); return plan.prompt; };

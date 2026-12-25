@@ -25,7 +25,7 @@ afterEach(() => vi.restoreAllMocks());
 const period = "2026-11";
 const none = "prop-00000000-0000-4000-8000-000000000000";
 const INPUT: Record<string, object> = {
-  get_close_status: { period }, list_open_questions: {}, list_exceptions: { period }, list_transactions: { period }, search_documents: { question: "What did we buy?" },
+  get_close_status: { period }, list_open_questions: {}, list_exceptions: { period }, find_double_payments: { period }, list_transactions: { period }, search_documents: { question: "What did we buy?" },
   ask_books: { ask: "spend", period },
   show_dashboard: { parts: [{ part: "status_board", show: "closes", to: period, months: 3 }] },
   record_expense: { receiptId: null, supplier: "Corner Shop", date: "2026-11-25", amount: "10.00", currency: "USD", tax: null, what: "Cleaning cloths", paidFrom: "bank" },

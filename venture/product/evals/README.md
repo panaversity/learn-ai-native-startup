@@ -12,18 +12,18 @@
 
 ## Does the model pick the right tool?
 
-`tool-selection.jsonl` has twenty-three requests a shop owner or accountant might make: eighteen clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
+`tool-selection.jsonl` has twenty-four requests a shop owner or accountant might make: nineteen clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
 
 **Not run yet:** it needs an Anthropic key with credit.
 
 1. Put the key in `.dev.vars`.
 2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`.
 
-It needs 21 of 23. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.
+It needs 22 of 24. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.
 
 ## Does it work through the connector?
 
-`connector.jsonl` has 48 requests: 28 clear ones, 5 about signing, 4 about another shop, 6 that need no tool, 2 with orders hidden in a record, and 3 where more than one answer is fine. **The AI wrote them. Step 34 asks the founder to.** Each names the tools that are right, what must be in the input, whether a screen should show, and whether a signature must be left to the person.
+`connector.jsonl` has 49 requests: 29 clear ones, 5 about signing, 4 about another shop, 6 that need no tool, 2 with orders hidden in a record, and 3 where more than one answer is fine. **The AI wrote them. Step 34 asks the founder to.** Each names the tools that are right, what must be in the input, whether a screen should show, and whether a signature must be left to the person.
 
 Anthropic calls our staging address from outside, as for a customer. `connector/judge.mjs` checks each answer in code. No model judges.
 
@@ -39,7 +39,7 @@ Anthropic calls our staging address from outside, as for a customer. `connector/
 2. In `.env`, which Git ignores: `TARGET_URL`, `ANTHROPIC_API_KEY`, and the `Cookie` header of each one's signed-in browser as `EVAL_OWNER_SESSION` and `EVAL_REVIEWER_SESSION`. A session ends after seven days without use.
 3. `npm run eval:connector`, then `npm run gate:connector`. It writes `connector/report-<date>.md`, and `connector/recorded.json` if it passed. Commit both. From then on CI fails when a tool's words change without a new run.
 
-**Cost of one run, an estimate:** 68 requests, about 7,600 tokens in and 800 out each, because the tools are read twice. With Opus at $4 and $20 a million: **about $3.15.** With `EVAL_MODEL=claude-sonnet-5-6`: about $1.60. The report says what it really was. Twice a week and at each release: about $30 a month.
+**Cost of one run, an estimate:** 69 requests, about 7,600 tokens in and 800 out each, because the tools are read twice. With Opus at $4 and $20 a million: **about $3.15.** With `EVAL_MODEL=claude-sonnet-5-6`: about $1.60. The report says what it really was. Twice a week and at each release: about $30 a month.
 
 ### Rehearse it for nothing
 

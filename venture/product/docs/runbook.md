@@ -82,6 +82,7 @@ SELECT job_id, status, why, correlation_id FROM jobs WHERE company_id = '...' OR
 - **Find:** `npm run check:walls`. What was seen, whose, by whom, and from when to when? `access_log` and `audit` say who did what.
 - **Fix:** a leaked key: make a new one, then take the old one out. For links, `LINK_SECRET` may hold two, `"new,old"`: open links still work, and you take the old one out a week later. Other secrets: `docs/deploy.md`.
 - **Tell:** each shop whose data was seen, within the time the privacy notice promises. A lawyer says who else must know.
+- **Lessons, not code:** if one shop's worker got worse after it learned something, `npm run learning -- rollback --company <shop>` puts the release before back, from the next job on. If code did it already, read why with `npm run learning -- list`.
 - **Good when:** a test shows the hole, and it is closed.
 
 ## Tell customers
