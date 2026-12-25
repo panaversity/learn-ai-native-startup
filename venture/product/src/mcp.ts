@@ -8,30 +8,23 @@ import { z } from "zod";
 import { listEvents, pollEvents, PollParams } from "./app-events.ts";
 import { type Abilities, asTask, canAsk, EVENTS, knowsTasks, TASKS } from "./app-tasks.ts";
 import { type JobView, readJob } from "./closing/jobs.ts";
-import { confirmOf, type FromApp } from "./confirm.ts";
 import { canSeeAll, monthReport } from "./books.ts";
 import { maySign } from "./app-rights.ts";
 import { grantOf } from "./auth.ts";
-import { approvalUrl, wakeSender } from "./channels/send.ts";
-import { answerQuestion, startClose } from "./closing/start.ts";
 import { VIA_APP } from "./conversations.ts";
 import { coordinator } from "./coordinator.ts";
-import { hex } from "./crypto.ts";
 import { database } from "./db.ts";
-import { openDoor, WAITS } from "./doors.ts";
+import { openDoor } from "./doors.ts";
 import { type LedgerPort, Period } from "./dsor/port.ts";
 import { CONNECTOR_INSTRUCTIONS } from "./instructions.ts";
 import { logFailure } from "./log.ts";
-import { admittedRules } from "./rules/rules.ts";
 import { may } from "./roles.ts";
 import { type Tenant, tenantOfGrant } from "./tenant.ts";
-import { draftsOf } from "./screens/drafts.ts";
 import review from "../dist/screens/review.json" with { type: "json" };
-import { screenOf } from "./screens/ticket.ts";
+import { contextOutside } from "./tools/context.ts";
 import { connectorTools } from "./tools/index.ts";
-import { forModel, refused, runTool, type ToolContext, type ToolDef, type ToolResult } from "./tools/tool.ts";
+import { forModel, refused, runTool, type ToolDef, type ToolResult } from "./tools/tool.ts";
 import { recordUsage } from "./meter.ts";
-import { findUpload, uploadLink } from "./upload-page.ts";
 
 type Props = { tenant: Tenant; clientId: string; correlationId: string; maySign: boolean };
 /** Who is calling. It is set below from the token, for this request only. */
@@ -39,27 +32,6 @@ function props(): Props {
   const found = getMcpAuthContext()?.props;
   if (!found) throw new Error("A tool ran without a signed-in caller");
   return found as Props;
-}
-
-async function hash(value: unknown): Promise<string> {
-  return hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(value))));
-}
-
-function contextFor({ tenant, clientId, correlationId }: Props, tool: string, args: unknown, app: FromApp): ToolContext {
-  const { caller } = tenant;
-  const { companyId, memberId } = caller;
-  return {
-    caller, conversationId: `${VIA_APP}${clientId}`, taskId: correlationId, correlationId, door: openDoor(env), db: database(env.DATABASE_URL), rules: admittedRules(),
-    now: Date.now, reminderMs: WAITS.reminderMs, wakes: 0,
-    startClose: (period) => startClose(env, caller, period, { correlationId }),
-    answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
-    approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
-    uploads: { link: () => uploadLink(env, caller), find: (id) => findUpload(env, caller, id) },
-    drafts: draftsOf(env, caller), screen: screenOf(env, caller, app.maySign), confirm: confirmOf(env, tenant, app),
-    wakeSender: () => wakeSender(env, companyId),
-    // Nothing is kept between calls, so the key comes from the call itself: the same call sent twice is one.
-    memo: async (name) => `app-${await hash([companyId, memberId, tool, name, args])}`,
-  };
 }
 
 /** One line per call: who, what and how it went. Never what was asked or found. `correlationId` is the job's, if the call was about one. */
@@ -120,7 +92,7 @@ function addTool(server: McpServer, def: ToolDef): void {
     const app = { canAsk: canAsk(able), maySign: props().maySign, state: ctx.mcpReq.requestState<string | undefined>(), responses: ctx.mcpReq.inputResponses };
     const run = async (): Promise<ToolResult> => {
       if (!def.annotations.readOnlyHint && (await coordinator(env).paused(props().tenant.caller.companyId))) return refused("STOPPED", "CloseBook is paused");
-      return runTool(def, input, contextFor(props(), def.name, input, app));
+      return runTool(def, input, contextOutside(env, props().tenant, { tool: def.name, args: input, correlationId: props().correlationId, conversationId: `${VIA_APP}${props().clientId}`, app }));
     };
     const out = await logged("mcp.tool", def.name, run, (r) => "isError" in r && r.isError === true, (r) => ("about" in r ? r.about : undefined));
     if ("sleepUntil" in out) throw new Error(`${def.name} waits for a person, so it can't be offered here`);

@@ -11,6 +11,8 @@ import { openDoor } from "./doors.ts";
 import { Day, Period } from "./dsor/port.ts";
 import { logFailure } from "./log.ts";
 import { Money } from "./money.ts";
+import { actingAs, definition } from "./platform/workers.ts";
+import { forWebhooks, sendWebhooks } from "./platform/webhooks.ts";
 import { insertUsage, type Usage } from "./usage.ts";
 
 // In: the bank feed ----------------------------------------------------------
@@ -68,6 +70,7 @@ export type Work =
   | { kind: "usage"; companyId: string; row: Usage }
   | { kind: "people_changed"; companyId: string; memberId: string }
   | { kind: "sweep"; companyId: string }
+  | { kind: "webhooks"; companyId: string }
   | { kind: "send"; companyId: string };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
@@ -89,7 +92,10 @@ export async function deliver(env: Env, e: OurEvent): Promise<void> {
   await database(env.DATABASE_URL).tx(e.companyId, async (q) => {
     const isNew = await q("INSERT INTO events_in (company_id, source, event_id) VALUES ($1, 'closebook', $2) ON CONFLICT DO NOTHING RETURNING 1", [e.companyId, e.eventId]);
     if (!isNew.length) return;
-    if ("jobId" in e.payload) return forApps(q, e.companyId, e.eventId, e.type, e.payload);
+    if ("jobId" in e.payload) {
+      await forWebhooks(q, e.companyId, e.eventId, e.type, e.payload);
+      return forApps(q, e.companyId, e.eventId, e.type, e.payload);
+    }
     if (e.type !== "month.closed") return;
     await q(
       `INSERT INTO outbox SELECT company_id, $1, member_id, $2, $3, $4 FROM members WHERE role = 'owner' AND active ON CONFLICT DO NOTHING`,
@@ -99,7 +105,7 @@ export async function deliver(env: Env, e: OurEvent): Promise<void> {
 
 /** The accountant decided on an expense that came through an AI app, or on something from our own page. No conversation of ours waits for it, so code finishes it. */
 async function finishExpense(env: Env, { companyId, memberId, proposalId }: Extract<Work, { kind: "expense" }>): Promise<void> {
-  const [door, caller] = [openDoor(env), { companyId, memberId, via: "agent" as const }];
+  const [door, caller] = [openDoor(env), actingAs(definition("bookkeeper"), { companyId, memberId })];
   const p = await door.show(caller, proposalId);
   if (!p || p.status === "PENDING") return;
   const out = p.status === "REJECTED" ? { status: "REJECTED" as const } : await door.execute(caller, proposalId);
@@ -116,6 +122,7 @@ async function perform(work: Work, env: Env): Promise<void> {
   switch (work.kind) {
     case "event":
       await deliver(env, work);
+      await env.EVENTS.send({ kind: "webhooks", companyId: work.companyId } satisfies Work); // apart, so that a slow address holds up nobody's message
       return wakeSender(env, work.companyId);
     case "start_close":
       await startClose(env, { companyId: work.companyId, memberId: work.memberId, via: "agent" }, work.period, { again: false, byPerson: false });
@@ -126,7 +133,8 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => sendWaiting(env, work.companyId));
+    case "sweep": return relay(env, work.companyId).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId));
+    case "webhooks": return sendWebhooks(env, work.companyId);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
       const state = await env.CLOSEBOOK_WORKER.getByName(conversationName(work.companyId, work.conversationId)).reply(work.operationId);

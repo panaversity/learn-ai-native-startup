@@ -35,8 +35,8 @@ async function add(q: Query, shop: (typeof SHOPS)[number]) {
   await q("INSERT INTO members VALUES ($1, 'olive', 'owner'), ($1, 'rae', 'reviewer')", [c]);
 
   const usage = (key: string, id: string, day: number, part: string, work: string, more: { tokens?: [number, number]; cost?: number; ok?: boolean; minutes?: number | null } = {}) =>
-    q("INSERT INTO usage (company_id, usage_key, correlation_id, job, part, work, model, input_tokens, output_tokens, cost_usd, outcome, review_minutes, at) VALUES ($1, $2, $3, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
-      [c, key, id, part, work, more.tokens ? MODEL : null, more.tokens?.[0] ?? 0, more.tokens?.[1] ?? 0, more.cost ?? 0, more.ok === undefined ? null : more.ok ? "accepted" : "corrected", more.minutes ?? null, at(day)]);
+    q("INSERT INTO usage (company_id, usage_key, correlation_id, job, part, work, model, input_tokens, output_tokens, cost_usd, outcome, review_minutes, at, activity) VALUES ($1, $2, $3, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)",
+      [c, key, id, part, work, more.tokens ? MODEL : null, more.tokens?.[0] ?? 0, more.tokens?.[1] ?? 0, more.cost ?? 0, more.ok === undefined ? null : more.ok ? "accepted" : "corrected", more.minutes ?? null, at(day), more.tokens ? "converse" : null]);
   const decided = async (id: string, operation: string, period: string, day: number, ok: boolean) => {
     await q("INSERT INTO proposals (company_id, proposal_id, idempotency_key, operation, period, payload, payload_hash, requested_by, reason, status, reviewer_id, expires_at, conversation_id, correlation_id) VALUES ($1, $2, $2, $3, $4, '{}', 'x', 'olive', 'made up', $5, 'rae', $6, 'made-up', $2)", [c, id, operation, period, ok ? "COMMITTED" : "REJECTED", at(day + 7)]);
     await q("INSERT INTO audit (company_id, at, kind, operation, outcome, member_id, via, proposal_id) VALUES ($1, $2, 'transition', $3, $4, 'rae', 'direct', $5)", [c, at(day), operation, ok ? "APPROVED" : "REJECTED", id]);

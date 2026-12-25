@@ -7,7 +7,7 @@ import { MONTH, suppliesSpend } from "./purchases.ts";
 
 const Input = z.strictObject({ month: z.string().regex(new RegExp(MONTH)).describe("The month, as YYYY-MM") });
 
-export class SdkWorker extends DurableObject<Env> {
+export class SdkWorker extends DurableObject<LabEnv> {
   // In memory only: this is what a crash loses.
   private readonly results = new Map<string, Outcome>();
 

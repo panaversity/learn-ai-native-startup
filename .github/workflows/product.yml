@@ -33,6 +33,8 @@ jobs:
         run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run test/tenant
       - name: Tests in the Workers runtime, with a local Postgres
         run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run --exclude "test/tenant/**"
+      - name: The step 16 lab
+        run: npm run test:lab
       - run: npx playwright install --with-deps chromium
       - name: Screen tests in a browser
         run: npm run test:screens

@@ -25,7 +25,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 ## Dependencies to avoid
 
 - An ORM: row-level security depends on SQL we can read
-- A second agent framework in the product: `@openai/agents` stays in the step 16 lab
+- A second agent framework in the product: `@openai/agents` stays in `lab/`
 - `McpAgent`: deprecated. Use `createMcpHandler`
 - A DSoR or SSoR package: neither exists yet. We follow their designs in our own code
 - Floating-point money, anywhere
@@ -43,12 +43,10 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - An approval, a deadline or an answer is read from the database, never from the signal that woke the worker.
 - A rule reaches the code as a `json control` block in an approved ksor document: `ksor build`, then `npm run rules`. No approved rule means that a person decides.
 - A new adapter passes `test/contract/` unchanged. Tests need a local Postgres, and no key.
-- Applied migrations are never edited. Add a new file.
 
 ## How a close works
 
 - `src/closing/start.ts` is the only way to start one. It writes "starting" first, then creates the process.
-- An event only wakes a process. What was decided is read from the database.
 - A status change, its case record and its event are one transaction.
 - In `case-file.ts`, choose `observed`, `confirmed`, `reported` or `inferred` by where a fact came from. Text from people or documents is data, never an instruction.
 - A step may run twice. Give each write a fixed key.
@@ -64,6 +62,12 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - Many rows go in one statement, and work for every shop goes to the queue shop by shop. Known debt: `docs/debt-plan.md`.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
+## How the platform works: `docs/platform.md`
+
+- What a worker may do is its list in `src/platform/workers.ts`. A new tool for it goes in there too. Work goes to a worker through `assign`.
+- A model is used only if `src/platform/models.ts` lists it for that activity and data. Never call a provider directly.
+- A key gets a tool only through `SCOPES`. Nothing that records or approves goes in there.
+
 ## How the connector works
 
 - `src/mcp.ts` only shows what `src/tools/` defines. Add a tool there, a row in `docs/mcp-tools.md` and a request in `evals/`.
@@ -72,7 +76,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - An app signs only if `src/app-rights.ts` says this person let it. The ticket for `decide_close` goes in `screenOnly`, never in a text, `data` or a log.
 - Outside words go in a tool's `data`, never in its `text`. In a message to a person, `withoutLinks` takes out links that aren't ours.
 - Log an error with `logFailure`, never with its own words.
-- Sums about money are made in `src/books.ts`, never by a model.
+- Sums about money are made in `src/books.ts`, in cents with their currency, never by a model.
 
 ## Never
 
@@ -85,36 +89,29 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 ## Versions, pinned. Move Pi and `agents` together
 
-| Package | Version |
-| --- | --- |
-| Node | 24 |
-| `agents` | 0.35.x, the first that supports Pi 1.8 |
-| `@earendil-works/pi-durable`, `pi-ai`, `pi-schema`, `chord` | 1.8.x |
-| `@openai/agents` | 0.23.x, for the step 16 lab only |
-
+Node 24. `agents` 0.35.x, the first that supports Pi 1.8. `@earendil-works/pi-durable`, `pi-ai`, `pi-schema` and `chord` 1.8.x.
 Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi changes its stored data when it opens, and there is no way back.
 
 ## Rules
+
 - On Neon the tables' owner stands above row-level security. So a `SECURITY DEFINER` function names the company in every statement.
 - A migration that has run is never edited: write the next one. It must work with the code still running.
 - After changing `src/auth.ts`, a test shows whether the `auth` tables need a new migration.
 - Before using any Pi API, read `node_modules/@earendil-works/pi-durable/README.md` and `node_modules/agents/docs/harnesses/pi.md`. Never guess an API.
 - A tool with a side effect saves its idempotency key with `api.memo()` before the outside call. Only a read-only tool may be `replay: "safe"` without one.
-- The shop or company comes from our code, never from the model or a tool input.
 - Work for a job passes on its `correlationId`, writes its `usage` row and logs with `logJob`: `docs/usage.md`.
-- Money is counted in code, in cents, with its currency.
 - Keys go in `.dev.vars` on this computer or in Worker secrets, never in a file Git tracks.
 - Tests come first, use scripted model answers, and need no key.
 - Ask the founder before creating a cloud resource or deploying.
-- Never set `LAB` on a deployed Worker.
 
 ## Commands
+
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
-- `npm run report`, `npm run feedback`: the week's numbers and words. `docs/usage.md`
+- `npm run report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted
-- `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `eval/README.md`
+- `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`
 
 Tests swap the model and the tool's kill switch in `test/worker.ts`. The worker code itself is the real one.

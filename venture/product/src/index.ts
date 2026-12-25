@@ -10,19 +10,19 @@ import { whatsappWebhook } from "./channels/whatsapp.ts";
 import { pages } from "./pages.ts";
 import { feedbackPage } from "./feedback.ts";
 import { recordsPage } from "./records-page.ts";
+import { keysPage } from "./platform/keys-page.ts";
+import { publicApi } from "./platform/public-api.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
 export { MonthlyClose } from "./closing/monthly-close.ts";
 export { Coordinator } from "./coordinator.ts";
 export { ReviewDrafts } from "./screens/drafts.ts";
-export { PiWorker } from "./pi-worker.ts";
-export { SdkWorker } from "./sdk-worker.ts";
-
-const SHOPS = ["demo-bakery", "demo-toyshop", "demo-grocery"];
 
 async function route(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  const { pathname, hostname } = new URL(request.url);
+  const { pathname } = new URL(request.url);
+  if (pathname.startsWith("/api/v1/tools/") || pathname === "/api/v1/openapi.json") return publicApi(request, env);
+  if (pathname === "/keys") return keysPage(request, env);
   if (pathname.startsWith("/api/v1/")) return api(request, env);
   if (pathname === "/channels/whatsapp") return whatsappWebhook(request, env);
   if (pathname === "/mcp") return mcpDoor(request, ctx);
@@ -42,16 +42,6 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   const feed = /^\/events\/([a-z0-9-]{1,40})\/bank-feed$/.exec(pathname);
   if (feed) return bankFeed(request, env, feed[1]!);
 
-  // A lab door for the step 16 eval, with no sign-in. It opens when .dev.vars sets LAB=on, and only on this computer.
-  const [, lab, foundation, shop] = pathname.split("/");
-  if (env.LAB !== "on" || hostname !== "localhost" || request.method !== "POST" || lab !== "lab" || !SHOPS.includes(shop ?? "")) {
-    return new Response("Not found", { status: 404 });
-  }
-  const question = (await request.text()).trim();
-  if (!question || question.length > 2000) return new Response("Send a question of up to 2,000 characters", { status: 400 });
-  const operationId = crypto.randomUUID();
-  if (foundation === "pi") return Response.json(await env.PI_WORKER.getByName(shop!).ask(question, operationId));
-  if (foundation === "sdk") return Response.json(await env.SDK_WORKER.getByName(shop!).ask(question, operationId));
   return new Response("Not found", { status: 404 });
 }
 

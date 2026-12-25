@@ -18,7 +18,7 @@ const sorry = (status: number, why: string) => page(status, "That didn't work", 
 const Email = z.string().trim().toLowerCase().pipe(z.email());
 
 /** Only our own pages that need a sign-in. Anything else is dropped, so a link can't send people elsewhere. */
-const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
+const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|keys|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
 
 /** An AI app sent them here. After signing in they go back to the app's own request, which is then checked from the start. */
 function whereNext(params: URLSearchParams): string {
@@ -81,6 +81,7 @@ ${can("answer_question") && questions.length ? `<h2>Questions for you</h2>${ques
 ${can("invite") ? form("/invite", `<label>Invite, by email <input name="email" type="email" required></label><label>As <select name="role">${roleList}</select></label>`, "Invite") : ""}
 <h2>WhatsApp</h2>${phone ? `<p>Linked to the number that ends in ${escape(phone.number.slice(-4))}. Send STOP from it to end this. If the phone is lost, unlink it here.</p>${form("/unlink", "", "Unlink this number")}` : `<p>Send any message to CloseBook on WhatsApp. It answers with a code. Enter it here to use that number, and to agree to get messages there.</p>${form("/whatsapp", '<label>Your number, with the country code <input name="number" inputmode="tel" required></label><label>Code <input name="code" inputmode="numeric" required></label>', "Link this number")}`}
 ${can("import_records") ? '<h2>Records</h2><p><a href="/records">Bring in a month from your bank, or take back a wrong expense</a></p>' : ""}
+${can("manage_keys") ? '<h2>Your own software</h2><p><a href="/keys">Keys, addresses we tell, and our workers</a></p>' : ""}
 <h2>AI apps</h2>${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
 }

@@ -1,7 +1,7 @@
 // Why: sets up everything one environment needs, once, on the founder's own computer. Run it in a terminal:
 //   npm run setup -- staging            (or production)
 // First: `npx wrangler login`, and the Neon branch. It asks for two things, and shows neither while you paste:
-// the owner's connection string of that Neon branch, and the Anthropic key. All other secrets it makes itself.
+// the owner's connection string of that Neon branch, and a Cloudflare token for AI Gateway. All other secrets it makes itself.
 // It writes no secret to a file. Run it again after a failure: it only makes what is missing.
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
@@ -92,10 +92,10 @@ if (!have.has("DATABASE_URL") || !have.has("AUTH_DATABASE_URL")) {
   }
   console.log("Logins app_worker and app_auth: new passwords, and both can sign in");
 }
-if (!have.has("ANTHROPIC_API_KEY")) {
-  const key = await ask("\nThe Anthropic API key for this environment only");
-  if (!key.startsWith("sk-ant-")) throw new Error("That doesn't look like an Anthropic key. Nothing was given to the Worker");
-  secrets.ANTHROPIC_API_KEY = key;
+if (!have.has("CLOUDFLARE_API_KEY")) {
+  const key = await ask("\nA Cloudflare API token that may only run AI Gateway. The Anthropic key stays in the gateway: docs/platform.md");
+  if (!key || key.startsWith("sk-ant-")) throw new Error("That is no Cloudflare token. An Anthropic key goes into the gateway, never into the Worker. Nothing was given to the Worker");
+  secrets.CLOUDFLARE_API_KEY = key;
 }
 for (const name of ["LINK_SECRET", "EVENT_SECRET", "AUTH_SECRET", "OPS_SECRET"]) if (!have.has(name)) secrets[name] = randomBytes(32).toString("hex");
 

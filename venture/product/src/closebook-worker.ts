@@ -1,8 +1,7 @@
 // Why: the worker. One Durable Object per conversation, named by our code from the signed-in company.
 import { DurableObject } from "cloudflare:workers";
 import type { Context } from "@earendil-works/chord/context";
-import { createModels, type Models } from "@earendil-works/pi-ai/models";
-import { anthropicProvider } from "@earendil-works/pi-ai/providers/anthropic";
+import type { Models } from "@earendil-works/pi-ai/models";
 import { createRegistry, defineSignal, type DocumentReader, GenerationTask, Harness, hook, LiveDoc, type ConversationId, type Storage, type TaskId, type ToolRegistration } from "@earendil-works/pi-durable";
 import { obj } from "@earendil-works/pi-schema";
 import { PiHarness } from "agents/harness/pi";
@@ -17,8 +16,8 @@ import type { Door } from "./dsor/door.ts";
 import { NativeNeonLedger } from "./dsor/native-neon.ts";
 import type { Caller, LedgerPort } from "./dsor/port.ts";
 import { INSTRUCTIONS } from "./instructions.ts";
-import type { Outcome } from "./job.ts";
 import { keepReceipt, type ReceiptFile } from "./receipts.ts";
+import type { Role } from "./roles.ts";
 import { admittedRules, type Rule } from "./rules/rules.ts";
 import { tools } from "./tools/index.ts";
 import { forModel, runTool, type ToolDef, type ToolResult } from "./tools/tool.ts";
@@ -26,6 +25,9 @@ import { findUpload, uploadLink } from "./upload-page.ts";
 import { draftsOf } from "./screens/drafts.ts";
 import type { Work } from "./events.ts";
 import { recordModelCall } from "./meter.ts";
+import { type Planned, planContext } from "./platform/context.ts";
+import { ACTIVITIES, type Activity, gateway, ROUTER, routed, routeFor } from "./platform/models.ts";
+import { actingAs, assign, type Assigned, definition } from "./platform/workers.ts";
 import { approvalUrl, wakeSender } from "./channels/send.ts";
 
 /** Wakes a waiting tool. It carries nothing: the tool reads what was decided from the database. */
@@ -33,28 +35,31 @@ const Look = defineSignal({ name: "closebook.look", version: 1, schema: obj({}) 
 const lookKey = (wakes: number) => `look-${wakes}`;
 
 
+export type Outcome = { status: "answered"; text: string } | { status: "unanswered"; reason: string };
 export type Message = { id: string; text: string; receipt?: ReceiptFile };
 export type Taken = { taken: true } | { taken: false; reason: string };
 const NOT_YOURS: Taken = { taken: false, reason: "This conversation belongs to another member" };
 type Checkpoint = { wakes: number };
+const ACTIVITY: Activity = "converse";
 
 export class CloseBookWorker extends DurableObject<Env> {
   private readonly harness = new PiHarness({
-    harness: ({ storage, context, instrument }) => Harness.open((this.pi = storage), instrument({ models: this.models(), registry: this.registry() }), context),
-    defaults: { model: this.model(), thinkingLevel: "low", maxTurns: 20 },
+    harness: ({ storage, context, instrument }) => Harness.open((this.pi = storage), instrument({ models: this.router(), registry: this.registry() }), context),
+    defaults: { model: { provider: ROUTER, id: ACTIVITY }, thinkingLevel: "low", maxTurns: 20 },
   });
   protected readonly lifecycle = Lifecycle.install(this).use(this.harness);
 
   // The places a test replaces ------------------------------------------------
-  protected model() { return { provider: "anthropic", id: this.env.PI_MODEL as string }; }
-  protected models(): Models {
-    const models = createModels();
-    models.setProvider(anthropicProvider()); // reads ANTHROPIC_API_KEY
-    return models;
-  }
+  protected reach(): { models: Models; provider: string } { return gateway(this.env); }
+  protected route(): string[] { return routeFor(ACTIVITY, ACTIVITIES[ACTIVITY].data, this.env.PI_MODEL).map((m) => m.id); }
   protected rules(): Rule[] { return admittedRules(); }
   protected ledger(db: Db): LedgerPort { return new NativeNeonLedger(db); }
   protected waits() { return WAITS; }
+
+  private router(): Models {
+    const { models, provider } = this.reach();
+    return routed(models, ACTIVITY, this.route().map((id) => ({ provider, id })), { worker: "bookkeeper" });
+  }
 
   // Who this conversation belongs to ------------------------------------------
   private name(): { companyId: string; conversationId: string } {
@@ -65,7 +70,13 @@ export class CloseBookWorker extends DurableObject<Env> {
   private async caller(): Promise<Caller> {
     const memberId = await this.ctx.storage.get<string>("member");
     if (!memberId) throw new Error("Nobody has opened this conversation");
-    return { companyId: this.name().companyId, memberId, via: "agent" };
+    const { by } = await this.worker();
+    return actingAs(definition(by.worker, by.workerVersion), { companyId: this.name().companyId, memberId });
+  }
+  /** The worker that was given the latest message. */
+  private async worker(): Promise<Pick<Assigned, "by">> {
+    const by = await this.ctx.storage.get<Assigned["by"]>("worker");
+    return { by: by ?? { worker: "bookkeeper", workerVersion: 1 } }; // a conversation from before step 29
   }
   private db(): Db { return database(this.env.DATABASE_URL); }
   private door(): Door {
@@ -80,11 +91,18 @@ export class CloseBookWorker extends DurableObject<Env> {
     if (owner && owner !== memberId) return NOT_YOURS;
     const { companyId, conversationId } = this.name();
     if (await coordinator(this.env).paused(companyId)) return { taken: false, reason: "New work is paused" };
+    const ready = await this.db().tx(companyId, async (q) => {
+      const worker = await assign(q, companyId, "message");
+      const [member] = await q<{ role: Role }>("SELECT role FROM members WHERE member_id = $1 AND active", [memberId]);
+      return worker && member ? { by: worker.by, context: await planContext(q, member.role) } : null;
+    });
+    if (!ready) return { taken: false, reason: "This worker is paused for your shop" };
     if ((await coordinator(this.env).spend(companyId, 1)) !== "ok") return { taken: false, reason: "This month's messages are used up" };
+    await this.ctx.storage.put({ worker: ready.by, context: ready.context });
     if (!owner) await this.ctx.storage.put("member", memberId);
     const correlationId = await this.follow(message.id, crypto.randomUUID());
     await this.db().tx(companyId, (q) =>
-      q("INSERT INTO assignments (company_id, assignment_id, conversation_id, member_id, request, correlation_id) VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT DO NOTHING", [companyId, `${conversationId}:${message.id}`, conversationId, memberId, message.text, correlationId]),
+      q("INSERT INTO assignments (company_id, assignment_id, conversation_id, member_id, request, correlation_id, worker, worker_version, context) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT DO NOTHING", [companyId, `${conversationId}:${message.id}`, conversationId, memberId, message.text, correlationId, ready.by.worker, ready.by.workerVersion, JSON.stringify({ told: ready.context.told, left: ready.context.left, tokens: ready.context.tokens })]),
     );
     if (!message.receipt) {
       await this.ask(message.id, message.text);
@@ -202,8 +220,8 @@ export class CloseBookWorker extends DurableObject<Env> {
   // The tools, as Pi runs them ------------------------------------------------
   private registry() {
     const registry = createRegistry();
-    registry.install({ name: "closebook", sections: [{ key: "job", render: () => INSTRUCTIONS, tag: false }], tools: tools.map((def) => this.asPiTool(def)) });
-    registry.install({ name: "usage", hooks: [hook(GenerationTask, { afterResponse: async (message, api, context) => recordModelCall(this.env, this.name().companyId, await this.jobNow(api, api.conversationId, context), message) })] });
+    registry.install({ name: "closebook", sections: [{ key: "job", render: () => INSTRUCTIONS, tag: false }, { key: "shop_now", render: async () => (await this.ctx.storage.get<Planned>("context"))?.text || undefined }], tools: tools.map((def) => this.asPiTool(def)) });
+    registry.install({ name: "usage", hooks: [hook(GenerationTask, { afterResponse: async (message, api, context) => recordModelCall(this.env, this.name().companyId, await this.jobNow(api, api.conversationId, context), message, { ...(await this.worker()).by, activity: ACTIVITY }) })] });
     return registry;
   }
 

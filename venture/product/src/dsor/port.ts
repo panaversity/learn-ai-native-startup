@@ -8,6 +8,8 @@ export type Caller = {
   memberId: string;
   /** "agent" when the worker acts for the member, "direct" when the person acts on our page, "screen" when they click on our screen in an AI app, "confirmed" when that app asked them, and "code" when they typed the code we sent. */
   via: "agent" | "direct" | "screen" | "confirmed" | "code";
+  /** The worker or the key that acts for the member, and all that it may do. The member's role is checked as well. */
+  within?: { name: string; may: readonly string[] };
 };
 
 export const PERIOD = /^\d{4}-(0[1-9]|1[0-2])$/;

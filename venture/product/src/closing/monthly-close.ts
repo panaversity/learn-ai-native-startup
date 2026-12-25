@@ -10,6 +10,7 @@ import { MONTH_HOLDS } from "../dsor/operations.ts";
 import type { Caller, LedgerPort } from "../dsor/port.ts";
 import { recordEvent, relay } from "../events.ts";
 import { logFailure, logJob } from "../log.ts";
+import { actingAs, assign, definition } from "../platform/workers.ts";
 import { insertUsage } from "../usage.ts";
 import { admittedRules, type Rule } from "../rules/rules.ts";
 import { type Answers, buildMonth, type Draft } from "./build.ts";
@@ -52,7 +53,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
           for (const o of owners) await message(q, companyId, { id: `${id}:end:${o.member_id}`, to: o.member_id, kind: `close.${end.status}`, ref: period, body: end.why });
         }
         await recordEvent(q, companyId, { id: `ended:${id}`, type: "close.ended", payload: { period, jobId: id, status: end.status, correlationId } });
-        await insertUsage(q, companyId, { key: `process:${id}`, correlationId, job: id, part: "process", work: "close" }); // it uses no model
+        await insertUsage(q, companyId, { key: `process:${id}`, correlationId, job: id, part: "process", work: "close", by: { worker: "closer", workerVersion: definition("closer", event.payload.workerVersion).version } }); // it uses no model
       });
       logJob("close.status", { companyId, correlationId, job: id, status: end.status });
     });
@@ -65,8 +66,8 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     return database(this.env.DATABASE_URL).tx(companyId, work);
   }
 
-  private async close({ companyId, memberId, period, run, correlationId }: CloseParams, id: string, step: WorkflowStep): Promise<End> {
-    const caller: Caller = { companyId, memberId, via: "agent" };
+  private async close({ companyId, memberId, period, run, correlationId, workerVersion }: CloseParams, id: string, step: WorkflowStep): Promise<End> {
+    const caller = actingAs(definition("closer", workerVersion), { companyId, memberId });
     const { approvalMs, reminderMs, retryMs } = this.waits();
     const retry = { retries: { limit: 5, delay: retryMs, backoff: "exponential" as const } };
     const door = openDoor(this.env, { rules: this.rules(), ...(this.ledger && { ledger: this.ledger }), approvalMs });
@@ -77,7 +78,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
         logJob("close.status", { companyId, correlationId, job: id, status });
       });
 
-    const may = await step.do("take the month", retry, () => coordinator(this.env).begin(companyId, period, id));
+    const may = await step.do("take the month", retry, async () => (await this.atWork(companyId)) ? coordinator(this.env).begin(companyId, period, id) : ("stopped" as const));
     if (may !== "ok") return { status: "stopped", why: may === "locked" ? "Another process holds this month" : "New work is paused" };
     await say("matching", `Run ${run} has started`);
 
@@ -134,7 +135,7 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     if (review.status === "REJECTED") return { status: "sent_back", why: `The reviewer sent it back: ${review.note || "no note"}`, evidence: proposalId };
 
     const stop = await step.do("may it still be posted?", retry, async (): Promise<End | null> => {
-      const paused = await coordinator(this.env).paused(companyId);
+      const paused = (await coordinator(this.env).paused(companyId)) || !(await this.atWork(companyId));
       const left = await this.gone(door, caller, proposed.reviewerId);
       if (!paused && !left) return null;
       await door.withdraw(caller, proposalId, left ?? "Work was paused before it was posted");
@@ -150,6 +151,11 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     }
     if (out.status === "COMMITTED") return { status: "closed", why: "Posted and closed", evidence: proposalId };
     return { status: "needs_person", why: `${out.status}: ${out.reason}`, evidence: proposalId };
+  }
+
+  /** False once an owner paused this worker. */
+  private async atWork(companyId: string): Promise<boolean> {
+    return (await this.tx(companyId, (q) => assign(q, companyId, "close"))) !== null;
   }
 
   /** Our own events, and then what waits in the outbox. */

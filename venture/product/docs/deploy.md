@@ -35,7 +35,7 @@ Everything here is on the founder's own computer and accounts. No key, password 
 | 2 | **Domain:** buy one, in Cloudflare or elsewhere, and add it to the account | it says "Active" |
 | 3 | **Email:** in the Email Service, set the domain up for sending. Or, after signing in below: `npx wrangler email sending enable your-domain` | it says it is ready to send |
 | 4 | **Neon:** make a project in the region the privacy notice names. Its first branch is `production`. Make a second one, `dev`, now, while there is no data. Turn Neon Auth off: we have our own | two branches |
-| 5 | **Anthropic:** make a key only for staging, with a monthly limit | it is in your password manager |
+| 5 | **Anthropic:** make a key only for staging, with a monthly limit. Then do "AI Gateway" in `docs/platform.md`: the key goes in there | the gateway lists the key |
 | 6 | **Settings:** tell your AI the domain. It writes `BASE_URL`, `EMAIL_FROM` and the route below, and you commit them | `npm run check:deploy -- staging` says nothing stops it |
 | 7 | **Your computer:** install Node 24, open the fork on the right branch, and open a terminal in `venture/product` | `node --version` says 24 |
 
@@ -60,13 +60,12 @@ npx wrangler login
 npm run setup -- staging
 ```
 
-The last one asks for two things, and doesn't show them: the owner's connection string of Neon's `dev` branch, with pooling off, and the Anthropic key. It runs the migrations, checks the walls, gives the Worker's two logins new passwords, makes the queues, the bucket and all other secrets, and hands them to Cloudflare. At the end it shows one secret for your password manager: it works the emergency stop.
+The last one asks for two things, and doesn't show them: the owner's connection string of Neon's `dev` branch, with pooling off, and the Cloudflare token for AI Gateway. It runs the migrations, checks the walls, gives the Worker's two logins new passwords, makes the queues, the bucket and all other secrets, and hands them to Cloudflare. At the end it shows one secret for your password manager: it works the emergency stop.
 
 If it stops halfway, run it again. It makes only what is missing.
 
 **WhatsApp stays off** until its three secrets are set with `npx wrangler secret put`. Staging doesn't need it to begin.
 
-**Never set `LAB`.**
 
 Then go on with "Every time", from row 1.
 

@@ -3,6 +3,7 @@
 import { type AppGrant, withAuth } from "./auth.ts";
 import { database } from "./db.ts";
 import type { Caller } from "./dsor/port.ts";
+import { findKey } from "./platform/keys.ts";
 import type { Role } from "./roles.ts";
 
 export type Tenant = { caller: Caller; role: Role; company: string; currency: string };
@@ -30,6 +31,13 @@ export async function visitorOf(request: Request, env: Env): Promise<Visitor> {
 
 /** From an AI app's token, which our sign-in made for one person and the shop they chose. */
 export const tenantOfGrant = (env: Env, grant: AppGrant): Promise<Tenant | null> => membership(env, grant.companyId, grant.userId, "agent");
+
+/** From a key of the shop's own software. It acts for the owner who made it, with their role as it is now, and within the key's scopes. */
+export async function tenantOfKey(env: Env, key: string): Promise<{ tenant: Tenant; keyId: string } | null> {
+  const found = await findKey(env, key);
+  const tenant = found && (await membership(env, found.companyId, found.memberId, "agent"));
+  return tenant && { keyId: found.keyId, tenant: { ...tenant, caller: { ...tenant.caller, within: { name: `key:${found.keyId}`, may: found.may } } } };
+}
 
 /** From a phone number its member linked while signed in. Never from what the message says. */
 export async function tenantOfNumber(env: Env, number: string): Promise<Tenant | null> {

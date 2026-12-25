@@ -34,14 +34,17 @@
 | 1. Faces | Generated dashboards, skills over MCP | Later | 38, 39 |
 | 2. Core | One tool layer, role contract, the close as a Workflow | Slice | 18, 19 |
 | 2. Core | The three records, below | Slice | 8, 18, 19 |
-| 2. Core | Search by meaning, model router, paid check | Later | 32, 29, 37 |
+| 2. Core | Search by meaning, paid check | Later | 32, 37 |
 | 3. Trust | Sign-in, companies, roles, tenant module, forced row-level security | Slice | 20 |
 | 3. Trust | Security review | Slice | 24 |
 | Channels | Our own pages: records in, an expense taken back, feedback | Slice | 26 |
 | 3. Trust | Usage rows, one ID per job, the weekly report (`docs/usage.md`) | Slice | 25 |
 | 3. Trust | Cross-tenant suite in CI, full audit log, enterprise sign-in | Later | 30, 33, 47 |
 | 4. Data | Neon, Durable Objects, Workflows, Queues, R2 for receipts | Slice | 18, 19 |
-| 4. Data | AI Gateway, Stripe | Later | 29, 37 |
+| 2. Core | Workers with contracts, the model registry, the budget (`docs/platform.md`) | Slice | 29 |
+| Channels | Public API with keys, webhooks, for a shop's own software | Slice | 29 |
+| 4. Data | AI Gateway | Built, not tried on a real account | 29 |
+| 4. Data | Stripe | Later | 37 |
 
 Until step 20 there is one fixed test company and made-up data. No real shop's data enters before the step 24 review.
 

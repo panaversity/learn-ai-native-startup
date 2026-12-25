@@ -4,9 +4,10 @@ import { conversationName } from "../conversations.ts";
 import { database } from "../db.ts";
 import { openDoor } from "../doors.ts";
 import type { Caller } from "../dsor/port.ts";
+import { assign } from "../platform/workers.ts";
 import { ENDED, PROCESS, type Status } from "./case-file.ts";
 
-export type CloseParams = { companyId: string; memberId: string; period: string; run: number; correlationId: string };
+export type CloseParams = { companyId: string; memberId: string; period: string; run: number; correlationId: string; workerVersion?: number };
 export type Started = { started: boolean; id: string; status: Status | "refused"; correlationId?: string };
 
 /** The company, the month and the run, and then a random part: an AI app holds this ID, and nobody may guess another.
@@ -23,18 +24,21 @@ export async function startClose(env: Env, caller: Caller, period: string, { aga
 
   // First write down that we are starting. If we crash before the process exists, the next call finishes the job.
   const matter = await database(env.DATABASE_URL).tx(caller.companyId, async (q) => {
+    const closer = await assign(q, caller.companyId, "close");
+    if (!closer) return null;
     await q("INSERT INTO matters (company_id, matter_id, member_id, status) VALUES ($1, $2, $3, 'starting') ON CONFLICT DO NOTHING", [caller.companyId, period, caller.memberId]);
     if (again) await q("UPDATE matters SET run = run + 1, status = 'starting', member_id = $1 WHERE matter_id = $2 AND status = ANY($3)", [caller.memberId, period, ENDED]);
     const m = (await q<{ run: number; status: Status; member_id: string }>("SELECT run, status, member_id FROM matters WHERE matter_id = $1", [period]))[0]!;
     const taken = await q("SELECT 1 FROM jobs WHERE correlation_id = $1", [correlationId]); // one message may start two months
-    await q("INSERT INTO jobs (company_id, job_id, matter_id, run, member_id, status, correlation_id, by_person) VALUES ($1, $2, $3, $4, $5, $6, $7, $8) ON CONFLICT DO NOTHING", [caller.companyId, processId(caller.companyId, period, m.run) + random(), period, m.run, m.member_id, m.status, taken.length ? crypto.randomUUID() : correlationId, byPerson]);
-    const [job] = await q<{ job_id: string; correlation_id: string }>("SELECT job_id, correlation_id FROM jobs WHERE matter_id = $1 AND run = $2", [period, m.run]);
-    return { ...m, id: job!.job_id, correlationId: job!.correlation_id };
+    await q("INSERT INTO jobs (company_id, job_id, matter_id, run, member_id, status, correlation_id, by_person, worker, worker_version) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) ON CONFLICT DO NOTHING", [caller.companyId, processId(caller.companyId, period, m.run) + random(), period, m.run, m.member_id, m.status, taken.length ? crypto.randomUUID() : correlationId, byPerson, closer.by.worker, closer.by.workerVersion]);
+    const [job] = await q<{ job_id: string; correlation_id: string; worker_version: number }>("SELECT job_id, correlation_id, worker_version FROM jobs WHERE matter_id = $1 AND run = $2", [period, m.run]);
+    return { ...m, id: job!.job_id, correlationId: job!.correlation_id, workerVersion: job!.worker_version };
   });
+  if (!matter) return { started: false, id: "", status: "stopped" }; // the shop paused the worker that closes months
   const { id } = matter;
   if (matter.status !== "starting") return { started: false, id, status: matter.status, correlationId: matter.correlationId };
   try {
-    await env.MONTHLY_CLOSE.create({ id, params: { companyId: caller.companyId, memberId: matter.member_id, period, run: matter.run, correlationId: matter.correlationId } satisfies CloseParams });
+    await env.MONTHLY_CLOSE.create({ id, params: { companyId: caller.companyId, memberId: matter.member_id, period, run: matter.run, correlationId: matter.correlationId, workerVersion: matter.workerVersion } satisfies CloseParams });
     return { started: true, id, status: "starting", correlationId: matter.correlationId };
   } catch (error) {
     // It may exist already: a crash after creating it, or another call a moment ago.

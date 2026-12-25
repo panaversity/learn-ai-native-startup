@@ -3,8 +3,10 @@
 import { DurableObject } from "cloudflare:workers";
 
 const LOCK_MS = 45 * 86_400_000; // longer than any close, so a lock left behind doesn't last for ever
-const MESSAGES_A_MONTH = 1_000; // counted in messages until step 29 measures dollars
+const MESSAGES_A_MONTH = 1_000;
 const MESSAGES_FOR_ALL = 10_000; // anyone can sign up and open shops, so all of them together have an end too
+/** What the models may cost in a month, at list price: the founder sets these. The second is for every shop together. */
+export const DOLLARS = { shop: 5, all: 100 };
 
 export class Coordinator extends DurableObject<Env> {
   private get kv() { return this.ctx.storage.kv; }
@@ -30,12 +32,21 @@ export class Coordinator extends DurableObject<Env> {
     if (this.kv.get<{ holder: string }>(key)?.holder === holder) this.kv.delete(key);
   }
 
+  /** Takes what a model call cost off this month's budget. The call is done, so this never refuses: the next message is. */
+  async charge(companyId: string, usd: number): Promise<void> {
+    const month = new Date().toISOString().slice(0, 7);
+    for (const key of [`usd:${companyId}:${month}`, `usd-of-all:${month}`]) this.kv.put(key, (this.kv.get<number>(key) ?? 0) + usd);
+  }
+  private spentUp(companyId: string, month: string): boolean {
+    return (this.kv.get<number>(`usd:${companyId}:${month}`) ?? 0) >= DOLLARS.shop || (this.kv.get<number>(`usd-of-all:${month}`) ?? 0) >= DOLLARS.all;
+  }
+
   /** Counts messages against this month's budget. Over the budget, nothing is counted. */
   async spend(companyId: string, messages: number): Promise<"ok" | "over_budget"> {
     const month = new Date().toISOString().slice(0, 7);
     const [mine, everyones] = [`spent:${companyId}:${month}`, `spent-by-all:${month}`];
     const [spent, together] = [(this.kv.get<number>(mine) ?? 0) + messages, (this.kv.get<number>(everyones) ?? 0) + messages];
-    if (spent > MESSAGES_A_MONTH || together > MESSAGES_FOR_ALL) return "over_budget";
+    if (spent > MESSAGES_A_MONTH || together > MESSAGES_FOR_ALL || this.spentUp(companyId, month)) return "over_budget";
     this.kv.put(mine, spent);
     this.kv.put(everyones, together);
     return "ok";

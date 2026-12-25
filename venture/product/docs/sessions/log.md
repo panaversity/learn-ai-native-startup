@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 29: the platform
+
+- **Changed:** a registry of workers and of models, contracts at the door, fallback, a context plan, a budget in dollars, keys, a public API, webhooks, the page `/keys`, the twelfth migration. The step 16 lab moved to `lab/`.
+- **Tests:** `test/platform/` is new. All pass, except the 2 expected failures of the lab.
+- **Decisions:** three rows in the decision log, two of them open for the founder.
+- **Unfinished:** the model trial, and a real call through AI Gateway.
+- **Surprises:** a failing model can send an empty beginning first.
+
 ## 2026-12-25, step 28: the debt
 
 - **Changed:** messages are retried less and less often, bank lines and entries go in one statement each, the report reads a month once, the sweep gives each shop to the queue, a month too large is refused first, CI on every push, and the eleventh migration.

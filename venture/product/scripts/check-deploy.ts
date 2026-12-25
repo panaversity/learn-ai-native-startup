@@ -30,20 +30,21 @@ for (const [kind, binding, real] of parts(production)) wrong(!real || names.has(
 
 const c = which === "staging" ? staging : production;
 for (const [name, value] of Object.entries(c.vars)) {
-  wrong(/^(LAB|.*_(SECRET|TOKEN|KEY)|.*DATABASE_URL)$/.test(name), `${name} is in the settings file. LAB is never deployed, and secrets are set with wrangler secret put`);
+  wrong(/^(.*_(SECRET|TOKEN|KEY)|.*DATABASE_URL)$/.test(name), `${name} is in the settings file. Secrets are set with wrangler secret put`);
   wrong(/^(sk-|postgres(ql)?:\/\/)/.test(String(value)), `${name} looks like a secret`);
 }
 wrong(c.observability.logs?.invocation_logs !== false, "logs would keep addresses, and some hold a signed link");
 if (only !== "--config-only") {
   const { BASE_URL, EMAIL_FROM } = c.vars as Record<string, string>;
   wrong(!/^https:\/\/[^/]+$/.test(BASE_URL ?? "") || /localhost|example/.test(BASE_URL ?? ""), "BASE_URL must be the public https address, without a slash at the end");
+  wrong(!c.vars.CLOUDFLARE_ACCOUNT_ID || !c.vars.CLOUDFLARE_GATEWAY_ID, "CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_GATEWAY_ID: every model call goes through AI Gateway. docs/platform.md says how to set it up");
   wrong(!EMAIL_FROM || /example\.com$/.test(EMAIL_FROM), "EMAIL_FROM must be an address on a domain you own and have set up for sending");
   wrong(!c.workers_dev && !c.routes?.length && !c.route, "there is no public address: add a route for your domain, or set workers_dev for staging");
   if (which === "production") {
     const review = readFileSync("../docs/security-review.md", "utf8");
     wrong(review.includes("*Nobody yet*"), "docs/security-review.md, section 4: no person has reviewed the code");
   }
-  const secrets = readFileSync(".dev.vars.example", "utf8").match(/^\w+(?==)/gm)!.filter((n) => n !== "LAB" && n !== "OPENAI_API_KEY");
+  const secrets = readFileSync(".dev.vars.example", "utf8").match(/^\w+(?==)/gm)!.filter((n) => n !== "ANTHROPIC_API_KEY");
   console.log(`Not checked here. Compare with "wrangler secret list": ${secrets.join(", ")}`);
 }
 for (const p of problems) console.log(`STOP  ${p}`);

@@ -1,8 +1,10 @@
-import { env } from "cloudflare:workers";
+import { env as anyEnv } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
 import { resetScript, script } from "./script.ts";
-import { MAX_MODEL_CALLS } from "../src/job.ts";
-import { suppliesSpend } from "../src/purchases.ts";
+import { MAX_MODEL_CALLS } from "./job.ts";
+import { suppliesSpend } from "./purchases.ts";
+
+const env = anyEnv as unknown as LabEnv;
 
 const until = async (done: () => boolean, ms: number) => {
   const end = Date.now() + ms;

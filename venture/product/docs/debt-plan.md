@@ -24,9 +24,9 @@ The migration, `011_retry_later.sql`, adds two columns with constant values. Tha
 | --- | --- | --- |
 | D9 Three connections for one read | 2 | Step 35, when the load test shows what it costs |
 | D7 Nobody hears about lost work | 2 | Step 35, alerts |
-| D15 A budget in dollars | 2 | Step 29, the platform |
+| D15 A budget in dollars | 2 | Done in step 29 |
 | D16 Nothing is deleted | 2 | Step 30, deletion |
-| D18 The lab ships with the product | 2 | Step 29, which gives us our own model comparison |
+| D18 The lab ships with the product | 2 | Done in step 29: it is in `lab/`, with its own settings |
 | D12 Recorded answers | 3 | As soon as there is a key: about a dollar |
 | D13 One real email, one real message | 3 | Staging |
 

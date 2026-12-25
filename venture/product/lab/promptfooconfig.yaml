@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
-# Runs the real worker on this computer. Start one server per model first: see eval/README.md.
+# Runs the real worker on this computer. Start one server per model first: see lab/README.md.
 description: CloseBook spending question worker, two models side by side
 
 prompts: ["{{question}}"]
@@ -20,7 +20,7 @@ defaultTest:
   assert:
     - { type: javascript, metric: finished, value: output.status === "answered" }
 
-# The expected amounts come from the made-up records in src/purchases.ts.
+# The expected amounts come from the made-up records in lab/purchases.ts.
 tests:
   - description: a plain question
     vars: { question: "What did we spend on supplies in November 2026?" }

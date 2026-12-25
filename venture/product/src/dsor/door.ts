@@ -235,6 +235,7 @@ export class Door {
   }
 
   private async unauthorized(caller: Caller, operation: string): Promise<Outcome | null> {
+    if (caller.within && !caller.within.may.includes(operation)) return this.refuse(caller, operation, "NOT_IN_CONTRACT", `${caller.within.name} doesn't do this`);
     const role = await this.role(caller, caller.memberId);
     if (role && may(role, operation)) return null;
     return this.refuse(caller, operation, "NOT_PERMITTED", "You aren't allowed to do this");
@@ -328,9 +329,9 @@ export class Door {
 
   private async audit(q: Query, caller: Caller, row: AuditRow): Promise<void> {
     await q(
-      `INSERT INTO audit (company_id, kind, operation, outcome, member_id, via, proposal_id, idempotency_key, payload_hash, reason, controls)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
-      [caller.companyId, row.kind, row.operation, row.outcome, caller.memberId, caller.via, row.proposal?.proposalId ?? null, row.proposal?.key ?? null, row.proposal?.payloadHash ?? null, row.reason || null, JSON.stringify(row.controls ?? [])]);
+      `INSERT INTO audit (company_id, kind, operation, outcome, member_id, via, proposal_id, idempotency_key, payload_hash, reason, controls, contract)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+      [caller.companyId, row.kind, row.operation, row.outcome, caller.memberId, caller.via, row.proposal?.proposalId ?? null, row.proposal?.key ?? null, row.proposal?.payloadHash ?? null, row.reason || null, JSON.stringify(row.controls ?? []), caller.within?.name ?? null]);
   }
 
   /** If our own records can't be written, nothing goes ahead. */

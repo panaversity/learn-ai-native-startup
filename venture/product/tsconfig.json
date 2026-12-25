@@ -21,9 +21,11 @@
   "include": [
     "src",
     "test",
+    "lab",
     "scripts/tool-selection.ts",
     "scripts/weekly-report.ts",
     "scripts/made-up-jobs.ts",
+    "scripts/routing-report.ts",
     "vitest.config.ts",
     "vitest.cost.config.ts"
   ],

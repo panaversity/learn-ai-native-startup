@@ -244,10 +244,8 @@ describe("F7 and F8: what an error gives away", () => {
 });
 
 describe("F9: the lab door", () => {
-  it("stays shut on a public address, even with LAB on", async () => {
-    const withLab = Object.create(env, { LAB: { value: "on" } }) as Env;
-    const real = Object.create(withLab, { PI_WORKER: { get: () => { throw new Error("the lab was opened"); } } }) as Env;
-    expect((await index.fetch(new Request(`${HOST}/lab/pi/demo-bakery`, { method: "POST", body: "How much?" }) as never, real, {} as ExecutionContext)).status).toBe(404);
+  it("is gone from the product, on any address", async () => {
+    expect((await index.fetch(new Request(`${HOST}/lab/pi/demo-bakery`, { method: "POST", body: "How much?" }) as never, env, {} as ExecutionContext)).status).toBe(404);
   });
 });
 

@@ -11,7 +11,7 @@ import { MONTH, suppliesSpend } from "./purchases.ts";
 
 const Input = obj({ month: str({ pattern: MONTH, description: "The month, as YYYY-MM" }) });
 
-export class PiWorker extends DurableObject<Env> {
+export class PiWorker extends DurableObject<LabEnv> {
   private readonly harness = new PiHarness({
     harness: ({ storage, context, instrument }) => Harness.open(storage, instrument({ models: this.models(), registry: this.registry() }), context),
     defaults: { model: this.model(), thinkingLevel: "low", maxTurns: MAX_MODEL_CALLS },
