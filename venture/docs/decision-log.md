@@ -123,6 +123,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **Our own money or an investor's** (step 49) | bootstrap; raise now; raise after ten paying shops | **open: mine.** The co-founder says: our own, all four signs speak against raising | No milestone that money would buy sooner. The market makes a good company, not a very large one | A model of assumptions only | Firms waiting because we lack accountants |
 | 2026-12-25 | **The starting cash and my pay** (step 49) | in the repo; on the command line only | **open: mine.** Built so that they stay out of the repo | The repo is public | None | I use a private copy |
 | 2026-12-25 | **Build or rent** (step 49) | our own harness; Claude Managed Agents | **open: mine.** Drafted: stay | Renting would save about $30 a month, the move would cost about $1,200 | Assumed hours | More than eight hours a month on the harness |
+| 2026-12-25 | **Whom the memo is for** (step 50) | an investor; a first accountant as partner; a larger buyer | **open: mine.** Drafted for an accountant | We lack the person who signs. Money doesn't mend that | `raising.md` | Ten paying shops |
+| 2026-12-25 | **Where next** (step 50) | an accountant; the hackathon; a founder programme; investors | **open: mine.** The co-founder says: the accountant first, and the hackathon beside it | All other doors ask for a customer or investors | Search summaries, pages not opened | A programme that fits and has a deadline |
+| 2026-12-25 | No case study from the made-up shops (step 50) | leave it empty; write one from the demo and mark it | AI, by an academy rail | An invented client is an invented client, also with a label | None | A real one |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

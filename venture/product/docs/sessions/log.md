@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 50, the story
+
+- Written: a memo for a first accountant, a data room, a portfolio and where to go next. The case study is an empty frame.
+- Waits: a client, a second AI's reading of the memo.
+- **The AI's part of steps 36 to 50 is done.** Next: the founder's list from the start, step by step.
+
 ## 2026-12-25, step 49, the financial model
 
 - Built: `reports/financial-model.ts` with `npm run finance`: a year in three scenarios, break-even, runway, stress cases and dilution.
