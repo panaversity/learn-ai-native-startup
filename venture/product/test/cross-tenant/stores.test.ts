@@ -91,7 +91,7 @@ describe("Durable Objects", () => {
   it("a conversation ID can't smuggle in another shop's name", async () => {
     const [a, b] = [await shop(), await busy()];
     const sneaky = env.CLOSEBOOK_WORKER.getByName(conversationName(a, `x:conversation:chat`));
-    await expect(sneaky.receive("olive", { id: "m1", text: "Hi" })).rejects.toThrow("needs a company");
+    expect(await sneaky.receive("olive", { id: "m1", text: "Hi" })).toMatchObject({ taken: false });
     expect((await (await as(a, "olive")).get(`/api/v1/messages/${encodeURIComponent(`company:${b.companyId}:conversation:chat:m1`)}`)).status).toBeGreaterThanOrEqual(400);
   });
   it("one shop's stop, lock and budget don't touch the other's", async () => {

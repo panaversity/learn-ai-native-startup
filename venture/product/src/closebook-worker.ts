@@ -45,6 +45,8 @@ const NOT_YOURS: Taken = { taken: false, reason: "This conversation belongs to a
 type Checkpoint = { wakes: number };
 const ACTIVITY: Activity = "converse";
 
+const NAME = /^company:([^:]+):conversation:([^:]+)$/;
+
 export class CloseBookWorker extends DurableObject<Env> {
   private readonly harness = new PiHarness({
     harness: ({ storage, context, instrument }) => Harness.open((this.pi = storage), instrument({ models: this.router(), registry: this.registry() }), context),
@@ -66,7 +68,7 @@ export class CloseBookWorker extends DurableObject<Env> {
 
   // Who this conversation belongs to ------------------------------------------
   private name(): { companyId: string; conversationId: string } {
-    const [, companyId, conversationId] = /^company:([^:]+):conversation:([^:]+)$/.exec(this.ctx.id.name ?? "") ?? [];
+    const [, companyId, conversationId] = NAME.exec(this.ctx.id.name ?? "") ?? [];
     if (!companyId || !conversationId) throw new Error("A conversation needs a company and an ID");
     return { companyId, conversationId };
   }
@@ -90,6 +92,7 @@ export class CloseBookWorker extends DurableObject<Env> {
 
   /** Takes in a message. The same message ID, delivered twice, is one message. */
   async receive(memberId: string, message: Message): Promise<Taken> {
+    if (!NAME.test(this.ctx.id.name ?? "")) return NOT_YOURS; // an ID that tries to name another shop
     const owner = await this.ctx.storage.get<string>("member");
     if (owner && owner !== memberId) return NOT_YOURS;
     const { companyId, conversationId } = this.name();
