@@ -24,6 +24,9 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `app_rights`, `api_keys`, `webhooks`, `webhook_messages`, `connections` | What an app, a key or an address may do. Keys as hashes, a connection's secret encrypted | shop |
 | `workers`, `usage`, `feedback` | Which workers a shop has, what they cost, and what people told us about the product | shop |
 | `files` | Which conversation each file came from: the lineage that a deletion follows | chat |
+| `documents`, `passages` | A shop's own papers, whole, and the same cut into passages with their numbers | the shop, or one paper on `/documents` |
+| `knowledge_passages` | The rules our expert approved, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
+| `placeholders` | What stands behind `[PERSON_1]` in a conversation: names and numbers we kept from the model | chat, or 30 days after it was last used |
 | `erasures` | What was deleted, where, when and at whose request. No words | stays |
 | schema `auth`: users, sessions, shops, invitations, apps and their tokens | Sign-in. Another login than the Worker's own, and neither can read the other's | shop. A person who is in another shop too stays |
 
@@ -34,9 +37,11 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `CloseBookWorker`, a Durable Object | One conversation: messages, photos in them, the model's steps | `company:<id>:conversation:<id>`, made by our code. It also remembers its one member | chat |
 | `ReviewDrafts`, a Durable Object | One person's unsent answers to a month | `org:<id>:user:<id>` | shop, or 30 days |
 | `Coordinator`, a Durable Object | One for everybody: stop switch, locks, counts. No records | each entry's name has the shop's ID | shop |
+| `ReadDocument`, a Workflow | The reading of one paper: two IDs and counts, no words | its ID has the shop's, and a random part | by itself, after 1 day (7 if it failed) |
 | `MonthlyClose`, a Workflow | One close, and what each of its steps returned: lines and entries too | its ID has the shop's, and a random part. We look it up only through the shop's own `jobs` | shop, or 7 days after it ended (30 if it failed) |
 | `RECEIPTS`, an R2 bucket | Photos of receipts, and files a shop imported | `company/<id>/` | chat: photos nothing in the books rests on. shop: all |
 | `EVENTS`, a Queue, and its dead letters | IDs, and a WhatsApp message until it is read | the shop's ID in each message. A WhatsApp message has none: its number decides | by itself, within 4 days |
+| The privacy filter, a container | Nothing: it reads a text, answers with positions, and keeps and logs neither | none needed: it can't tell shops apart, and has nothing to mix up | |
 | Workers' logs | Kinds, IDs, counts, times. Never words | the shop's ID on each line about a job | by itself, within 7 days |
 | AI Gateway | Counts, cost, model. Not the words: we send `cf-aig-collect-log-payload: false` | `company` in its metadata, an ID that means nothing outside | by hand, in the dashboard |
 | Caches | Nothing. Every page and answer says `no-store`, and gateway caching stays off | none needed | |
@@ -46,7 +51,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 
 | Who | What passes through | Its key | Deletion |
 | --- | --- | --- | --- |
-| Anthropic, through AI Gateway | What the worker reads in a conversation, photos too | none that we send | by their terms: `deletion.md` |
+| Anthropic, through AI Gateway | What the worker reads in a conversation, with names and numbers masked as far as the filter finds them, and photos as they are | none that we send | by their terms: `deletion.md` |
 | Meta (WhatsApp) | Messages both ways, and photos | the phone number | in the person's own chat, and by Meta's terms |
 | Email | Codes, and messages with links | the address | in the person's own mailbox |
 | The person's AI app (Claude, ChatGPT) | What our tools answered | their account there | by the person, in that app |

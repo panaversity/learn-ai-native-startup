@@ -3,6 +3,7 @@ import { createModels, type Models } from "@earendil-works/pi-ai/models";
 import { fauxAssistantMessage, fauxProvider, fauxToolCall } from "@earendil-works/pi-ai/providers/faux";
 import { CloseBookWorker as RealCloseBookWorker } from "../src/closebook-worker.ts";
 import { MonthlyClose as RealMonthlyClose } from "../src/closing/monthly-close.ts";
+import { ReadDocument as RealReadDocument } from "../src/search/read-document.ts";
 import type { Db } from "../src/db.ts";
 import type { LedgerPort } from "../src/dsor/port.ts";
 import index from "../src/index.ts";
@@ -68,6 +69,9 @@ export class CloseBookWorker extends RealCloseBookWorker {
 }
 
 /** The real process, with made-up rules, short waits, and a step that dies after posting on request. */
+export class ReadDocument extends RealReadDocument {
+  protected override retry() { return { retries: { limit: 2, delay: 20 } }; }
+}
 export class MonthlyClose extends RealMonthlyClose {
   protected override rules() {
     return TEST_RULES;

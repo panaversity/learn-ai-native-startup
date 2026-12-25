@@ -13,8 +13,10 @@
     "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
     "BASE_URL": "http://localhost:8787", // the public address, once there is one
     "EMAIL_FROM": "closebook@example.com",
-    "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0"
+    "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0",
+    "PRIVACY_FILTER_URL": "" // only on our own computer. In the cloud it is a container: docs/personal-data-flows.md
   },
+  "ai": { "binding": "AI" }, // turns documents into numbers: src/search/embed.ts
   "send_email": [{ "name": "EMAIL" }],
   // How often one person's apps may call in a minute.
   "ratelimits": [{ "name": "CALLS", "namespace_id": "1001", "simple": { "limit": 240, "period": 60 } }],
@@ -30,7 +32,7 @@
     { "tag": "v3", "new_sqlite_classes": ["Coordinator"] },
     { "tag": "v4", "new_sqlite_classes": ["ReviewDrafts"] }
   ],
-  "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }],
+  "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-staging-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }],
   "queues": {
     "producers": [{ "binding": "EVENTS", "queue": "closebook-staging-events" }],
     "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" }]
@@ -48,8 +50,9 @@
         "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
         "BASE_URL": "", // the public address, once there is one
         "EMAIL_FROM": "",
-        "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0"
+        "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0", "PRIVACY_FILTER_URL": ""
       },
+      "ai": { "binding": "AI" },
       "send_email": [{ "name": "EMAIL" }],
       "ratelimits": [{ "name": "CALLS", "namespace_id": "1002", "simple": { "limit": 240, "period": 60 } }],
       "durable_objects": {
@@ -64,7 +67,7 @@
         { "tag": "v3", "new_sqlite_classes": ["Coordinator"] },
         { "tag": "v4", "new_sqlite_classes": ["ReviewDrafts"] }
       ],
-      "workflows": [{ "name": "closebook-prod-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }],
+      "workflows": [{ "name": "closebook-prod-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-prod-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }],
       "queues": {
         "producers": [{ "binding": "EVENTS", "queue": "closebook-prod-events" }],
         "consumers": [{ "queue": "closebook-prod-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-prod-events-failed" }]

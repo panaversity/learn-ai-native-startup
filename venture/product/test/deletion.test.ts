@@ -8,6 +8,7 @@ import { database } from "../src/db.ts";
 import { erase, NotNow, type Remote, TABLES } from "../src/deletion/records.ts";
 import { eraseStores } from "../src/deletion/stores.ts";
 import { signLink } from "../src/links.ts";
+import { hide } from "../src/privacy/privacy.ts";
 import { signOps } from "../src/ops.ts";
 import { draftsOf } from "../src/screens/drafts.ts";
 import { as, eventually } from "./people.ts";
@@ -45,6 +46,7 @@ async function busy() {
   expect(await chat.receive("olive", { id: "m1", text: `I bought ${CANARY}`, receipt: photo(1) })).toEqual({ taken: true });
   await chat.result("m1");
   await draftsOf(env, { companyId, memberId: "olive", via: "direct" }).save("q", { answer: CANARY } as never);
+  await hide(env, companyId, "chat", "Ayesha Khan");
   await feedOf(companyId);
   return { companyId, olive, chat };
 }

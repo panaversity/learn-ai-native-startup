@@ -2,6 +2,22 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 32: search by meaning
+
+- **Changed:** `src/search/`, three tables (the fifteenth migration), a second Workflow, the `AI` binding, `/documents` and `search_documents`.
+- **Tests:** `test/search/`, with a question set and recorded numbers of the real model.
+- **Decisions:** the closeness and the targets are open.
+- **Unfinished:** Workers AI, Claude and ChatGPT.
+- **Surprises:** a vector index and a wall don't go together.
+
+## 2026-12-25, step 31: personal data
+
+- **Changed:** `privacy-filter/`, `src/privacy/`, `placeholders` (the fourteenth migration), and the worker sees placeholders in place of names.
+- **Tests:** `test/privacy/`.
+- **Decisions:** the actions and thresholds are open.
+- **Unfinished:** the container, photos, and accuracy with masking.
+- **Surprises:** one name in four is missed, most of them in capital letters or another script.
+
 ## 2026-12-25, step 30: walls and deletion
 
 - **Changed:** `connections`, `files` and `erasures` (the thirteenth migration), a secret for each shop's bank feed, three scripts, `/ops/erase`, and the shop's ID in the gateway's metadata. `test/tenant/` is now `test/cross-tenant/`.

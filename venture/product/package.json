@@ -31,7 +31,10 @@
     "eval:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/tool-selection.ts",
     "dev": "wrangler dev",
     "test:screens": "vitest run --config vitest.screens.config.ts",
-    "build:screens": "node scripts/build-screens.ts"
+    "build:screens": "node scripts/build-screens.ts",
+    "eval:privacy": "node scripts/privacy-eval.ts",
+    "knowledge": "node scripts/publish-knowledge.ts",
+    "record:retrieval": "node scripts/record-retrieval.ts"
   },
   "dependencies": {
     "@better-auth/mcp": "~1.7.31",

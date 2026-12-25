@@ -1,5 +1,5 @@
 // Why: a model chooses a tool by its name and description. This measures how often it chooses the right one.
-// Run it with `npm run eval:tools`. It makes twenty short calls to Claude. It keeps
+// Run it with `npm run eval:tools`. It makes twenty-two short calls to Claude. It keeps
 // what the model chose in evals/tool-selection.recorded.json. With --check, as in CI, it scores that file and calls no model.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import { z } from "zod";
 import { CONNECTOR_INSTRUCTIONS } from "../src/instructions.ts";
 import { connectorTools } from "../src/tools/index.ts";
 
-const NEEDED = 18;
+const NEEDED = 20;
 const offered = connectorTools.filter((t) => !t.hidden); // an AI app keeps the others from its model
 const names = offered.map((t) => t.name);
 const Case = z.strictObject({
@@ -17,7 +17,7 @@ const Case = z.strictObject({
 });
 const cases = readFileSync("evals/tool-selection.jsonl", "utf8").trim().split("\n").map((line) => Case.parse(JSON.parse(line)));
 const unused = names.filter((name) => !cases.some((c) => c.expect.includes(name)));
-if (cases.length !== 20 || unused.length) throw new Error(`Expected twenty requests that cover every tool. Got ${cases.length}, and none for: ${unused.join(", ") || "-"}`);
+if (cases.length !== 22 || unused.length) throw new Error(`Expected twenty-two requests that cover every tool. Got ${cases.length}, and none for: ${unused.join(", ") || "-"}`);
 const tools = offered.map((t) => {
   const { $schema: _, ...schema } = z.toJSONSchema(t.input, { io: "input" });
   return { name: t.name, description: t.description, input_schema: schema as Anthropic.Tool.InputSchema };

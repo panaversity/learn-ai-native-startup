@@ -2,6 +2,8 @@
 import { z } from "zod";
 import { database } from "./db.ts";
 import { escape, fromElsewhere, page, signInFirst } from "./html.ts";
+import { logFailure } from "./log.ts";
+import { FilterDown, mask } from "./privacy/privacy.ts";
 import { may } from "./roles.ts";
 import { visitorOf } from "./tenant.ts";
 
@@ -9,7 +11,7 @@ const KINDS = { bug: "Something is wrong", confusion: "I don't understand someth
 const A_DAY = 30; // for one shop
 const Item = z.object({ kind: z.enum(["bug", "confusion", "request", "praise"]), job: z.string().max(100), text: z.string().trim().min(1).max(1000) });
 
-/** Takes out addresses, numbers and links. A name can still slip through, so nobody copies this text into Git. */
+/** Takes out addresses, numbers and links. The filter then looks for names, and still misses some, so nobody copies this text into Git. */
 export const withoutContacts = (text: string): string => text
   .replace(/https?:\/\/\S+|\bwww\.\S+/gi, "[link]")
   .replace(/[^\s@]+@[^\s@]+\.[^\s@.,;]+/g, "[email]")
@@ -38,10 +40,16 @@ export async function feedbackPage(request: Request, env: Env): Promise<Response
   const item = Item.safeParse({ job: "", ...Object.fromEntries(await request.formData()) });
   if (!item.success || (item.data.job && !jobs.some((j) => j.id === item.data.job))) return page(400, "Tell us", form("Choose from the lists, and write a few words."));
   const { kind, job, text } = item.data;
+  let body: string;
+  try { body = await mask(env, "feedback", withoutContacts(text)); } catch (error) {
+    if (!(error instanceof FilterDown)) throw error;
+    logFailure("feedback wasn't taken: the privacy filter is down", error);
+    return page(503, "Tell us", form("We can't take this now. Nothing was kept. Please try again in a few minutes."));
+  }
   const taken = await db.tx(caller.companyId, async (q) => {
     const today = await q("SELECT 1 FROM feedback WHERE at > now() - interval '1 day'");
     if (today.length >= A_DAY) return false;
-    await q("INSERT INTO feedback (company_id, kind, role, correlation_id, body) VALUES ($1, $2, $3, $4, $5)", [caller.companyId, kind, role, job || null, withoutContacts(text)]);
+    await q("INSERT INTO feedback (company_id, kind, role, correlation_id, body) VALUES ($1, $2, $3, $4, $5)", [caller.companyId, kind, role, job || null, body.slice(0, 1000)]);
     return true;
   });
   return taken ? page(200, "Thank you", `<p>We read everything once a week. If something is urgent, write to the person who set you up.</p>${home}`) : page(429, "Tell us", `<p>That is a lot for one day. Please write to us directly.</p>${home}`);

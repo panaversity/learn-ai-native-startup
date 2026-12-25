@@ -37,6 +37,7 @@ wrong(c.observability.logs?.invocation_logs !== false, "logs would keep addresse
 if (only !== "--config-only") {
   const { BASE_URL, EMAIL_FROM } = c.vars as Record<string, string>;
   wrong(!/^https:\/\/[^/]+$/.test(BASE_URL ?? "") || /localhost|example/.test(BASE_URL ?? ""), "BASE_URL must be the public https address, without a slash at the end");
+  wrong(true, "the privacy filter isn't bound yet, so the worker would take no message: docs/personal-data-flows.md, at the end"); // take this out with the binding
   wrong(!c.vars.CLOUDFLARE_ACCOUNT_ID || !c.vars.CLOUDFLARE_GATEWAY_ID, "CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_GATEWAY_ID: every model call goes through AI Gateway. docs/platform.md says how to set it up");
   wrong(!EMAIL_FROM || /example\.com$/.test(EMAIL_FROM), "EMAIL_FROM must be an address on a domain you own and have set up for sending");
   wrong(!c.workers_dev && !c.routes?.length && !c.route, "there is no public address: add a route for your domain, or set workers_dev for staging");

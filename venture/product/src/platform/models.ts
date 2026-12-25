@@ -46,6 +46,9 @@ export function routeFor(activity: Activity, data: readonly DataClass[], first?:
   return route;
 }
 
+/** True on the founder's own computer, also through the free tunnel of `npm run demo`. Only made-up shops are there. */
+export const onOurOwnComputer = (env: Env): boolean => { const { hostname } = new URL(env.BASE_URL); return hostname === "localhost" || hostname.endsWith(".trycloudflare.com"); };
+
 /** Where the models are reached. On a public address that is AI Gateway and nothing else, so that one place has the limits and the log. */
 export function gateway(env: Env): { models: Models; provider: string } {
   const models = createModels();
@@ -53,7 +56,7 @@ export function gateway(env: Env): { models: Models; provider: string } {
     models.setProvider(cloudflareAIGatewayProvider()); // reads CLOUDFLARE_API_KEY, CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_GATEWAY_ID
     return { models, provider: "cloudflare-ai-gateway" };
   }
-  if (new URL(env.BASE_URL).hostname !== "localhost") throw new Error("Set CLOUDFLARE_GATEWAY_ID: on a public address every model call goes through AI Gateway");
+  if (!onOurOwnComputer(env)) throw new Error("Set CLOUDFLARE_GATEWAY_ID: on a public address every model call goes through AI Gateway");
   models.setProvider(anthropicProvider()); // on the founder's own computer: reads ANTHROPIC_API_KEY
   return { models, provider: "anthropic" };
 }

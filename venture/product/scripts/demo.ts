@@ -124,7 +124,7 @@ try {
   const key = existsSync(".dev.vars") ? /^ANTHROPIC_API_KEY=.+$/m.exec(readFileSync(".dev.vars", "utf8"))?.[0] : undefined;
   const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, ...(["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
   writeFileSync(`${DIR}/vars`, vars.join("\n"), { mode: 0o600 });
-  await hearing(["dev", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 90, letters);
+  await hearing(["dev", "--local", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 90, letters);
 
   console.log(`\nCloseBook is running.\n\n  Open:                       ${link}\n  Connector for an AI app:    ${link}/mcp\n
 Every email shows here instead of being sent. Use any made-up address, such as olive@example.com.

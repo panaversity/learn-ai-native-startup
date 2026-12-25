@@ -67,6 +67,11 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **How long we keep each kind of record after a shop leaves** | See the table in `product/docs/deletion.md` | **open: mine, with a lawyer and the accountant** |  |  |  |
 | 2026-12-25 | A deletion is a script run by us, and not a button | A button for owners; a script | the co-founder, for me to overrule | A stolen session must not be able to delete a shop's books | `product/docs/deletion.md` | So many requests that we can't answer them by hand |
 | 2026-12-25 | Expenses in the books stay when a chat is deleted, with their receipt and approval | Delete them too; keep all | the co-founder, on an academy rail: history isn't rewritten | They are the shop's accounts, and the accountant signed them | `test/deletion.test.ts` | What the lawyer says |
+| 2026-12-25 | **What each flow does with personal data, and how sure the filter must be** | See `product/docs/personal-data-flows.md` | **open: mine. What runs now is the AI's proposal** |  | `product/docs/privacy-filter-eval.md` |  |
+| 2026-12-25 | While the filter is down, no message is taken | Send it unchecked; use only the rules | the co-founder, on an academy rail: fail closed | Rules alone find a quarter of it, and no names | `product/test/privacy/` | It is down so often that owners leave |
+| 2026-12-25 | **How close a passage must be, and the two targets** | 0.50; 0.55; higher | **open: mine. 0.50, 90% and 80% are the AI's** |  | `step-32-search-by-meaning/NOTES.md` |  |
+| 2026-12-25 | No index over the vectors | An approximate index | the co-founder | Exact, and one shop has few passages | `product/migrations/015_documents.sql` | A shop with tens of thousands of passages |
+| 2026-12-25 | Names are hidden from the embedder, and the passage is kept whole | Hide in both; hide in neither | the co-founder, for me to overrule | A quote must be exact, and a meaning needs no name | `product/docs/personal-data-flows.md` | Search gets worse by it |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

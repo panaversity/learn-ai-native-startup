@@ -13,6 +13,7 @@ import { logFailure } from "./log.ts";
 import { Money } from "./money.ts";
 import { connectionOf } from "./platform/connections.ts";
 import { actingAs, definition } from "./platform/workers.ts";
+import { forgetOld } from "./privacy/privacy.ts";
 import { forWebhooks, sendWebhooks } from "./platform/webhooks.ts";
 import { insertUsage, type Usage } from "./usage.ts";
 
@@ -131,7 +132,7 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId));
+    case "sweep": return relay(env, work.companyId).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => {});
     case "webhooks": return sendWebhooks(env, work.companyId);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {

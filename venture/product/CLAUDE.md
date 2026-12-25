@@ -3,8 +3,7 @@
 The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 - **The slice:** one shop's month, from bank lines to a close an accountant signed, plus telling it an expense and asking it a question.
-- **What to build:** `spec.md`. **What not to build:** `venture/docs/scope.md`.
-- **How the parts fit:** `docs/architecture.md`.
+- **What to build:** `spec.md`. **What not to build:** `venture/docs/scope.md`. **How the parts fit:** `docs/architecture.md`.
 - **Each session:** start from `docs/sessions/template.md`, end with an entry in `docs/sessions/log.md`.
 
 ## Architecture decisions
@@ -61,6 +60,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - `/api/auth` is closed, except the few addresses in `OPEN` (`src/auth.ts`) that AI apps need. Pages call it through `callAuth`, so that its limits count.
 - Many rows go in one statement, and work for every shop goes to the queue shop by shop. Known debt: `docs/debt-plan.md`.
 - A new place for data gets a line in `docs/stores.md`, a test in `test/cross-tenant/stores.test.ts`, and a place in `src/deletion/`. A file is noted with `noteFile` before it is written.
+- Words on their way to a model, an embedder or us go through `src/privacy/privacy.ts` first. A new flow gets a line in `docs/personal-data-flows.md` and a canary.
 - An outside system's secret is stored for one shop with `src/platform/connections.ts`, never for all.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
@@ -114,7 +114,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run delete:conversation`, `delete:company`, `export:company`: `docs/deletion.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
-- `npm run rules`: load the rules `ksor build` admitted
-- `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`
+- `npm run rules`, `knowledge`: load the rules `ksor build` admitted, and make them searchable
+- `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`. `eval:privacy`, `record:retrieval`: `docs/privacy-filter-eval.md`, step 32's notes
 
 Tests swap the model and the tool's kill switch in `test/worker.ts`. The worker code itself is the real one.

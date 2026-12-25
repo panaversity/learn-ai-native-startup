@@ -9,6 +9,7 @@ export default defineConfig({
   plugins: [
     cloudflareTest({
       main: "./test/worker.ts",
+      remoteBindings: false, // no Cloudflare account: a test puts its own numbers where Workers AI would answer
       wrangler: { configPath: "./wrangler.jsonc" },
       miniflare: { bindings: { BASE_URL: "https://closebook.test", AUTH_DATABASE_URL: AUTH_URL, AUTH_SECRET: "one-more-made-up-secret-for-tests-only-012345", OPS_SECRET: "yet-another-made-up-secret-for-tests-0123456", WHATSAPP_PHONE_ID: "made-up-phone-id", WHATSAPP_APP_SECRET: "made-up-app-secret", WHATSAPP_VERIFY_TOKEN: "made-up-verify-token", WHATSAPP_TOKEN: "made-up-whatsapp-token", DATABASE_URL: APP_URL, OWNER_URL, CONNECTION_SECRET: "a-fourth-made-up-secret-for-tests-only-01234", EVENT_SECRET: "another-made-up-secret-for-tests-only-012345", LINK_SECRET: "made-up-secret-for-tests-only-0123456789" } },
     }),

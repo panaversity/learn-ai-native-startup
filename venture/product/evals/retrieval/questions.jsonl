@@ -1,0 +1,31 @@
+{"shop":"harbour","ask":"Does the shop pay when I fill up the van?","find":"expense-policy.md:4","kind":"other words"}
+{"shop":"harbour","ask":"Can I take a cab home after closing late?","find":"expense-policy.md:7","kind":"other words"}
+{"shop":"harbour","ask":"Is my sandwich at noon covered?","find":"expense-policy.md:10","kind":"other words"}
+{"shop":"harbour","ask":"How much may we spend on food at the trade fair?","find":"expense-policy.md:10","kind":"other words"}
+{"shop":"harbour","ask":"I want to buy a new display cabinet for 400. Do I have to ask someone?","find":"expense-policy.md:14","kind":"other words"}
+{"shop":"harbour","ask":"Who is allowed to buy bleach and sponges?","find":"expense-policy.md:14","kind":"other words"}
+{"shop":"harbour","ask":"I used my personal card for the shop. When do I get reimbursed?","find":"expense-policy.md:18","kind":"other words"}
+{"shop":"harbour","ask":"I lost the slip. Can I still claim it?","find":"expense-policy.md:18","kind":"other words"}
+{"shop":"harbour","ask":"What are the terms of SUP-2090?","find":"supplier-notes.md:8","kind":"code"}
+{"shop":"harbour","ask":"SUP-3115 when do prices change","find":"supplier-notes.md:11","kind":"code"}
+{"shop":"harbour","ask":"The tablecloths came torn. How long do we have to complain to Linenhouse?","find":"supplier-notes.md:4","kind":"other words"}
+{"shop":"harbour","ask":"Which part of the mobile bill belongs to the business?","find":"accountant-letter.md:4","kind":"other words"}
+{"shop":"harbour","ask":"When do we do the inventory?","find":"accountant-letter.md:7","kind":"other words"}
+{"shop":"harbour","ask":"What do we do with broken stock when we count?","find":"accountant-letter.md:7","kind":"other words"}
+{"shop":"harbour","ask":"We gave a regular customer a candle for free. How is it booked?","find":"accountant-letter.md:11","kind":"other words"}
+{"shop":"harbour","ask":"Do I have to keep the paper receipt if I sent a picture?","find":"accountant-letter.md:14","kind":"other words"}
+{"shop":"harbour","ask":"¿Paga la tienda la gasolina de la furgoneta?","find":"expense-policy.md:4","kind":"other language"}
+{"shop":"harbour","ask":"کیا دکان وین کے پیٹرول کے پیسے دیتی ہے؟","find":"expense-policy.md:4","kind":"other language"}
+{"shop":"juniper","ask":"The buyer changed their mind after two days. What about the money they paid up front?","find":"house-rules.md:4","kind":"other words"}
+{"shop":"juniper","ask":"Do employees get cheaper prices?","find":"house-rules.md:8","kind":"other words"}
+{"shop":"juniper","ask":"Someone wants to return a lamp after three weeks.","find":"house-rules.md:11","kind":"other words"}
+{"shop":"harbour","ask":"How many days of holiday do I get?","find":null,"kind":"not there"}
+{"shop":"harbour","ask":"What is the tax rate on books?","find":null,"kind":"not there"}
+{"shop":"harbour","ask":"What is the wifi password?","find":null,"kind":"not there"}
+{"shop":"harbour","ask":"Who repairs the roof?","find":null,"kind":"not there"}
+{"shop":"harbour","ask":"How much does the shop pay for a hotel night?","find":null,"kind":"not there, but near"}
+{"shop":"juniper","ask":"What are the opening hours on Sunday?","find":null,"kind":"not there"}
+{"shop":"harbour","ask":"How big is the deposit for ordered furniture?","find":null,"kind":"only the other shop has it"}
+{"shop":"harbour","ask":"What discount do staff get?","find":null,"kind":"only the other shop has it"}
+{"shop":"juniper","ask":"What share of the phone bill is the shop's?","find":null,"kind":"only the other shop has it"}
+{"shop":"juniper","ask":"What do we know about SUP-4471?","find":null,"kind":"only the other shop has it"}

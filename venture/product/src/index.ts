@@ -10,12 +10,14 @@ import { whatsappWebhook } from "./channels/whatsapp.ts";
 import { pages } from "./pages.ts";
 import { feedbackPage } from "./feedback.ts";
 import { recordsPage } from "./records-page.ts";
+import { documentsPage } from "./search/documents-page.ts";
 import { keysPage } from "./platform/keys-page.ts";
 import { publicApi } from "./platform/public-api.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
 export { MonthlyClose } from "./closing/monthly-close.ts";
+export { ReadDocument } from "./search/read-document.ts";
 export { Coordinator } from "./coordinator.ts";
 export { ReviewDrafts } from "./screens/drafts.ts";
 
@@ -30,6 +32,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/ops/switch") return opsSwitch(request, env);
   if (pathname === "/ops/erase") return opsErase(request, env);
   if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
+  if (pathname === "/documents") return documentsPage(request, env);
   if (pathname === "/feedback") return feedbackPage(request, env);
   const shown = await pages(request, env);
   if (shown) return shown;

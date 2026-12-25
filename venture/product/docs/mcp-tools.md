@@ -22,6 +22,7 @@ What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The 
 | `answer_question` | The owner has answered | The owner hasn't said it | question ID, answer | taken | owner | writes |
 | `list_exceptions` | "Which payments are unclear?" | You want all payments | month | lines, with why | owner, reviewer | read-only |
 | `list_transactions` | Looking up a payment | Totals | month | statement and lines | owner, reviewer | read-only |
+| `search_documents` | "Does our policy cover lunch?" What the shop's papers or an approved rule say | Amounts or payments | the question in full | passages with document, lines and the version of a rule, or that the documents don't answer | owner, reviewer | read-only |
 | `record_expense` | The owner has paid a cost | Paying someone | the receipt's fields; null for what isn't known | status, or an upload link | owner | writes |
 | `start_close` | "Close November" | Asking how far it is | month | started or not, and a job ID; a task for an app that knows them | owner | writes |
 | `get_job_status` | An app follows a close by its job ID | You only know the month: `get_close_status` | job ID | status, a sentence, whether it ended and why | owner, reviewer | read-only |

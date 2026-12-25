@@ -46,7 +46,7 @@ async function busy() {
 describe("the list of stores", () => {
   it("names every table, object, bucket, queue and process we have", async () => {
     for (const { t } of await tables()) expect(documented, t).toContain(`\`${t}\``);
-    for (const name of ["CloseBookWorker", "Coordinator", "ReviewDrafts", "MonthlyClose", "RECEIPTS", "EVENTS"]) expect(documented, name).toContain(`\`${name}\``);
+    for (const name of ["CloseBookWorker", "Coordinator", "ReviewDrafts", "MonthlyClose", "ReadDocument", "RECEIPTS", "EVENTS"]) expect(documented, name).toContain(`\`${name}\``);
   });
 });
 
@@ -54,7 +54,7 @@ describe("Postgres", () => {
   it("every table with a shop's rows has a wall that even its owner must pass", async () => {
     const all = await tables();
     expect(all.filter((t) => !t.rls || !t.forced)).toEqual([]);
-    expect(all.filter((t) => !t.keyed).map((t) => t.t)).toEqual(["whatsapp_codes"]); // a number before it belongs to any shop
+    expect(all.filter((t) => !t.keyed).map((t) => t.t)).toEqual(["knowledge_passages", "whatsapp_codes"]); // rules that are the same for all, and a number before it belongs to any shop
   });
   it("signed in to one shop, no table shows, changes, takes or loses a row of the other", async () => {
     const [a, b] = [await busy(), await busy()];

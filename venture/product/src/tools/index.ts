@@ -1,9 +1,9 @@
 // Why: the one list of tools. A face shows these, and adds none of its own.
 import { answerQuestionTool, approveClose, askOwner, decideClose, postEntries, recordExpense, requestApproval, reviewClose, saveReviewDraft } from "./acting.ts";
 import { getJobStatus, noteOnCase, readCaseTool, startCloseTool } from "./closing.ts";
-import { askBooks, getCloseStatus, listExceptions, listOpenQuestions, listTransactions, matchLines, suggestCategory } from "./reading.ts";
+import { askBooks, getCloseStatus, listExceptions, listOpenQuestions, listTransactions, matchLines, searchDocuments, suggestCategory } from "./reading.ts";
 
-const shared = [getCloseStatus, askBooks, listOpenQuestions, listExceptions, listTransactions, recordExpense, startCloseTool];
+const shared = [getCloseStatus, askBooks, listOpenQuestions, listExceptions, listTransactions, searchDocuments, recordExpense, startCloseTool];
 
 /** What our own worker works with. */
 export const tools = [...shared, matchLines, suggestCategory, askOwner, readCaseTool, noteOnCase, requestApproval, postEntries];

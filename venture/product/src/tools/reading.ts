@@ -12,6 +12,27 @@ import { refused, tool, type ToolContext } from "./tool.ts";
 const BankLineOut = z.object({ bankId: z.string(), date: z.string(), money: Money, direction: z.enum(["in", "out"]), reference: z.string(), isReversal: z.boolean() });
 const annotations = { readOnlyHint: true, destructiveHint: false };
 
+const Passage = z.object({ source: z.string(), document: z.string(), version: z.string().nullable(), lines: z.string(), heading: z.string(), quote: z.string(), closeness: z.number().nullable() });
+
+export const searchDocuments = tool({
+  name: "search_documents",
+  title: "Search the shop's documents",
+  description: "Find what the shop's own documents, such as its expense policy, and our accountant's approved rules say about a question. Each passage comes with its document and lines, to be quoted. Not for amounts, payments or how far a close is: use ask_books, list_transactions or get_close_status.",
+  input: z.strictObject({ question: z.string().trim().min(3).max(500).describe("The question in full, as the person asked it") }),
+  output: z.object({ answered: z.boolean(), passages: z.array(Passage) }),
+  annotations,
+  async run({ question }, t) {
+    const { found, by } = await t.search(question);
+    const partly = by === "words only" ? " Only the words could be compared this time, so something said in other words may have been missed." : "";
+    if (!found.length) return { text: `The documents don't answer this. Say exactly that, don't answer from your own knowledge, and offer to ask the accountant.${partly}`, data: { answered: false, passages: [] } };
+    const both = new Set(found.map((f) => f.source)).size === 2;
+    return {
+      text: `Passages that may answer it: ${found.length}. Quote only what they say, and name the document and lines${found.some((f) => f.version) ? ", and the version of a rule" : ""}. If they don't really answer it, say that the documents don't.${both ? " The shop's own document and our accountant's rule both speak about this. If they disagree, don't choose: say so, and send the person to the accountant." : ""}${partly}`,
+      data: { answered: true, passages: found },
+    };
+  },
+});
+
 export const listTransactions = tool({
   name: "list_transactions",
   title: "List bank lines",

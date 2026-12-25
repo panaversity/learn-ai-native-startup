@@ -31,6 +31,7 @@ export default function setup() {
   };
   try {
     psql(`postgresql://admin@127.0.0.1:${PORT}/postgres`, "-c", "CREATE ROLE owner LOGIN CREATEROLE BYPASSRLS", "-c", "CREATE ROLE test_hands LOGIN IN ROLE owner", "-c", "CREATE DATABASE closebook OWNER owner");
+    psql(`postgresql://admin@127.0.0.1:${PORT}/closebook`, "-c", "CREATE EXTENSION vector"); // on Neon its owner may do this
     const files = readdirSync("migrations").filter((f) => f.endsWith(".sql")).sort();
     for (const file of files) psql(REAL_OWNER_URL, "-f", join("migrations", file));
   } catch (error) {

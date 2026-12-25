@@ -7,6 +7,7 @@ import { database } from "../db.ts";
 import { openDoor, WAITS } from "../doors.ts";
 import { admittedRules } from "../rules/rules.ts";
 import { draftsOf } from "../screens/drafts.ts";
+import { search } from "../search/search.ts";
 import { screenOf } from "../screens/ticket.ts";
 import type { Tenant } from "../tenant.ts";
 import { findUpload, uploadLink } from "../upload-page.ts";
@@ -24,6 +25,7 @@ export function contextOutside(env: Env, tenant: Tenant, { tool, args, correlati
     answer: (questionId, text) => answerQuestion(env, caller, questionId, text),
     approvalUrl: (proposalId, expiresAt) => approvalUrl(env, companyId, memberId, proposalId, new Date(expiresAt)),
     uploads: { link: () => uploadLink(env, caller, conversationId), find: (id) => findUpload(env, caller, id) },
+    search: (question) => search(env, companyId, question),
     drafts: draftsOf(env, caller), ...(app && { screen: screenOf(env, caller, app.maySign), confirm: confirmOf(env, tenant, app) }),
     wakeSender: () => wakeSender(env, companyId),
     // Nothing is kept between calls, so the key comes from the call itself: the same call sent twice is one.

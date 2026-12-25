@@ -5,6 +5,7 @@ import type { Confirm } from "../confirm.ts";
 import type { Db } from "../db.ts";
 import type { Door } from "../dsor/door.ts";
 import type { Caller } from "../dsor/port.ts";
+import type { Found } from "../search/search.ts";
 import type { Drafts } from "../screens/drafts.ts";
 import type { Screen } from "../screens/ticket.ts";
 import type { Rule } from "../rules/rules.ts";
@@ -24,6 +25,8 @@ export type ToolContext = {
   approvalUrl(proposalId: string, expiresAt: number): Promise<string>;
   /** Where a photo can be sent when the conversation can't carry one, and what has arrived there. */
   uploads: { link(): Promise<{ url: string; receiptId: string }>; find(receiptId: string): Promise<string | null> };
+  /** Finds passages in the shop's documents and in the approved rules. */
+  search(question: string): Promise<{ found: Found[]; by: "meaning and words" | "words only" }>;
   /** What this person chose on the review screen and hasn't sent. */
   drafts: Drafts;
   /** Only where our screen can be shown: how a person signs on it. */
