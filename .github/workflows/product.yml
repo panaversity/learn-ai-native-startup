@@ -4,10 +4,11 @@ name: product
 on:
   push:
   pull_request:
+  workflow_call: # release.yml runs the same checks first
 permissions:
   contents: read
 concurrency:
-  group: product-${{ github.ref }}
+  group: product-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   check:
@@ -29,6 +30,15 @@ jobs:
         run: npm run check:deploy -- production --config-only
       - name: The tool-selection eval, from recorded answers
         run: npm run eval:tools -- --check
+      - name: The connector eval, from the last real run
+        run: npm run gate:connector -- --check
+      - name: The expert's rules, as ksor sees them
+        # ksor refuses an empty record, and ours is empty until the expert approves the first rule.
+        working-directory: venture/ksor
+        run: |
+          if [ -z "$(find knowledge -name '*.md' ! -name index.md)" ]; then echo "No rule yet, so there is nothing to build"; exit 0; fi
+          npx --yes @panaversity/ksor@0.0.71 build
+          git diff --exit-code -- . || { echo "The committed build isn't the one these documents give. Run ksor build and commit it"; exit 1; }
       - name: Search by meaning needs pgvector
         run: sudo apt-get update && sudo apt-get install -y postgresql-16-pgvector
       - name: The walls between shops

@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 34: every client, every release
+
+- **Changed:** `evals/connector/`, `scripts/connector-gate.ts`, `docs/client-matrix.md`, `release.yml` (off), and `ksor build` in CI.
+- **Tests:** `lab/connector-judge.test.ts`, and a rehearsal against the local demo.
+- **Decisions:** the target is open.
+- **Unfinished:** no model was asked, and no app was tried.
+- **Surprises:** nine in ten can hide a broken tool.
+
 ## 2026-12-25, step 33: security as product
 
 - **Changed:** `access_log`, `access_reviews` and `retention` (the sixteenth migration), `/access`, `src/retention.ts`, `npm run retention` and `expire:conversations`, and `venture/docs/security/`.

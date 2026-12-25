@@ -84,11 +84,22 @@ The same, later: Neon's `production` branch, a second Anthropic key, `npm run se
 | 4 | Migrations | `npm run migrate`, then `-- --apply` | "Up to date", and the walls are whole |
 | 5 | Deploy to staging, **after the founder's yes** | `npx wrangler deploy` | it prints the address |
 | 6 | The walls, from outside, with two test addresses of your own | `npm run check:walls -- https://... a@... b@...` | "All held" |
+| 6a | People's questions still reach the right tool | `npm run eval:connector`, `npm run gate:connector` | "Passed". Then the manual pass, if a screen or a tool changed: `client-matrix.md` |
 | 7 | One made-up shop, from invitation to a signed month | `venture/docs/onboarding.md` | it closes |
 | 8 | The same from 3 to 6 for production, **after a second yes** | with `--env production` | the same |
 | 9 | Read the logs for ten minutes | `npx wrangler tail --env production` | no line says `failed` |
 
 Migrations run before the deploy, so each one must also work with the code that is still running. Adding is safe. Taking away needs two deploys.
+
+## From GitHub, later
+
+`.github/workflows/release.yml` does rows 2, 3 and 6a and then the deploy, each only if the one before passed. It is off. To turn it on, once production exists:
+
+1. Three environments in the repository's settings. `staging` and `production-evals`: the variable `TARGET_URL`, and the secrets `ANTHROPIC_API_KEY`, `EVAL_OWNER_SESSION`, `EVAL_REVIEWER_SESSION`. `production`: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, **yourself as required reviewer**, and only the branch `main`.
+2. The variable `CLOSEBOOK_LIVE` with the value `yes`.
+3. Migrations, and the approved rules (`npm run rules`, `npm run knowledge`), stay with you: GitHub never gets the database's owner login.
+
+On Mondays and Thursdays it also asks production's test shop, and GitHub emails you if it fails. Scheduled runs start only from the default branch.
 
 ## If it goes wrong
 

@@ -75,6 +75,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **Which framework we prepare for** | SOC 2's criteria; GDPR or another data-protection law; none until a buyer asks | **open: mine. SOC 2 is the AI's stand-in** |  | `docs/security/framework-review.md` |  |
 | 2026-12-25 | The access log is written by the database, not by our pages | A line in each page's code | the co-founder | A page can forget it, and a change past the pages would be invisible | `product/test/access/` | A change the database can't see |
 | 2026-12-25 | Nothing is deleted by date until I set the periods | Start with the AI's suggestions | the co-founder | It can't be undone, and the law of the country counts | `product/docs/deletion.md` | The periods are decided |
+| 2026-12-25 | **The target for the connector's eval** | 90%; higher; a different one for each kind | **open: mine. 90% is the AI's** |  | `step-34-every-client-every-release/NOTES.md` |  |
+| 2026-12-25 | CI checks a recording on every push, and a real model is asked before a release and twice a week | A real model on every push | the co-founder, for me to overrule | About $2 a run, and most pushes change no tool | `product/evals/README.md` | Misses that a recording didn't show |
+| 2026-12-25 | A tool that nobody reaches stops a release, whatever the total is | Only the total | the co-founder | With one tool broken the rest still made 91% | `step-34-every-client-every-release/NOTES.md` | It stops releases for nothing |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

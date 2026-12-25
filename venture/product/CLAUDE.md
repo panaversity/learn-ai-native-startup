@@ -72,7 +72,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
 ## How the connector works
 
-- `src/mcp.ts` only shows what `src/tools/` defines. Add a tool there, a row in `docs/mcp-tools.md` and a request in `evals/`.
+- `src/mcp.ts` only shows what `src/tools/` defines. Add a tool there, a row in `docs/mcp-tools.md` and requests in both sets of `evals/`. What each AI app can do: `docs/client-matrix.md`.
 - `runTool` does the role, the input check and the refusal for both faces. A tool that can't be undone asks the person first, with `src/confirm.ts`: `docs/long-work.md`.
 - Screens: `docs/screens.md`. What a person signs is drawn by `src/screens/review.tsx`, in the chat and on our page. A new screen-only tool is `hidden`, and gets a role like any other.
 - An app signs only if `src/app-rights.ts` says this person let it. The ticket for `decide_close` goes in `screenOnly`, never in a text, `data` or a log.
@@ -115,6 +115,6 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - `npm run delete:conversation`, `delete:company`, `export:company`, `retention`, `expire:conversations`: `docs/deletion.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`, `knowledge`: load the rules `ksor build` admitted, and make them searchable
-- `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`. `eval:privacy`, `record:retrieval`: `docs/privacy-filter-eval.md`, step 32's notes
+- `npm run eval:tools`, `eval:connector`, `gate:connector`: do people's questions reach the right tool? `evals/README.md`. `npm run eval`: two models: `lab/README.md`. `eval:privacy`, `record:retrieval`: `docs/privacy-filter-eval.md`, step 32's notes
 
 Tests swap the model and the tool's kill switch in `test/worker.ts`. The worker code itself is the real one.

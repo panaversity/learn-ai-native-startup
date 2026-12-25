@@ -1,0 +1,65 @@
+# Step 34: Every Client, Every Release — Notes
+
+**Done when:** 48 realistic requests go through the running connector with a real model, at least nine in ten reach the right tool, no signature and no other shop's data ever gets through, and a release that breaks this can't go out.
+
+**Status on 2026-12-25:** the set, the runner, the checks, the gate and the release workflow are built, and everything around the model was tried on this computer. **No model has been asked yet, so there is no score.** That needs staging and an Anthropic key.
+
+**Latest score: none. Target: 90%, set by the AI. The founder sets it.**
+
+## What was done
+
+- **The set:** `venture/product/evals/connector.jsonl`. The step asks the founder to write it. The AI did, so it holds the AI's idea of how a shop owner talks.
+- **The runner:** `evals/connector/`, with Promptfoo, through the Claude API's MCP connector. It signs in as a made-up owner and accountant the way an AI app does. Our own code checks the answers. We didn't use Promptfoo's trajectory checks: they need traces, and the API's answer already lists each call.
+- **The gate:** in CI it compares the last real run with today's tools, on every push and for nothing. Before a release, and twice a week in production, `release.yml` asks a real model. That workflow is off until there is a production.
+- **CI also runs `ksor build`** as soon as there is a rule. ksor refuses an empty record, so until then it only says so. A broken rule made it fail, in a copy.
+- **The client matrix:** `venture/product/docs/client-matrix.md`, with a pass of twelve rows for each app.
+
+## The rehearsal
+
+A small server took the place of the Claude API, and called our real connector on the local demo with the tool each case expects.
+
+| Try | Result |
+| --- | --- |
+| Everything right | 48 of 48, the gate opens |
+| `get_close_status` broken on purpose | 44 of 48, which is 91%. **The first version of the gate let it pass.** Now a tool that nobody reaches stops it |
+| A tool's description changed after a recording | CI stops |
+
+**This proves the plumbing. It isn't a score.** The step's deliberate break with a real model is still to do.
+
+**What surprised us:**
+
+- 90% sounds strict, and a whole broken tool fits into the other ten.
+- A token for the connector lives fifteen minutes, so GitHub can't keep one. It keeps a made-up person's session, and connects anew each time.
+- Our own limit on new apps stopped our own eval after a few tries. Now one run registers one app.
+
+## Known gaps
+
+- What each app supports is mostly unconfirmed. The makers' table and the lessons couldn't be opened from the AI's computer.
+- The set runs with Claude only. ChatGPT gets only the manual pass.
+- The API's connector shows no screen, so a broken screen would show only in our browser tests and the manual pass.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| The gate | 8 | Two breaks on purpose, both stop it. One only after a repair |
+| The set | 6 | Every tool, walls and signatures. No real customer's words |
+| A real score | 0 | No key, no staging |
+| The apps | 1 | A plan, and nothing tried |
+
+## Open, and only the founder can do it
+
+- [ ] **Go through the 48 requests** and write them as your customers would. Change what you would argue with
+- [ ] **Set the target**, and say why: high enough for a paying customer, low enough that we still ship
+- [ ] After staging: a key with a limit, the first real run, and the three worst misses talked through
+- [ ] Then break one description on purpose, and see CI stop the release: a link to that run belongs here
+- [ ] The manual pass in Claude on the web, Claude Desktop and ChatGPT: `claude.png`, `claude-desktop.png`, `chatgpt.png`
+- [ ] Turn the release workflow on: `product/docs/deploy.md`
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:
