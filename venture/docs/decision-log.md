@@ -96,6 +96,8 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | The plugin asks for the address | write it in; ask | AI, technical | We have no domain. It also lets us test on staging | the checker allows it | our own domain |
 | 2026-12-25 | **In which order do we publish?** | address, plugin, Claude, ChatGPT; all at once; no listing | **open: mine.** Proposed: the address first | Reviewers need a server in production | none | where my pilots work |
 | 2026-12-25 | The plugin goes without "business or personal" | ship the draft; leave it out | an academy rail | No qualified person approved it | a test refuses it | the expert's approval |
+| 2026-12-25 | **Our one channel** | accountants; writing to shops; shops tell shops; a directory; a marketplace; traders' groups | **open: mine, before reading the comparison** | - | none | three experiments |
+| 2026-12-25 | The outreach schedule runs on GitHub and sees IDs only | a Cron Trigger in the product; a scheduled Claude task; GitHub | AI, technical. *I may choose another* | People's addresses don't belong in the shops' database | the tracker refuses anything else | more than a person can send by hand |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

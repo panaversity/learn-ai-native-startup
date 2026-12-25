@@ -5,3 +5,5 @@ worker-configuration.d.ts
 eval/results/
 .demo/
 evals/connector/results.json
+# Drafts of messages, before a person filled in the names
+.outreach/

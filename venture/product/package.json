@@ -48,6 +48,7 @@
     "build:screens": "node scripts/build-screens.ts",
     "eval:privacy": "node scripts/privacy-eval.ts",
     "knowledge": "node scripts/publish-knowledge.ts",
+    "outreach": "node scripts/outreach.ts",
     "skills": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/publish-skills.ts",
     "record:retrieval": "node scripts/record-retrieval.ts"
   },

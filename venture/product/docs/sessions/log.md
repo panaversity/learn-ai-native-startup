@@ -2,6 +2,11 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 41
+
+- An outreach routine that can't send, three planned experiments, a funnel. No channel is chosen.
+- Next: step 42, the founders' weekly brief.
+
 ## 2026-12-25, step 40
 
 - A plugin with three commands, listing packages, and how a shop sets up its app.
