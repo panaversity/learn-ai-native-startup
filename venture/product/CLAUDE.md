@@ -109,7 +109,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 ## Commands
 
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
-- `npm run books`: which system holds a shop's books. `eval:edge`: `docs/edge-cases.md`. `learning`, `report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`. `contribution`, `sensitivity`: a month's money. `disputes`, `stripe:setup`: `docs/billing.md`
+- `npm run books`: which system holds a shop's books. `eval:edge`: `docs/edge-cases.md`. `learning`, `report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`. `contribution`, `sensitivity`, `finance`: a month's and a year's money. `disputes`, `stripe:setup`: `docs/billing.md`
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run delete:conversation`, `delete:company`, `export:company`, `retention`, `expire:conversations`: `docs/deletion.md`

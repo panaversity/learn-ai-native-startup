@@ -38,6 +38,7 @@
     "disputes": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/disputes.ts",
     "contribution": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/contribution.ts",
     "sensitivity": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars reports/sensitivity.ts",
+    "finance": "node --experimental-transform-types --disable-warning=ExperimentalWarning reports/financial-model.ts",
     "status": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/status-page.ts",
     "trace": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/trace.ts",
     "service-levels": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/service-levels.ts",

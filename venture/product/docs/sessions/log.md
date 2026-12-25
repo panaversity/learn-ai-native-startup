@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 49, the financial model
+
+- Built: `reports/financial-model.ts` with `npm run finance`: a year in three scenarios, break-even, runway, stress cases and dilution.
+- Found: the plan rests on the minutes of checking. At three hours, no number of shops saves it.
+- Next: step 50.
+
 ## 2026-12-25, step 48, go to market
 
 - Built: a content check with proofs, approval of the exact words, and a weekly report by segment, step and channel.

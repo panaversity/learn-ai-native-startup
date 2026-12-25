@@ -120,6 +120,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **Which segments now** (step 48) | accounting firms and their shops; chains; everybody who asks | **open: mine.** Drafted: the first two, and nothing else | No segment has any proof yet, so a third would be a guess on a guess | None | Ten talks |
 | 2026-12-25 | **Our voice** (step 48) | a careful bookkeeper; a bold AI company; the founder's own way of writing | **open: mine** | Drafted from our security page. I have written nothing public yet | None | I read it aloud and wouldn't say it |
 | 2026-12-25 | A number in a post needs a claim with a file behind it, or the check stops it (step 48) | trust the author; a check in code | AI, technical | It caught a wrong proof in the AI's own first draft | That catch | It stops good texts too often |
+| 2026-12-25 | **Our own money or an investor's** (step 49) | bootstrap; raise now; raise after ten paying shops | **open: mine.** The co-founder says: our own, all four signs speak against raising | No milestone that money would buy sooner. The market makes a good company, not a very large one | A model of assumptions only | Firms waiting because we lack accountants |
+| 2026-12-25 | **The starting cash and my pay** (step 49) | in the repo; on the command line only | **open: mine.** Built so that they stay out of the repo | The repo is public | None | I use a private copy |
+| 2026-12-25 | **Build or rent** (step 49) | our own harness; Claude Managed Agents | **open: mine.** Drafted: stay | Renting would save about $30 a month, the move would cost about $1,200 | Assumed hours | More than eight hours a month on the harness |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions
