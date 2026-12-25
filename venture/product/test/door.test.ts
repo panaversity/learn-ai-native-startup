@@ -185,7 +185,7 @@ describe("approvals", () => {
     const { door, agent, fake, close, approve } = await open();
     const { proposalId } = (await close()) as { proposalId: string };
     await approve(proposalId);
-    await fake.addBankLine(agent, "2026-11", line("b5", "2026-11-29", "out", "5.00", "LATE"));
+    await fake.addBankLines(agent, "2026-11", [line("b5", "2026-11-29", "out", "5.00", "LATE")]);
     expect(await door.execute(agent, proposalId)).toMatchObject({ status: "INVALIDATED" });
     expect(await fake.listEntries(agent, "2026-11")).toEqual([]);
   });

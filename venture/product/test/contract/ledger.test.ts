@@ -28,8 +28,8 @@ describe.each(adapters)("the %s adapter", (_name, open) => {
     const shop = demoShop();
     const ledger = await open(shop);
     const twin = line("b4", "2026-11-20", "out", "20.00", "CARD 4411");
-    expect(await ledger.addBankLine(as(shop), "2026-11", twin)).toBe("added");
-    expect(await ledger.addBankLine(as(shop), "2026-11", twin)).toBe("already_there");
+    expect(await ledger.addBankLines(as(shop), "2026-11", [twin, twin])).toBe(1);
+    expect(await ledger.addBankLines(as(shop), "2026-11", [twin])).toBe(0);
     expect((await ledger.listTransactions(as(shop), "2026-11")).filter((l) => l.money.amount === "20.00")).toHaveLength(2);
   });
 
