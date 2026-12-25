@@ -9,6 +9,12 @@ The table `usage` (`migrations/008_usage.sql`) is where the weekly report gets i
 | `review` | Each decision by a person: accepted or corrected, and the minutes, if they said | The door, in the transaction of the decision |
 | `call` | Each call from an AI app that did something. Their app pays for its model | The MCP server |
 
+## The founders' brief
+
+Every morning at 6:00 UTC the schedule asks whether last week's brief is there. If not, `src/founder-brief.ts` makes it, keeps it in `founder_briefs` and sends it to `ALERT_EMAIL`. So it comes on Monday, or on the first day that works again. It is sent once.
+
+One page: what is over a limit, what moved most, the week beside the week before, how far shops came, and last month's money. The limits are copied from `venture/docs/metrics.md` and `unit-economics.md`. Change them there first. With no `ALERT_EMAIL` it is only kept.
+
 ## One ID per job
 
 A message, a close, or an app's call starts a job and gives it a `correlation_id`. Whatever follows takes it over: the close a message started, the expense that waits for the accountant, the decision, the worker's answer afterwards. A month that is sent back and started again is a new job.

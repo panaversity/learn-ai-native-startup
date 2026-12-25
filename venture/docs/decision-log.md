@@ -98,6 +98,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | The plugin goes without "business or personal" | ship the draft; leave it out | an academy rail | No qualified person approved it | a test refuses it | the expert's approval |
 | 2026-12-25 | **Our one channel** | accountants; writing to shops; shops tell shops; a directory; a marketplace; traders' groups | **open: mine, before reading the comparison** | - | none | three experiments |
 | 2026-12-25 | The outreach schedule runs on GitHub and sees IDs only | a Cron Trigger in the product; a scheduled Claude task; GitHub | AI, technical. *I may choose another* | People's addresses don't belong in the shops' database | the tracker refuses anything else | more than a person can send by hand |
+| 2026-12-25 | **The Launch gate: go on, or stay?** | Scale; stay in Launch | **open: mine.** The AI proposes "stay" | `launch-gate.md`: none of the three parts has real evidence | none | a paying shop, and staging |
+| 2026-12-25 | Our week, the bug rules and the spec template | longer sprints; no template | the co-founder's suggestion, *not accepted by me yet* | A month's close sets the rhythm | none | two weeks of working by it |
+| 2026-12-25 | The brief goes to the alarm address | an address of its own; a page | AI, technical | One more setting less, and the same person reads both | a test | a second founder |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 42
+
+- The founders' brief comes by itself every week. Our week, spec template and bug rules are written.
+- The Launch gate is prepared and not passed.
+- Next: step 43, learning, and the founder's rules for it.
+
 ## 2026-12-25, step 41
 
 - An outreach routine that can't send, three planned experiments, a funnel. No channel is chosen.
