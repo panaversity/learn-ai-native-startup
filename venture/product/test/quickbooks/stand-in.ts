@@ -9,7 +9,7 @@ type Row = Record<string, any>;
 type Company = { rows: Record<string, Row[]>; seen: Map<string, Row>; access: string; refresh: string };
 const companies = new Map<string, Company>();
 const codes = new Map<string, string>();
-let next = 100;
+let next = crypto.getRandomValues(new Uint32Array(1))[0]!; // test files share one database, and a company of theirs may be connected once
 export const calls: { method: string; realm: string; path: string; body?: Row }[] = [];
 /** What goes wrong next. "after": it was posted, and we never hear so. */
 export const trouble: { posts: ("after" | "before" | "refuse" | "busy")[]; expired: boolean } = { posts: [], expired: false };
@@ -27,7 +27,8 @@ export async function theirs(shop: Shop, realm = String(900_000 + (next += 1))):
       JournalEntry: [], Preferences: [{ AccountingInfoPrefs: {} }], Other: [],
     },
   });
-  await keepTokens(env, shop.companyId, "olive", "quickbooks", { account: realm, access: companies.get(realm)!.access, refresh: companies.get(realm)!.refresh, until: Date.now() + 3_600_000 });
+  const kept = await keepTokens(env, shop.companyId, "olive", "quickbooks", { account: realm, access: companies.get(realm)!.access, refresh: companies.get(realm)!.refresh, until: Date.now() + 3_600_000 });
+  if (!kept) throw new Error("The test gave two shops one QuickBooks company");
   return realm;
 }
 export const at = (realm: string) => companies.get(realm)!;
