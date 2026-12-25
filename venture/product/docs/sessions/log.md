@@ -2,6 +2,13 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 47, enterprise
+
+- Built: sign-in with a company's own provider (OIDC and SAML), a sandbox that starts again each night, customer and buyer documents.
+- Trap: one of the SAML library's imports is misread by the test loader, but not by the real bundle. `vitest.config.ts` bundles it.
+- Waits: a real provider, real talks, a lawyer. The provider's secret isn't encrypted by us yet.
+- Next: step 48.
+
 ## 2026-12-25, step 46, our own workers
 
 - Built: our company as a tenant, `triager` and `renewer`, a desk and an alarm for what nobody took.

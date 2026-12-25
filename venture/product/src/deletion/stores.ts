@@ -48,14 +48,17 @@ export async function eraseStores(env: Env, order: Order): Promise<Left | null> 
   const { companyId } = order;
   const { whole, plan } = found;
   if (order.step === "begin" && whole) await coordinator(env).stop(companyId);
-  if (order.step === "erase") {
-    for (const id of plan.jobs) await (await instance(env, id))?.delete();
-    for (const c of plan.conversations) await env.CLOSEBOOK_WORKER.getByName(conversationName(companyId, c)).erase().catch(() => {}); // it ends itself, and with it this call. `look` says whether it worked
-    for (const m of plan.members) await draftsObject(env, companyId, m).erase();
-    const files = whole ? await keysUnder(env.RECEIPTS, prefixOf(companyId)) : plan.files.map((f) => prefixOf(companyId) + f);
-    for (let i = 0; i < files.length; i += 1000) await env.RECEIPTS.delete(files.slice(i, i + 1000));
-  }
+  if (order.step === "erase") await eraseParts(env, companyId, whole, plan);
   // Last of all, once the shop is gone from the database: nothing can come in for it any more.
   if (order.step === "end" && whole) await coordinator(env).forget(companyId);
   return look(env, companyId, whole, plan);
+}
+
+/** Who may call it checks first: a plan of the tables' owner above, or the database's own mark on a sandbox. */
+export async function eraseParts(env: Env, companyId: string, whole: boolean, plan: Plan): Promise<void> {
+  for (const id of plan.jobs) await (await instance(env, id))?.delete();
+  for (const c of plan.conversations) await env.CLOSEBOOK_WORKER.getByName(conversationName(companyId, c)).erase().catch(() => {}); // it ends itself, and with it this call. `look` says whether it worked
+  for (const m of plan.members) await draftsObject(env, companyId, m).erase();
+  const files = whole ? await keysUnder(env.RECEIPTS, prefixOf(companyId)) : plan.files.map((f) => prefixOf(companyId) + f);
+  for (let i = 0; i < files.length; i += 1000) await env.RECEIPTS.delete(files.slice(i, i + 1000));
 }

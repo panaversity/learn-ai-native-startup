@@ -12,6 +12,7 @@ import { database } from "./db.ts";
 import { openDoor } from "./doors.ts";
 import { escape, fromElsewhere, goTo, page, signInFirst } from "./html.ts";
 import { may, ROLES } from "./roles.ts";
+import { providerFor } from "./sso-page.ts";
 import { type Tenant, type Visitor, visitorOf } from "./tenant.ts";
 
 const back = '<p><a href="/">Back</a></p>';
@@ -19,7 +20,7 @@ const sorry = (status: number, why: string) => page(status, "That didn't work", 
 const Email = z.string().trim().toLowerCase().pipe(z.email());
 
 /** Only our own pages that need a sign-in. Anything else is dropped, so a link can't send people elsewhere. */
-const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|keys|ai-apps|billing|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
+const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|keys|sso|desk|ai-apps|billing|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
 
 /** An AI app sent them here. After signing in they go back to the app's own request, which is then checked from the start. */
 function whereNext(params: URLSearchParams): string {
@@ -34,13 +35,24 @@ function signInForm(next: string, email?: string, problem = "", status = 200): R
   const note = problem && `<p><strong>${escape(problem)}</strong></p>`;
   return page(status, "Sign in to CloseBook", email
     ? `${note}<p>We sent a code to ${escape(email)}.</p><form method="post" action="/sign-in">${hidden}<input type="hidden" name="email" value="${escape(email)}"><label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" required></label><button>Sign in</button></form>`
-    : `${note}<form method="post" action="/sign-in">${hidden}<label>Your email <input name="email" type="email" autocomplete="email" required></label><button>Send me a code</button></form>`);
+    : `${note}<form method="post" action="/sign-in">${hidden}<label>Your email <input name="email" type="email" autocomplete="email" required></label><button>Send me a code</button> <button name="how" value="company">Sign in with my company</button></form>`);
 }
 
 async function signIn(request: Request, env: Env, fields: Record<string, string>): Promise<Response> {
   const next = nextPage(fields.next);
   const email = Email.safeParse(fields.email);
   if (!email.success) return signInForm(next, undefined, "Please check the email address.", 400);
+  if (fields.how === "company") {
+    const provider = await providerFor(env, email.data);
+    const out = provider && (await callAuth(env, request, "/sign-in/sso", { providerId: provider.providerId, callbackURL: `${env.BASE_URL}${next}`, errorCallbackURL: `${env.BASE_URL}/sign-in?sso=failed` }));
+    if (out?.status === 429) return sorry(429, "Too many tries. Please wait a minute.");
+    const { url } = out?.ok ? ((await out.json()) as { url?: string }) : {};
+    if (!out || !url?.startsWith("https://")) return signInForm(next, undefined, "This company hasn't set that up here. Use a code.", 400);
+    // A form may only lead to our own pages, so the browser goes on from this one.
+    const on = page(200, "On to your company", `<meta http-equiv="refresh" content="0;url=${escape(url)}"><p><a href="${escape(url)}">Go on to your company's sign-in</a></p>`);
+    for (const cookie of out.headers.getSetCookie()) on.headers.append("set-cookie", cookie);
+    return on;
+  }
   if (fields.code === undefined) {
     const sent = await callAuth(env, request, "/email-otp/send-verification-otp", { email: email.data, type: "sign-in" });
     if (sent.status === 429) return sorry(429, "Too many codes. Please wait a minute.");
@@ -85,6 +97,7 @@ ${can("manage_documents") ? '<h2>Documents</h2><p><a href="/documents">Your shop
 ${can("import_records") ? '<h2>Records</h2><p><a href="/records">Bring in a month from your bank, or take back a wrong expense</a></p>' : ""}
 ${can("read_access") ? '<h2>Access</h2><p><a href="/access">Who can get in, and who did</a></p>' : ""}
 ${can("manage_billing") ? '<h2>Plan and payment</h2><p><a href="/billing">Your plan, your months and what they cost</a></p>' : ""}
+${can("manage_sso") ? '<h2>Your company\'s own sign-in</h2><p><a href="/sso">OpenID Connect or SAML, for larger companies</a></p>' : ""}
 ${can("manage_keys") ? '<h2>Your own software</h2><p><a href="/keys">Keys, addresses we tell, and our workers</a></p>' : ""}
 <h2>AI apps</h2><p>To connect one, give it this address: <code>${env.BASE_URL}/mcp</code></p>${can("manage_ai_apps") ? '<p><a href="/ai-apps">What apps are told about this shop, and who may connect one</a></p>' : ""}${apps.length ? apps.map((a) => form("/disconnect", `${escape(a.name)} <input type="hidden" name="clientId" value="${escape(a.clientId)}">`, "Disconnect")).join("") : `<p>To use CloseBook in Claude, ChatGPT or another AI app, add this address there as a connector: ${escape(mcpUrl(env))}</p>`}
 ${rest}`);
@@ -156,7 +169,7 @@ export async function pages(request: Request, env: Env): Promise<Response | null
   if (isPost && fromElsewhere(request, env)) return sorry(403, "This came from another site.");
   const fields = isPost ? Object.fromEntries([...(await request.formData())].map(([k, v]) => [k, String(v)])) : {};
 
-  if (url.pathname === "/sign-in") return isPost ? signIn(request, env, fields) : signInForm(whereNext(url.searchParams));
+  if (url.pathname === "/sign-in") return isPost ? signIn(request, env, fields) : signInForm(whereNext(url.searchParams), undefined, url.searchParams.has("sso") ? "Your company's sign-in didn't let you in. Use a code, or ask an owner." : "");
   const visitor = await visitorOf(request, env);
   if (visitor.kind === "stranger") return url.pathname === "/connect" ? signInForm(whereNext(url.searchParams)) : signInFirst(url.pathname);
   if (url.pathname === "/connect") return isPost ? answerConnect(request, env, visitor, fields) : askToConnect(env, visitor, url.search.slice(1));

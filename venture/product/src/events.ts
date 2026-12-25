@@ -5,6 +5,7 @@ import { watchCanary } from "./learning/releases.ts";
 import { startDream } from "./learning/dream.ts";
 import { tellFounders, weekToTell } from "./founder-brief.ts";
 import { reported, watchRenewal } from "./company/desk.ts";
+import { resetSandbox } from "./sandbox.ts";
 import { z } from "zod";
 import { handleWhatsApp, type InMessage } from "./channels/whatsapp.ts";
 import { sendWaiting, wakeSender } from "./channels/send.ts";
@@ -85,7 +86,8 @@ export type Work =
   | { kind: "send"; companyId: string }
   | { kind: "dream"; companyId: string; week: string }
   | { kind: "report"; companyId: string; feedbackId: string }
-  | { kind: "founder_brief"; week: string };
+  | { kind: "founder_brief"; week: string }
+  | { kind: "sandbox" };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
 export const recordEvent = (q: Query, companyId: string, e: { id: string; type: string; payload: OurEvent["payload"] }) =>
@@ -151,6 +153,7 @@ async function perform(work: Work, env: Env): Promise<void> {
     case "webhooks": return sendWebhooks(env, work.companyId);
     case "dream": return startDream(env, { companyId: work.companyId, week: work.week });
     case "report": return reported(env, work.companyId, work.feedbackId);
+    case "sandbox": return resetSandbox(env).then(() => {});
     case "founder_brief": return tellFounders(env, work.week);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
@@ -206,6 +209,7 @@ export async function onSchedule(env: Env, cron: string, at: Date): Promise<void
   }
   await expireSignIns(env).catch((error) => logFailure("old sign-ins couldn't be deleted", error)); // it must not hold up a close
   const shops = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string; member_id: string; close_day: number }>("SELECT company_id, member_id, close_day FROM close_schedule"));
+  if (env.SANDBOX_COMPANY) await env.EVENTS.send({ kind: "sandbox" } satisfies Work);
   await env.EVENTS.send({ kind: "founder_brief", week: weekToTell(at) } satisfies Work);
   if (learning(env) && at.getUTCDay() === 1) {
     const all = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));

@@ -18,6 +18,7 @@ const WORDS: Record<string, string> = {
   connection_made: "Connected", connection_ended: "Disconnected", document_deleted: "Took out a document",
   worker_active: "Let a worker work again", worker_suspended: "Paused a worker", worker_retired: "Retired a worker",
   conversation_deleted: "Deleted a conversation", exported: "Made a copy of the shop's records", work_stopped: "Stopped new work", work_resumed: "Let work go on", retention_set: "Changed how long data is kept",
+  sso_on: "Turned on sign-in with the company's own provider", sso_off: "Turned off sign-in with the company's own provider",
   access_confirmed: "Confirmed who has access",
 };
 

@@ -10,6 +10,7 @@ import { whatsappWebhook } from "./channels/whatsapp.ts";
 import { pages } from "./pages.ts";
 import { feedbackPage } from "./feedback.ts";
 import { deskPage } from "./company/desk-page.ts";
+import { ssoPage } from "./sso-page.ts";
 import { recordsPage } from "./records-page.ts";
 import { documentsPage } from "./search/documents-page.ts";
 import { quickBooksPage } from "./dsor/quickbooks/connect-page.ts";
@@ -35,6 +36,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   const { pathname } = new URL(request.url);
   if (pathname.startsWith("/api/v1/tools/") || pathname === "/api/v1/openapi.json") return publicApi(request, env);
   if (pathname === "/quickbooks" || pathname === "/quickbooks/back") return quickBooksPage(request, env);
+  if (pathname === "/sso") return ssoPage(request, env);
   if (pathname === "/keys") return keysPage(request, env);
   if (pathname === "/ai-apps") return aiAppsPage(request, env);
   if (pathname.startsWith("/api/v1/")) return api(request, env);

@@ -40,7 +40,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `access_reviews` | Which list of people and roles an owner confirmed, for which month | shop |
 | `retention` | How long each kind of data is kept. The same for every shop, and no shop's data | not at all: written only by the tables' owner |
 | `erasures` | What was deleted, where, when and at whose request. No words | stays |
-| schema `auth`: users, sessions, shops, invitations, apps and their tokens | Sign-in. Another login than the Worker's own, and neither can read the other's | shop. A person who is in another shop too stays |
+| schema `auth`: users, sessions, shops, invitations, apps and their tokens, a company's own identity provider | Sign-in. Another login than the Worker's own, and neither can read the other's | shop. A person who is in another shop too stays |
 
 ## Everything else
 

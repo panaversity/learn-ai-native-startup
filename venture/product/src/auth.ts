@@ -1,6 +1,7 @@
 // Why: sign-in, companies, roles and invitations, with Better Auth. Its tables are in their own schema,
 // reached by their own database role, which can't read the books.
 import { mcp, requireMcpAuth } from "@better-auth/mcp";
+import { sso } from "@better-auth/sso";
 import { type BetterAuthOptions, betterAuth } from "better-auth";
 import { emailOTP } from "better-auth/plugins/email-otp";
 import { organization } from "better-auth/plugins/organization";
@@ -46,6 +47,15 @@ export function authOptions(env: Env, pool: Pool) {
         create: {
           // A new sign-in opens one of the person's companies, if they have any.
           before: async (session, ctx) => {
+            const providerId = ctx?.path?.startsWith("/sso/") ? (ctx.params as { providerId?: string } | undefined)?.providerId : undefined;
+            if (ctx?.path?.startsWith("/sso/")) {
+              // Whoever a company's provider signs in is let into that company alone. A person who is also elsewhere uses a code,
+              // or else one company's provider could open another company's books.
+              const provider = providerId && (await ctx.context.adapter.findOne<{ organizationId: string }>({ model: "ssoProvider", where: [{ field: "providerId", value: providerId }] }));
+              const theirs = await ctx.context.adapter.findMany<{ organizationId: string }>({ model: "member", where: [{ field: "userId", value: session.userId }] });
+              if (!provider || theirs.some((m) => m.organizationId !== provider.organizationId)) return false;
+              return { data: { ...session, activeOrganizationId: provider.organizationId } };
+            }
             const [first] = (await ctx?.context.adapter.findMany<{ organizationId: string }>({ model: "member", where: [{ field: "userId", value: session.userId }], limit: 1 })) ?? [];
             return { data: { ...session, activeOrganizationId: first?.organizationId ?? null } };
           },
@@ -70,6 +80,18 @@ export function authOptions(env: Env, pool: Pool) {
         },
         sendInvitationEmail: ({ id, email, role, organization }) =>
           mail.send(env, { to: email, subject: "An invitation to CloseBook", text: `You are invited to join ${withoutLinks(organization.name.replace(/\s+/g, " "))} on CloseBook as ${role}.\n\nSign in with this email address to accept:\n${env.BASE_URL}/invitation/${id}\n\nIt works for seven days.` }),
+      }),
+      // A larger company's own identity provider: src/sso-page.ts, docs/sso.md
+      sso({
+        providersLimit: 5,
+        domainVerification: { enabled: true, tokenPrefix: "closebook" },
+        organizationProvisioning: { getRole: async () => "viewer" as never }, // the least. An owner gives more
+        saml: { requireTimestamps: true, allowIdpInitiated: false, algorithms: { onDeprecated: "reject" } },
+        // It speaks for its own proven domain only. The library lets it name any address.
+        resolveUser: async ({ providerId, providerUser }, { database }) => {
+          const p = await database.findOne<{ domain: string; domainVerified: boolean | null }>({ model: "ssoProvider", where: [{ field: "providerId", value: providerId }] });
+          return p?.domainVerified && providerUser.email.toLowerCase().endsWith(`@${p.domain}`) ? { action: "continue" } : { action: "reject", code: "not_your_domain" };
+        },
       }),
       // AI apps, such as Claude and ChatGPT, sign a person in here and get a token for one shop.
       jwt({ disableSettingJwtHeader: true }),
@@ -119,8 +141,8 @@ export function callAuth(env: Env, request: Request, path: string, body: object)
 
 // AI apps ----------------------------------------------------------------------
 
-/** The library's routes that an AI app or its browser calls. The rest stay closed. */
-const OPEN = /^\/(\.well-known\/(oauth-protected-resource(\/mcp)?|(oauth-authorization-server|openid-configuration)\/api\/auth)|api\/auth\/(jwks|oauth2\/(authorize|token|register|revoke)))$/;
+/** The library's routes that an AI app, an identity provider or its browser calls. The rest stay closed. */
+const OPEN = /^\/(\.well-known\/(oauth-protected-resource(\/mcp)?|(oauth-authorization-server|openid-configuration)\/api\/auth)|api\/auth\/(jwks|oauth2\/(authorize|token|register|revoke)|sso\/callback\/[\w-]{36}|sso\/saml2\/sp\/acs\/[\w-]{36}))$/;
 export const forAiApps = (pathname: string) => OPEN.test(pathname);
 export const authorizeApp = (request: Request, env: Env) => withAuth(env, (auth) => auth.handler(request));
 
