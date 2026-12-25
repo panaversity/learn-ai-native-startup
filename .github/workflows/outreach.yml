@@ -1,4 +1,4 @@
-# Tells the founder on Monday, Wednesday and Friday who is due a message, by ID only. It drafts and sends nothing.
+# Tells the founder on Monday, Wednesday and Friday who is due a message, by ID only, and shows the pipeline. It drafts and sends nothing.
 # GitHub runs a schedule only on the repository's main branch.
 name: outreach
 on:
@@ -17,3 +17,5 @@ jobs:
         with:
           node-version: 24
       - run: node venture/product/scripts/outreach.ts due | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: node venture/product/scripts/content.ts report | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: node venture/product/scripts/content.ts check

@@ -117,6 +117,9 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **What we promise in a contract** (step 47) | numbers now; aims without a remedy; nothing until measured | **open: mine.** Drafted: nothing until measured | The real service has never run | A load test on one computer | Three months of real service |
 | 2026-12-25 | A person in two companies can't come in through either company's provider (step 47) | let them in to that company only; refuse | AI, technical | A provider that controls the mailbox could otherwise open another company's books through the same account | Tests | Accounts that belong to a company |
 | 2026-12-25 | New people from a provider are viewers (step 47) | viewer; role from the provider; nobody before an owner says so | AI, technical | The least that still works | None | A buyer who needs roles from their provider |
+| 2026-12-25 | **Which segments now** (step 48) | accounting firms and their shops; chains; everybody who asks | **open: mine.** Drafted: the first two, and nothing else | No segment has any proof yet, so a third would be a guess on a guess | None | Ten talks |
+| 2026-12-25 | **Our voice** (step 48) | a careful bookkeeper; a bold AI company; the founder's own way of writing | **open: mine** | Drafted from our security page. I have written nothing public yet | None | I read it aloud and wouldn't say it |
+| 2026-12-25 | A number in a post needs a claim with a file behind it, or the check stops it (step 48) | trust the author; a check in code | AI, technical | It caught a wrong proof in the AI's own first draft | That catch | It stops good texts too often |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

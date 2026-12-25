@@ -2,6 +2,13 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 48, go to market
+
+- Built: a content check with proofs, approval of the exact words, and a weekly report by segment, step and channel.
+- The check stopped the AI's first piece: it named a proof file that doesn't exist.
+- Waits: interviews, and the founder's voice.
+- Next: step 49.
+
 ## 2026-12-25, step 47, enterprise
 
 - Built: sign-in with a company's own provider (OIDC and SAML), a sandbox that starts again each night, customer and buyer documents.

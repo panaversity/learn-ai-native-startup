@@ -53,6 +53,8 @@
     "eval:privacy": "node scripts/privacy-eval.ts",
     "knowledge": "node scripts/publish-knowledge.ts",
     "outreach": "node scripts/outreach.ts",
+    "content": "node scripts/content.ts",
+    "pipeline": "node scripts/content.ts report",
     "skills": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/publish-skills.ts",
     "record:retrieval": "node scripts/record-retrieval.ts"
   },
