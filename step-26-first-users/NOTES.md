@@ -33,6 +33,23 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 
 **Found by the founder, in the first minute of using it:** every form on our own pages was refused in a real browser, sign-in too, since step 20. The tests made their own requests, so none of them saw it. A test in a real browser now does, and failed first.
 
+## Screenshots of the demo
+
+**The AI took these on 2026-12-25,** in a real browser on its own computer, with `npm run demo -- --local`. The shop and both people are made up, and a script played them. They show that the pages work. They aren't a pilot, and aren't production.
+
+| Picture | What it shows |
+| --- | --- |
+| `local-1-sign-in.png` | Sign-in, with a code by email and no password |
+| `local-2-new-shop.png` | A new shop's home page |
+| `local-3-accountant-joined.png` | The accountant has accepted the invitation |
+| `local-4-records.png` | The owner brings in a month: two balances and three files |
+| `local-5-accountant-checks-records.png` | The accountant sees every line before it counts |
+| `local-6-connect-an-ai-app.png` | What a person agrees to when they connect an AI app. Here it is a test app |
+| `local-7-accountant-signs.png` | The month, ready to sign. Four lines stay open, because no expert has approved a rule yet |
+| `local-8-signed-once.png` | The same link after signing: it works once |
+
+**Still missing, for steps 22 and 23:** `claude.png` and `chatgpt.png`. They must come from the real apps, in the founder's own account.
+
 ## Known gaps
 
 - **`check:walls` has only run against this computer.** The checklist asks for production.
