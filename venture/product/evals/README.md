@@ -7,4 +7,4 @@
 1. Put the key in `.dev.vars`.
 2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`.
 
-It needs 18 of 20. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. `npm run eval:tools -- --check` checks the file without a key.
+It needs 18 of 20. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.

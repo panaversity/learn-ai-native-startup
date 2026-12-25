@@ -6,6 +6,7 @@ import { may } from "../roles.ts";
 import { database, type Db, type Query } from "../db.ts";
 import { openDoor, WAITS } from "../doors.ts";
 import type { Door, Outcome } from "../dsor/door.ts";
+import { MONTH_HOLDS } from "../dsor/operations.ts";
 import type { Caller, LedgerPort } from "../dsor/port.ts";
 import { recordEvent, relay } from "../events.ts";
 import { logFailure, logJob } from "../log.ts";
@@ -82,15 +83,19 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
 
     const read = await step.do("read and match the month", retry, async () => {
       const closed = await door.read(caller, "list_transactions", async (books) => (await books.statement(caller, period))?.closed ?? false);
-      return { closed: closed.status === "OK" && closed.value, draft: await this.draft(door, caller, period, new Map()) };
+      const draft = await this.draft(door, caller, period, new Map());
+      const lines = draft.entries.length + draft.openLines.length + draft.questions.length;
+      return { closed: closed.status === "OK" && closed.value, lines, draft: lines > MONTH_HOLDS ? null : draft };
     });
     if (read.closed) return { status: "closed", why: "The books already show it as closed" };
+    const first = read.draft;
+    if (!first) return { status: "needs_person", why: `${period} has ${read.lines} lines to book, and one close holds ${MONTH_HOLDS}. Nobody was asked anything` };
 
-    if (read.draft.questions.length) {
-      const asked = await step.do("ask the owner", retry, () => this.ask(id, caller, period, read.draft, correlationId));
+    if (first.questions.length) {
+      const asked = await step.do("ask the owner", retry, () => this.ask(id, caller, period, first, correlationId));
       if (asked > 0) {
         await step.do("send the questions", retry, () => this.send(companyId));
-        await say("waiting_owner", `Asked the owner about ${read.draft.questions.map((q) => q.bankId).join(", ")}`);
+        await say("waiting_owner", `Asked the owner about ${first.questions.map((q) => q.bankId).join(", ")}`);
         for (let round = 0; round <= REMINDERS; round += 1) {
           await this.waitFor(step, `answers, round ${round}`, "answers", reminderMs, async () => !!(await this.gone(door, caller)) || (await this.unanswered(id, companyId)) === 0);
           const gone = await stillAllowed(`After round ${round}`);

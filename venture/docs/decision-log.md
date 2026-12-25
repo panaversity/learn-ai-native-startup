@@ -60,6 +60,7 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | No domain, no paid plan and no deploy for now. A free demo from the founder's computer instead. | Pay for a domain and Cloudflare's plan now; Vercel; `workers.dev` without email | me. The way it is built is the co-founder's | This is for a hackathon, and no shop waits | `npm run demo` | The first shop that says yes |
 | 2026-12-25 | The AI's part of steps 28 to 35 comes before the pilots and before the verdict of step 27. | Find pilots first; stop at step 27 | me | I do my own part of steps 1 to 35 in one go afterwards | My instruction in chat. The co-founder's view is in `pmf-verdict.md`, section 7 | An interview or pilot that changes the idea |
 | 2026-12-25 | **The verdict: launch, adjust, pivot or go back** | The four the step allows | **open: mine** | | No pilots yet | |
+| 2026-12-25 | Seven debts are fixed now, seven go with later steps, four are kept until a date. The rule: would a customer feel it at 50 shops? | Fix all; fix only what a customer reported | the co-founder, with my general go-ahead. For me to argue, one by one | The rest costs nothing yet, or a later step does it anyway | `product/docs/debt-audit.md`, measured | The event named beside each debt |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

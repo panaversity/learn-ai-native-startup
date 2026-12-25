@@ -1,0 +1,52 @@
+# Debt plan
+
+**2026-12-25, by the AI, for the founder to argue.** The founder hasn't rejected or accepted any finding yet. The findings are in `debt-audit.md`.
+
+**The rule for sorting:** would a customer feel it at 50 shops? Then now. Does a later step need it anyway? Then alongside. Otherwise we keep it, with a date.
+
+## Fix now: sprint 1, done on 2026-12-25
+
+| # | What changed | The test that failed first, in `test/debt/` |
+| --- | --- | --- |
+| D1 | Each failed try doubles the wait, from two minutes to six hours. Never given up, and tried at once when the person writes to us. The limit of twenty holds | "doesn't stand in the way of other people's messages", "is tried again less and less often" |
+| D2 | All lines in one statement: 607 connections became fewer than 12 | "takes 300 bank lines" |
+| D3 | All entries in one statement: 302 statements became fewer than 6 | "posts 300 entries" |
+| D4 | The month is read once: 16 connections became 4 | "a month's report" |
+| D5 | The sweep gives each shop to the queue | "the ten-minute sweep" |
+| D6 | A month too large is refused before anybody is asked | "a month too large" |
+| D17 | Actions named by exact commit. CI runs on every push and pull request, with the walls and the tool eval as steps of their own | None: it is a setting |
+
+The migration, `011_retry_later.sql`, adds two columns with constant values. That doesn't rewrite the table, and the code before it goes on working. **It wasn't tested on a Neon branch from production, because there is no production.**
+
+## Fix in parallel
+
+| # | Sprint | With |
+| --- | --- | --- |
+| D9 Three connections for one read | 2 | Step 35, when the load test shows what it costs |
+| D7 Nobody hears about lost work | 2 | Step 35, alerts |
+| D15 A budget in dollars | 2 | Step 29, the platform |
+| D16 Nothing is deleted | 2 | Step 30, deletion |
+| D18 The lab ships with the product | 2 | Step 29, which gives us our own model comparison |
+| D12 Recorded answers | 3 | As soon as there is a key: about a dollar |
+| D13 One real email, one real message | 3 | Staging |
+
+## Acceptable debt
+
+| # | Why we keep it | Look again | What makes it urgent sooner |
+| --- | --- | --- | --- |
+| D8 One coordinator | One switch that stops everything is worth more than speed we don't need | 2027-06-30 | 200 shops |
+| D10 No index by month | 2 ms, measured. Each index also costs something at every write | 2027-06-30 | A shop's month takes over 50 ms in the traces of step 35 |
+| D11 One bank account for each shop | A wrong guess about how shops use two would be worse. We ask before the contract | 2027-03-31, or the first interviews | The first shop with two accounts that wants to sign |
+| D14 No large index without a stop | No table is large | 2027-06-30 | A table with a million rows |
+
+## How to block a merge to `main`
+
+Only the owner of the repository can do it, once:
+
+1. On GitHub: **Settings → Rules → Rulesets → New branch ruleset**.
+2. Name it `main`, set it to **Active**, and under **Target branches** add the default branch.
+3. Tick **Require a pull request before merging** and **Require status checks to pass**.
+4. Under the second, add the check with the name **check**. It is in the list after it has run once.
+5. **Create.** Then open a pull request with a broken test, and see that the button stays grey.
+
+If you sync your fork with the academy, use a pull request for that too, or allow yourself to bypass the rule.

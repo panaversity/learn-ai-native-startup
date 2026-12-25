@@ -23,17 +23,19 @@ const SUBJECT: Record<string, string> = {
 
 export async function sendWaiting(env: Env, companyId: string): Promise<void> {
   const db = database(env.DATABASE_URL);
+  // Each try doubles the wait before the next, from two minutes to six hours. It is never given up.
   // Taken first, in one statement, so two senders at the same moment never hold the same message.
   const rows = await db.tx(companyId, (q) =>
-    q<Row>(`UPDATE outbox SET claimed_at = now() WHERE message_id IN (
-        SELECT message_id FROM outbox WHERE sent_at IS NULL AND (claimed_at IS NULL OR claimed_at < now() - interval '2 minutes')
-        ORDER BY created_at, message_id LIMIT 20 FOR UPDATE SKIP LOCKED)
-      RETURNING message_id, to_member, kind, ref, body, nudged_at`));
+    q<Row>(`WITH turn AS MATERIALIZED ( -- chosen once. As a plain subquery, Postgres chose again for each row, and the limit was lost
+        SELECT message_id FROM outbox WHERE sent_at IS NULL AND next_try_at <= now() AND (claimed_at IS NULL OR claimed_at < now() - interval '2 minutes')
+        ORDER BY next_try_at, created_at, message_id LIMIT 20 FOR UPDATE SKIP LOCKED)
+      UPDATE outbox SET claimed_at = now(), tries = tries + 1, next_try_at = now() + least(interval '2 minutes' * 2 ^ least(tries, 10), interval '6 hours')
+      WHERE message_id IN (SELECT message_id FROM turn) RETURNING message_id, to_member, kind, ref, body, nudged_at`));
   for (const row of rows) {
     try {
       await send(env, companyId, row);
     } catch (error) {
-      logFailure(`message ${row.message_id} wasn't sent, and will be tried again`, error); // its claim runs out by itself
+      logFailure(`message ${row.message_id} wasn't sent, and will be tried again`, error); // when its time comes
     }
   }
 }
@@ -66,7 +68,7 @@ async function send(env: Env, companyId: string, row: Row): Promise<void> {
 }
 
 /** Messages held back until the member wrote again. */
-export const releaseHeld = (q: Query, memberId: string) => q("UPDATE outbox SET claimed_at = NULL WHERE to_member = $1 AND sent_at IS NULL", [memberId]);
+export const releaseHeld = (q: Query, memberId: string) => q("UPDATE outbox SET claimed_at = NULL, tries = 0, next_try_at = now() WHERE to_member = $1 AND sent_at IS NULL", [memberId]);
 
 async function fullText(env: Env, tx: ReturnType<typeof database>["tx"], companyId: string, row: Row): Promise<string> {
   const body = withoutLinks(row.body, env.BASE_URL);

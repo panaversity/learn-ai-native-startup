@@ -159,9 +159,7 @@ export class Door {
       const { ledger } = await this.company(caller);
       if ((await ledger.statement(caller, period))?.closed) return (await this.refuse(caller, "receive_lines", "PERIOD_CLOSED", `${period} is closed. Event ${eventId}`)) as Extract<Outcome, { status: "DENIED" }>;
       await this.o.db.tx(companyId, (q) => this.audit(q, caller, { kind: "decision", operation: "receive_lines", outcome: "ALLOW", reason: `event ${eventId}, ${lines.length} lines` }));
-      let added = 0;
-      for (const line of lines) if ((await ledger.addBankLine(caller, period, line)) === "added") added += 1;
-      return { status: "OK" as const, value: added };
+      return { status: "OK" as const, value: await ledger.addBankLines(caller, period, lines) };
     });
   }
 

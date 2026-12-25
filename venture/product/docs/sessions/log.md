@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 28: the debt
+
+- **Changed:** messages are retried less and less often, bank lines and entries go in one statement each, the report reads a month once, the sweep gives each shop to the queue, a month too large is refused first, CI on every push, and the eleventh migration.
+- **Tests:** 349, of which 2 are the expected failures from step 16. New: `test/debt/`.
+- **Decisions:** the sorting in `docs/debt-plan.md`, by the AI, for the founder to argue.
+- **Unfinished:** the rule on `main`, and recorded answers for the tool eval.
+- **Surprises:** `LIMIT 20` in a subquery that also locks took 26 rows. Postgres chose again for each row.
+
 ## 2026-12-25, step 26: our own forms were refused
 
 - **Changed:** our pages now send `referrer-policy: same-origin`.

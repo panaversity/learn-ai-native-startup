@@ -67,6 +67,7 @@ export type Work =
   | { kind: "expense"; companyId: string; memberId: string; proposalId: string; correlationId?: string }
   | { kind: "usage"; companyId: string; row: Usage }
   | { kind: "people_changed"; companyId: string; memberId: string }
+  | { kind: "sweep"; companyId: string }
   | { kind: "send"; companyId: string };
 
 /** Call it in the transaction that makes the change, so that both happen or neither. */
@@ -125,6 +126,7 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
+    case "sweep": return relay(env, work.companyId).then(() => sendWaiting(env, work.companyId));
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {
       const state = await env.CLOSEBOOK_WORKER.getByName(conversationName(work.companyId, work.conversationId)).reply(work.operationId);
@@ -160,9 +162,8 @@ export async function consume(batch: MessageBatch<Work>, env: Env): Promise<void
 export async function onSchedule(env: Env, cron: string, at: Date): Promise<void> {
   if (cron !== "0 6 * * *") {
     const all = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));
-    for (const { company_id: id } of all) {
-      await relay(env, id).then(() => sendWaiting(env, id)).catch((error) => logFailure(`sending for ${id} failed`, error));
-    }
+    // Each shop is work of its own: one that fails, or a long list, holds up nobody.
+    for (let from = 0; from < all.length; from += 100) await env.EVENTS.sendBatch(all.slice(from, from + 100).map((c) => ({ body: { kind: "sweep", companyId: c.company_id } satisfies Work })));
     return;
   }
   const shops = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string; member_id: string; close_day: number }>("SELECT company_id, member_id, close_day FROM close_schedule"));

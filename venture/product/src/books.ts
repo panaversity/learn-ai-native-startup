@@ -28,7 +28,10 @@ export const Answer = z.object({
 });
 export type Answer = z.infer<typeof Answer>;
 
-type Books = { ledger: LedgerPort; caller: Caller; role: Role; currency: string; today: string };
+type Books = Read & { role: Role; currency: string; today: string };
+type Read = { ledger: LedgerPort; caller: Caller };
+const readMonth = ({ ledger, caller }: Read, period: string) =>
+  Promise.all([ledger.listAccounts(caller), ledger.listBooked(caller, period), ledger.listTransactions(caller, period), ledger.statement(caller, period)]);
 type Line = { entry: BookedEntry; account: Account; minor: bigint };
 type Month = { total: bigint | null; lines: Line[]; closed: boolean; gaps: string[] };
 
@@ -54,9 +57,9 @@ function matching(lines: Line[], accounts: Account[], only: string): Line[] {
   return lines.filter((l) => [l.entry.description, l.entry.supplier ?? "", l.account.name].some((t) => t.toLowerCase().includes(word)));
 }
 
-async function month(q: Question, period: string, b: Books): Promise<Month> {
-  const { ledger, caller, role } = b;
-  const [accounts, all, bankLines, statement] = await Promise.all([ledger.listAccounts(caller), ledger.listBooked(caller, period), ledger.listTransactions(caller, period), ledger.statement(caller, period)]);
+async function month(q: Question, period: string, b: Books, read = readMonth(b, period)): Promise<Month> {
+  const { role } = b;
+  const [accounts, all, bankLines, statement] = await read;
   const closed = statement?.closed === true;
   const hidden = !canSeeAll(role) && accounts.some((a) => a.ownerOnly);
   // Said whenever such an account exists, so that it doesn't tell whether anything is booked there.
@@ -91,8 +94,9 @@ async function month(q: Question, period: string, b: Books): Promise<Month> {
 
 const money = (minor: bigint | null) => (minor === null ? null : fromMinor(minor));
 
-export async function answerFromBooks(q: Question, b: Books): Promise<Answer> {
-  const [now, then] = await Promise.all([month(q, q.period, b), q.compareTo ? month(q, q.compareTo, b) : null]);
+/** `read` is the month, if the caller has read it already. */
+export async function answerFromBooks(q: Question, b: Books, read?: ReturnType<typeof readMonth>): Promise<Answer> {
+  const [now, then] = await Promise.all([month(q, q.period, b, read), q.compareTo ? month(q, q.compareTo, b) : null]);
   const groups = new Map<string, Line[]>();
   if (q.groupBy) for (const l of now.lines) {
     const name = q.groupBy === "category" ? l.account.name : (l.entry.supplier ?? "Supplier not recorded");
@@ -129,7 +133,8 @@ export function inWords(a: Answer, asked: Question): string {
 
 /** One month on one page, for the owner and the accountant. */
 export async function monthReport(period: string, b: Books) {
-  const ask = (q: Partial<Question> & Pick<Question, "ask">) => answerFromBooks({ ...q, period }, b);
+  const read = readMonth(b, period); // once, so that the four parts agree with each other
+  const ask = (q: Partial<Question> & Pick<Question, "ask">) => answerFromBooks({ ...q, period }, b, read);
   const [income, spend, profit, cash] = await Promise.all([ask({ ask: "income", groupBy: "category" }), ask({ ask: "spend", groupBy: "category" }), ask({ ask: "profit" }), ask({ ask: "cash" })]);
   return { period, currency: b.currency, asOf: b.today, closed: profit.closed, income: income.total, incomeByCategory: income.groups, spending: spend.total, spendingByCategory: spend.groups, profit: profit.total, cashInBank: cash.total, gaps: profit.gaps };
 }

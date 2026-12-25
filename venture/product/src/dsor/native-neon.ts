@@ -4,6 +4,12 @@ import { type Account, type BankLine, type BookedEntry, type Caller, type Entry,
 
 const constraint = (error: unknown) => (error as { constraint?: string }).constraint ?? "";
 
+/** All lines in one statement, so that a month of them doesn't take a trip to the database each. */
+const insertLines = (q: Query, companyId: string, period: string, lines: BankLine[], onConflict = "") =>
+  q(`INSERT INTO bank_lines (company_id, bank_id, period, date, amount, currency, direction, reference, is_reversal)
+     SELECT $1, "bankId", $3, date, (money->>'amount')::numeric, money->>'currency', direction, reference, "isReversal"
+     FROM jsonb_to_recordset($2) AS t("bankId" text, date date, money jsonb, direction text, reference text, "isReversal" boolean) ${onConflict} RETURNING 1`, [companyId, JSON.stringify(lines), period]);
+
 export class NativeNeonLedger implements LedgerPort {
   constructor(private readonly db: Db) {}
 
@@ -62,12 +68,8 @@ export class NativeNeonLedger implements LedgerPort {
     return row ? (row.same_file ? "same_file" as const : "same_details" as const) : null;
   }
 
-  async addBankLine(caller: Caller, period: string, l: BankLine) {
-    const added = await this.tx(caller, (q) =>
-      q(`INSERT INTO bank_lines VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT (company_id, bank_id) DO NOTHING RETURNING 1`,
-        [caller.companyId, l.bankId, period, l.date, l.money.amount, l.money.currency, l.direction, l.reference, l.isReversal]),
-    );
-    return added.length ? "added" as const : "already_there" as const;
+  async addBankLines(caller: Caller, period: string, lines: BankLine[]) {
+    return (await this.tx(caller, (q) => insertLines(q, caller.companyId, period, lines, "ON CONFLICT (company_id, bank_id) DO NOTHING"))).length;
   }
 
   async postEntries(caller: Caller, period: string, entries: Entry[], key: string, receipt?: Receipt): Promise<void> {
@@ -79,10 +81,9 @@ export class NativeNeonLedger implements LedgerPort {
         // The lock stops the month from closing between this check and our commit.
         const [month] = await q<{ closed: boolean }>("SELECT closed_at IS NOT NULL AS closed FROM statements WHERE period = $1 FOR UPDATE", [period]);
         if (month?.closed) throw new Refused("PERIOD_CLOSED", `${period} is closed`);
-        for (const [i, e] of entries.entries()) {
-          await q("INSERT INTO entries VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
-            [caller.companyId, key, i, e.date, e.debit, e.credit, e.money.amount, e.money.currency, e.description, e.bankId ?? null, e.documentId ?? null, e.undoes ?? null]);
-        }
+        await q(`INSERT INTO entries (company_id, idempotency_key, line_no, date, debit, credit, amount, currency, description, bank_id, document_id, undoes)
+                 SELECT $1, $2, e.no - 1, (e.x->>'date')::date, e.x->>'debit', e.x->>'credit', (e.x#>>'{money,amount}')::numeric, e.x#>>'{money,currency}', e.x->>'description', e.x->>'bankId', e.x->>'documentId', e.x->>'undoes'
+                 FROM jsonb_array_elements($3) WITH ORDINALITY AS e(x, no)`, [caller.companyId, key, JSON.stringify(entries)]);
         if (receipt) {
           await q("INSERT INTO receipts VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)",
             [caller.companyId, key, receipt.sha256, receipt.supplier, receipt.date, receipt.money.amount, receipt.tax ?? null, receipt.money.currency, receipt.repeatApproved ?? false]);
@@ -105,9 +106,7 @@ export class NativeNeonLedger implements LedgerPort {
         if (r.statement) await q("INSERT INTO statements (company_id, period, opening, closing, currency) VALUES ($1, $2, $3, $4, $5)", [companyId, period, r.statement.opening, r.statement.closing, r.currency]);
         // One statement for each table, so that a month of lines doesn't take a trip to the database each.
         await q(`INSERT INTO accounts (company_id, code, name, kind, owner_only) SELECT $1, code, name, kind, coalesce("ownerOnly", false) FROM jsonb_to_recordset($2) AS t(code text, name text, kind text, "ownerOnly" boolean)`, [companyId, JSON.stringify(r.accounts)]);
-        await q(`INSERT INTO bank_lines (company_id, bank_id, period, date, amount, currency, direction, reference, is_reversal)
-                 SELECT $1, "bankId", $3, date, (money->>'amount')::numeric, money->>'currency', direction, reference, "isReversal"
-                 FROM jsonb_to_recordset($2) AS t("bankId" text, date date, money jsonb, direction text, reference text, "isReversal" boolean)`, [companyId, JSON.stringify(r.lines), period]);
+        await insertLines(q, companyId, period, r.lines);
         await q(`INSERT INTO open_documents (company_id, document_id, number, kind, open_amount, currency, expected_date, account)
                  SELECT $1, id, number, kind, (open->>'amount')::numeric, open->>'currency', "expectedDate", account
                  FROM jsonb_to_recordset($2) AS t(id text, number text, kind text, open jsonb, "expectedDate" date, account text)`, [companyId, JSON.stringify(r.documents)]);

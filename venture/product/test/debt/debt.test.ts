@@ -44,10 +44,10 @@ describe("D1: a message that can't be delivered", () => {
     const { companyId, tried } = await twoPeople();
     for (let i = 0; i < 25; i += 1) await leave(companyId, `a-${String(i).padStart(2, "0")}`, "olive");
     await leave(companyId, "z", "rae");
-    for (let round = 0; round < 2; round += 1) {
-      await sendWaiting(env, companyId);
-      await later(companyId);
-    }
+    await sendWaiting(env, companyId);
+    expect(tried).toHaveLength(20); // one turn takes twenty
+    await later(companyId);
+    await sendWaiting(env, companyId);
     expect(tried).toContain("rae@example.com");
   });
 
@@ -61,8 +61,11 @@ describe("D1: a message that can't be delivered", () => {
     expect(tried.length).toBeGreaterThan(1);
     expect(tried.length).toBeLessThan(5);
     expect(await rows(companyId, "SELECT sent_at FROM outbox WHERE message_id = 'a'")).toEqual([{ sent_at: null }]);
-    await database(env.DATABASE_URL).tx(companyId, (q) => releaseHeld(q, "olive")); // they wrote to us: now is a good time
+    await database(env.OWNER_URL).tx(companyId, (q) => q("UPDATE outbox SET next_try_at = now() + interval '5 hours' WHERE company_id = $1", [companyId]));
     const before = tried.length;
+    await sendWaiting(env, companyId);
+    expect(tried.length).toBe(before);
+    await database(env.DATABASE_URL).tx(companyId, (q) => releaseHeld(q, "olive")); // they wrote to us: now is a good time
     await sendWaiting(env, companyId);
     expect(tried.length).toBe(before + 1);
   });

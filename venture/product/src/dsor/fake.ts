@@ -59,11 +59,11 @@ export class FakeLedger implements LedgerPort {
     const details = (k: Receipt) => [k.supplier.trim().toLowerCase(), k.date, k.money.amount, k.money.currency].join("|");
     return kept.some((k) => details(k) === details(r)) ? ("same_details" as const) : null;
   }
-  async addBankLine(caller: Caller, period: string, line: BankLine) {
+  async addBankLines(caller: Caller, period: string, added: BankLine[]) {
     const { lines } = this.of(caller);
-    if (lines.has(line.bankId)) return "already_there" as const;
-    lines.set(line.bankId, { period, line });
-    return "added" as const;
+    const before = lines.size;
+    for (const line of added) if (!lines.has(line.bankId)) lines.set(line.bankId, { period, line });
+    return lines.size - before;
   }
 
   async postEntries(caller: Caller, period: string, entries: Entry[], key: string, receipt?: Receipt) {

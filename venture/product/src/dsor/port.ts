@@ -54,8 +54,8 @@ export interface LedgerPort {
   statement(caller: Caller, period: string): Promise<Statement | null>;
   /** A receipt with the same file, or the same supplier, date and amount. */
   findReceipt(caller: Caller, receipt: Receipt): Promise<"same_file" | "same_details" | null>;
-  /** Keeps a bank line once, by the bank's own ID. */
-  addBankLine(caller: Caller, period: string, line: BankLine): Promise<"added" | "already_there">;
+  /** Keeps each bank line once, by the bank's own ID. Returns how many are new. */
+  addBankLines(caller: Caller, period: string, lines: BankLine[]): Promise<number>;
   /** All or nothing. The same key posts once, however often it is called. */
   postEntries(caller: Caller, period: string, entries: Entry[], key: string, receipt?: Receipt): Promise<void>;
   /** Brings a shop's own records in, all or nothing, and once for each key. */

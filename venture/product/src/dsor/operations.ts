@@ -5,6 +5,8 @@ import { fromMinor, Money, toMinor } from "../money.ts";
 import { type Applied, categoryFor, expenseLimit, type Rule } from "../rules/rules.ts";
 import { type Caller, Day, Entry, type Imported, type LedgerPort, Period, type Receipt } from "./port.ts";
 
+/** The lines one close can hold. A person checks each, and nobody checks more than this. */
+export const MONTH_HOLDS = 500;
 const Positive = Money.refine((m) => /[1-9]/.test(m.amount), "more than zero");
 // The other checks report an inexact amount, so this one only compares exact ones.
 const EXACT = /^\d{1,12}\.\d{2}$/;
@@ -24,8 +26,8 @@ export const RecordExpense = z
 
 export const CloseMonth = z.strictObject({
   period: Period,
-  entries: z.array(Entry.omit({ undoes: true }).extend({ money: Positive })).max(500),
-  openLines: z.array(z.strictObject({ bankId: z.string(), why: z.string().min(1).max(300) })).max(500),
+  entries: z.array(Entry.omit({ undoes: true }).extend({ money: Positive })).max(MONTH_HOLDS),
+  openLines: z.array(z.strictObject({ bankId: z.string(), why: z.string().min(1).max(300) })).max(MONTH_HOLDS),
 });
 
 const Balance = z.string().regex(/^-?\d{1,12}\.\d{2}$/);

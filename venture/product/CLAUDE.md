@@ -61,6 +61,7 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - Every new tool, route or process start gets a line in `src/roles.ts`. What isn't listed is refused.
 - Inputs are strict Zod objects with no company field. A new route gets a test in `test/tenant/`.
 - `/api/auth` is closed, except the few addresses in `OPEN` (`src/auth.ts`) that AI apps need. Pages call it through `callAuth`, so that its limits count.
+- Many rows go in one statement, and work for every shop goes to the queue shop by shop. Known debt: `docs/debt-plan.md`.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
 ## How the connector works
@@ -114,7 +115,6 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run stop -- stop all`: stop new work for everyone, now
 - `npm run rules`: load the rules `ksor build` admitted
-- `npm run eval:tools`: does a model pick the right tool? See `evals/README.md`
-- `npm run eval`: two models side by side; see `eval/README.md`
+- `npm run eval:tools`: does a model pick the right tool? `evals/README.md`. `npm run eval`: two models: `eval/README.md`
 
 Tests swap the model and the tool's kill switch in `test/worker.ts`. The worker code itself is the real one.

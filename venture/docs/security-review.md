@@ -104,7 +104,7 @@ The AI proposes these. **They count only when the founder has confirmed them.**
 | A4 | No timed deletion | Step 30 builds it. Until then we delete a pilot's data by hand | Step 30 |
 | A5 | The model provider sees receipts and bank text | The product can't work without it. The privacy notice says so | Step 31 |
 | A6 | ~~A wrong expense can't be corrected in the product~~ | **Fixed in step 26:** the owner takes it back under "Records", the accountant agrees, and an opposite entry is posted. Nothing is removed | Done |
-| A7 | GitHub Actions are named by version tag, not by exact commit | They are GitHub's own, and the job has no secrets | Step 28 |
+| A7 | ~~GitHub Actions are named by version tag, not by exact commit~~ **Fixed in step 28** | | |
 | A8 | Changing the link key breaks every open link | Links last days, and a new one can be sent | Step 35 |
 | A9 | Whoever holds a linked phone can read the books and record small expenses until it is unlinked | It can't sign, the owner can cut it off, and the accountant sees each expense | After the first pilot |
 | A10 | No webhook for events, so ChatGPT misses them | Our server would call any address a stranger names | Step 34 |

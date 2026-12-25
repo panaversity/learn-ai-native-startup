@@ -1,0 +1,47 @@
+# Step 28: Pay Down the Debt — Notes
+
+**Done when:** the audit has evidence for each finding, every finding is sorted, sprint 1 is fixed with tests that failed first, and a red check blocks a merge to `main`.
+
+**Status on 2026-12-25:** all but the last. The block is a setting on GitHub that only the founder can make: `venture/product/docs/debt-plan.md`, at the end.
+
+## What was done
+
+- **The audit:** 18 findings, `venture/product/docs/debt-audit.md`. Measured with 50 made-up shops and two years of books.
+- **The plan:** 7 fixed now, 7 alongside later steps, 4 kept with a date.
+- **Sprint 1:** each fix has a test that failed first, except the CI setting. All tests pass afterwards.
+- **CI** runs on every push and pull request: types, the walls between shops as a step of its own, the tool eval, all other tests, and the screens.
+
+**What surprised us:** the queries we feared took 2 ms. What was slow was asking 607 times instead of once. And a limit of twenty messages, tested since step 20, had never worked: one turn took 26.
+
+## Findings the founder rejects, and why
+
+*(open: read all 18, and mark each you think is wrong)*
+
+## Known gaps
+
+- **"From recorded answers" has no answers yet.** No model has been asked, for want of a key. CI says so in its output, and doesn't claim a score.
+- **No Neon branch:** the migration was only tested on a local Postgres.
+- **The lessons weren't read:** 33.8, 34.8, 35.8, 15.7, 24.3, 19.6 and 27.6. The site can't be opened from the AI's computer.
+- **An AI audited its own code.** It finds what it can imagine.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Audit | 7 | Measured, with file and evidence. Nobody else has looked |
+| Sprint 1 | 8 | Seven tests that failed first, six deliberate breaks |
+| Checks that block | 5 | They run. They block nothing yet |
+
+## Open, and only the founder can do it
+
+- [ ] Read the 18 findings, and reject those that are wrong
+- [ ] Argue the four debts we keep: does "not yet" mean "we're busy"?
+- [ ] Set the rule on `main`
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:
