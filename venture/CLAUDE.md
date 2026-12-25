@@ -37,7 +37,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/problem.md`: the problem, the riskiest assumptions and when we stop
 - `venture/docs/market.md`: competitors, market size and the road to scale
 - `venture/docs/discovery/`: who we interview, what we ask and how we ask permission
-- `venture/docs/first-price.md` and `venture/toolkit/cost-model/`: what a closed month costs us
+- `venture/docs/unit-economics.md`, `pricing.md`, `first-price.md` and `venture/toolkit/cost-model/`: what a closed month costs and earns. All guessed. `terms.md`, `order-form.md`, `renewal.md`, `payments-from-abroad.md`: drafts
 - `venture/docs/solution-concept.md` and `venture/prototype/`: the one interaction we test, with made-up data
 - `venture/product/`: the product's code, with its own `CLAUDE.md`. `venture/docs/foundation-memo.md` says why it runs on what it runs on
 - `venture/docs/model-trial.md`: an open-weight model against ours. Not run yet

@@ -1,14 +1,16 @@
 // Why: how a close is started once, and how people's answers reach it.
+import { UNPAID } from "../billing/plans.ts";
 import { coordinator } from "../coordinator.ts";
 import { conversationName } from "../conversations.ts";
 import { database } from "../db.ts";
 import { openDoor } from "../doors.ts";
 import type { Caller } from "../dsor/port.ts";
 import { assign } from "../platform/workers.ts";
+import { unpaid } from "../tenant.ts";
 import { ENDED, PROCESS, type Status } from "./case-file.ts";
 
 export type CloseParams = { companyId: string; memberId: string; period: string; run: number; correlationId: string; workerVersion?: number };
-export type Started = { started: boolean; id: string; status: Status | "refused"; correlationId?: string };
+export type Started = { started: boolean; id: string; status: Status | "refused" | "unpaid"; correlationId?: string };
 
 /** The company, the month and the run, and then a random part: an AI app holds this ID, and nobody may guess another.
  *  It is written down before it is used, so starting twice finds the first. Cloudflare allows no colons and 100 characters. */
@@ -21,6 +23,11 @@ export async function startClose(env: Env, caller: Caller, period: string, { aga
   const allowed = await openDoor(env).read(caller, "start_close", async () => true);
   if (allowed.status !== "OK") return { started: false, id: "", status: "refused" };
   if (await coordinator(env).paused(caller.companyId)) return { started: false, id: "", status: "stopped" };
+
+  if (await unpaid(env, caller.companyId, "start_close")) {
+    await openDoor(env).refuse(caller, "start_close", ...UNPAID);
+    return { started: false, id: "", status: "unpaid" };
+  }
 
   // First write down that we are starting. If we crash before the process exists, the next call finishes the job.
   const matter = await database(env.DATABASE_URL).tx(caller.companyId, async (q) => {

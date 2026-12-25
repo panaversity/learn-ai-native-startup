@@ -2,6 +2,7 @@
 // so a request that names a company is refused.
 import { z } from "zod";
 import { approvalUrl } from "./channels/send.ts";
+import { UNPAID } from "./billing/plans.ts";
 import { linkNumber, unlinkMember } from "./channels/link.ts";
 import { readCase } from "./closing/case-file.ts";
 import { answerQuestion, startClose } from "./closing/start.ts";
@@ -11,7 +12,7 @@ import { openDoor } from "./doors.ts";
 import { Period } from "./dsor/port.ts";
 import { fromElsewhere } from "./html.ts";
 import { may } from "./roles.ts";
-import { type Tenant, visitorOf } from "./tenant.ts";
+import { type Tenant, unpaid, visitorOf } from "./tenant.ts";
 
 type Context = { env: Env; db: Db; tenant: Tenant; id: string };
 type Route = { method: string; path: RegExp; action: string | null; query?: z.ZodType; body?: z.ZodType; run(c: Context, input: never): Promise<Response> };
@@ -94,6 +95,10 @@ export async function api(request: Request, env: Env): Promise<Response> {
   if (found.action && !may(tenant.role, found.action)) {
     await openDoor(env).refuse(tenant.caller, found.action, "NOT_PERMITTED", "You aren't allowed to do this");
     return fail(403, "You aren't allowed to do this");
+  }
+  if (found.action && request.method !== "GET" && (await unpaid(env, tenant.caller.companyId, found.action))) {
+    await openDoor(env).refuse(tenant.caller, found.action, ...UNPAID);
+    return Response.json({ error: `${UNPAID[1]}. An owner can choose a plan`, url: `${env.BASE_URL}/billing` }, { status: 402 });
   }
   const query = (found.query ?? z.strictObject({})).safeParse(Object.fromEntries(url.searchParams));
   if (!query.success) return fail(400, z.prettifyError(query.error));

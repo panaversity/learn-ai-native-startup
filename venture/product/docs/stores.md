@@ -23,6 +23,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `events_in`, `events_out`, `member_events` | Which events were taken, and which months moved. No record | shop |
 | `app_rights`, `api_keys`, `webhooks`, `webhook_messages`, `connections` | What an app, a key or an address may do. Keys as hashes, a connection's secret encrypted | shop |
 | `workers`, `usage`, `feedback` | Which workers a shop has, what they cost, and what people told us about the product | shop |
+| `subscriptions`, `charges` | Whether a shop may start new work, its customer ID at Stripe, and one line for each month it owes, with a dispute in its own words. No card and no invoice | shop |
 | `files` | Which conversation each file came from: the lineage that a deletion follows | chat |
 | `documents`, `passages` | A shop's own papers, whole, and the same cut into passages with their numbers | the shop, or one paper on `/documents` |
 | `knowledge_passages` | The rules our expert approved, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
@@ -57,5 +58,6 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | Anthropic, through AI Gateway | What the worker reads in a conversation, with names and numbers masked as far as the filter finds them, and photos as they are | none that we send | by their terms: `deletion.md` |
 | Meta (WhatsApp) | Messages both ways, and photos | the phone number | in the person's own chat, and by Meta's terms |
 | Email | Codes, and messages with links | the address | in the person's own mailbox |
+| Stripe (payments) | The owner's card and invoices, on Stripe's own pages, and our ID of the shop. Which months were signed, and no record | their customer ID, in `subscriptions` | by hand at Stripe. Invoices stay as long as the law asks |
 | The person's AI app (Claude, ChatGPT) | What our tools answered | their account there | by the person, in that app |
 | A shop's own software | Months that moved | its key and address | by the shop |

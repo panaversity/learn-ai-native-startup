@@ -19,7 +19,8 @@ import { type LedgerPort, Period } from "./dsor/port.ts";
 import { CONNECTOR_INSTRUCTIONS } from "./instructions.ts";
 import { logFailure, logJob } from "./log.ts";
 import { may } from "./roles.ts";
-import { type Tenant, tenantOfGrant } from "./tenant.ts";
+import { refuseUnpaid } from "./billing/page.ts";
+import { type Tenant, tenantOfGrant, unpaid } from "./tenant.ts";
 import review from "../dist/screens/review.json" with { type: "json" };
 import { contextOutside } from "./tools/context.ts";
 import { connectorTools } from "./tools/index.ts";
@@ -90,8 +91,10 @@ function addTool(server: McpServer, def: ToolDef): void {
     const input = args ?? {};
     const able = abilities(ctx);
     const app = { canAsk: canAsk(able), maySign: props().maySign, state: ctx.mcpReq.requestState<string | undefined>(), responses: ctx.mcpReq.inputResponses };
-    const run = async (): Promise<ToolResult> => {
+    const run = async (): Promise<ToolResult & { unpaid?: true }> => {
       if (!def.annotations.readOnlyHint && (await coordinator(env).paused(props().tenant.caller.companyId))) return refused("STOPPED", "CloseBook is paused");
+      const { caller, role } = props().tenant;
+      if (may(role, def.name) && (await unpaid(env, caller.companyId, def.name))) return { ...(await refuseUnpaid(env, caller, def.name)), unpaid: true };
       return runTool(def, input, contextOutside(env, props().tenant, { tool: def.name, args: input, correlationId: props().correlationId, conversationId: `${VIA_APP}${props().clientId}`, app }));
     };
     const out = await logged("mcp.tool", def.name, run, (r) => "isError" in r && r.isError === true, (r) => ("about" in r ? r.about : undefined));
@@ -100,6 +103,10 @@ function addTool(server: McpServer, def: ToolDef): void {
     if ("text" in out && !out.isError && !def.annotations.readOnlyHint && !def.hidden) {
       const { tenant, correlationId } = props();
       await recordUsage(env, tenant.caller.companyId, { key: `call:${correlationId}`, correlationId: out.about ?? correlationId, job: `app:${def.name}`, part: "call", work: def.name });
+    }
+    // Paying happens on our own site. An app that can open a page asks the person to go there, once; the others get the same link in words.
+    if ("unpaid" in out && able?.elicitation?.url && app.responses === undefined) {
+      return inputRequired({ inputRequests: { pay: inputRequired.elicitUrl({ url: `${env.BASE_URL}/billing`, message: `${props().tenant.company} has no paid plan now. Choose one on CloseBook's own site, then ask again. Never type a card into a chat.` }) } }) as never;
     }
     if ("ask" in out) return inputRequired({ requestState: out.ask.state, inputRequests: { approve: inputRequired.elicit({ message: out.ask.message, requestedSchema: YES_OR_NO }) } }) as never;
     const job = out.task && knowsTasks(able) ? await jobOf(out.task) : null;

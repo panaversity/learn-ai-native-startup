@@ -18,6 +18,7 @@ import type { Caller, LedgerPort } from "./dsor/port.ts";
 import { INSTRUCTIONS } from "./instructions.ts";
 import { keepReceipt, type ReceiptFile } from "./receipts.ts";
 import type { Role } from "./roles.ts";
+import { unpaid } from "./tenant.ts";
 import { admittedRules, type Rule } from "./rules/rules.ts";
 import { search } from "./search/search.ts";
 import { tools } from "./tools/index.ts";
@@ -97,6 +98,7 @@ export class CloseBookWorker extends DurableObject<Env> {
     if (owner && owner !== memberId) return NOT_YOURS;
     const { companyId, conversationId } = this.name();
     if (await coordinator(this.env).paused(companyId)) return { taken: false, reason: "New work is paused" };
+    if (await unpaid(this.env, companyId, "send_message")) return { taken: false, reason: `Your shop has no paid plan now. An owner can choose one at ${this.env.BASE_URL}/billing. The books stay open to read there` };
     const ready = await this.db().tx(companyId, async (q) => {
       const worker = await assign(q, companyId, "message");
       const [member] = await q<{ role: Role }>("SELECT role FROM members WHERE member_id = $1 AND active", [memberId]);

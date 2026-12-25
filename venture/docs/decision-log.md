@@ -82,6 +82,12 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | Alarms only for what a customer would feel, one email per kind and hour | An alarm for each error; a dashboard to look at | the co-founder, for me to overrule | Somebody who is woken for nothing stops reading | `product/src/alerts.ts` | A customer tells us of trouble before an alarm does |
 | 2026-12-25 | Our own log lines make the trace, and Cloudflare's tracing stays off | Cloudflare's tracing; an OpenTelemetry library | the co-founder | Some of our addresses hold a signed link, and a close lasts for days | `product/docs/service-levels.md` | It can leave addresses out |
 | 2026-12-25 | A full database is asked again for six seconds, and no Hyperdrive yet | Hyperdrive now; a queue before the database | the co-founder | Neon's pooler is already between us, and only staging shows the real limit | `product/docs/load-report.md` | Staging runs out of connections |
+| 2026-12-25 | **The plan: by seat, organization, subscription or use** | `pricing.md` compares all four | **open: mine. A signed month, by bank lines, is built as a default** |  | `venture/docs/pricing.md` |  |
+| 2026-12-25 | **Who pays the accountant for the checking** | The shop, as today; we, in the price | **open: mine** | It is 94% of our guessed cost | `venture/docs/unit-economics.md` |  |
+| 2026-12-25 | A shop that doesn't pay can still read, answer, sign and export | Close everything; close nothing | the co-founder, for me to overrule | The books are the shop's | `product/src/billing/plans.ts` | Shops stay for years without paying |
+| 2026-12-25 | 14 days of new work after a payment failed, 60 days free | Stop at once; longer | the co-founder's numbers, for me to change | An expired card shouldn't stop a month's close | `product/src/billing/plans.ts` | Late payers cost more than they bring |
+| 2026-12-25 | No payment, and no card, in any chat | A checkout in the screen | an academy rail |  | `product/docs/billing.md` |  |
+| 2026-12-25 | An unsure report isn't sent again after 23 hours; a person looks | Send for ever; give up | the co-founder | Charging twice is worse than charging late | `product/src/billing/billing.ts` | Stripe keeps names for longer |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

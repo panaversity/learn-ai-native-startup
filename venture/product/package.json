@@ -32,6 +32,10 @@
     "eval:trial": "npx -y promptfoo@0.128.0 eval -c evals/model-trial/promptfooconfig.yaml --env-file .dev.vars --no-cache",
     "eval:connector": "npx --yes promptfoo@0.128.0 eval -c evals/connector/promptfooconfig.yaml --env-file .env --no-cache -o evals/connector/results.json",
     "check:restore": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/check-restore.ts",
+    "stripe:setup": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/stripe-setup.ts",
+    "disputes": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/disputes.ts",
+    "contribution": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/contribution.ts",
+    "sensitivity": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars reports/sensitivity.ts",
     "status": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/status-page.ts",
     "trace": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/trace.ts",
     "service-levels": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/service-levels.ts",
@@ -61,6 +65,7 @@
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "stripe": "23.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

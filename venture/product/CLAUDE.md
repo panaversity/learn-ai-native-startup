@@ -60,14 +60,14 @@ The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 - Many rows go in one statement, and work for every shop goes to the queue shop by shop. Known debt: `docs/debt-plan.md`.
 - A new place for data gets a line in `docs/stores.md`, a test in `test/cross-tenant/stores.test.ts`, and a place in `src/deletion/`. A file is noted with `noteFile` before it is written.
 - Words on their way to a model, an embedder or us go through `src/privacy/privacy.ts` first. A new flow gets a line in `docs/personal-data-flows.md` and a canary.
-- An outside system's secret is stored for one shop with `src/platform/connections.ts`, never for all.
+- New work that costs money goes in `NEW_WORK` (`src/billing/plans.ts`), and every way in asks `unpaid`. No payment in a chat: `docs/billing.md`.
 - What changes who may get in must show in `access_log`: a trigger in a migration, or `noteAccess`. Actions on the books are in the door's audit already.
 - A message for a person goes in `outbox`, then `wakeSender`. Never send it directly.
 
 ## How the platform works: `docs/platform.md`
 
 - What a worker may do is its list in `src/platform/workers.ts`. A new tool for it goes in there too. Work goes to a worker through `assign`.
-- A model is used only if `src/platform/models.ts` lists it for that activity and data. Never call a provider directly.
+- An outside system's secret is one shop's: `src/platform/connections.ts`. A model is used only if `src/platform/models.ts` lists it for that activity and data. Never call a provider directly.
 - A key gets a tool only through `SCOPES`. Nothing that records or approves goes in there.
 
 ## How the connector works
@@ -109,7 +109,7 @@ Newer versions exist. Upgrade on a branch and a dev Durable Object first: Pi cha
 ## Commands
 
 - `npm test`: every test. `npm run test:screens`: only those in a browser. `npm run typecheck`
-- `npm run report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`
+- `npm run report`, `routing`, `feedback`: the week's numbers and words. `docs/usage.md`. `contribution`, `sensitivity`: a month's money. `disputes`, `stripe:setup`: `docs/billing.md`
 - `npm run demo`: the whole product, free, with made-up shops. `docs/demo.md`
 - `npm run setup`, `migrate`, `check:deploy`, `check:walls`: `docs/deploy.md`
 - `npm run delete:conversation`, `delete:company`, `export:company`, `retention`, `expire:conversations`: `docs/deletion.md`

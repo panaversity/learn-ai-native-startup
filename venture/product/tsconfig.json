@@ -31,6 +31,10 @@
     "scripts/delete-conversation.ts",
     "scripts/export-company.ts",
     "scripts/routing-report.ts",
+    "scripts/contribution.ts",
+    "scripts/disputes.ts",
+    "scripts/stripe-setup.ts",
+    "reports",
     "vitest.config.ts",
     "vitest.cost.config.ts"
   ],

@@ -66,6 +66,7 @@ export const tool = <S extends z.ZodType>(def: ToolDef<S>): ToolDef => def as un
 const NEXT: Record<string, string> = {
   NOT_PERMITTED: "This person's role can't do it: the accountant approves, and the owner does the rest. Trying again won't help",
   INVALID_INPUT: "Correct the input and try once more",
+  PAYMENT_NEEDED: "The owner can choose a plan on our own site, on the page /billing after signing in. No payment is ever made in a chat, so don't ask for a card",
   STOPPED: "Someone paused the worker. The owner can say when it goes on",
   APP_MAY_NOT_SIGN: "To let it, they connect the app again and tick that box",
   SCREEN_TOO_OLD: "Open the month again with review_close",

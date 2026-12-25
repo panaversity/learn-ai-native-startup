@@ -1,0 +1,48 @@
+# Step 36: Know Your Numbers — Notes
+
+**Done when:** a month's contribution comes out of rows and bills with one command, and I can say which number I trust least.
+
+**Status on 2026-12-25:** the machine is built and tested. **The step asks for a real pilot month, and there is none:** no shop, no bill, no outreach records. `venture/docs/unit-economics.md` says so in its first line.
+
+## What was done
+
+- `venture/product/reports/contribution.ts`: per shop and per worker, Contribution I and II, from the `usage` and `charges` tables. The privacy filter's container is a line of its own. No shop's ID or name is printed.
+- What rows can't know is in `reports/rates.json`, and each number says if it is guessed, billed or agreed.
+- The bills: totals are typed in, compared, and a difference over 5% is marked. No bill is kept.
+- `reports/sensitivity.ts`: the reviewer, the model mix, the context, runtime.
+- The price floor: $85 at 50%, $142 at 70%, all from guesses.
+- **Not read:** the book's lessons and Lab 37. The site can't be opened from the AI's computer.
+
+## What surprised us
+
+- The model is under 2% of the cost, and an hour of checking is 94%. Four times the context costs less than a dollar.
+- With few shops the shared bills matter more than the jobs: a container for everyone costs one shop $15.
+- In the rehearsal nobody had written down the checking minutes in 29 of 50 months. The report now says so, instead of counting them as free.
+
+## Tenant isolation
+
+It reads one shop at a time with the Worker's own login, under row-level security. Test: two shops with the same rows each get their own month, and no ID comes out.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| The statement | 8 | Adds up by hand and by shop, and says what makes it too low |
+| Reconciling | 5 | Works, and has never met a bill |
+| The numbers themselves | 2 | Guesses |
+
+## Open, and only the founder can do it
+
+- [ ] After a real month: run it, put the bills beside it, explain what is over 5%
+- [ ] Time an accountant on one made-up month. **This needs no customer,** and it replaces the most important guess
+- [ ] Decide who pays for the checking
+- [ ] CAC from your own hours of outreach
+- [ ] The investor talk with your co-founder: which number are you least sure of?
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

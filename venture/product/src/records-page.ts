@@ -1,6 +1,7 @@
 // Why: where an owner brings in a month from the bank and the old system, and takes back a wrong expense.
 // Both go through the door and wait for the accountant. This page changes nothing by itself.
 import { z } from "zod";
+import { UNPAID } from "./billing/plans.ts";
 import { leaveApproval, wakeSender } from "./channels/send.ts";
 import { VIA_PAGE } from "./conversations.ts";
 import { database } from "./db.ts";
@@ -11,7 +12,7 @@ import { escape, fromElsewhere, page, signInFirst } from "./html.ts";
 import { type Files, readRecords, TEMPLATES } from "./import/records.ts";
 import { fingerprint, keepFile } from "./receipts.ts";
 import { may } from "./roles.ts";
-import { type Tenant, visitorOf } from "./tenant.ts";
+import { type Tenant, unpaid, visitorOf } from "./tenant.ts";
 
 const MAX_BYTES = 900_000;
 const NAMES = ["bank", "accounts", "documents"] as const;
@@ -101,6 +102,10 @@ export async function recordsPage(request: Request, env: Env): Promise<Response>
     return show(env, tenant, PERIOD.test(month) ? month : new Date().toISOString().slice(0, 7));
   }
   const form = await request.formData();
+  if (await unpaid(env, tenant.caller.companyId, action)) {
+    await openDoor(env).refuse(tenant.caller, action, ...UNPAID);
+    return page(402, "Nothing was brought in", `<p>${UNPAID[1]}. <a href="/billing">Choose a plan</a></p>`);
+  }
   if (action === "import_records") return bringIn(env, tenant, form);
   const undo = Undo.safeParse(Object.fromEntries(form));
   if (!undo.success) return page(400, "Nothing was changed", `<p>Say which expense, and what is wrong with it.</p>${back}`);

@@ -14,7 +14,7 @@
     "BASE_URL": "http://localhost:8787", // the public address, once there is one
     "EMAIL_FROM": "closebook@example.com",
     "ALERT_EMAIL": "", // who is woken when something is wrong. Empty: it only goes in the log
-    "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0",
+    "STRIPE_PRICES": "", "STRIPE_LIVE": "", "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0",
     "PRIVACY_FILTER_URL": "" // only on our own computer. In the cloud it is a container: docs/personal-data-flows.md
   },
   "ai": { "binding": "AI" }, // turns documents into numbers: src/search/embed.ts
@@ -53,7 +53,7 @@
         "BASE_URL": "", // the public address, once there is one
         "EMAIL_FROM": "",
         "ALERT_EMAIL": "",
-        "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0", "PRIVACY_FILTER_URL": ""
+        "STRIPE_PRICES": "", "STRIPE_LIVE": "", "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0", "PRIVACY_FILTER_URL": ""
       },
       "ai": { "binding": "AI" },
       "send_email": [{ "name": "EMAIL" }],

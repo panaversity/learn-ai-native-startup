@@ -1,0 +1,64 @@
+# Step 37: Get Paid — Notes
+
+**Done when:** a signed month is charged once and only once, a shop that hasn't paid can read and start nothing, and no card ever comes near a chat.
+
+**Status on 2026-12-25:** built and tested against a made-up Stripe. **The step's second target isn't met:** the whole flow in Stripe's test mode needs a Stripe account, and that is the founder's. The plan is a default until the founder chooses.
+
+## What was done
+
+- Billing: `venture/product/src/billing/`, explained in `docs/billing.md`. A charge for each signed month, by the number of bank lines, reported once.
+- The paid check in the tenant module, asked at every way in: page, API, key, AI app, chat, WhatsApp, process, schedule.
+- An AI app sends the person to our own page through MCP's URL-mode question. An app that can't gets the same link in words.
+- Disputes, decided by a person. Upheld: a credit, and the month counts as corrected in our own numbers.
+- `/billing` for the owner (`billing-page.png`, made-up shop), and `npm run stripe:setup`, `disputes`.
+- The paperwork, all drafts with open brackets: `venture/docs/pricing.md`, `order-form.md`, `terms.md`, `renewal.md`, `payments-from-abroad.md`.
+- **Not read:** the book's lessons 37.4 to 37.6 and Stripe's website. We worked from Stripe's own library, whose types say what each call takes.
+
+## Tests
+
+| The step asks | Test in `test/billing/` |
+| --- | --- |
+| A rejected result is never charged | "nothing for a month that was sent back, that waits, or that was signed before the plan began" |
+| A repeated report charges once | "once, however often we look and report", and "the report arrived and its answer didn't" |
+| Unpaid: reads, starts nothing | "page, API, key, AI app, chat, process and schedule" |
+| No other shop's usage on an invoice | "one shop's month never reaches another's invoice" |
+| An upheld dispute gives a credit | "the money comes back once, the shop is told" |
+
+## What surprised us
+
+- **A customer who disputes at the wrong moment could have paid without getting it back:** the report had arrived, its answer hadn't, and the dispute then stopped us from ever finding out. Now that report is settled first, and the credit follows.
+- The billing page fell over for exactly the shops that pay: their plan has no end date. A test found it.
+- What the payment company says in a message needn't be true any more when it arrives. So we only take the hint, and ask.
+
+## Tenant isolation
+
+- `subscriptions` and `charges` are behind forced row-level security. The Worker's login can't change a price, give more free time or decide a dispute: tested.
+- Stripe names its customer, never our shop. We find the shop by the customer we made for it.
+- A shop that still pays can't be deleted before its plan is ended.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Never twice, never for nothing | 8 | Lost answers are tested. The real Stripe isn't |
+| The paid check | 9 | Eight ways in, one test for all |
+| Payment outside the AI | 8 | Tested on the wire. No real app has shown the question yet |
+| The paperwork | 4 | Drafts. No lawyer, no country |
+
+## Open, and only the founder can do it
+
+- [ ] **Choose the plan first, in your own words,** in the decision log: by seat, by organization, by subscription or by use, and why. Then compare with `pricing.md`
+- [ ] The prices, and the free time
+- [ ] A Stripe test account, or your processor's sandbox. The key goes in `.dev.vars`, never in the chat. Then the seven steps in `docs/billing.md`
+- [ ] The country, then the table in `payments-from-abroad.md`
+- [ ] A lawyer for the terms, before anybody agrees to them
+- [ ] The talk: a customer says "your result was wrong, so we won't pay"
+- [ ] If a pilot pays: a redacted invoice in `venture/evidence/payments/`
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

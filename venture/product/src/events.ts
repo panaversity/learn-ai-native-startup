@@ -5,6 +5,7 @@ import { sendWaiting, wakeSender } from "./channels/send.ts";
 import { conversationName } from "./conversations.ts";
 import { hex, hmac, sameText } from "./crypto.ts";
 import { type CloseNews, forApps } from "./app-events.ts";
+import { settleBills } from "./billing/billing.ts";
 import { startClose, wakeForPerson } from "./closing/start.ts";
 import { database, type Query } from "./db.ts";
 import { openDoor } from "./doors.ts";
@@ -137,7 +138,7 @@ async function perform(work: Work, env: Env): Promise<void> {
       return wakeSender(env, work.companyId);
     case "people_changed": return wakeForPerson(env, work.companyId, work.memberId);
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
-    case "sweep": return relay(env, work.companyId).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
+    case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
     case "webhooks": return sendWebhooks(env, work.companyId);
     case "send": return sendWaiting(env, work.companyId);
     case "reply": {

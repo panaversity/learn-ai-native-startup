@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, steps 36 and 37: numbers and payment
+
+- **Changed:** `subscriptions` and `charges` (the seventeenth migration), `src/billing/`, `/billing`, `/events/stripe`, the paid check at every way in, `reports/`, and four scripts.
+- **Tests:** `test/billing/`, `test/reports/`.
+- **Decisions:** the plan, the prices and who pays the accountant are open.
+- **Unfinished:** never run against the real Stripe, and no real month or bill.
+- **Surprises:** a dispute at the wrong moment could have cost the customer the money for good.
+
 ## 2026-12-25, step 35: production ready
 
 - **Changed:** `src/alerts.ts`, `src/trace.ts`, `src/service-levels.ts`, `/health`, the queue of failed work, two link keys at once, connections in `src/db.ts`, and seven scripts.

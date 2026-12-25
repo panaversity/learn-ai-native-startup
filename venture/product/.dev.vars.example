@@ -21,3 +21,8 @@ WHATSAPP_VERIFY_TOKEN=
 WHATSAPP_TOKEN=
 # Signs the emergency stop (npm run stop). Made the same way as LINK_SECRET. Keep a copy where you can reach it in a hurry.
 OPS_SECRET=
+
+# Payments, with a TEST key only: sk_test_… from Stripe's test mode. Empty: nobody can pay, and nothing else changes.
+STRIPE_KEY=
+# From the webhook you make for /events/stripe
+STRIPE_WEBHOOK_SECRET=

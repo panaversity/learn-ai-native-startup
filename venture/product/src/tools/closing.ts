@@ -1,5 +1,6 @@
 // Why: how a conversation starts a close and sees where it stands. The process does the work, not the model.
 import { z } from "zod";
+import { UNPAID } from "../billing/plans.ts";
 import { inferred, readCase } from "../closing/case-file.ts";
 import { readJob } from "../closing/jobs.ts";
 import { Period } from "../dsor/port.ts";
@@ -15,6 +16,7 @@ export const startCloseTool = tool({
   async run({ period }, t) {
     const { started, status, id: jobId, correlationId } = await t.startClose(period);
     if (status === "refused") return refused("NOT_PERMITTED", "You aren't allowed to do this");
+    if (status === "unpaid") return refused(...UNPAID);
     if (status === "stopped" && !started) return refused("STOPPED", "New work is paused");
     return { task: jobId, about: correlationId, data: { period, started, status, jobId }, text: `${started ? `The close of ${period} has started.` : `The close of ${period} was already started. It is now: ${status}.`} ${t.confirm ? `To follow it, use get_job_status with ${jobId}.` : ""}`.trim() };
   },

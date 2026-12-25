@@ -1,6 +1,7 @@
 // Why: the one place that works out who is asking, for which company, and in which role. Every door
 // takes the company from here. None takes it from an address, a body, a header, a document or a model.
 import { type AppGrant, withAuth } from "./auth.ts";
+import { NEW_WORK, standingOf } from "./billing/plans.ts";
 import { database } from "./db.ts";
 import type { Caller } from "./dsor/port.ts";
 import { findKey } from "./platform/keys.ts";
@@ -17,6 +18,12 @@ async function membership(env: Env, companyId: string, memberId: string, via: Ca
   const [m] = await database(env.DATABASE_URL).tx(companyId, (q) =>
     q<{ role: Role; name: string; currency: string }>("SELECT m.role, c.name, c.currency FROM members m JOIN companies c USING (company_id) WHERE m.member_id = $1 AND m.active", [memberId]));
   return m ? { caller: { companyId, memberId, via }, role: m.role, company: m.name, currency: m.currency } : null;
+}
+
+/** True if this would start new work for a shop that hasn't paid. Asked each time, on our side: no app, page or model is believed about it.
+ *  Every way in asks it: our pages and API, a key's call, an AI app's call, a chat message, and the start of a process, whoever or whatever starts it. */
+export async function unpaid(env: Env, companyId: string, action: string): Promise<boolean> {
+  return NEW_WORK.has(action) && !(await database(env.DATABASE_URL).tx(companyId, (q) => standingOf(q, Date.now()))).mayStart;
 }
 
 /** From the session cookie. Call it once per request. */

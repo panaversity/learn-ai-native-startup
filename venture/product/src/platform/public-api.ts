@@ -5,9 +5,10 @@ import { coordinator } from "../coordinator.ts";
 import { database, StoreUnavailable } from "../db.ts";
 import { logFailure, logJob } from "../log.ts";
 import { recordUsage } from "../meter.ts";
-import { tenantOfKey } from "../tenant.ts";
+import { tenantOfKey, unpaid } from "../tenant.ts";
 import { contextOutside } from "../tools/context.ts";
 import { connectorTools } from "../tools/index.ts";
+import { refuseUnpaid } from "../billing/page.ts";
 import { refused, runTool, type ToolDef } from "../tools/tool.ts";
 import { SCOPES } from "./keys.ts";
 
@@ -16,7 +17,7 @@ const scopeOf = (tool: string) => Object.entries(SCOPES).find(([, s]) => (s.may 
 export const apiTools: ToolDef[] = connectorTools.filter((t) => scopeOf(t.name));
 
 const fail = (status: number, code: string, message: string, headers = {}) => Response.json({ error: { code, message } }, { status, headers });
-const STATUS: Record<string, number> = { INVALID_INPUT: 400, NOT_PERMITTED: 403, NOT_IN_CONTRACT: 403, STOPPED: 503, EVIDENCE_STORE_UNAVAILABLE: 503 };
+const STATUS: Record<string, number> = { INVALID_INPUT: 400, NOT_PERMITTED: 403, NOT_IN_CONTRACT: 403, PAYMENT_NEEDED: 402, STOPPED: 503, EVIDENCE_STORE_UNAVAILABLE: 503 };
 
 export async function publicApi(request: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(request.url);
@@ -37,7 +38,7 @@ export async function publicApi(request: Request, env: Env): Promise<Response> {
   const from = Date.now();
   try {
     const paused = !def.annotations.readOnlyHint && (await coordinator(env).paused(companyId));
-    const out = paused ? refused("STOPPED", "CloseBook is paused") : await runTool(def, args, contextOutside(env, tenant, { tool: name, args, correlationId, conversationId: `api:${keyId}` }));
+    const out = paused ? refused("STOPPED", "CloseBook is paused") : (await unpaid(env, companyId, name)) ? await refuseUnpaid(env, tenant.caller, name) : await runTool(def, args, contextOutside(env, tenant, { tool: name, args, correlationId, conversationId: `api:${keyId}` }));
     if (!("text" in out)) throw new Error(`${name} waits for a person, so it can't be offered here`);
     const code = out.isError ? (/^Refused, ([A-Z_]+):/.exec(out.text)?.[1] ?? "REFUSED") : null;
     const job = out.about ?? correlationId;
@@ -70,7 +71,7 @@ export function openapi(baseUrl: string) {
       requestBody: { required: true, ...json(z.toJSONSchema(t.input, { io: "input" })) },
       responses: {
         200: { description: "The answer in words, and the same facts as fields", ...json({ type: "object", required: ["text"], properties: { text: { type: "string" }, ...(t.output && { data: z.toJSONSchema(t.output) }) } }) },
-        ...Object.fromEntries([400, 401, 403, 409, 429, 503].map((s) => [s, problem])),
+        ...Object.fromEntries([400, 401, 402, 403, 409, 429, 503].map((s) => [s, problem])),
       },
     } }])),
   };

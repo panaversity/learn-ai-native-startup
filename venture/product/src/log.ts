@@ -11,6 +11,9 @@ export function logFailure(what: string, error: unknown, correlationId?: string)
  *  Pass IDs, kinds and counts, and never a person's words or a record. */
 export const logJob = (event: string, facts: { companyId: string; correlationId: string } & Record<string, string | number | boolean | null | undefined>): void => console.log(JSON.stringify({ event, at: Date.now(), ...facts }));
 
+/** One line about a shop that belongs to no job, such as its plan. */
+export const logShop = (event: string, facts: { companyId: string } & Record<string, string | number>): void => console.log(JSON.stringify({ event, at: Date.now(), ...facts }));
+
 /** Runs one step of a job, and writes down how long it took and whether it worked. */
 export async function timed<T>(event: string, facts: { companyId: string; correlationId: string } & Record<string, string>, work: () => Promise<T>): Promise<T> {
   const from = Date.now();
