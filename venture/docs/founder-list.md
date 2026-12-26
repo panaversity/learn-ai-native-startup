@@ -1,4 +1,4 @@
-# What only the founder can do, steps 1 to 50
+# What only the founder can do, steps 1 to 54
 
 Written on 2026-12-25. The AI's part of these steps is done, except where it waits for something here. Each step's `NOTES.md` has the exact boxes. **Work from the top: each part unlocks the next.**
 
@@ -52,6 +52,15 @@ Written on 2026-12-25. The AI's part of these steps is done, except where it wai
 ## D. Your voice
 
 Defences 1 to 6, up to five minutes each: steps 6, 15, 24, 27, 35 and 42. Defence 7 is Demo Day, in step 51. Do them after the step's other boxes.
+
+## The end: steps 51 to 54
+
+| Step | What |
+| --- | --- |
+| 51 | The Scale gate's decision, the ninety days, and Demo Day, up to ten minutes: `demo-day.md` |
+| 52 | The answers of all 51 steps in one file, 34 ratings, a timed diagnostic, and what to revise first |
+| 53 | Drills on the weak objectives. The AI makes them, you solve them |
+| 54 | Two mock exams, 105 questions in 180 minutes each. **No AI may see them** |
 
 ## Tags
 

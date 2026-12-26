@@ -1,0 +1,111 @@
+# Readiness
+
+Written by `npm run score` from `my-answers.md`. Don't edit it. **0 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+
+## By domain
+
+| Domain | Right | |
+| --- | --- | --- |
+| 1. The AI-Native Founder's Toolkit | missing |  |
+| 2. Idea Validation and Customer Discovery | missing |  |
+| 3. Market Entry and Defensibility | missing |  |
+| 4. Building Universal AI Applications | missing |  |
+| 5. Trust: Security, Compliance and Honest Evidence | missing |  |
+| 6. Product-Market Fit | missing |  |
+| 7. Unit Economics, Pricing and Growth | missing |  |
+| 8. Scaling a Company That Runs Without Its Founder | missing |  |
+
+## By objective
+
+| Objective | Right | |
+| --- | --- | --- |
+| 1.1 Working with an AI Teammate Under Human Control | missing |  |
+| 1.2 Directing Code You Did Not Write | missing |  |
+| 1.3 Measuring and Costing an AI Worker | missing |  |
+| 2.1 Vertical, Beachhead and Business Model | missing |  |
+| 2.2 The Founding Pair and the Expert's Judgment | missing |  |
+| 2.3 Problem Hypotheses and Markets | missing |  |
+| 2.4 Customer Discovery and Prototypes | missing |  |
+| 2.5 Gate Decisions from Evidence | missing |  |
+| 3.1 Market Entry with the PPP Strategy | missing |  |
+| 3.2 The Moat | missing |  |
+| 4.1 The Universal AI Application | missing |  |
+| 4.2 How AI Workers, Skills and MCP Work | missing |  |
+| 4.3 Foundation, Architecture and Scope on the Reference Stack | missing |  |
+| 4.4 Durable Workers on Pi Durable and Durable Objects | missing |  |
+| 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
+| 4.6 The Three Governed Records | missing |  |
+| 4.7 Multi-Tenant Data on Neon and Better Auth | missing |  |
+| 4.8 The Product as an MCP Connector | missing |  |
+| 4.9 MCP Apps and Generative UI | missing |  |
+| 4.10 Long Work and Confirmations in the Chat | missing |  |
+| 4.11 Search with pgvector, Skills over MCP and Distribution | missing |  |
+| 4.12 Running Workers as a Platform with AI Gateway | missing |  |
+| 4.13 Improving the Worker Safely | missing |  |
+| 4.14 Production Readiness and Release Gates | missing |  |
+| 5.1 Security Review and Threats | missing |  |
+| 5.2 Compliance and Enterprise Readiness | missing |  |
+| 5.3 Real People, Privacy and Honest Evidence | missing |  |
+| 6.1 Measures Before Launch | missing |  |
+| 6.2 Pilots and the Product-Market Fit Verdict | missing |  |
+| 7.1 Pricing per Result and Getting Paid | missing |  |
+| 7.2 Unit Economics | missing |  |
+| 7.3 Channels and Go-to-Market | missing |  |
+| 7.4 The Financial Model and the Company Story | missing |  |
+| 8.1 The Founder Bottleneck and Operations on Workers | missing |  |
+
+## By step
+
+| Step | Right | | Missed, with its objective | Left out |
+| --- | --- | --- | --- | --- |
+| 1 | missing | | | |
+| 2 | missing | | | |
+| 3 | missing | | | |
+| 4 | missing | | | |
+| 5 | missing | | | |
+| 6 | missing | | | |
+| 7 | missing | | | |
+| 8 | missing | | | |
+| 9 | missing | | | |
+| 10 | missing | | | |
+| 11 | missing | | | |
+| 12 | missing | | | |
+| 13 | missing | | | |
+| 14 | missing | | | |
+| 15 | missing | | | |
+| 16 | missing | | | |
+| 17 | missing | | | |
+| 18 | missing | | | |
+| 19 | missing | | | |
+| 20 | missing | | | |
+| 21 | missing | | | |
+| 22 | missing | | | |
+| 23 | missing | | | |
+| 24 | missing | | | |
+| 25 | missing | | | |
+| 26 | missing | | | |
+| 27 | missing | | | |
+| 28 | missing | | | |
+| 29 | missing | | | |
+| 30 | missing | | | |
+| 31 | missing | | | |
+| 32 | missing | | | |
+| 33 | missing | | | |
+| 34 | missing | | | |
+| 35 | missing | | | |
+| 36 | missing | | | |
+| 37 | missing | | | |
+| 38 | missing | | | |
+| 39 | missing | | | |
+| 40 | missing | | | |
+| 41 | missing | | | |
+| 42 | missing | | | |
+| 43 | missing | | | |
+| 44 | missing | | | |
+| 45 | missing | | | |
+| 46 | missing | | | |
+| 47 | missing | | | |
+| 48 | missing | | | |
+| 49 | missing | | | |
+| 50 | missing | | | |
+| 51 | missing | | | |

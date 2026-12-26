@@ -51,9 +51,9 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
 - `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval
 - `venture/toolkit/`: practice code from steps 2 to 6, and `demo-shops/` (made-up data, never evidence)
-- `venture/docs/founder-list.md`: what waits for the founder in steps 1 to 50. `idea-gate.md`: a frame, no decision
+- `venture/docs/founder-list.md`: what waits for the founder in steps 1 to 54. `idea-gate.md`: a frame, no decision
 - `venture/docs/channel.md`, `funnel.md`, `gtm/` and `venture/product/outreach/`: how shops and accountants hear of us. A claim needs a proof
 - `venture/docs/operations/`, `launch-gate.md`: our week, what waits for me, the gate. `distribution.md`, `listing/`, `customer-setup.md`, `venture/plugin/`: the AI apps' directories
-- `venture/docs/enterprise/`, `product/`: papers for buyers and for customers. `moat.md`, `finance/`, `story/`: what could last, the year in numbers (assumed), who we are
+- `venture/docs/enterprise/`, `product/`: papers for buyers and for customers. `moat.md`, `finance/`, `story/`: what could last, the year in numbers (assumed), who we are. `demo-day.md` and `scale-gate.md`: the capstone, not passed
 - `venture/founder-bio.md`: one page on me
 - `step-NN-.../NOTES.md`: notes for each step
