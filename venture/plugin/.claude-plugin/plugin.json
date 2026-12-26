@@ -1,0 +1,17 @@
+{
+  "name": "closebook",
+  "displayName": "CloseBook",
+  "version": "0.1.0",
+  "description": "Get a small shop's month ready for its accountant: see how far the close is, answer what is open, and start a month. Needs a CloseBook account.",
+  "author": { "name": "CloseBook" },
+  "license": "MIT",
+  "keywords": ["bookkeeping", "month-end close", "small business", "accountant"],
+  "userConfig": {
+    "address": {
+      "type": "string",
+      "title": "Your CloseBook address",
+      "description": "The address that ends in /mcp, as shown on your CloseBook home page. It holds no password: you sign in on CloseBook's own page.",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,57 @@
+# Step 38: generative UI
+
+**Done when:** a person asks a question no fixed screen answers, and gets a screen of approved parts where every value was read by our server for them, with the same answer in text.
+
+**Status:** built and tested here. **Not measured with a model, and not seen in Claude or ChatGPT:** both need staging, and the first a key.
+
+## What was done
+
+- Five approved parts: a figure, a comparison, a trend, a status board, a list to do (`product/docs/parts.md`).
+- `show_dashboard` takes one to four of them. What each shows comes from fixed lists. There is no field for a value, a title or a shop.
+- The server reads every value, with the role of the tool behind it. It uses the same sums as `ask_books`.
+- A click opens the review screen or asks how a running close stands, as an ordinary tool call. There is a way back.
+- `evals/intents.jsonl`: twenty intents, three without a screen, added to step 34's Promptfoo set. Code compares the parts. The release gate wants 17 of 20.
+
+## Tests
+
+- `test/dashboard/`: 10. `test/screens/overview.browser.ts`: 6, in a real browser: keyboard, focus, names, a phone 320 pixels wide, HTML in a record.
+- Three parts broken on purpose. Two were caught at once: the role behind money, and the limit on months. **One wasn't:** a list that asked for the wrong role. No test looked at an owner asking for the accountant's list. One does now.
+- `overview-test-window.png` and `overview-phone-test-window.png` are from **our own test window** with a made-up shop. They are not Claude or ChatGPT.
+
+**The intent score: none.** No model was asked. The file is checked in CI, and nothing more.
+
+## What surprised us
+
+- Two suppliers' months side by side needed the ones that are gone too. The first idea left out a cost that only October had.
+- The screen says "not known" for a month without books. A chart wants to draw zero there, and zero would be a lie.
+
+## Tenant isolation
+
+- The layout has no field for a shop. A company in the input is refused.
+- A test with two shops: neither the owner nor the accountant of one gets a figure, a name or a month's state from the other.
+- A viewer doesn't get profit or cash while the shop has an account hidden from them.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| The server fills in every value | 9 | No field for one, and tests |
+| Usable by everyone | 7 | Keyboard, names, phone. No real screen reader was used |
+| The right parts | 3 | Guessed from no customer |
+| The model chooses well | 0 | Not measured |
+
+## Open, and only the founder can do it
+
+- [ ] **Choose the parts first, in your own words,** in the decision log. Then compare with `parts.md`, and say which part goes
+- [ ] The talk: ten questions a customer might ask
+- [ ] A key and staging, then `npm run eval:connector` and `npm run gate:connector`. Write the score here
+- [ ] Rows 12 and 13 of `product/docs/client-matrix.md` in Claude and ChatGPT: `claude.png`, `chatgpt.png`, and `text.png` with screens off
+- [ ] After the first pilot: replace the guessed questions with real ones
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

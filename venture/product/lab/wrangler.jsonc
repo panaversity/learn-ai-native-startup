@@ -1,0 +1,11 @@
+{
+  // The step 16 lab. Never deployed: it answers only on localhost, and has no sign-in.
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "closebook-lab",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": { "PI_MODEL": "claude-sonnet-5-5", "SDK_MODEL": "gpt-6.1-terra" },
+  "durable_objects": { "bindings": [{ "name": "PI_WORKER", "class_name": "PiWorker" }, { "name": "SDK_WORKER", "class_name": "SdkWorker" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["PiWorker", "SdkWorker"] }]
+}

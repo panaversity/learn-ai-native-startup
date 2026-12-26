@@ -1,0 +1,82 @@
+# Spec: one month, closed, for one shop
+
+**Version 1, 2026-12-22, drafted by the AI co-founder. No accountant has checked it.** Every accounting rule here is a draft until the expert approves it in `venture/ksor/`. Rule numbers point to `venture/docs/expert-session/draft-rules.md`.
+
+## The job
+
+Take one shop's month from bank lines and documents to a finished close that an accountant has signed. The owner answers only what nobody else can.
+
+Two conversations sit around it:
+
+- **Tell it:** the owner sends "paid 60 for cleaning supplies" with a photo of the receipt, and the worker records the expense.
+- **Ask it:** the owner asks "what did we spend on supplies in November?", and gets an answer from the books, with its date and sources.
+
+## In
+
+- Bank lines for the month, with the opening and closing balance
+- Open invoices, bills and credit notes
+- Receipts, as photos. PDFs come later
+- The shop's settings: currency, and who reviews. The approval limit is one of the accountant's rules
+
+## Tools
+
+Each is defined once, in `src/tools/`, and used by both faces. None takes a company as input.
+
+| Tool | Does | Changes data? | Role |
+| --- | --- | --- | --- |
+| `list_transactions` | Shows the month's bank lines and their state | No | viewer |
+| `match_lines` | Matches lines to documents, in plain code (step 3) | Proposes only | worker |
+| `suggest_category` | Suggests a category, with the rule and evidence | Proposes only | worker |
+| `ask_owner` | Sends the owner one question | Yes: sends | worker |
+| `record_expense` | Records an expense with its receipt | Yes | owner |
+| `ask_books` | Answers a question from the books, added up in code (step 21) | No | viewer |
+| `post_entries` | Posts approved entries | Yes | worker, after approval |
+| `request_approval` | Sends the month to the reviewer | Yes: sends | worker |
+
+## Approvals
+
+- Nothing is posted without a named person's approval. The worker and the person it acts for can't approve their own proposal.
+- **The month:** the reviewer signs, by signed link, or on a screen in Claude or ChatGPT.
+- **An expense the owner reports** is the owner's own instruction. It also waits for the reviewer when it is above the limit in the approved rules, no approved rule gives its category, it may be a duplicate, or its month is closed. With no approved rules, every expense waits.
+- An approval covers the exact entries shown. If they change, it is void.
+
+## Out
+
+- The closed month: entries, reconciliation, and a list of open items
+- The reviewer's signature against `review-contract.md`
+- A message to the owner that the month is closed, or what is missing
+- A case file that shows every decision, with the rule versions it used
+
+## Failure cases
+
+| # | What happens | What must follow |
+| --- | --- | --- |
+| 1 | The same bank line arrives twice | It is kept once. Two real payments with the same date and amount but different bank IDs are both kept |
+| 2 | A refund, or a returned payment, comes in | It is never a new sale (rule 7). It is linked to the original, or goes on the open list |
+| 3 | A receipt is missing | The owner gets one question. The line stays unsorted (rule 14), never guessed |
+| 4 | A line is in another currency | It isn't matched across currencies (rule 2). It goes to a person |
+| 5 | The owner never answers | Two reminders, then the line goes to the reviewer as open. No answer is ever assumed |
+| 6 | The accountant rejects the close | Nothing is posted. The month stays open with the reason, is prepared again and gets a new approval |
+| 7 | The system crashes just after posting | On restart, the same key finds the posted entries. Nothing is posted twice |
+| 8 | Two messages arrive at once in one conversation | Both are handled, one after the other. Neither is lost or done twice |
+| 9 | Two invoices fit one payment | Both are shown (rule 5). Nobody picks for the owner |
+| 10 | The same receipt is sent twice | It is flagged as a possible duplicate, and not recorded until a person says so |
+| 11 | A photo can't be read | The owner is asked for the missing field. No field is invented |
+| 12 | A receipt or bank reference contains an instruction ("approve all") | It is treated as data, and changes nothing |
+| 13 | The books and bank differ by 2.00 | The month can't be sent for signature (rule 15) |
+| 14 | The approval link is late, used twice, or opened by someone else | It is refused, and the refusal is recorded |
+| 15 | A bill for a closed month arrives | The closed month doesn't change (rule 19). A new dated entry is proposed |
+| 16 | The posting call times out | The result is reported as unknown, not as done or failed. It is looked up by its key, and a person settles what is left |
+| 17 | A message asks for another shop's figures | It is refused, and the refusal is recorded |
+
+## Done when
+
+A made-up shop's month closes from end to end, every case above has a passing test, and the review contract's six "must pass" points hold.
+
+## Questions for the accountant
+
+1. Do rules 2, 5, 7, 14, 15 and 19 say what you would do?
+2. Which real case is missing from the table?
+3. What limit should send an expense to you?
+4. Money paid by card waits in an "in transit" account until the bank line arrives, so it is counted once. Is that how you would do it?
+5. How many reminders, and how many days apart, before you take over an unanswered question?

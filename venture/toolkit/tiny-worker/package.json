@@ -1,0 +1,19 @@
+{
+  "name": "tiny-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run": "node --env-file-if-exists=.env src/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "eval": "promptfoo eval --env-file .env --no-cache -o results.json",
+    "eval:held-out": "HELD_OUT=1 promptfoo eval --env-file .env --no-cache -o held-out.json",
+    "report": "node eval/report.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "promptfoo": "^0.128.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

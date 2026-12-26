@@ -1,0 +1,14 @@
+[
+  {
+    "stop_reason": "tool_use",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_big",
+        "name": "lookupCategories",
+        "input": { "business": "Sample Bakery" }
+      }
+    ],
+    "usage": { "input_tokens": 20000, "output_tokens": 5000 }
+  }
+]

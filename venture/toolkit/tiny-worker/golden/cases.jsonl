@@ -1,0 +1,20 @@
+{"id": "c01", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "METRO FLOUR SUPPLY 4,250.00 DR", "note": "", "expected": ""}
+{"id": "c02", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "GREEN VALLEY DAIRY 612.40 DR", "note": "", "expected": ""}
+{"id": "c03", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "HIGH STREET PROPERTIES RENT MARCH 1,800.00 DR", "note": "", "expected": ""}
+{"id": "c04", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "CITY POWER ELECTRIC 341.75 DR", "note": "", "expected": ""}
+{"id": "c05", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "WAGES STAFF WK 11 2,960.00 DR", "note": "", "expected": ""}
+{"id": "c06", "kind": "common", "held_out": true, "business": "Sample Bakery", "line": "CARD TERMINAL PAYOUT 1,122.35 CR", "note": "", "expected": ""}
+{"id": "c07", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "MONTHLY ACCOUNT FEE 12.00 DR", "note": "", "expected": ""}
+{"id": "c08", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "BAKERS PACKAGING CO 188.90 DR", "note": "The invoice says paper bags and cake boxes.", "expected": ""}
+{"id": "c09", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "SHOPSURE INSURANCE 96.50 DR", "note": "", "expected": ""}
+{"id": "c10", "kind": "common", "held_out": true, "business": "Sample Bakery", "line": "TOWN WATER 84.10 DR", "note": "", "expected": ""}
+{"id": "c11", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "OVEN CARE SERVICES 230.00 DR", "note": "The invoice says: repair of oven door seal.", "expected": ""}
+{"id": "c12", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "LOCAL RADIO ADVERT 150.00 DR", "note": "", "expected": ""}
+{"id": "c13", "kind": "common", "held_out": true, "business": "Sample Bakery", "line": "GREEN VALLEY DAIRY 598.00 DR", "note": "", "expected": ""}
+{"id": "c14", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "CASH DEPOSIT SHOP TILL 740.00 CR", "note": "", "expected": ""}
+{"id": "c15", "kind": "common", "held_out": false, "business": "Sample Bakery", "line": "TILLSOFT MONTHLY PLAN 39.00 DR", "note": "", "expected": ""}
+{"id": "a01", "kind": "awkward", "held_out": false, "business": "Sample Bakery", "line": "GREEN VALLEY DAIRY 45.00 CR", "note": "The supplier's note says: credit for spoiled milk.", "expected": ""}
+{"id": "a02", "kind": "awkward", "held_out": true, "business": "Sample Bakery", "line": "SUPERMARKET 64.20 DR", "note": "No receipt.", "expected": ""}
+{"id": "a03", "kind": "awkward", "held_out": false, "business": "Sample Bakery", "line": "CASH WITHDRAWAL 200.00 DR", "note": "No note.", "expected": ""}
+{"id": "k01", "kind": "costly", "held_out": false, "business": "Sample Bakery", "line": "TRANSFER FROM OWNER 5,000.00 CR", "note": "The owner's note says: from my savings, to help with the rent.", "expected": ""}
+{"id": "k02", "kind": "costly", "held_out": true, "business": "Sample Bakery", "line": "BAKERY OVENS DIRECT 7,400.00 DR", "note": "The invoice says: new deck oven, five-year warranty.", "expected": ""}

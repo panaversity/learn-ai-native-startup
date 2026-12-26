@@ -1,0 +1,75 @@
+# The problem
+
+**Version of 2026-12-22, written by the AI co-founder and accepted by the founder.** Nobody has been interviewed. Every number below is a guess, put there so that step 12 can prove it wrong.
+
+## 1. The problem statement (version 4)
+
+> Owners of independent retail shops, with one to three branches, who already pay an outside bookkeeper, **still spend at least four hours of their own time on each month's books**, mostly finding missing bills and explaining bank lines. **Their books for a month are finished more than ten days after it ends.** Today they send photos and paper to the bookkeeper, answer questions by phone, and judge the business by the bank balance until the books arrive. **In the last twelve months this cost them something they can name**: a late fee, a bill paid twice, a missed payment, or stock they couldn't afford.
+
+| Part | The claim | What would prove it wrong |
+| --- | --- | --- |
+| Who | Owners with one to three shops who pay an outside bookkeeper | They mostly do the books themselves, or have an employee for it |
+| How often | Every month | They close once a year, or never |
+| How badly | Four hours or more of the owner's time, and one nameable cost in a year | The bookkeeper handles it and the owner barely notices |
+| What they do now | Photos, paper and phone calls, then wait | Their system already does this and the books are ready in days |
+
+## 2. Version history
+
+| Version | Statement, in short | What changed, and why |
+| --- | --- | --- |
+| 1 | Small shops hate doing their books. | The starting point. "Hate" can't be measured and "small shops" is anyone |
+| 2 | Owners of one to three shops lose hours every month on bookkeeping. | Names who and how often. "Hours" is still vague, and nothing says what they do now |
+| 3 | Owners of one to three shops spend four hours or more a month matching bank lines, and their books are late. | A number to test. But it names our solution (matching) as the problem, and forgets the bookkeeper they already pay |
+| 4 | The statement above | The buyers from step 7; the owner's own hours; how late the books are; a cost they can name. Missing bills come first, because matching may be the easy part |
+
+**The founder's own version:** the step asks for four sentences written by hand first. On 2026-12-22 the founder read this version, called it right and left the writing to the AI. So this file has no founder's version, and doesn't pretend to.
+
+## 3. The three riskiest assumptions
+
+Ranked by what being wrong would cost us. The kill criteria are set now, before any interview, so that we can't move them later. The AI proposed them, and the founder agreed on 2026-12-22, before any interview.
+
+They are written for ten interviews. With fewer, use the same share, rounded up.
+
+### 1. The problem still hurts owners who already pay a bookkeeper
+
+- **Must be true:** paying a bookkeeper doesn't make the pain go away.
+- **Ask:** "Tell me about the last month your books were finished. What did *you* have to do, and how long did it take?"
+- **Kill criterion:** fewer than 5 of 10 spent four hours or more, *and* fewer than 5 of 10 can name a cost from the last year.
+- **If false:** the beachhead is wrong. Go back to step 7 and look at owners who do their own books (candidate A).
+
+### 2. The slow part is work an AI Worker can do
+
+- **Must be true:** much of the time goes on sorting, matching and asking for documents, not on things only a person can do, such as hunting for paper in a shop.
+- **Ask:** "Last month, what took the longest? What happened right before you got stuck?"
+- **Kill criterion:** in 6 or more of 10, the longest part was finding paper that was never photographed or sent.
+- **If false:** change the job, not the buyer. Test collecting documents first, and closing second.
+
+### 3. They would pay for a finished close from a new firm
+
+- **Must be true:** the money they pay today can move to us, or their bookkeeper would pay us to do part of the work.
+- **Ask:** "What did you pay for the books last month? When did you last change who does them, and what made you do it?" And to a bookkeeper: "Which part of a client's month did you last hand to someone else, and what did it cost?"
+- **Kill criterion:** fewer than 3 of 10 have changed bookkeeper, tried a tool or paid for extra help in the last two years, *and* no bookkeeper has paid to hand work on.
+- **If false:** nobody is looking for a change. Park the idea or change the vertical.
+
+**Watch for:** "I would use that" counts for nothing here. Only what they did and paid counts.
+
+## 4. The case against
+
+**The devil's advocate.** This problem isn't worth solving.
+
+1. **It is already solved.** These owners pay someone so that they don't have to think about the books. We picked the group least likely to feel the pain.
+2. **It is mild.** Four hours a month is an hour a week. Owners grumble about it and never act.
+3. **Late books don't matter to them.** Many look at the bank balance and the till, and decide well enough.
+4. **The person in pain may not be the buyer.** The bookkeeper chases the bills. The owner just gets reminders.
+5. **Trust beats speed.** Few owners would move their books from a person they know to a new company to save an evening.
+
+**What changed because of it**
+
+- The statement now needs a *nameable cost*, not only hours (points 2 and 3).
+- Assumption 1 tests the beachhead itself, and comes first (point 1).
+- Bookkeepers are asked too, and may turn out to be the customer (point 4).
+
+**What didn't change, and why**
+
+- We keep the group that already pays, because spending is stronger evidence than complaining. If point 1 is right, the first kill criterion will show it.
+- Point 5 has no answer yet. It goes to pricing (step 13) and the first pilots (step 26).

@@ -1,0 +1,32 @@
+# Copy to .dev.vars, which Git ignores. Never put a real key in this file.
+# On your own computer only. A deployed Worker has no key of a model company: AI Gateway keeps it.
+ANTHROPIC_API_KEY=
+# A Cloudflare token that may only run AI Gateway. For a deployed Worker.
+CLOUDFLARE_API_KEY=
+# The app_worker role on the Neon dev branch, never the owner role.
+DATABASE_URL=
+# Signs approval links. Make one with: openssl rand -hex 32
+LINK_SECRET=
+# Signs events that reach us, such as a bank feed. Made the same way.
+EVENT_SECRET=
+# Encrypts what shops connect with. If it is lost or changed, every shop must connect again.
+CONNECTION_SECRET=
+# The app_auth role on the same database. It holds sign-ins, and can't read the books.
+AUTH_DATABASE_URL=
+# Signs sessions. Made the same way as LINK_SECRET.
+AUTH_SECRET=
+# From the app's page in Meta for Developers. The verify token is any long text you make up.
+WHATSAPP_APP_SECRET=
+WHATSAPP_VERIFY_TOKEN=
+WHATSAPP_TOKEN=
+# Signs the emergency stop (npm run stop). Made the same way as LINK_SECRET. Keep a copy where you can reach it in a hurry.
+OPS_SECRET=
+
+# Payments, with a TEST key only: sk_test_… from Stripe's test mode. Empty: nobody can pay, and nothing else changes.
+STRIPE_KEY=
+# From the webhook you make for /events/stripe
+STRIPE_WEBHOOK_SECRET=
+
+# QuickBooks Online: the two keys of your app at developer.intuit.com, for its sandbox. Also set QUICKBOOKS to "sandbox" here.
+QUICKBOOKS_CLIENT_ID=
+QUICKBOOKS_CLIENT_SECRET=

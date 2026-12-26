@@ -1,0 +1,5 @@
+{
+  "about": "Which experiment belongs to which channel, and the money spent on each. `spent` stays null until you know it, and `baseline` until step 41 has a CAC. Hours come from tracker.csv.",
+  "baseline": null,
+  "channels": [{ "name": "accountants, written to one by one", "experiments": ["E01", "E02", "E03"], "spent": null }]
+}

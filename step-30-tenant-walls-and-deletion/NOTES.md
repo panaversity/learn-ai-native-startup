@@ -1,0 +1,63 @@
+# Step 30: Tenant Walls and Deletion — Notes
+
+**Done when:** a test tries to cross between two shops in every store we have and fails to, on every push, and a made-up shop can be deleted with a record that shows each store was looked at afterwards.
+
+**Status on 2026-12-25:** built and tested on this computer. Not run on a Neon branch or on real Cloudflare: there are no accounts. **The retention periods aren't chosen.**
+
+## What was done
+
+- **The list:** `venture/product/docs/stores.md` names every table, object, bucket, queue and process, its key, and which deletion takes it. A test fails if one is missing there.
+- **The suite:** `venture/product/test/cross-tenant/`, 61 tests, a step of its own in CI. It walks through every table, and through conversations, drafts, processes, photos, connections, logs, caches and the gateway.
+- **The injected invoice:** a photo sent to shop A orders the worker to act on shop B, and the made-up model obeys. All of B's rows and files are the same afterwards.
+- **Connections:** each shop's bank feed has its own secret, encrypted and bound to the shop. Before, all were worked out from one secret, and none could be changed alone.
+- **Deletion:** one conversation, or the whole shop. `venture/product/docs/deletion.md`.
+
+**Stores without a shop's key:** `whatsapp_codes` (a number that belongs to no shop yet), and a WhatsApp message in the queue. Both are looked up by the number.
+
+**What surprised us:** two tables had walls that let nobody delete, not even the tables' owner. The first deletion stopped there. And a reviewer's note sat in three places we hadn't listed: the reason of a job, a status in the case file, and a message to the owner. A search for the words found them, and not the list we had written.
+
+## A deletion, on a made-up shop
+
+Printed by `npm run delete:company` against a local server and Postgres on 2026-12-25. Stores where nothing was found are left out here:
+
+| Store | Found | Left |
+| --- | --- | --- |
+| Coordinator: locks and budget | 1 | 0 |
+| Postgres: accounts | 1 | 0 |
+| Postgres: company_ids | 1 | 0 |
+| Postgres: members | 1 | 0 |
+| Postgres: companies | 1 | 0 |
+
+`test/deletion.test.ts` does the same with a shop that has conversations, photos, a close under way, a draft and a bank feed.
+
+## Known gaps
+
+- **Backups:** a restored database brings deleted rows back. The deletions must be run again, from the records kept outside.
+- **The shop's copy has no photos.**
+- **Nothing is deleted by age.** That waits for the retention periods.
+- **AI Gateway's counts** must be deleted by hand.
+- **The lessons weren't read:** the site can't be opened from the AI's computer.
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Walls | 8 | Every table by a loop over the database's own list, so a new one can't be forgotten |
+| Deletion | 7 | 12 tests that look for themselves, and one real run. Never on Neon |
+| Honest limits | 8 | Written down one by one |
+| Retention | 2 | Questions only: it isn't ours to decide |
+
+## Open, and only the founder can do it
+
+- [ ] **Decide how long each kind of record is kept, and why:** the table in `deletion.md`. Ask a lawyer and the accountant
+- [ ] Say how soon a deletion is done after somebody asks
+- [ ] Answer the security reviewer's questions of instruction 6 yourself
+- [ ] Run a deletion on a Neon branch from staging, once there is one
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

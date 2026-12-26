@@ -1,0 +1,74 @@
+# Step 02: How AI Workers Work — Notes
+
+**Done when:** `venture/toolkit/tiny-worker/` runs one tool in a loop, keeps a `trace.json` with tokens and cost, stops on the answer, the five-turn cap or the five-cent cap, and its tests pass from a recorded answer with no key — including one test that proves the turn cap.
+
+**Date started:** 2026-12-09
+
+## What I did
+
+- Built `venture/toolkit/tiny-worker/`: strict TypeScript, Node 24, Vitest. No runtime dependency; the real run uses `fetch` on the Messages API.
+- One tool, `lookupCategories`, returns a made-up chart of accounts for a made-up bakery. No real business, no customer.
+- The loop (`src/loop.ts`) stops on three things: the model's answer, five turns, or a run cost over five cents.
+- The trace records each call: number, time, input tokens, output tokens, cost, stop reason, and the tool name and input when the model asked for one.
+- Tests run from recorded answers in `fixtures/`, with no key and no network: the tool is called once with the right input, the tool result goes back in the second call, the loop stops on the answer, a fixture that always asks for the tool stops at the turn cap, and a big fixture stops at the dollar cap.
+- The key lives only in a git-ignored `.env`. `.env.example` holds a placeholder. The root `.gitignore` already ignores `.env`, `.env.*` and `node_modules/`.
+
+## Checks I ran
+
+- `npx tsc --noEmit`: passes, no errors.
+- `npx vitest run`: 7 tests pass (4 on 2026-12-09, 3 more added on 2026-12-22).
+- Broke the cap on purpose (turn limit 5 → 3) and ran the tests: the turn-cap test failed with "expected ... to have a length of 5 but got 3". I put the cap back to 5 and the tests passed again.
+- Price used: $2 per million input tokens, $10 per million output tokens (`claude-sonnet-5-6`, as of 2026-12-10), kept in `src/price.ts`. The first version used $3 and $15 as an example.
+- Real run tried on 2026-12-09 with a key in `.env`: the Messages API answered `400 invalid_request_error` — "Your credit balance is too low to access the Anthropic API." So the code reached the provider, but the account has no credit yet. No `trace.json` was written.
+
+## The six words, in my words
+
+- **Model:** the program that reads text and writes text. It knows nothing about my shop's books.
+- **Token:** a piece of a word. The provider counts tokens in and out, and charges for them.
+- **Tool:** a function my own code runs when the model asks. Here it is `lookupCategories`.
+- **Agent loop:** my code calls the model; if the model asks for a tool, my code runs it and sends the result back; then it calls the model again. It stops on the answer or on a cap.
+- **MCP server:** a standard way to offer tools, resources and prompts, so Claude, ChatGPT and my own worker can all use the same tools. I build one in step 21.
+- **AI Worker (Digital FTE):** an agent loop made dependable: a job, tools, memory, limits, a reviewer and a known cost per result.
+
+## Limits I set
+
+- Turn cap: 5.
+- Dollar cap: $0.05 per run.
+- Provider: a workspace with a monthly spending limit, before the first real call. The key stays in `.env`.
+
+## Gilsdorf round: the worker
+
+| Round | Clear | Correct | Small | What changed |
+| --- | --- | --- | --- | --- |
+| 1 | 8 | 8 | 8 | See the three fixes below. |
+
+- Clear: round 1 mixed the loop and the tool in one file. I split them (`tool.ts`, `loop.ts`, `price.ts`, `run.ts`), so a reader can follow one idea per file, and each file says at the top why it exists.
+- Correct: round 1 returned any stop reason other than `tool_use` as an answer, even when the model had sent no text. The loop now also checks that the model really asked for the tool before it runs it.
+- Small: round 1 built the trace inside the real run only. The trace now comes out of the loop itself, so the fixture tests check it too.
+
+## Review on 2026-12-22 (by the AI developer, Claude Code)
+
+The founder asked the AI to re-check this step. It found and fixed four problems in the first version:
+
+1. If the model asked for two tools in one reply, only the first got a result, and the API would reject the next call. Now every request gets its result.
+2. A cut-off or refused reply was reported as an "answer". It now stops with `incomplete`.
+3. The reply limit was 512 tokens, which the model's own thinking could use up. It is now 4,096, and the dollar cap still ends the run.
+4. Any model was priced with one example price, so the dollar cap could be wrong. A model with no known price now stops the run before the first call.
+
+The trace also records how long each call took. The turn cap was broken again on purpose (5 to 3): that one test failed and the other six passed; then it was put back.
+
+**Who commits:** for this session the founder told the AI, in chat, to commit, push and tag. This replaces the usual "the AI never commits" rule and is the founder's choice.
+
+## Still to do in this step
+
+- One real run on the live model, with `trace.json` committed and no key in it. The workspace, the monthly spending limit and the key are done; the run waits on **credit** in the Anthropic Console (at least $5). Then `npm run run` in `venture/toolkit/tiny-worker/` writes `trace.json`.
+- The 10 practice questions, answered on my own.
+- The Gilsdorf round 2 grades, and the reflection.
+
+**Status on 2026-12-09:** the step is built and tested, but the real run is not done, so this step is not finished and has no `step-02-done` tag yet.
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:

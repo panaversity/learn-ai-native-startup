@@ -1,0 +1,87 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "closebook-staging",
+  "main": "src/index.ts",
+  "build": { "command": "npm run build:screens" }, // the screen is part of the Worker
+  "compatibility_date": "2026-12-15",
+  "compatibility_flags": ["nodejs_compat"],
+  // No line per request: an address can hold a signed link. We log what we choose to, in src/log.ts and src/mcp.ts.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  // No public URL: docs/deploy.md says what must be true before there is one.
+  "workers_dev": false,
+  "vars": {
+    "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
+    "LEARNING": "", // "on" only after the founder dated docs/learning-rules.md
+    "QUICKBOOKS": "", // "sandbox" or "production". Empty: nobody can connect it. docs/quickbooks.md
+    "OUR_COMPANY": "", // the ID of our own company here, for our own workers. Empty: they don't run. docs/internal-workers.md
+    "SANDBOX_COMPANY": "", // a shop with made-up data that starts again each night. docs/sandbox.md
+    "BASE_URL": "http://localhost:8787", // the public address, once there is one
+    "EMAIL_FROM": "closebook@example.com",
+    "ALERT_EMAIL": "", // who is woken when something is wrong. Empty: it only goes in the log
+    "STRIPE_PRICES": "", "STRIPE_LIVE": "", "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0",
+    "PRIVACY_FILTER_URL": "" // only on our own computer. In the cloud it is a container: docs/personal-data-flows.md
+  },
+  "ai": { "binding": "AI" }, // turns documents into numbers: src/search/embed.ts
+  "send_email": [{ "name": "EMAIL" }],
+  // How often one person's apps may call in a minute.
+  "ratelimits": [{ "name": "CALLS", "namespace_id": "1001", "simple": { "limit": 240, "period": 60 } }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "CLOSEBOOK_WORKER", "class_name": "CloseBookWorker" },
+      { "name": "COORDINATOR", "class_name": "Coordinator" },
+      { "name": "REVIEW_DRAFTS", "class_name": "ReviewDrafts" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v2", "new_sqlite_classes": ["CloseBookWorker"] },
+    { "tag": "v3", "new_sqlite_classes": ["Coordinator"] },
+    { "tag": "v4", "new_sqlite_classes": ["ReviewDrafts"] }
+  ],
+  "workflows": [{ "name": "closebook-staging-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-staging-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }, { "name": "closebook-staging-dream", "binding": "DREAM", "class_name": "Dream" }],
+  "queues": {
+    "producers": [{ "binding": "EVENTS", "queue": "closebook-staging-events" }],
+    "consumers": [{ "queue": "closebook-staging-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-staging-events-failed" },
+      { "queue": "closebook-staging-events-failed", "max_batch_timeout": 0, "max_retries": 100 }]
+  },
+  // 06:00 UTC: start the closes that are due. Every ten minutes: send events a crash left behind.
+  "triggers": { "crons": ["0 6 * * *", "*/10 * * * *"] },
+  "r2_buckets": [{ "binding": "RECEIPTS", "bucket_name": "closebook-staging-receipts" }],
+  // Real shops. Wrangler doesn't copy bindings from above, so each is here again under its own name, and
+  // `npm run check:deploy` compares the two. Deploy it only as docs/deploy.md says.
+  "env": {
+    "production": {
+      "name": "closebook-prod",
+      "workers_dev": false,
+      "vars": {
+        "PI_MODEL": "claude-sonnet-5-5", "CLOUDFLARE_ACCOUNT_ID": "", "CLOUDFLARE_GATEWAY_ID": "",
+        "LEARNING": "", "QUICKBOOKS": "", "OUR_COMPANY": "", "SANDBOX_COMPANY": "", "BASE_URL": "", // the public address, once there is one
+        "EMAIL_FROM": "",
+        "ALERT_EMAIL": "",
+        "STRIPE_PRICES": "", "STRIPE_LIVE": "", "WHATSAPP_PHONE_ID": "", "WHATSAPP_TEMPLATE": "message_waiting", "WHATSAPP_LANGUAGE": "en", "GRAPH_VERSION": "v26.0", "PRIVACY_FILTER_URL": ""
+      },
+      "ai": { "binding": "AI" },
+      "send_email": [{ "name": "EMAIL" }],
+      "ratelimits": [{ "name": "CALLS", "namespace_id": "1002", "simple": { "limit": 240, "period": 60 } }],
+      "durable_objects": {
+        "bindings": [
+          { "name": "CLOSEBOOK_WORKER", "class_name": "CloseBookWorker" },
+          { "name": "COORDINATOR", "class_name": "Coordinator" },
+          { "name": "REVIEW_DRAFTS", "class_name": "ReviewDrafts" }
+        ]
+      },
+      "migrations": [
+        { "tag": "v2", "new_sqlite_classes": ["CloseBookWorker"] },
+        { "tag": "v3", "new_sqlite_classes": ["Coordinator"] },
+        { "tag": "v4", "new_sqlite_classes": ["ReviewDrafts"] }
+      ],
+      "workflows": [{ "name": "closebook-prod-monthly-close", "binding": "MONTHLY_CLOSE", "class_name": "MonthlyClose" }, { "name": "closebook-prod-read-document", "binding": "READ_DOCUMENT", "class_name": "ReadDocument" }, { "name": "closebook-prod-dream", "binding": "DREAM", "class_name": "Dream" }],
+      "queues": {
+        "producers": [{ "binding": "EVENTS", "queue": "closebook-prod-events" }],
+        "consumers": [{ "queue": "closebook-prod-events", "max_batch_timeout": 0, "max_retries": 5, "dead_letter_queue": "closebook-prod-events-failed" },
+      { "queue": "closebook-prod-events-failed", "max_batch_timeout": 0, "max_retries": 100 }]
+      },
+      "triggers": { "crons": ["0 6 * * *", "*/10 * * * *"] },
+      "r2_buckets": [{ "binding": "RECEIPTS", "bucket_name": "closebook-prod-receipts" }]
+    }
+  }
+}

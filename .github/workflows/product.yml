@@ -1,0 +1,52 @@
+# Checks the product on every push. Set "check" as required on main, so that a change that fails can't be merged:
+# venture/product/docs/debt-plan.md says how. It needs no key and no account: the model is scripted.
+name: product
+on:
+  push:
+  pull_request:
+  workflow_call: # release.yml runs the same checks first
+permissions:
+  contents: read
+concurrency:
+  group: product-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, by exact commit: a tag can be moved
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Production is staging under other names
+        run: npm run check:deploy -- production --config-only
+      - name: The tool-selection eval, from recorded answers
+        run: npm run eval:tools -- --check
+      - name: The connector eval, from the last real run
+        run: npm run gate:connector -- --check
+      - name: The expert's rules, as ksor sees them
+        # ksor refuses an empty record, and ours is empty until the expert approves the first rule.
+        working-directory: venture/ksor
+        run: |
+          if [ -z "$(find knowledge -name '*.md' ! -name index.md)" ]; then echo "No rule yet, so there is nothing to build"; exit 0; fi
+          npx --yes @panaversity/ksor@0.0.71 build
+          git diff --exit-code -- . || { echo "The committed build isn't the one these documents give. Run ksor build and commit it"; exit 1; }
+      - name: Search by meaning needs pgvector
+        run: sudo apt-get update && sudo apt-get install -y postgresql-16-pgvector
+      - name: The walls between shops
+        run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run test/cross-tenant
+      - name: Tests in the Workers runtime, with a local Postgres
+        run: PG_BIN=/usr/lib/postgresql/16/bin npx vitest run --exclude "test/cross-tenant/**"
+      - name: The step 16 lab
+        run: npm run test:lab
+      - run: npx playwright install --with-deps chromium
+      - name: Screen tests in a browser
+        run: npm run test:screens

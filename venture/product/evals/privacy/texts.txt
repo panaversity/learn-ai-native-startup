@@ -1,0 +1,121 @@
+# Made-up texts in the shapes our worker sees. Every person, number and address here is invented by the AI.
+# source | what is hard about it | text, with {label:the personal part}
+owner|plain|Paid {private_person:Ayesha Khan} 450.00 for October, her account {account_number:0123-4567-8901}, call her on {private_phone:555 0142} if the bank asks.
+owner|plain|I gave {private_person:Daniel Moyo} 60.00 cash for cleaning the shop on Friday.
+owner|plain|The 1200.00 on the 3rd is the rent, it goes to {private_person:Margaret Holloway}.
+owner|plain|{private_person:Lucía Fernández} worked two extra days, so her pay is 80.00 more this month.
+owner|plain|Please ask {private_person:Tom Bakker} about the missing receipt, he drove that day.
+owner|plain|My brother {private_person:Imran Siddiqui} lent the shop 2000.00 in November.
+owner|plain|That transfer of 350.00 was to {private_person:Chloe Martin}, she did the window display.
+owner|plain|Refunded 25.90 to a customer, {private_person:Peter Novak}, because the lamp was broken.
+owner|plain|{private_person:Fatima Zahra} left at the end of the month, this was her last salary.
+owner|plain|The card payment at the pharmacy was mine, not the shop's. I will pay it back.
+owner|one name|Paid {private_person:Sara} her wages in cash, 300.00.
+owner|one name|{private_person:Bilal} bought the milk and I paid him back 14.20.
+owner|one name|ask {private_person:rosa} she has the invoice
+owner|one name|gave {private_person:mike} 40 for petrol
+owner|one name|{private_person:Nana}'s wages, 210.00, went out twice by mistake.
+owner|initials|The 500.00 went to {private_person:J.K.}, my partner, for his share.
+owner|initials|{private_person:A. R. Osei} fixed the fridge, 95.00.
+owner|initials|Transfer to {private_person:M Hussain} was his salary.
+owner|initials|Paid {private_person:Mrs D'Souza} for the curtains, 130.00.
+owner|script|دفعت راتب {private_person:محمد العلي} وهو 400.00 نقدا
+owner|script|{private_person:عائشہ خان} کو اکتوبر کی تنخواہ 450.00 دی
+owner|script|給{private_person:王小明}的薪水是 800.00
+owner|script|{private_person:田中花子}さんに給料を払いました、900.00です。
+owner|script|{private_person:Мария Иванова} получила зарплату 520.00 наличными.
+owner|script|{private_person:प्रिया शर्मा} को सफाई के लिए 75.00 दिए
+owner|script|ให้เงินเดือน {private_person:สมชาย ใจดี} 600.00 แล้ว
+owner|language|Ayesha ko nahi, {private_person:Nadia Yousaf} ko 200.00 diye thay.
+owner|language|He pagado 640.00 a {private_person:Andrés Quiroga} por las estanterías.
+owner|language|J'ai payé {private_person:Élodie Marchand} pour le ménage, 90.00.
+owner|language|Ich habe {private_person:Jürgen Weiß} 110.00 bar gegeben.
+owner|language|{private_person:Nguyễn Thị Hoa} được trả 330.00 tiền lương.
+owner|language|{private_person:Oluwaseun Adebayo} collected the parcels, I paid 15.00.
+owner|email|Send the statement to {private_email:h.dlamini@example.com}, that is my new address.
+owner|email|The supplier wrote from {private_email:kemal_y@example.org} that the price went up.
+owner|email|my email is {private_email:Grace.Obi+shop@example.net}
+owner|phone|Call me on {private_phone:+44 20 7946 0958} after six.
+owner|phone|The plumber's number is {private_phone:(555) 010-7788}, name {private_person:Rico Alvarez}.
+owner|phone|WhatsApp {private_phone:+1 555 010 4433} is the delivery man.
+owner|phone|Her new number: {private_phone:020 7946 0321}
+owner|address|We moved, post it to {private_address:14 Larkspur Lane, Northfield}.
+owner|address|{private_person:Omar Haddad} lives at {private_address:Flat 3, 27 Harbour Street} and brings the bread.
+owner|address|The storage room is at {private_address:Calle Inventada 45, piso 2}, rent 180.00.
+owner|account|Pay it back to {account_number:GB00 TEST 1234 5678 9012 34} please.
+owner|account|Use my own account {account_number:000123456789} for the 100.00.
+owner|account|The last four digits are 4421, that card is the shop's.
+owner|account|His card is {account_number:4000 0000 0000 0002}, I wrote it down for the refund.
+owner|secret|The bank app password is {secret:Shop-2026-Winter!}, can you look yourself?
+owner|secret|PIN {secret:4821} for the till, so you can check.
+owner|none|What did we spend on stock in November?
+owner|none|The 80.00 on 2026-11-05 is cleaning, same as every month.
+owner|none|Invoice INV-2041 was paid twice, 240.00 each time.
+owner|none|Close November please.
+owner|none|Yes, that is the electricity. The 61.35 too.
+owner|none|I sold 14 lamps on Saturday and 9 on Sunday.
+owner|none|The till was 3.50 short on 2026-11-21.
+owner|none|How much tax is in the 119.00?
+owner|business name|The 95.00 is John Lewis, a small table for the shop.
+owner|business name|Rosa's Bakery sent the wrong invoice again.
+owner|business name|We buy the soap from Martha Stone Ltd, 210.00 a month.
+owner|business name|Dr. Martens boots, 6 pairs, 540.00.
+owner|business name|Paid Henry Ford Garage 75.00 for the van.
+bank|plain|TRANSFER TO {private_person:AYESHA KHAN} SALARY OCT
+bank|plain|STANDING ORDER {private_person:M HOLLOWAY} RENT NOV
+bank|plain|FASTER PAYMENT {private_person:D MOYO} CLEANING
+bank|plain|SEPA {account_number:DE00 1234 5678 9012 3456 78} {private_person:JUERGEN WEISS} LOHN
+bank|plain|CASH WDL {private_person:IMRAN SIDDIQUI} REF 8812
+bank|account|TFR {account_number:0123456789012} INV 2041
+bank|account|DIRECT CREDIT {account_number:12-34-56 12345678} REFUND
+bank|account|IBFT {account_number:PK00TEST0000001234567890} {private_person:BILAL AHMED}
+bank|phone|MOBILE PAY {private_phone:+15550101234} WAGES
+bank|phone|MOMO {private_phone:0555010199} {private_person:NANA OWUSU}
+bank|initials|TRF {private_person:J K} PARTNER SHARE
+bank|initials|CHQ 000214 {private_person:R. ALVAREZ}
+bank|script|تحويل الى {private_person:فاطمة الزهراء} راتب
+bank|script|振込 {private_person:タナカ ハナコ} キュウヨ
+bank|script|ПЕРЕВОД {private_person:ИВАНОВА М} ЗАРПЛАТА
+bank|none|CARD PURCHASE POWERCO 61.35
+bank|none|POS SETTLEMENT 2026-11-14 BATCH 0031
+bank|none|MONTHLY FEE NOV
+bank|none|DD WATERWORKS 0004512
+bank|none|INTEREST CHARGED 2.14
+bank|none|REVERSAL OF CARD PURCHASE 80.00
+bank|none|DEPOSIT CASH BRANCH 114
+bank|none|INV-2041 LINENHOUSE LTD
+bank|business name|CARD PURCHASE WILLIAM MORRIS TEXTILES
+bank|business name|DD ANNA FREUD STATIONERY LTD
+bank|business name|CARD PURCHASE JACK JONES 0021
+bank|business name|POS MARKS AND SPENCER
+receipt|plain|CORNER HARDWARE. Served by {private_person:Priya}. 2 hooks 7.80. Total 7.80. Card ending 4421. 2026-11-12
+receipt|plain|FRESH MILK CO, 1 Market Square. Cashier: {private_person:Tom B.} Milk 12L 14.20 CASH
+receipt|plain|TAXI. Driver {private_person:Hassan Raza}, tel {private_phone:555 0177}. Fare 18.00
+receipt|plain|Received from {private_person:Mrs Olive Grant} the sum of 60.00 for cleaning. Signed {private_person:D. Moyo}
+receipt|phone|WINDOW CLEANING by {private_person:Stan Kowalski} {private_phone:07700 900123}. 45.00 paid cash
+receipt|address|Deliver to: {private_person:Omar Haddad}, {private_address:27 Harbour Street, Flat 3}. 4 boxes. 32.00
+receipt|email|e-receipt sent to {private_email:olive.g@example.com}. Total 22.10
+receipt|script|رسید: {private_person:احمد رضا} سے 500.00 وصول ہوئے
+receipt|script|領収書 {private_person:山田太郎} 様 3000.00
+receipt|language|Recibí de {private_person:Lucía Fernández} 150.00 por limpieza
+receipt|account|Paid with card {account_number:4000 0000 0000 0127}. Total 61.00
+receipt|none|POWERCO. Bill 0099812. Period 2026-10-01 to 2026-10-31. Amount due 61.35
+receipt|none|CORNER HARDWARE LTD. VAT 20% 1.30. Total 7.80. Thank you
+receipt|none|PARKING. Zone 4. 2026-11-08 14:02. 3.00
+receipt|none|Order 88120934 3 x lamp shade 12.50 = 37.50
+receipt|business name|THOMAS COOK BAKEWARE. 1 tin 9.99
+receipt|business name|Paul. Baguette 1.80, coffee 2.60. Total 4.40
+invoice|plain|INVOICE 311. {private_person:Rico Alvarez}, plumber, {private_address:8 Mill Road, Easton}. Fix sink 130.00. Pay to {account_number:00-11-22 00998877}
+invoice|plain|Bill to: Olive's Homeware, attn {private_person:Olive Grant}. 20 cushions 240.00. Due 2026-12-15
+invoice|plain|From {private_person:Chloe Martin} Design. Window display 350.00. {private_email:chloe@example.com} {private_phone:+33 1 99 00 12 34}
+invoice|plain|Freelance bookkeeping, {private_person:Kwame Boateng}, 6 hours, 180.00
+invoice|address|Ship to {private_address:Rua Imaginária 120, 3º andar}. 12 mugs 48.00
+invoice|account|Bank: Example Bank, IBAN {account_number:FR00 0000 0000 0000 0000 0000 000}, invoice 5520, 99.00
+invoice|language|Rechnung 77 von {private_person:Sabine Köhler}, {private_address:Beispielweg 9}. Regale 420.00
+invoice|language|Facture 12, {private_person:Jean-Luc Petit}, réparation 75.00, tél. {private_phone:01 99 00 45 67}
+invoice|script|فاتورة رقم 45 من {private_person:خالد منصور} بمبلغ 220.00
+invoice|none|LINENHOUSE LTD invoice INV-2041. 12 tablecloths 240.00. Terms 30 days
+invoice|none|Invoice 0004512 WATERWORKS. Meter 220 to 231. 27.60
+invoice|none|Order PO-1187, 40 candles at 2.10, total 84.00, delivery 2026-11-28
+invoice|business name|Laura Ashby Interiors Ltd, invoice 902, wallpaper 310.00
+invoice|business name|Invoice from Smith & Sons, shelving, 415.00

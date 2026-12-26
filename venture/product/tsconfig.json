@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": [
+      "ES2023"
+    ],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "types": [
+      "node",
+      "./worker-configuration.d.ts",
+      "@cloudflare/vitest-plugin/types"
+    ],
+    "jsx": "react-jsx",
+    "resolveJsonModule": true
+  },
+  "include": [
+    "src",
+    "test",
+    "lab",
+    "scripts/tool-selection.ts",
+    "scripts/privacy-eval.ts",
+    "scripts/weekly-report.ts",
+    "scripts/made-up-jobs.ts",
+    "scripts/erase.ts",
+    "scripts/delete-company.ts",
+    "scripts/delete-conversation.ts",
+    "scripts/export-company.ts",
+    "scripts/routing-report.ts",
+    "scripts/contribution.ts",
+    "scripts/disputes.ts",
+    "scripts/stripe-setup.ts",
+    "reports",
+    "vitest.config.ts",
+    "vitest.cost.config.ts"
+  ],
+  "exclude": [
+    "src/screens/app.tsx",
+    "test/screens/host.ts",
+    "test/screens/screen.browser.ts"
+  ]
+}

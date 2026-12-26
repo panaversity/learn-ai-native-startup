@@ -1,0 +1,49 @@
+# Where personal data goes
+
+Every way in which a customer's words leave us, or are kept longer than the job needs. Checked in the code on 2026-12-25.
+
+**The actions are the AI's proposal, built and tested. The founder hasn't argued or accepted them yet**, and each can be changed in one line of `src/privacy/privacy.ts`.
+
+- **pass:** it goes as it is
+- **mask:** `[PRIVATE_PERSON]` stands in its place, and nobody can turn it back
+- **mask and restore:** `[PERSON_1]` stands in its place. The name stays in our database, and only code puts it back
+- **route:** only a model allowed for that kind of data gets it
+- **refuse:** it doesn't go
+
+| Flow | What goes | Personal data in it | Does the other side need it? | Action | If the filter is down |
+| --- | --- | --- | --- | --- | --- |
+| `converse` | To the model: the owner's words, our tools' answers, the reviewer's note | names, phone numbers, accounts | It must see that a payment was wages, not whose | mask and restore | A message isn't taken, and the owner is asked to try again. A tool's answer is held back. A decision goes on without the reviewer's words |
+| `feedback` | To us: what people tell us about the product, read once a week. The masked text goes to a model too, which only sorts it by urgency (`internal-workers.md`) | whatever they type | No | mask | Not kept, and the person is told |
+| Photos of receipts | To the model, as pictures | names, card endings, addresses | Yes, to read them | pass, and route: a model is used only if `src/platform/models.ts` lists it for receipts | not affected |
+| Our logs and traces | IDs, counts and codes | none: no words are logged (`src/log.ts`) | No | refuse | not affected |
+| AI Gateway's log | Counts. The words are switched off for each call | none | No | refuse | not affected |
+| The person's own AI app, through the connector | What its owner may see in the books | names in bank lines | It is their own data, in an app they chose | pass | not affected |
+| Webhooks and a shop's own programs | IDs, months and totals | none | No | refuse | not affected |
+| WhatsApp and email | An answer to the person who asked | what they told us themselves | Yes | pass | not affected |
+| The accountant's review page | The month | names in bank lines | Yes: they sign for it | pass | not affected |
+| Eval sets | Made-up texts only | none | No | refuse | not affected |
+| `search` | To the embedder, in our own Cloudflare account: a shop's documents and the questions about them | names of staff | No: a meaning doesn't need them | mask | A document waits and is tried again for some hours. A question is searched by its words, inside our own database |
+| The text of those documents | Stays in our database, whole, so that a quote is exact | names of staff | It is their own paper | pass. In a chat the quote goes through `converse` | not affected |
+| `learn` | What happened in a finished job, kept to learn from: what was asked, what the worker did, what people said. And from there to the model that dreams, and into memory | names in requests, answers and bank lines | No: a lesson is about the shop, never a person | mask | The job waits, and is written down when the filter is back |
+| Memory | Lessons made from the row above. One that holds something about a person is refused in code (`src/learning/rules.ts`) | none that the filter finds | No | mask | not affected |
+
+Dates and links aren't hidden from the model: it can't match a payment without its date.
+
+**How long we can turn a placeholder back:** 30 days after it was last used (`KEEP_DAYS`), a guess by the AI. After that an old chat shows `[PERSON_1]`. The entry in the books keeps the name.
+
+## What this doesn't promise
+
+- It is **one layer, and it misses things**. The data isn't anonymous, and we never say so. What it misses: `privacy-filter-eval.md`.
+- **Photos aren't filtered.** A name on a receipt reaches the model.
+- Someone who knows the shop can still guess who `[PERSON_1]` is from the date and the amount.
+- On the founder's own computer, with made-up shops, it runs with only the rules unless `PRIVACY_FILTER_URL` is set.
+
+## In the cloud
+
+`privacy-filter/` is a container with the weights inside. On a public address without it, **the worker takes no message at all**: that is meant, and `npm run check:deploy` says so before. What is left to do needs a Cloudflare account on the paid plan:
+
+1. Put the model's commit in `MODEL_REVISION`, the same one that was measured.
+2. Bind the container beside the Worker, on staging first. Start with `standard-1` (4 GB), and measure its memory, its start and its cost.
+3. Send the Worker's question there in `ask`, in `src/privacy/filter.ts`. It must never get a public address.
+
+**To QuickBooks, for a shop that chose it (step 45):** the entries of its own books go into its own company there: amounts, accounts, and our description with the supplier's name. No chat, no person's name from us. The owner connected it. Nothing goes there for other shops.

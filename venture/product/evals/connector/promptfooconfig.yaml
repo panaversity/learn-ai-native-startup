@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Real questions, through a real model, to our connector where it runs. See ../README.md: it needs staging and a key.
+description: CloseBook, the connector
+prompts: ["{{request}}"]
+providers: [file://provider.mjs]
+tests: file://cases.mjs
+defaultTest:
+  assert: [{ type: javascript, value: file://assert.mjs }]
+evaluateOptions: { maxConcurrency: 4 }

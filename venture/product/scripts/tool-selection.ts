@@ -1,0 +1,66 @@
+// Why: a model chooses a tool by its name and description. This measures how often it chooses the right one.
+// Run it with `npm run eval:tools`. It makes twenty-four short calls to Claude. It keeps
+// what the model chose in evals/tool-selection.recorded.json. With --check, as in CI, it scores that file and calls no model.
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import Anthropic from "@anthropic-ai/sdk";
+import { z } from "zod";
+import { CONNECTOR_INSTRUCTIONS } from "../src/instructions.ts";
+import { connectorTools } from "../src/tools/index.ts";
+
+const NEEDED = 22;
+const offered = connectorTools.filter((t) => !t.hidden); // an AI app keeps the others from its model
+const names = offered.map((t) => t.name);
+const Case = z.strictObject({
+  id: z.string(), kind: z.enum(["clear", "none", "ambiguous"]), request: z.string(),
+  expect: z.array(z.enum(names as [string, ...string[]]).nullable()).min(1), why: z.string().optional(),
+});
+const cases = readFileSync("evals/tool-selection.jsonl", "utf8").trim().split("\n").map((line) => Case.parse(JSON.parse(line)));
+const unused = names.filter((name) => !cases.some((c) => c.expect.includes(name)));
+if (cases.length !== 24 || unused.length) throw new Error(`Expected twenty-four requests that cover every tool. Got ${cases.length}, and none for: ${unused.join(", ") || "-"}`);
+const tools = offered.map((t) => {
+  const { $schema: _, ...schema } = z.toJSONSchema(t.input, { io: "input" });
+  return { name: t.name, description: t.description, input_schema: schema as Anthropic.Tool.InputSchema };
+});
+
+const RECORDED = "evals/tool-selection.recorded.json";
+type Choice = { id: string; tool: string | null; stop: string | null };
+/** What the model was shown. If it changes, what it chose before says nothing any more. */
+const shown = createHash("sha256").update(JSON.stringify([CONNECTOR_INSTRUCTIONS, tools, cases.map((c) => c.request)])).digest("hex");
+
+if (process.argv.includes("--check")) {
+  console.log(`${cases.length} requests, ${names.length} tools, every tool covered`);
+  if (!existsSync(RECORDED)) {
+    console.log("There is no recording yet: no model has been asked. So this says nothing about how well one chooses");
+    process.exit(0);
+  }
+  const recorded = JSON.parse(readFileSync(RECORDED, "utf8")) as { model: string; shown: string; choices: Choice[] };
+  if (recorded.shown !== shown) throw new Error("A tool, the instructions or a request changed since the recording. Run npm run eval:tools again");
+  process.exit(score(recorded.model, recorded.choices));
+}
+
+const model = process.env.EVAL_MODEL ?? "claude-opus-5-6";
+const client = new Anthropic();
+async function choose(request: string): Promise<{ tool: string | null; stop: string | null }> {
+  const reply = await client.messages.create({ model, max_tokens: 4000, system: `Today is 2026-12-02.\n${CONNECTOR_INSTRUCTIONS}`, tools, messages: [{ role: "user", content: request }] });
+  return { tool: reply.content.find((b) => b.type === "tool_use")?.name ?? null, stop: reply.stop_reason };
+}
+
+const choices: Choice[] = [];
+for (let from = 0; from < cases.length; from += 5) choices.push(...await Promise.all(cases.slice(from, from + 5).map(async (c) => ({ id: c.id, ...(await choose(c.request)) }))));
+const failed = score(model, choices);
+if (!failed && !process.env.EVAL_MODEL) writeFileSync(RECORDED, `${JSON.stringify({ model, shown, choices }, null, 1)}\n`); // only a pass is worth comparing with
+process.exitCode = failed;
+
+function score(by: string, chosen: Choice[]): 0 | 1 {
+  let right = 0;
+  for (const c of cases) {
+    const { tool, stop } = chosen.find((x) => x.id === c.id) ?? { tool: null, stop: "missing" };
+    const complete = stop === "tool_use" || stop === "end_turn"; // a refusal or a cut-off answer isn't a choice of "no tool"
+    const ok = complete && c.expect.includes(tool);
+    if (ok) right += 1;
+    console.log(`${ok ? "right" : "WRONG"}  ${c.id}: chose ${complete ? (tool ?? "no tool") : `nothing (${stop})`}${ok ? "" : `, expected ${c.expect.map((e) => e ?? "no tool").join(" or ")}`}`);
+  }
+  console.log(`\n${right} of ${cases.length} with ${by}. Needed: ${NEEDED}.`);
+  return right >= NEEDED ? 0 : 1;
+}

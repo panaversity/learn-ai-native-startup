@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.dev.vars
+worker-configuration.d.ts
+eval/results/
+.demo/
+evals/connector/results.json
+# Drafts of messages, before a person filled in the names
+.outreach/
+evals/lessons/.gate.json
+evals/lessons/results.json
+evals/lessons/.cases/

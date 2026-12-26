@@ -1,0 +1,84 @@
+# Vertical decision (draft, finalized at the Idea gate in step 15)
+
+**Status on 2026-12-22.** The founder chose bookkeeping over teaching. The AI co-founder drafted the rest. The founder accepted its proposals for the beachhead, the business model and the entry route. Anything still marked **proposed** needs the founder's choice. No customer has been interviewed. Web sources were read only as search summaries, so open each one before relying on it.
+
+## 1. The body of work
+
+**Proposed:** *Keep the books of an independent retailer with one to three shops, and close them by the fifth working day of each month.*
+
+Done for the shop's owner, every month. The owner gets a closed month (every bank line matched or explained) and a short list of the items only a person can answer. "AI for accounting" is an industry; this is a job that can be tested, priced and delivered.
+
+## 2. The eight tests
+
+0 fails, 1 is unclear, 2 passes. The scores are **proposed by the AI**. An opinion never earns a 2.
+
+| # | Test | Score | Evidence today | Open question, and where it is answered |
+| --- | --- | --- | --- | --- |
+| 1 | One body of work you can name | 2 | Section 1: one job, one buyer, one deadline | |
+| 2 | It recurs | 1 | A monthly close repeats by definition. We don't know that these shops do one | "When did you last close a month, and what did you do?" (step 12) |
+| 3 | It costs the buyer real time or money | 1 | [One Australian survey][time] of 500 leaders: 21% of owners spend 21 to 40 or more hours a month on *all* financial admin, not only books. [Vendor guides][price] put outsourced bookkeeping at a few hundred US dollars a month or more. Neither describes our buyers | "Who does the books, how long did it take last month, and what did you pay?" (steps 12 and 13) |
+| 4 | A buyer can say yes without a committee | 1 | Likely in a shop run by its owner, but this is an assumption | "Who decided the last time you paid for help with the books?" (steps 10 and 12) |
+| 5 | You can reach twenty buyers in a month | 1 | The founder hasn't listed any yet | List twenty shops or the bookkeepers who serve them, outside Git (step 11) |
+| 6 | A person can check the output | 2 | Each bank line is matched or it isn't, and the balance agrees or it doesn't. The matching function in step 3 is tested this way | |
+| 7 | You can get the data, with rights to use it | 1 | The owner can export bank lines and documents, but many small shops may keep them on paper | "Can you show me how last month's bank lines and bills are kept?" (step 12) |
+| 8 | A committed domain expert is on the team | 1 | The founder says an accountant can be found. **Nobody has agreed yet** | Name the expert by role and get their yes (step 8). If nobody commits, this becomes 0 and stops the vertical |
+
+**Total: 10 of 16.** The weakest is test 8, because a 0 there ends it.
+
+## 3. The beachhead
+
+**Decision: candidate B**, the co-founder's suggestion, accepted by the founder.
+
+| Candidate | How to reach twenty in a month | Why they would buy first | Against |
+| --- | --- | --- | --- |
+| A. Owners of one to three shops, directly | Walk in; shop associations; the founder's own contacts | They feel the late nights themselves | Slow to win one by one; records may be on paper |
+| **B. One to three shops that already pay an outside bookkeeper, reached through that bookkeeper** | Ten bookkeepers can each open several doors | They already pay for this work, and their records exist | The bookkeeper may see us as a rival |
+| C. Small online sellers | Seller groups online | Their records are already digital | More tools aimed at them, and payouts are harder to match |
+
+B, because money already changes hands there, and the bookkeeper can become the expert or the channel. That is reasoning, not evidence: steps 10 to 12 test it.
+
+## 4. Work or software
+
+**Decision: sell the finished work**, the co-founder's suggestion, accepted by the founder. A closed month at a fixed monthly price, done by an AI Worker and checked by the expert.
+
+| | Finished work | Software |
+| --- | --- | --- |
+| Who pays | The owner, from the money now spent on a bookkeeper | The owner or bookkeeper, from a tools budget |
+| Price | Per closed month | Per user or per month |
+| The expert | Reviews and signs each close | Advises on rules |
+| What scales | The share of lines that need no person | Sign-ups |
+| Main danger | Review time eats the margin | One more tool to learn, beside strong incumbents |
+
+**What would change this:** the expert's review takes so long that a close costs more than its price (measured in step 36), or interviews show that bookkeepers want a tool to use themselves.
+
+## 5. The case against
+
+Written after the founder chose bookkeeping, most serious first.
+
+1. **This has failed at scale.** [Bench][bench], a well-funded bookkeeping service, shut down without notice in December 2024 and was then sold. Selling finished books with people in the loop can lose money on every customer. *Wrong if:* measured review time per close leaves a clear margin.
+2. **The incumbents own the ledger.** Accounting platforms already hold the records and can add the same feature. *Wrong if:* owners pay for the finished result even with those tools in hand.
+3. **The founder isn't an accountant.** One wrong close can end trust. *Wrong if:* a qualified expert commits and signs.
+4. **The smallest shops may not close monthly or pay for it.** *Wrong if:* most interviewees show last month's close and what it cost.
+5. **The hard part may be chasing missing documents, not matching.** Software that matches well still waits for a receipt. *Wrong if:* interviews put matching among the top costs.
+
+**Answer to the strongest objection (draft, for the founder to rewrite).** We can't show today that our margins would be better. What we do differently is measure it before growing: review minutes and cost per close from the first pilot, a fixed scope (one to three shops), and no growth until a close costs clearly less than its price. If pilots miss that, we change the price, the scope or the model.
+
+## 6. The entry route
+
+**Decision: native first**, the co-founder's suggestion, accepted by the founder. Then we connect to the incumbents in step 45.
+
+| PPP question | Answer |
+| --- | --- |
+| API maturity | **Yes, for two.** QuickBooks Online has a [REST API][qbo] and apps [write data back][qboreq]. Xero has write access too, but its [permissions are changing][xero] through 2027 and it charges developers by tier since March 2026 |
+| Marketplace presence | **Yes, for two.** Both run app stores that review each app. We don't know that our buyers look there |
+| Fragmentation | **Probably.** Several systems compete, beside spreadsheets and paper. Which ones our buyers use is unknown |
+| AI applicability | **Yes.** Matching and sorting lines is recurring and checkable |
+
+Three of the four look good on paper, which would favour piggyback first. We still chose native first: we don't know that our buyers run either system, and a vendor's review shouldn't block the first pilot. **What would change it:** most interviewees in step 12 already use the same system.
+
+[time]: https://www.accountantsdaily.com.au/business/21680-1-in-5-smes-spend-a-quarter-of-their-time-on-financial-admin
+[price]: https://www.nerdwallet.com/business/software/learn/bookkeeping-pricing
+[bench]: https://techcrunch.com/2024/12/27/bench-shuts-down-leaving-thousands-of-businesses-without-access-to-accounting-and-tax-docs
+[qbo]: https://developer.intuit.com/app/developer/qbo/docs/learn/explore-the-quickbooks-online-api
+[qboreq]: https://developer.intuit.com/app/developer/qbo/docs/go-live/publish-app/technical-requirements
+[xero]: https://developer.xero.com/changelog

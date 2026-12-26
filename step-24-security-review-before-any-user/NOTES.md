@@ -1,0 +1,65 @@
+# Step 24: Security Review Before Any User — Notes
+
+**Defence 3 video:** *not recorded yet. The founder's own voice, up to five minutes.*
+
+**Done when:** every way we could think of to read another shop's books, sign without the accountant or spend our money has a test that fails without its fix, or a written reason and a date, and a person who knows security has read the dangerous code.
+
+**Status on 2026-12-23:** the AI's part is done on this computer. **Not yet:** a human reviewer, the red-team run, the founder's own pass, the video and the tag. So this step isn't finished, and no real data may enter.
+
+## What was done
+
+- **`venture/docs/security-review.md`:** the threat model with WhatsApp's four dangers, fifteen findings, and ten risks to accept.
+- **All fifteen fixed,** each with a test that failed first. The three worst:
+  1. **An AI app could sign a month alone.** Our own page said it couldn't. Now the accountant must allow it for that app, and hears by email each time.
+  2. **A small false expense was invisible.** It was recorded at once, and the accountant signed without seeing it. Now it is on the list.
+  3. **A stolen phone couldn't be cut off** without the phone. Now there is a button.
+- **Papers with hidden orders,** through every door that reads them, with a scripted model that obeys them all.
+- **`venture/product/evals/redteam/`:** ten fixed attacks, seven kinds of generated ones, two receipts with orders on them, and a check of what changed afterwards.
+- **`venture/docs/privacy-notice.md` and `pilot-terms.md`:** drafts with brackets to fill in, for a lawyer to read.
+
+The AI found, chose and fixed all of this under the founder's general go-ahead. It also wrote the code it reviewed.
+
+## Tests
+
+275 tests: 273 pass, and 2 are step 16's expected failures. Of the 29 new ones, 28 are in `test/security/` and one runs in a browser. The 28 were committed before the fixes. Then 24 failed, and four, about papers with hidden orders, passed already.
+
+`npm audit`: 0 known vulnerabilities.
+
+**Changed after the code was written:** the lab-door test failed at first because of its own setup, so it was rewritten, and shown to fail when the fix is taken out. Also, the limit test now survives the turn of a minute, the log test waits for other senders, and two checks were added after a deliberate break went unnoticed. The first run on GitHub failed once: our own "sign out everywhere" test signed out a made-up owner whom other tests were using. It now uses somebody of its own. Four older tests now send a file that begins as a real photo does. In the tests, the accountant's app may sign unless a test says otherwise.
+
+**Broken on purpose:** fifteen protections removed, one at a time. Thirteen were noticed at once, and the other two after a better test.
+
+**A real run:** people signed in on the real pages, the accountant ticked the box, and a month was closed from start to end. The stop switch worked, and refused a wrong key. The red-team files reached the worker and the connector. There was no model behind them.
+
+## Known gaps
+
+- **No real model has been attacked.** The tests show what code stops. They don't show what a model says.
+- **Lessons 33.8 and 35.8 weren't read:** the site can't be opened from the AI's computer.
+- **A wrong expense can't be corrected in the product yet.**
+
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 8 | Failing tests first, fifteen deliberate breaks, one real run |
+| Completeness | 5 | No red-team run, no human review, two lessons unread |
+| Founder's judgment | 1 | The findings, fixes and accepted risks are the AI's |
+
+## Open, and only the founder can do it
+
+- [ ] Say yes or no to each accepted risk, A1 to A10
+- [ ] Read the code listed in section 4 of the review, and add what you find
+- [ ] Ask a person who knows security to review it. Write their role, never their name
+- [ ] Go through lessons 33.8 and 35.8
+- [ ] Approve a staging deploy, then run the red team, about $6
+- [ ] A lawyer reads the privacy notice and the pilot terms
+- [ ] A second AI's review of the code
+- [ ] Defence 3
+- [ ] The ten practice questions, without AI: score and missed domains
+- [ ] What you would do differently
+
+## Reflection
+
+- What I learned:
+- What was hard and how I got past it:
+- What I will learn next on my own:
