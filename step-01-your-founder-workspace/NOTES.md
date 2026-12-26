@@ -35,6 +35,12 @@ Evidence for the grades: round 1 had no names of tools or places, so a reader co
 - Score: 9 / 10. I answered on my own, without AI, under 2 minutes per question, then opened the answers.
 - Domains of misses: one miss. I did not write down the question number, so I record one miss in Domain 1, The AI-Native Founder's Toolkit. I did not guess the rest.
 
+## What I would do differently
+
+I would commit and push myself from the start, after reading the diff. I let an AI do it, and later had to correct these notes.
+
+*The AI offered three answers taken from what happened in this step. I chose this one, and the AI put it into English.*
+
 ## Reflection
 
 - What I learned: a workspace is more than a folder. It needs a place for decisions, a rules file the AI reads every time, and a commit that only I make after reading the diff. A rule in a file asks the AI; a permission is what stops it.
