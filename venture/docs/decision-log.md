@@ -131,6 +131,7 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **The next ninety days** (step 51) | people first; more product; a hackathon and then a pause | **open: mine.** Proposed: accountant, owners, one real month | Each can end the plan cheaply | `next-90-days.md` | A shop that asks us first |
 | 2026-12-25 | How practice answers are written down (step 52) | `7.3: A`, one on a line; a table; JSON | an academy default. **The founder may change it before filling it in** | Quick to type, and a bad line can be reported | `exam/scorer/` tests | I find it clumsy |
 | 2026-12-25 | **What to revise first** (step 52) | by the weight of a domain; by the weakest score | **open: mine** | Needs my scores | None yet | The diagnostic |
+| 2026-12-25 | The AI may commit and push in this fork | follow the academy's rule and do it myself; allow it when I say so in chat | me | I wanted the steps done quickly. It costs me the checklist point in step 1 | The commit history names the AI | I commit in GitHub Desktop myself |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions

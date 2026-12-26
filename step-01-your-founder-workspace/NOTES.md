@@ -15,7 +15,9 @@
 
 - May run without asking: read files, edit files, run tests and checks.
 - Must ask me: delete a file, install a package, deploy.
-- Never: run `git commit` or `git push`. I commit and push myself, after reading the diff.
+- Never, by the academy's rule: run `git commit` or `git push`.
+
+**Correction, 2026-12-26.** These notes said that I commit and push myself. That wasn't so. This step's own commit was made with an AI tool, Codebuff, and names it. From step 2 on I told Claude Code in chat to commit and push for me, and nearly all later commits name it. That goes against the academy's rule. It was my choice, and I am responsible for what is in this fork.
 
 ## Gilsdorf rounds: founder bio
 

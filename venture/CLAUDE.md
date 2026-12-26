@@ -14,7 +14,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 
 ## Rules every session follows
 
-- Never run `git commit` or `git push`. Every commit and push is mine.
+- The academy's rule: an AI never commits or pushes. In this fork I allowed it, in chat. Without my word in the session, don't. I am responsible for every commit.
 - Never write a real person's name, contact details or a customer's data in any file. No secrets, no keys in files.
 - Everything in this repo is in English: files, commits, tags. Chat with me is in Roman Urdu.
 - Notes for each step go in that step's `NOTES.md`.
