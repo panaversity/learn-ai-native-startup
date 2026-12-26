@@ -2,6 +2,12 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2026-12-25, step 51, the capstone
+
+- Written: the Scale gate, the evidence trail, three questions, five tests, ninety days, traction and a plan for Demo Day.
+- Found: no line of the trail has a person in it.
+- Next: step 52, the exam scorer and blueprint.
+
 ## 2026-12-25, the rules of ChatGPT's directory
 
 - Read, now that the pages can be opened: OpenAI's rules, and the book's lessons 37.6, 37.7 and 37.9.

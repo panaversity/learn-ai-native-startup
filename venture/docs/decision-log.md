@@ -127,6 +127,8 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-25 | **Where next** (step 50) | an accountant; the hackathon; a founder programme; investors | **open: mine.** The co-founder says: the accountant first, and the hackathon beside it | All other doors ask for a customer or investors | Search summaries, pages not opened | A programme that fits and has a deadline |
 | 2026-12-25 | No case study from the made-up shops (step 50) | leave it empty; write one from the demo and mark it | AI, by an academy rail | An invented client is an invented client, also with a label | None | A real one |
 | 2026-12-25 | An AI app gets a page that explains the plans, not the one that sells them (step 40) | a link to `/billing`; no link | AI, by OpenAI's rules | Their directory forbids a link to a page where one buys | The guidelines, read 2026-12-25; `test/billing/` | The rule changes |
+| 2026-12-25 | **The Scale gate** (step 51) | go on; go back to the Idea gate; park | **open: mine.** The co-founder says: go back to the Idea gate | No gate before it is passed | `scale-gate.md` | One accountant and five interviews |
+| 2026-12-25 | **The next ninety days** (step 51) | people first; more product; a hackathon and then a pause | **open: mine.** Proposed: accountant, owners, one real month | Each can end the plan cheaply | `next-90-days.md` | A shop that asks us first |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions
