@@ -2,13 +2,13 @@
 
 Newest first. One short entry per session, from `template.md`.
 
-## 2026-12-25, step 52, the exam scorer
+## 2026-12-26, step 52, the exam scorer
 
 - Built: `step-52-know-the-exam/exam/scorer/`, and the blueprint of 34 objectives.
 - **The AI's part of steps 0 to 52 is done.** Steps 53 and 54 start from the founder's scores.
 - Next: with the founder from step 2, one step at a time.
 
-## 2026-12-25, step 51, the capstone
+## 2026-12-26, step 51, the capstone
 
 - Written: the Scale gate, the evidence trail, three questions, five tests, ninety days, traction and a plan for Demo Day.
 - Found: no line of the trail has a person in it.
