@@ -5,7 +5,7 @@ description: Decide whether a line on a small business's bank or card statement 
 
 # Business or personal
 
-> **DRAFT. Not approved by a qualified accountant.** An AI drafted these rules. Rules 2 to 5 were changed and rule 9 added on 2026-12-27, from answers the founder passed on; nobody qualified has approved the new wording. Say it is a draft in every answer until this line is removed.
+> **DRAFT.** An AI drafted these rules. The founder reports that an accountant went through them and approved the wording on 2026-12-27. Rules 3 and 4 still need a better source. Say in every answer that the rules are a draft, until this line is removed.
 
 Answer one question: what was this line *for*? This doesn't decide tax, and it doesn't post anything.
 

@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **2 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **3 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,7 +9,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **2 of 51 steps 
 | 1. The AI-Native Founder's Toolkit | 12 of 12 | 100% |
 | 2. Idea Validation and Customer Discovery | missing |  |
 | 3. Market Entry and Defensibility | missing |  |
-| 4. Building Universal AI Applications | 8 of 8 | 100% |
+| 4. Building Universal AI Applications | 18 of 18 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | missing |  |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | missing |  |
@@ -30,7 +30,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **2 of 51 steps 
 | 3.1 Market Entry with the PPP Strategy | missing |  |
 | 3.2 The Moat | missing |  |
 | 4.1 The Universal AI Application | missing |  |
-| 4.2 How AI Workers, Skills and MCP Work | 8 of 8 | 100% |
+| 4.2 How AI Workers, Skills and MCP Work | 18 of 18 | 100% |
 | 4.3 Foundation, Architecture and Scope on the Reference Stack | missing |  |
 | 4.4 Durable Workers on Pi Durable and Durable Objects | missing |  |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
@@ -61,7 +61,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **2 of 51 steps 
 | 1 | missing | | | |
 | 2 | 10 of 10 | 100% |  |  |
 | 3 | 10 of 10 | 100% |  |  |
-| 4 | missing | | | |
+| 4 | 10 of 10 | 100% |  |  |
 | 5 | missing | | | |
 | 6 | missing | | | |
 | 7 | missing | | | |

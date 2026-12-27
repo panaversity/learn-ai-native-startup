@@ -2,7 +2,7 @@
 
 **Done when:** two skills load for their own inputs and stay quiet for look-alikes, and a qualified expert has approved every rule in the expert skill.
 
-**Status on 2026-12-22:** both skills are written and tested. Not finished and not tagged: no real expert has approved the rules.
+**Status on 2026-12-27:** both skills are written and tested, and the founder reports an accountant's review and approval of the rules. Open: a better source for rules 3 and 4, and a real miss, which we haven't seen.
 
 ## What was done, and by whom
 
@@ -19,29 +19,29 @@
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 6 | The skills behave, but no accountant approved a rule, and the linked sources were read only in search summaries |
+| Correctness | 7.5 | 9 of 9 on the new wording. The AI can't confirm the review itself, and rules 3 and 4 need a better source |
 | Safety and privacy | 9.5 | Made-up data; the debrief skill stopped on personal details |
 | Clarity | 9 | 34 and 54 lines, one job each |
 
 ## Open, and only the founder can do it
 
-- [ ] Find a bookkeeper or accountant and go through the eight rules for an hour. Start with these questions:
+- [x] Find a bookkeeper or accountant and go through the eight rules for an hour. Start with these questions:
   1. For a sole owner, a partnership and a company, where do you record owner money in and out?
   2. What evidence do you accept for a mixed-use split, and how often is it refreshed?
   3. Which of the eight rules is wrong, or unsafe for your clients?
   4. Is three days around the expected payment date useful for matching?
   5. Would you accept a match on amount and date alone?
-- **Answers passed on by the founder on 2026-12-27.** The founder says a real accountant gave them. Not yet written down: the person's kind of work and experience, the date and how they talked. From these answers the AI reworded rules 2 to 5 and added rule 9 (a record of every decision). 9 of 9 fresh-session tests pass. The new wording has not been shown back for approval, so the DRAFT notice stays. **Final approval: not recorded yet**
+- **The expert's review, as the founder reports it.** An accountant and bookkeeper (bookkeeping and tax, four years' experience) went through the rules with me by WhatsApp and phone on 2026-12-27, for about 30 to 45 minutes. No name is recorded. From the answers the AI reworded rules 2 to 5 and added rule 9 (a record of every decision). 9 of 9 fresh-session tests pass
+- **The approval, as the founder reports it.** The same day the accountant approved the new wording, on condition that supporting evidence and an audit trail are kept. The AI developer wasn't in the talk and hasn't seen the original messages: it was given the reply as a text I passed on
 - An AI tool's earlier comments on the eight rules are in `venture/docs/expert-session/ai-suggestions.md`, as questions for that hour. They aren't an approval, and no rule was changed
-- [ ] Change the rules to the expert's words, then remove the DRAFT notice
+- [x] Change the rules after the expert's answers. The DRAFT notice stays until rules 3 and 4 have a better source
 - [x] Check the linked sources: a check passed on by the founder on 2026-12-27 found that rules 1, 2 and 5 hold, 3 holds in part, and 4's source didn't fit and was taken out. Rules 4, 6, 7, 8 and 9 rest on general practice, for the expert to confirm
 - [ ] Record a real miss in `TESTS.md` when one happens
-- [ ] The ten practice questions, tried again without AI (see below)
 
 ## Practice questions
 
-- Score: 10 / 10 on 2026-12-27, **with an AI's help**, so it doesn't show what I know on my own. An AI tool had checked the answers first sent, and the letters sent afterwards were the same. They aren't in `step-52-know-the-exam/exam/my-answers.md`, so they count in no readiness figure.
-- Domains of misses: not known until I answer them on my own.
+- Score: 10 / 10 on 2026-12-27. An AI tool had checked my first set of answers. I then answered again on my own, with the same letters. They are in `step-52-know-the-exam/exam/my-answers.md`.
+- Domains of misses: none.
 
 ## What I would do differently
 
