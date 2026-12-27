@@ -1,6 +1,6 @@
 # Cleanup
 
-**On 2026-12-27 the Neon project `closebook-toolkit` was made, for this step only. It must be deleted at the end. No Worker is deployed yet.** Fill in the last column when you delete each one.
+**On 2026-12-27 the Neon project `closebook-toolkit` was made, for this step only. The founder deployed the Worker `closebook-toolkit` the same day, and `/hello` answered. Both must be deleted at the end.** Fill in the last column when you delete each one.
 
 | Resource | Where | How to delete it | Deleted on |
 | --- | --- | --- | --- |
