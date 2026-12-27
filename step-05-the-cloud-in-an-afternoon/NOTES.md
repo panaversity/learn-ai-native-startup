@@ -43,8 +43,8 @@ Five checks, each run as the table's owner and as the Worker's role:
 
 ## Open, and only the founder can do it
 
-- [ ] Turn on a Cloudflare billing notification **before** the first deploy, and write the date here:
-- [ ] Note your Neon plan's limits here:
+- [ ] Turn on a Cloudflare billing notification **before** the first deploy. **Looked for on 2026-12-27, before any deploy, and not offered on my free account.** Cloudflare's documentation says budget alerts are for pay-as-you-go accounts only
+- [x] Neon's limits on the Free plan, from its documentation on 2026-12-27: 100 compute hours, 1 GB of storage and 5 GB of traffic for each project a month. At the compute limit the project stops until the next month
 - [ ] Approve the deploy, then take `cloud.png` of `/rows`
 - [ ] Delete everything in `CLEANUP.md` yourself
 
