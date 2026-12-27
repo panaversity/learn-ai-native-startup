@@ -42,7 +42,9 @@ export function matchBankLine(line: BankLine, documents: OpenDocument[]): MatchR
   if (named.size === 1) {
     const agreed = left.filter((d) => named.has(normalNumber(d.number)));
     if (agreed.length === 0) return noMatch("reference_conflict", left);
-    left = agreed;
+    // Banks cut references short: INV-10 may be INV-104, so a longer number that also fits stays.
+    const [name = ""] = named;
+    left = left.filter((d) => normalNumber(d.number).startsWith(name));
   }
 
   // 9

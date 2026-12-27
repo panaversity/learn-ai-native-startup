@@ -19,11 +19,13 @@ The step asks the founder to write the spec and tests by hand. The founder asked
 
 Four gaps that pass every test, in `REVIEW.md`. The worst is a reference the bank cut short: "INV-104" arriving as "INV-10" gives a confident wrong match.
 
+**Gap 1 is closed (2026-12-27).** A cut-off "INV-10" now goes to a person when INV-104 fits as well. The failing test was committed first, in `2d289e6`. **One older test changed on purpose:** case 3 demanded the wrong match, so the spec and the test were corrected before the code. All 18 pass, and so do the product's tests that use this function.
+
 ## Grades, by the AI, for its own work
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 8 | 17 of 17 tests pass, but gap 1 can still give a wrong match |
+| Correctness | 8 | 18 of 18 tests pass. Gaps 2 and 3 are open |
 | Safety and privacy | 9.5 | Made-up data only; it suggests and never posts |
 | Clarity | 9 | One page of spec; every rule in the code points to its number |
 
@@ -31,7 +33,7 @@ Four gaps that pass every test, in `REVIEW.md`. The worst is a reference the ban
 
 - [ ] Read `SPEC.md` and `match.test.ts`; change what you disagree with
 - [ ] Part 2 of `REVIEW.md`
-- [ ] Decide which gap to close (the "one more test" of the co-founder talk)
+- [x] Decide which gap to close (the "one more test" of the co-founder talk): gap 1, on 2026-12-27, as the co-founder recommended
 - [x] Confirm or change the step 3 row in the decision log: confirmed on 2026-12-27, with my reason
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
