@@ -22,7 +22,7 @@
 5. Money **in** settles a sales `invoice` or a `supplier_credit`. Money **out** settles a `bill` or a `customer_credit`. Else `direction`.
 6. Exactly the same amount, else `amount`. There is no tolerance, so part payments, fees and split payments go to a person.
 7. `expectedDate` within three calendar days, before or after, day three included. Else `date`.
-8. If the reference names a document, only that document may match. If it isn't one of those left: `reference_conflict`.
+8. If the reference names a document, only that document may match. If it isn't one of those left: `reference_conflict`. Banks cut references short, so if another document left has a number that begins with the named one, both stay (INV-10 and INV-104).
 9. One left: `match`. More than one: `ambiguous`. An empty list: `no_open_documents`.
 
 Bad input (an amount that isn't a positive whole number, a date that doesn't exist) throws an error. It is a bug in the caller, not a "no match".
@@ -33,7 +33,7 @@ Bad input (an amount that isn't a positive whole number, a date that doesn't exi
 | --- | --- | --- | --- |
 | 1 | in 45000 EUR, 10 Mar, "INV-104" | INV-104, 45000 EUR, 9 Mar | match by reference |
 | 2 | in 45000 EUR, 10 Mar, "inv 104 thanks" | INV-10 and INV-104, same amount and date | match INV-104 |
-| 3 | the same, "INV-10" | the same | match INV-10 |
+| 3 | the same, "INV-10" (awkward: maybe INV-104 cut short) | the same | ambiguous, both. *Until 2026-12-27: match INV-10* |
 | 4 | the same, "payment thanks" (awkward: two possible matches) | the same | ambiguous, both |
 | 5 | out 128050 USD, 5 Apr, no reference | BILL-77, 8 Apr | match by amount and date |
 | 6 | out 128050 USD, 4 Apr | BILL-77, 8 Apr | no match: date; near miss BILL-77 |
@@ -48,6 +48,7 @@ Bad input (an amount that isn't a positive whole number, a date that doesn't exi
 | 15 | any line | no documents | no match: no_open_documents |
 | 16 | 45000.5, 0 or 30 February | any | throws |
 | 17 | in 45000 EUR, "INV-10-4" and "XINV-10" | INV-10 only | match by amount and date, never by reference |
+| 18 | in 45000 EUR, "INV-10" | INV-10, and INV-104 and INV-105 with another amount or date | match INV-10 by reference |
 
 ## The mistake that would hurt most
 

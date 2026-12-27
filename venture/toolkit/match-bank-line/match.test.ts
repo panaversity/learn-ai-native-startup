@@ -50,8 +50,16 @@ describe("matchBankLine", () => {
     }
   });
 
-  it("3: INV-10 is not INV-104", () => {
+  it("3: INV-10 may be INV-104 cut short, so a person decides", () => {
     expect(matchBankLine(line({ reference: "INV-10" }), twins)).toEqual({
+      kind: "ambiguous",
+      documentIds: ["id-INV-10", "id-INV-104"],
+    });
+  });
+
+  it("18: a longer number that doesn't fit the line can't be the one cut short", () => {
+    const others = [doc("INV-104", { openMinor: 99 }), doc("INV-105", { expectedDate: "2026-06-01" }), doc("INV-2")];
+    expect(matchBankLine(line({ reference: "INV-10" }), [doc("INV-10"), ...others])).toEqual({
       kind: "match",
       documentId: "id-INV-10",
       basis: "reference",
