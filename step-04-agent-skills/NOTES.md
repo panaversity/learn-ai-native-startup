@@ -31,6 +31,7 @@
   3. Which of the eight rules is wrong, or unsafe for your clients?
   4. Is three days around the expected payment date useful for matching?
   5. Would you accept a match on amount and date alone?
+- An AI tool's comments on the eight rules are in `venture/docs/expert-session/ai-suggestions.md`, as questions for that hour. They aren't an approval, and no rule was changed
 - [ ] Change the rules to the expert's words, then remove the DRAFT notice
 - [ ] Open the four linked sources and check that each says what the rule claims
 - [ ] Record a real miss in `TESTS.md` when one happens
