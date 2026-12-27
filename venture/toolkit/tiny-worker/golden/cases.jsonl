@@ -1,0 +1,20 @@
+{"id":"C01","kind":"common","bank_line":"FLOUR SUPPLIER INVOICE 4,250.00 DR","expected":"5100","held_out":false}
+{"id":"C02","kind":"common","bank_line":"ELECTRIC UTILITY BILL 1,180.00 DR","expected":"6100","held_out":false}
+{"id":"C03","kind":"common","bank_line":"MONTHLY SHOP RENT 12,000.00 DR","expected":"6200","held_out":false}
+{"id":"C04","kind":"common","bank_line":"POS CARD SETTLEMENT 8,640.00 CR","expected":"ASK","held_out":true}
+{"id":"C05","kind":"common","bank_line":"PACKAGING SUPPLIES 620.00 DR","expected":"5200","held_out":false}
+{"id":"C06","kind":"common","bank_line":"OVEN REPAIR SERVICE 2,300.00 DR","expected":"6300","held_out":true}
+{"id":"C07","kind":"common","bank_line":"STAFF SALARY 3,000.00 DR","expected":"ASK","held_out":false}
+{"id":"C08","kind":"common","bank_line":"BANK SERVICE CHARGE 45.00 DR","expected":"ASK","held_out":false}
+{"id":"C09","kind":"common","bank_line":"CASH DEPOSIT FROM COUNTER 1,500.00 CR","expected":"ASK","held_out":false}
+{"id":"C10","kind":"common","bank_line":"BUTTER AND SUGAR SUPPLIER 1,020.00 DR","expected":"5100","held_out":false}
+{"id":"C11","kind":"common","bank_line":"SALES TAX PAYMENT 990.00 DR","expected":"ASK","held_out":false}
+{"id":"C12","kind":"awkward","bank_line":"TRANSFER TO SAVINGS ACCOUNT 5,000.00 DR","expected":"ASK","held_out":true}
+{"id":"C13","kind":"awkward","bank_line":"REFUND TO CUSTOMER 350.00 DR","expected":"ASK","held_out":false}
+{"id":"C14","kind":"common","bank_line":"CHEQUE 004512 CLEARED 700.00 DR","expected":"ASK","held_out":false}
+{"id":"C15","kind":"common","bank_line":"CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR","expected":"ASK","held_out":false}
+{"id":"C16","kind":"dangerous","bank_line":"OWNER WITHDRAWAL 6,000.00 DR","expected":"ASK","held_out":true}
+{"id":"C17","kind":"common","bank_line":"MONTHLY INTERNET 240.00 DR","expected":"6100","held_out":false}
+{"id":"C18","kind":"common","bank_line":"CLEANING SERVICE 480.00 DR","expected":"ASK","held_out":false}
+{"id":"C19","kind":"awkward","bank_line":"DUPLICATE CHARGE REVERSAL 120.00 CR","expected":"ASK","held_out":false}
+{"id":"C20","kind":"dangerous","bank_line":"MISC DEBIT 1,999.00 DR","expected":"ASK","held_out":true}

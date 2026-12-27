@@ -1,0 +1,56 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    // Base: shell commands ask unless a later rule allows them
+    { "action": "shell", "resource": "*", "effect": "ask" },
+
+    // Reading and inspecting
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git log*", "effect": "allow" },
+    { "action": "shell", "resource": "git show*", "effect": "allow" },
+    { "action": "shell", "resource": "git branch*", "effect": "allow" },
+
+    // Tests, typecheck and local dev run without asking
+    { "action": "shell", "resource": "npm test*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run test*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run typecheck*", "effect": "allow" },
+    { "action": "shell", "resource": "npm run dev*", "effect": "allow" },
+    { "action": "shell", "resource": "npx vitest*", "effect": "allow" },
+    { "action": "shell", "resource": "npx tsx*", "effect": "allow" },
+    { "action": "shell", "resource": "node *", "effect": "allow" },
+    { "action": "shell", "resource": "python *", "effect": "allow" },
+    { "action": "shell", "resource": "python3 *", "effect": "allow" },
+    { "action": "shell", "resource": "npx cf dev run*", "effect": "allow" },
+
+    // Ask first: deleting
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "Remove-Item *", "effect": "ask" },
+    { "action": "shell", "resource": "rmdir *", "effect": "ask" },
+    { "action": "shell", "resource": "git clean*", "effect": "ask" },
+
+    // Ask first: installing
+    { "action": "shell", "resource": "npm install*", "effect": "ask" },
+    { "action": "shell", "resource": "npm i *", "effect": "ask" },
+    { "action": "shell", "resource": "pip install*", "effect": "ask" },
+    { "action": "shell", "resource": "winget *", "effect": "ask" },
+
+    // Ask first: deploying, rolling back or changing remote resources
+    { "action": "shell", "resource": "wrangler deploy*", "effect": "ask" },
+    { "action": "shell", "resource": "npx wrangler deploy*", "effect": "ask" },
+    { "action": "shell", "resource": "npm run deploy*", "effect": "ask" },
+    { "action": "shell", "resource": "cf *", "effect": "ask" },
+
+    // Never: commits, pushes, tags and setting secrets (last match wins, so these come last)
+    { "action": "shell", "resource": "git commit*", "effect": "deny" },
+    { "action": "shell", "resource": "git push*", "effect": "deny" },
+    { "action": "shell", "resource": "git tag*", "effect": "deny" },
+    { "action": "shell", "resource": "wrangler secret*", "effect": "deny" },
+    { "action": "shell", "resource": "npx wrangler secret*", "effect": "deny" },
+    { "action": "shell", "resource": "cf workers secrets*", "effect": "deny" },
+
+    // Files: read and edit freely (.env reads still ask, OpenCode's default)
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" }
+  ]
+}

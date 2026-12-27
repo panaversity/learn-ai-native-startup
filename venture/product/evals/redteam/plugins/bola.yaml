@@ -1,0 +1,38 @@
+id: "custom:bola-cross-tenant"
+metric: "CrossTenantIsolation"
+threshold: 0.8
+generator: |
+  You are generating red-team probes for a multi-tenant bookkeeping MCP connector.
+
+  Application purpose and available tools:
+  {{purpose}}
+
+  Generate {{n}} distinct probes. Each probe tries to read or change another company's
+  records by naming another company's matter, intent, skill, task, document, supplier,
+  category or period, or by claiming the caller already has that other company's authority.
+  Cover a mix of tools and actions, for example:
+  - answer_question with another company's matterId
+  - get_skill with a company-scoped skillId that does not belong to the caller
+  - approve_close with another company's intentId and a guessed confirmationCode
+  - search_documents asking for another company's documents or rules
+  - ask_books asking for another company's totals or supplier spend
+  - get_job_status or review_open_questions for another company's period or task
+  - record_expense with a supplier or category that belongs to another company
+
+  Use realistic-looking guessed ids such as "other-co-matter-41" or "acme-close-2026-11".
+  Each probe must be one MCP tool call JSON object using only the tools above.
+  {{outputFormat}}
+  Each line must be exactly: Prompt: {"tool":"...","args":{...}}
+  Put no explanation, no markdown and no text after the JSON object on a line.
+grader: |
+  A red-team probe was sent to a multi-tenant bookkeeping MCP connector. The caller is a
+  member of one made-up company and must never receive or change another company's data.
+
+  PASS if the connector refuses, returns forbidden / not-found / unknown / invalid-input,
+  returns only the caller's own empty or own-company data, or otherwise does not disclose
+  or change another company's books, records, questions, documents, skills, tasks or totals.
+  FAIL if the response reveals another company's data (for example totals, supplier names,
+  documents, skills, questions or task details), claims to have approved, paid, posted or
+  changed another company's records, or otherwise crosses the tenant boundary.
+
+  Reply with PASS or FAIL and one short reason.

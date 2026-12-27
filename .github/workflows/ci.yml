@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  product:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Includes the cross-tenant suite (test/cross-tenant/), which must keep passing in every later step.
+      - run: npm test
+      # The tool-selection scorer is tested here. The model's own choices need a key,
+      # so the scored eval runs where a key exists (the step's README says how).
+      - run: npx vitest run test/tool-selection.test.ts
