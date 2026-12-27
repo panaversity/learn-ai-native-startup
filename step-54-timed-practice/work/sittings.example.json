@@ -1,0 +1,19 @@
+[
+  {
+    "name": "EXAMPLE - a made-up sitting with made-up numbers, not a real score",
+    "date": "2026-01-01",
+    "minutes": 170,
+    "total": 105,
+    "correct": 80,
+    "domains": {
+      "1": { "correct": 5, "of": 7 },
+      "2": { "correct": 9, "of": 12 },
+      "3": { "correct": 5, "of": 7 },
+      "4": { "correct": 40, "of": 52 },
+      "5": { "correct": 6, "of": 8 },
+      "6": { "correct": 5, "of": 6 },
+      "7": { "correct": 7, "of": 9 },
+      "8": { "correct": 3, "of": 4 }
+    }
+  }
+]

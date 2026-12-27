@@ -1,0 +1,10 @@
+# Copy this file to .env and paste your own values there.
+# .env is git-ignored, so nothing here reaches Git.
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require
+
+# The Worker's own role (ledger_worker: LOGIN, no BYPASSRLS). Migrations use DATABASE_URL.
+APP_DATABASE_URL=postgresql://ledger_worker:PASSWORD@HOST/DBNAME?sslmode=require
+
+# Only for the real-database RLS test (npm test). Use a SHORT-LIVED Neon branch,
+# never production. Leave it unset to skip that suite.
+TEST_DATABASE_URL=

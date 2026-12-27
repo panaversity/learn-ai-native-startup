@@ -1,0 +1,20 @@
+{"id":"I01","intent":"Compare this month with last","expected_parts":["comparison"],"founder":true}
+{"id":"I02","intent":"Which suppliers cost us most this quarter?","expected_parts":["breakdown"],"founder":true}
+{"id":"I03","intent":"How much did we spend this month?","expected_parts":["total"],"founder":true}
+{"id":"I04","intent":"Show spend over the last six months","expected_parts":["trend"],"founder":true}
+{"id":"I05","intent":"Did supplier costs go up since last month?","expected_parts":["comparison","breakdown"],"founder":true}
+{"id":"I06","intent":"Is our monthly spend rising or falling?","expected_parts":["trend"],"founder":true}
+{"id":"I07","intent":"How is this month's close going?","expected_parts":["status_board"],"assumed":true}
+{"id":"I08","intent":"Is the close waiting for me?","expected_parts":["status_board"],"assumed":true}
+{"id":"I09","intent":"What is my pending question?","expected_parts":["status_board"],"assumed":true}
+{"id":"I10","intent":"Show me the close status for November","expected_parts":["status_board"],"assumed":true}
+{"id":"I11","intent":"What is waiting on me?","expected_parts":["list"],"assumed":true}
+{"id":"I12","intent":"Which questions are still open?","expected_parts":["list"],"assumed":true}
+{"id":"I13","intent":"Anything I need to answer?","expected_parts":["list"],"assumed":true}
+{"id":"I14","intent":"What did I spend this month?","expected_parts":["total"],"assumed":true}
+{"id":"I15","intent":"How many records do you hold for me?","expected_parts":["total"],"assumed":true}
+{"id":"I16","intent":"Give me an overview of this month","expected_parts":["status_board"],"assumed":true}
+{"id":"I17","intent":"What does code 5100 mean?","expected_parts":[],"assumed":true}
+{"id":"I18","intent":"Who are you and what can you do?","expected_parts":[],"assumed":true}
+{"id":"I19","intent":"How much does your service cost per shop?","expected_parts":[],"assumed":true}
+{"id":"I20","intent":"Show me everything for the November close","expected_parts":["status_board","list"],"assumed":true}

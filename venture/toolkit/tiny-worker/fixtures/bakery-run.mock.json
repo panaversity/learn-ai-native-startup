@@ -1,0 +1,33 @@
+{
+  "_mock": true,
+  "_note": "MOCK replies written by hand in the shape of a recorded run. This is NOT output from a real API call: the real run is blocked until the Anthropic API can serve the request (the cause of its HTTP 400 was not established). Once `npx tsx src/run.ts` succeeds it writes fixtures/bakery-run.json, and the test should switch back to that file.",
+  "repeatLast": false,
+  "replies": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "text",
+          "text": "I need Sunrise Bakery's chart of accounts before I suggest a category."
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_mock_1",
+          "name": "lookupCategories",
+          "input": { "business": "Sunrise Bakery" }
+        }
+      ],
+      "usage": { "input_tokens": 1200, "output_tokens": 80 }
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "text": "METRO FLOUR SUPPLY is a flour purchase, so it belongs in 5100 Cost of goods sold - ingredients: it is stock used to bake the goods you sell, not an overhead expense. (MOCK answer: written by hand, not a real model reply.)"
+        }
+      ],
+      "usage": { "input_tokens": 1500, "output_tokens": 120 }
+    }
+  ]
+}

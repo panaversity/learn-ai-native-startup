@@ -1,0 +1,21 @@
+# Step 6: measure the Ledger Desk categorizer on two models.
+# Run: npx promptfoo eval --output results.json
+# Held-out cases: set INCLUDE_HELD_OUT=1 (PowerShell: $env:INCLUDE_HELD_OUT=1)
+# The judge (reason only): set WITH_JUDGE=1 and have ANTHROPIC_API_KEY in .env.
+# The cheaper model: set ECONOMY_MODEL, and add its price to src/prices.ts.
+description: "Ledger Desk categorizer: code check first, judge only for the reason"
+
+prompts:
+  - "{{bank_line}}"
+
+providers:
+  - id: file://provider.ts
+    label: frontier
+    config:
+      tier: frontier
+  - id: file://provider.ts
+    label: economy
+    config:
+      tier: economy
+
+tests: file://scripts/load-cases.ts

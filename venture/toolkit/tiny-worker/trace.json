@@ -1,0 +1,26 @@
+{
+  "task": "METRO FLOUR SUPPLY 4,250.00 DR",
+  "model": "gemini-3.1-flash-lite",
+  "calls": [
+    {
+      "call": 1,
+      "inputTokens": 154,
+      "outputTokens": 16,
+      "costMicroUsd": 63,
+      "durationMs": 2021,
+      "stopReason": "tool_use",
+      "toolRequested": "lookupCategories"
+    },
+    {
+      "call": 2,
+      "inputTokens": 299,
+      "outputTokens": 42,
+      "costMicroUsd": 138,
+      "durationMs": 10511,
+      "stopReason": "end_turn",
+      "toolRequested": null
+    }
+  ],
+  "totalCostMicroUsd": 201,
+  "stopReason": "end_turn"
+}

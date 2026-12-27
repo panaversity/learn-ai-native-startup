@@ -1,0 +1,21 @@
+{
+  "name": "ledger-desk-privacy-filter",
+  "private": true,
+  "type": "module",
+  "description": "Privacy Filter service: text in, labelled spans out. Runs beside the Worker as a Container in production (Workers Paid) or locally for evaluation.",
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "download-model": "node scripts/download-model.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

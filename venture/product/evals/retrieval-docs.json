@@ -1,0 +1,39 @@
+[
+  {
+    "company": "a",
+    "id": "policy-a",
+    "title": "Ayesha Fabrics expense policy",
+    "lines": [
+      "# Expense policy - Ayesha Fabrics",
+      "1. Business travel by car is reimbursed at 12 PKR per km.",
+      "2. Vehicle running costs for business use, including fuel, are reimbursable with receipts.",
+      "3. Personal phone bills are not reimbursable; a business SIM is.",
+      "4. Gifts to customers above 5,000 PKR need the owner's approval.",
+      "5. Refunds to customers are posted against the original sale.",
+      "6. Home internet: 50% reimbursed when working from home two days a week."
+    ]
+  },
+  {
+    "company": "a",
+    "id": "ruling-a",
+    "title": "Accountant ruling, March 2026",
+    "lines": [
+      "# Accountant ruling 2026-03",
+      "Q: Can the owner claim fuel for the delivery van? A: Yes, business use only; keep the logbook.",
+      "Q: Are staff tea expenses deductible? A: Yes, as a staff welfare cost.",
+      "Q: What about a personal car used for a delivery? A: only the business share, by the logbook."
+    ]
+  },
+  {
+    "company": "b",
+    "id": "policy-b",
+    "title": "Bilal Traders expense policy",
+    "lines": [
+      "# Expense policy - Bilal Traders",
+      "1. Fuel for delivery vehicles is reimbursed.",
+      "2. Customer gifts need approval above 10,000 PKR.",
+      "3. Mobile phone bills are reimbursed for the manager on duty.",
+      "4. Rent is paid by cheque on the first of the month."
+    ]
+  }
+]

@@ -1,0 +1,182 @@
+name: Connector eval
+
+# The release gate for the connector:
+#   - ksor build on venture/ksor: a malformed or unapproved rule fails, and only
+#     admitted documents are published to search (step 32);
+#   - the product's Vitest suite;
+#   - the Promptfoo connector eval, which must score at or above the target;
+#   - every Monday, the same eval against production with the test company, so a
+#     model update shows up as a dropped score.
+#
+# This workflow does not deploy. Make it a required check on the production
+# deploy (branch protection, or the deploy workflow waiting on it), so a red
+# run really blocks production.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays, 06:00 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: connector-eval-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The founder owns this number: NOTES.md records it and the decision log says why.
+  CONNECTOR_EVAL_TARGET: "0.90"
+
+jobs:
+  ksor:
+    name: KSoR build
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: venture/ksor
+    steps:
+      # ksor build verifies the append-only takedown ledger, which needs full
+      # history; the default shallow checkout fails with ksor-ledger-unverifiable.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build the record
+        # A malformed or unapproved rule fails here. Only admitted documents
+        # are published to search (step 32).
+        run: npx --yes @panaversity/ksor@latest build
+
+  product:
+    name: Typecheck and Vitest
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      # Includes the cross-tenant suite (test/cross-tenant/), which must keep
+      # passing in every later step, and the connector set's own validation.
+      - run: npm test
+
+  connector-eval:
+    name: Connector eval (staging)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: venture/product
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MCP_BASE_URL: ${{ secrets.MCP_STAGING_URL }}
+      MCP_TEST_TOKEN: ${{ secrets.MCP_TEST_COMPANY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - name: Date the report
+        run: echo "REPORT=evals/connector/report-$(date -u +%F).json" >> "$GITHUB_ENV"
+      - name: Run the eval
+        # A fork pull request from outside the repo has no secrets: skip loudly
+        # rather than fail, and never treat that as a pass for production.
+        if: env.MCP_TEST_TOKEN != ''
+        run: npx --yes promptfoo@latest eval -c evals/connector/promptfooconfig.yaml --no-cache -o "$REPORT"
+      - name: Gate - block a production deploy below the target
+        if: env.MCP_TEST_TOKEN != ''
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync(process.env.REPORT, "utf8"));
+          const rows = report?.results?.results ?? [];
+          const passed = rows.filter((row) => row.success === true).length;
+          const score = rows.length === 0 ? 0 : passed / rows.length;
+          const target = Number(process.env.CONNECTOR_EVAL_TARGET);
+          console.log(`Connector eval: ${passed}/${rows.length} = ${(score * 100).toFixed(1)}% (target ${(target * 100).toFixed(0)}%)`);
+          for (const row of rows.filter((item) => item.success !== true)) {
+            console.log(`MISS ${row.description ?? "(no description)"}: ${row.gradingResult?.reason ?? "no reason"}`);
+          }
+          if (rows.length === 0 || score < target) {
+            console.error("Below the target: the production deploy is blocked.");
+            process.exit(1);
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: connector-eval-staging
+          path: venture/product/evals/connector/report-*.json
+          if-no-files-found: warn
+
+  weekly-production-eval:
+    name: Weekly eval (production, test company)
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: venture/product
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      MCP_BASE_URL: ${{ secrets.MCP_PRODUCTION_URL }}
+      MCP_TEST_TOKEN: ${{ secrets.MCP_TEST_COMPANY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - name: Date the report
+        run: echo "REPORT=evals/connector/report-production-$(date -u +%F).json" >> "$GITHUB_ENV"
+      - name: Run the eval against production
+        run: npx --yes promptfoo@latest eval -c evals/connector/promptfooconfig.yaml --no-cache -o "$REPORT"
+      - name: Gate - a dropped score fails the weekly run (the alert)
+        run: |
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync(process.env.REPORT, "utf8"));
+          const rows = report?.results?.results ?? [];
+          const passed = rows.filter((row) => row.success === true).length;
+          const score = rows.length === 0 ? 0 : passed / rows.length;
+          const target = Number(process.env.CONNECTOR_EVAL_TARGET);
+          console.log(`Connector eval (production): ${passed}/${rows.length} = ${(score * 100).toFixed(1)}% (target ${(target * 100).toFixed(0)}%)`);
+          for (const row of rows.filter((item) => item.success !== true)) {
+            console.log(`MISS ${row.description ?? "(no description)"}: ${row.gradingResult?.reason ?? "no reason"}`);
+          }
+          if (rows.length === 0 || score < target) {
+            console.error("Production dropped below the target: check the connector, the client or the model.");
+            process.exit(1);
+          }
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: connector-eval-production
+          path: venture/product/evals/connector/report-production-*.json
+          if-no-files-found: warn
+
+  production-deploy-gate:
+    name: Production deploy gate
+    needs: [ksor, product, connector-eval]
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: All required checks passed
+        run: echo "Green. Required check for the production deploy - configure it in the deploy workflow or branch protection."

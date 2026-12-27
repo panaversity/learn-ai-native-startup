@@ -1,0 +1,26 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ledger-desk-pi-staging",
+  "main": "deploy/pi-worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Workers AI for bge-m3 embeddings (step 32). SEARCH_THRESHOLD is the founder's
+  // provisional 0.50 (decision log, 22 Dec 2026), to be remeasured with real
+  // bge-m3 before launch; there is no guessed default in code.
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "LEDGER_CONVERSATIONS", "class_name": "LedgerConversationDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LedgerConversationDO"] }],
+  // R2 receipts: BLOCKED until R2 is enabled on the account. Add back:
+  // "r2_buckets": [{ "binding": "RECEIPTS", "bucket_name": "ledger-desk-receipts" }],
+  "vars": {
+    "DEMO_MODE": "staging",
+    "MODEL_PROVIDER": "google",
+    "MODEL_ID": "gemini-3.1-flash-lite",
+    "APPROVAL_THRESHOLD_MINOR": "100000",
+    "APPROVAL_BASE_URL": "https://ledger-desk.example/approve",
+    "SEARCH_THRESHOLD": "0.50"
+  }
+}

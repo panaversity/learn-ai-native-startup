@@ -1,0 +1,40 @@
+{
+  "repeatLast": false,
+  "replies": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "call_3207937104368984643",
+          "name": "lookupCategories",
+          "input": {
+            "business": "Sunrise Bakery"
+          },
+          "extra_content": {
+            "google": {
+              "thought_signature": "ErcBCrQBAVjVB3uhIIJCh+7E2jSg/Km1tFzBRMEQBiZeylt9AJbvUrS9bV0wSsIL16o6mZqnacthpDBN4rLhX+rMTdqsbrOUqA78MoDXMTSKC3cxECx0+qUVSrMr3itKwlnPwMPzDCLD1TRdiQwQmbZikE4+03TbgODRkqq9FXNM8c2gl9g9bmQGEDVGnxjweoHfVbAEUKct28dhATHFH+bWuV3CfLFnhyTIPFfHzUeaU4QHiqcCwhFu"
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 154,
+        "output_tokens": 16
+      }
+    },
+    {
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "text": "I suggest categorizing this as **5100 - Cost of goods sold - ingredients**. Since flour is a primary raw material used in the baking process, it directly contributes to the cost of your products."
+        }
+      ],
+      "usage": {
+        "input_tokens": 299,
+        "output_tokens": 42
+      }
+    }
+  ]
+}

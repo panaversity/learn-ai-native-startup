@@ -1,0 +1,21 @@
+{"company":"a","question":"Can I claim the van's fuel as a business cost?","expected":{"document":"policy-a","startLine":3,"endLine":3}}
+{"company":"a","question":"Is my personal phone bill reimbursable?","expected":{"document":"policy-a","startLine":4,"endLine":4}}
+{"company":"a","question":"How much per km is travel by car paid at?","expected":{"document":"policy-a","startLine":2,"endLine":2}}
+{"company":"a","question":"Do I need approval for a customer gift of 8,000 PKR?","expected":{"document":"policy-a","startLine":5,"endLine":5}}
+{"company":"a","question":"How are refunds to customers posted?","expected":{"document":"policy-a","startLine":6,"endLine":6}}
+{"company":"a","question":"Is home internet partly covered?","expected":{"document":"policy-a","startLine":7,"endLine":7}}
+{"company":"a","question":"Who says whether staff tea counts as a cost?","expected":{"document":"ruling-a","startLine":3,"endLine":3}}
+{"company":"a","question":"Can I use my personal car for a delivery?","expected":{"document":"ruling-a","startLine":4,"endLine":4}}
+{"company":"b","question":"Is fuel for delivery vehicles paid back?","expected":{"document":"policy-b","startLine":2,"endLine":2}}
+{"company":"b","question":"When is rent paid?","expected":{"document":"policy-b","startLine":5,"endLine":5}}
+{"company":"b","question":"Does the manager's phone bill get reimbursed?","expected":{"document":"policy-b","startLine":4,"endLine":4}}
+{"company":"b","question":"What gift amount needs approval here?","expected":{"document":"policy-b","startLine":3,"endLine":3}}
+{"company":"a","question":"What is the notice period for staff resignation?","expected":null}
+{"company":"a","question":"Do we offer health insurance?","expected":null}
+{"company":"a","question":"How many holidays do employees get?","expected":null}
+{"company":"a","question":"What is the late payment fee for invoices?","expected":null}
+{"company":"a","question":"Is there a dress code?","expected":null}
+{"company":"a","question":"Rent cheque first of the month?","expected":null}
+{"company":"a","question":"Mobile phone bills for the manager on duty?","expected":null}
+{"company":"b","question":"How much per km is travel by car paid at?","expected":null}
+{"company":"b","question":"How are customer refunds posted?","expected":null}

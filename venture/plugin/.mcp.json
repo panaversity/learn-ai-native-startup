@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ledger-desk": {
+      "type": "http",
+      "url": "https://ledger-desk-pi-staging.learn-mcp-step-14.workers.dev/mcp"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"id":"C01","output":"Flour is an ingredient cost for a bakery.\n{\"category\":\"5100\",\"reason\":\"The line is a flour purchase, and flour is an ingredient cost for a bakery.\"}","input_tokens":1200,"output_tokens":60}
+{"id":"C02","output":"{\"category\":\"6100\",\"reason\":\"Electricity is a utility cost for the shop.\"}","input_tokens":1150,"output_tokens":45}
+{"id":"C03","output":"{\"category\":\"6200\",\"reason\":\"The monthly shop rent is a rent expense.\"}","input_tokens":1180,"output_tokens":50}
+{"id":"C04","output":"{\"category\":\"4000\",\"reason\":\"A card settlement from the counter is bakery sales income.\"}","input_tokens":1190,"output_tokens":48}
+{"id":"C05","output":"{\"category\":\"5200\",\"reason\":\"Packaging supplies are a packaging cost of goods.\"}","input_tokens":1175,"output_tokens":44}

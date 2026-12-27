@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "build_id": "sha256:d388aeff7910d648580f94aff40bbf6d77a59abdac1677450356139b42dbbdd1",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-20T08:26:14.871Z",
+  "drafts": "hidden",
+  "instance_sha256": "17d68481c8547cadc8595569c56959d8e269e72dc51bc621e3967a38084e647d",
+  "policy_sha256": "007997cc4cdd4a90c054cf0a87716e41016fe3daaf4021d4bb503f44c3dacddf",
+  "people_sha256": "01755a5e3cf0b00cd93a6844a765547fff8c5e22e378098193e13044a9bb4721",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/rule-01-entity-perspective.md",
+      "sha256": "5b2f300acecb31917f777855798ae6c0a31bea0fbf02ea436db5ecff7dec10de",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-02-source-document.md",
+      "sha256": "8000c1960955cf4060d2a57c54faa053889b5ba28a121e45710a45fd874708f8",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-03-personal-spending.md",
+      "sha256": "9893e61932b67a21359985f11c38f3beeba567910ece83f3206c05e00765b980",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-04-capitalize.md",
+      "sha256": "4905746405a3728328b725def8f55ab826e950e96c5d1b6aaea2e80630ae0a76",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-05-mixed-use.md",
+      "sha256": "452bad9d459406189f7efefd53246c95ef6db574fd6ed06f8130b3cffd34d9ad",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-06-transfers.md",
+      "sha256": "d416ef0a9c32f642690820daa697d51bf5cd51305c4e9c619e2b7d465664a808",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-07-refunds.md",
+      "sha256": "cbf35c76c5aa770f6612c2a79f488361c15748946a7d5be647d97636eaa318fa",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-08-duplicates.md",
+      "sha256": "2c9e1068353e263424eff139a4a3bd7b13f2bd04fcc96f7336e11fb9739c4d96",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-09-cash-deposits.md",
+      "sha256": "979f577c15439ec024d0801088c6fd852c953e9443bab29d8ca4ffe8a2f359fc",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-10-inventory.md",
+      "sha256": "544711202040ad46a0c68551e7317950d91b852375910ee5713fb17f92bce400",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-11-tax-collected.md",
+      "sha256": "e3969e3ca2864dcbb0a677eef2acd9eecc6e3d4fd0fdb58f36c577d236b08e9a",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-12-fines.md",
+      "sha256": "6563d280f256dfb55633511ac6f80d23a8a0eb92fe83b8fa9b2122caf9a01684",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-13-payroll.md",
+      "sha256": "b5016be5b16276e9ca43496a160be5e2d9e7db416ddd7736064d73d6aa136079",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-14-reconciliation.md",
+      "sha256": "a655f0f395e71a065a61a86fc6326403c524066e8e1f91e2e19e21c37c9fbab1",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-15-month-close.md",
+      "sha256": "90a267302d0a19a6df73e9888c68630c7a0ab1911a29d83dcb9ab4423fe9e6a8",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-16-ask-uncertain.md",
+      "sha256": "0f9b4a1a46ffe1de298404aa99d666fc16c3771b19333296cc554e62114e1643",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-17-books-authority.md",
+      "sha256": "55269ac19dcbfd41f4a4613f550559e580eaa57ba217647e0e2e8b323d0f1253",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-18-cut-off.md",
+      "sha256": "e01b11a921b543cdf6141aa29470ba10fc48242a88d1314f8a646a7654915eae",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-19-petty-cash.md",
+      "sha256": "8e491cb1b3e30fd2c07f5620d692dc67d688059d11751dbc6e42a0bad86b1212",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rule-20-owner-equity.md",
+      "sha256": "4ebee98160d5b6a57201d5c8763270bef14847145a6a3da3e673c37e0ae6d49a",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "ffebae273876b059753fd7a93a21bd837291ea61ea359b5fb907039a24bb0c17"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "67d9da99ebc9d81aba6a2f43000391c86d8a4fe6c8a0dde113bbaa4488a17bb1"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "03c0280f8573977a52b08dd2840f62ef5b6203dc1fd9dfbdcd3316a500a4f1c9",
+      "files": 22
+    }
+  ]
+}

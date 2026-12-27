@@ -1,0 +1,8 @@
+{
+  "name": "ledger-desk",
+  "version": "0.1.0",
+  "description": "Ledger Desk: the monthly close and bookkeeping for your shop, inside your AI app. This plugin is a free door - the work runs on Ledger Desk's server and is paid for there.",
+  "author": {
+    "name": "Ledger Desk"
+  }
+}
