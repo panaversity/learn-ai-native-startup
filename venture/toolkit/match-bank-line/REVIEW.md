@@ -23,4 +23,10 @@ Then the AI tried inputs that no test covers, and found four gaps. **The first w
 
 What changed: "INV-10" no longer settles INV-10 when INV-104 is open with the same amount and a fitting date. Both are shown, and a person decides. The failing test is in commit `2d289e6`, the code in the one after it. Case 3 of the spec said the opposite before and was changed on purpose.
 
-*Still to be written by the founder: the checklist, gone through on `match.ts`, and why this gap comes first.*
+**Why this gap comes first (my words, put into English by the AI):** matching a transaction to the wrong invoice can cause serious mistakes in financial records, and the customer's payment status becomes wrong too. So I decided that ambiguous matches go to a person for review instead of being confirmed automatically.
+
+**The code:** I understood it overall. The part I want to understand better is how it handles ambiguous matches and several candidate invoices.
+
+**The three-day window (`WINDOW_DAYS = 3`):** reasonable, because a few days between the bank's date and the invoice's date can be normal. I keep three days for now, and would adjust it on real transaction data.
+
+"I chose this approach because I believe financial accuracy and customer trust should take priority over automation speed."
