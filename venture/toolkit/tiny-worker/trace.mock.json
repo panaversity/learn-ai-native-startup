@@ -1,0 +1,28 @@
+{
+  "_mock": true,
+  "_note": "MOCK TRACE: the real loop replayed against fixtures/bakery-run.mock.json. No API call was made and no cost was incurred. The durationMs values are replay timings, not network timings. The real trace.json comes from `npx tsx src/run.ts` once the API can serve the request (the cause of the earlier HTTP 400 was not established).",
+  "task": "Suggest a category for the bank line 'METRO FLOUR SUPPLY 4,250.00 DR' and say why.",
+  "model": "claude-sonnet-5-5 (mock replies, no API call)",
+  "calls": [
+    {
+      "call": 1,
+      "inputTokens": 1200,
+      "outputTokens": 80,
+      "costMicroUsd": 3200,
+      "durationMs": 0,
+      "stopReason": "tool_use",
+      "toolRequested": "lookupCategories"
+    },
+    {
+      "call": 2,
+      "inputTokens": 1500,
+      "outputTokens": 120,
+      "costMicroUsd": 4200,
+      "durationMs": 0,
+      "stopReason": "end_turn",
+      "toolRequested": null
+    }
+  ],
+  "totalCostMicroUsd": 7400,
+  "stopReason": "end_turn"
+}

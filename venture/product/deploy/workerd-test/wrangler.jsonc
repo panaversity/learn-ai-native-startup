@@ -1,0 +1,12 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "ledger-pi-workerd-test",
+  "main": "test-entry.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "LEDGER_CONVERSATIONS", "class_name": "LedgerConversationDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LedgerConversationDO"] }],
+  "vars": { "APPROVAL_THRESHOLD_MINOR": "100000" }
+}

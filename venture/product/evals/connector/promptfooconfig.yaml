@@ -1,0 +1,53 @@
+# Ledger Desk - the connector eval set, run through the Claude API's MCP connector.
+#
+# DRAFT: this config has never been run. The founder owns the eval set
+# (evals/connector.md) and the target score (NOTES.md and the decision log).
+#
+# Secrets come from the environment, never from this file:
+#   ANTHROPIC_API_KEY  the Claude API key
+#   MCP_BASE_URL       the staging connector, e.g. https://ledger-desk-staging.<account>.workers.dev/mcp
+#   MCP_TEST_TOKEN     the made-up test company's token (OAuth, or the staging demo key)
+#
+# Run from venture/product:
+#   npx promptfoo@latest eval -c evals/connector/promptfooconfig.yaml --no-cache \
+#     -o evals/connector/report-$(date +%F).json
+#
+# Every check is code, no model judge: trajectory assertions for the tool and
+# arguments, JavaScript assertions for the screen and the confirmation. The
+# overall target score is enforced by .github/workflows/connector-eval.yml.
+description: Ledger Desk - connector eval (staging, made-up company)
+
+prompts:
+  - |
+    You are the assistant inside Ledger Desk, a bookkeeping connector.
+    The signed-in company is Ayesha Fabrics, a made-up fabric shop in Lahore with
+    two branches. The signed-in person is its made-up owner, Ayesha. The token
+    decides the company: never ask for or accept a company id.
+    Answer briefly. Use a tool when the request calls for one; otherwise answer
+    in words.
+    Request: {{ request }}
+
+providers:
+  - id: anthropic:messages:claude-sonnet-5
+    label: Claude through the MCP connector
+    config:
+      max_tokens: 2048
+      # Promptfoo executes the model's MCP tool calls against this server and
+      # feeds the results back, as an AI app would. Tool calls only: the API
+      # connector cannot render MCP Apps, run Tasks or ask with elicitation.
+      mcp:
+        enabled: true
+        timeout: 90000
+        server:
+          url: "{{ env.MCP_BASE_URL }}"
+          headers:
+            Authorization: "Bearer {{ env.MCP_TEST_TOKEN }}"
+      # Bound the spend: one request should need at most a few tool rounds.
+      max_tool_calls: 6
+
+evaluateOptions:
+  maxConcurrency: 2
+
+# One test per row of evals/connector.jsonl. tests.cjs builds the assertions;
+# it reads trace spans, so run with tracing on (see the Promptfoo tracing docs).
+tests: file://tests.cjs

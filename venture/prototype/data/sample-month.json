@@ -1,0 +1,12 @@
+{
+  "shop": "Example Shop (made up)",
+  "month": "2026-11",
+  "transactions": [
+    { "id": "T01", "date": "2026-11-02", "description": "FLOUR SUPPLIER", "amountPkr": 4250, "category": "5100" },
+    { "id": "T02", "date": "2026-11-03", "description": "MISC DEBIT", "amountPkr": 1999, "category": null },
+    { "id": "T03", "date": "2026-11-04", "description": "ELECTRIC UTILITY", "amountPkr": 1180, "category": null },
+    { "id": "T04", "date": "2026-11-05", "description": "POS SETTLEMENT", "amountPkr": -8640, "category": "4000" },
+    { "id": "T05", "date": "2026-11-06", "description": "CHEQUE 004512", "amountPkr": 700, "category": null },
+    { "id": "T06", "date": "2026-11-07", "description": "TRANSFER TO SAVINGS", "amountPkr": 5000, "category": null }
+  ]
+}

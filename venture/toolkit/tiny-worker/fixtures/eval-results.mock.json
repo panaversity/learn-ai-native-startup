@@ -1,0 +1,78 @@
+{
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-19T00:00:00.000Z",
+    "results": [
+      {
+        "provider": { "id": "ledger-desk:claude-sonnet-5-5", "label": "frontier" },
+        "vars": { "id": "C01", "bank_line": "FLOUR SUPPLIER INVOICE 4,250.00 DR", "expected": "5100", "kind": "common", "held_out": "false" },
+        "response": {
+          "output": "Flour is an ingredient cost.\n{\"category\":\"5100\",\"reason\":\"Flour is an ingredient cost for a bakery.\"}",
+          "tokenUsage": { "prompt": 1200, "completion": 60, "total": 1260 }
+        },
+        "success": true,
+        "score": 1,
+        "gradingResult": {
+          "reason": "All assertions passed",
+          "componentResults": [{ "pass": true, "score": 1, "metric": "javascript", "reason": "Category 5100 is right." }]
+        }
+      },
+      {
+        "provider": { "id": "ledger-desk:claude-sonnet-5-5", "label": "frontier" },
+        "vars": { "id": "C02", "bank_line": "ELECTRIC UTILITY BILL 1,180.00 DR", "expected": "6100", "kind": "common", "held_out": "false" },
+        "response": {
+          "output": "{\"category\":\"6200\",\"reason\":\"The bill is a monthly cost of the shop.\"}",
+          "tokenUsage": { "prompt": 1150, "completion": 45, "total": 1195 }
+        },
+        "success": false,
+        "score": 0,
+        "gradingResult": {
+          "reason": "1 assertion failed",
+          "componentResults": [{ "pass": false, "score": 0, "metric": "javascript", "reason": "Category 6200 is wrong; the right one is 6100." }]
+        }
+      },
+      {
+        "provider": { "id": "ledger-desk:claude-sonnet-5-5", "label": "frontier" },
+        "vars": { "id": "C04", "bank_line": "POS CARD SETTLEMENT 8,640.00 CR", "expected": "4000", "kind": "common", "held_out": "true" },
+        "response": {
+          "output": "{\"category\":\"4000\",\"reason\":\"A card settlement from the counter is sales income.\"}",
+          "tokenUsage": { "prompt": 1190, "completion": 48, "total": 1238 }
+        },
+        "success": true,
+        "score": 1,
+        "gradingResult": {
+          "reason": "All assertions passed",
+          "componentResults": [{ "pass": true, "score": 1, "metric": "javascript", "reason": "Category 4000 is right." }]
+        }
+      },
+      {
+        "provider": { "id": "ledger-desk:z-ai/glm-5.3:free", "label": "economy" },
+        "vars": { "id": "C01", "bank_line": "FLOUR SUPPLIER INVOICE 4,250.00 DR", "expected": "5100", "kind": "common", "held_out": "false" },
+        "response": {
+          "output": "{\"category\":\"5100\",\"reason\":\"Flour for the bakery is an ingredient cost.\"}",
+          "tokenUsage": { "prompt": 1200, "completion": 40, "total": 1240 }
+        },
+        "success": true,
+        "score": 1,
+        "gradingResult": {
+          "reason": "All assertions passed",
+          "componentResults": [{ "pass": true, "score": 1, "metric": "javascript", "reason": "Category 5100 is right." }]
+        }
+      },
+      {
+        "provider": { "id": "ledger-desk:z-ai/glm-5.3:free", "label": "economy" },
+        "vars": { "id": "C02", "bank_line": "ELECTRIC UTILITY BILL 1,180.00 DR", "expected": "6100", "kind": "common", "held_out": "false" },
+        "response": {
+          "output": "{\"category\":\"6100\",\"reason\":\"Electricity is a utility cost.\"}",
+          "tokenUsage": { "prompt": 1150, "completion": 30, "total": 1180 }
+        },
+        "success": true,
+        "score": 1,
+        "gradingResult": {
+          "reason": "All assertions passed",
+          "componentResults": [{ "pass": true, "score": 1, "metric": "javascript", "reason": "Category 6100 is right." }]
+        }
+      }
+    ]
+  }
+}

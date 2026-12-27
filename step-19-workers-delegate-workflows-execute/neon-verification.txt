@@ -1,0 +1,41 @@
+﻿
+ RUN  v5.1.2 C:/Users/pc/Desktop/Ai Native Startup/learn-ai-native-startup-fork/venture/product
+
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  22:00:51
+   Duration  32.37s (tests 99%)
+
+
+NEON RECEIPT (rows read by the owner connection just after the run, before cleanup):
+[
+  {
+    "company_id": "step19-verify-co-a",
+    "period": "2026-09",
+    "records": 3,
+    "origins": [
+      "observed",
+      "reported"
+    ]
+  },
+  {
+    "company_id": "step19-verify-co-a",
+    "period": "2026-11",
+    "records": 5,
+    "origins": [
+      "confirmed",
+      "observed",
+      "reported"
+    ]
+  },
+  {
+    "company_id": "step19-verify-co-b",
+    "period": "2026-11",
+    "records": 7,
+    "origins": [
+      "observed",
+      "reported"
+    ]
+  }
+]
