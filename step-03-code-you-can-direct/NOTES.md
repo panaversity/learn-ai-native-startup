@@ -32,7 +32,7 @@ Four gaps that pass every test, in `REVIEW.md`. The worst is a reference the ban
 - [ ] Read `SPEC.md` and `match.test.ts`; change what you disagree with
 - [ ] Part 2 of `REVIEW.md`
 - [ ] Decide which gap to close (the "one more test" of the co-founder talk)
-- [ ] Confirm or change the step 3 row in the decision log
+- [x] Confirm or change the step 3 row in the decision log: confirmed on 2026-12-27, with my reason
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
 
