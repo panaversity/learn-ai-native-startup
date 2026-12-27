@@ -41,6 +41,7 @@
 | Round | Clear | Correct | Small | What changed |
 | --- | --- | --- | --- | --- |
 | 1 | 8 | 8 | 8 | See the three fixes below. |
+| 2, by the AI | 9 | 9 | 9 | The four problems of the review on 2026-12-22, each mended with a test or a stop. Not 10: it has never run on a live model |
 
 - Clear: round 1 mixed the loop and the tool in one file. I split them (`tool.ts`, `loop.ts`, `price.ts`, `run.ts`), so a reader can follow one idea per file, and each file says at the top why it exists.
 - Correct: round 1 returned any stop reason other than `tool_use` as an answer, even when the model had sent no text. The loop now also checks that the model really asked for the tool before it runs it.
@@ -62,13 +63,20 @@ The trace also records how long each call took. The turn cap was broken again on
 ## Still to do in this step
 
 - One real run on the live model, with `trace.json` committed and no key in it. The workspace, the monthly spending limit and the key are done; the run waits on **credit** in the Anthropic Console (at least $5). Then `npm run run` in `venture/toolkit/tiny-worker/` writes `trace.json`.
-- The 10 practice questions, answered on my own.
-- The Gilsdorf round 2 grades, and the reflection.
 
-**Status on 2026-12-09:** the step is built and tested, but the real run is not done, so this step is not finished and has no `step-02-done` tag yet.
+**Status on 2026-12-27:** everything is done but the real run. So this step is not finished and has no `step-02-done` tag yet.
+
+## Practice questions
+
+- Score: 10 / 10 on 2026-12-27. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Domains of misses: none. Two questions were on domain 1 and eight on domain 4.
+
+## What I would do differently
+
+I would spend more time experimenting with practical examples and testing different scenarios instead of focusing only on understanding the concepts.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: I learned how AI Workers operate behind the scenes, how agent loops interact with tools, and why setting proper limits is important. I also understood MCP servers, token costs, and how to make AI Workers more reliable and efficient.
+- What was hard and how I got past it: Understanding the agent loop and how tool calls work across multiple turns was a little challenging. I went through the examples and traces to understand the execution flow and how each step connects.
+- What I will learn next on my own: I want to explore MCP servers more deeply and learn how to build AI Workers with better tool integration, cost control, and reliability.

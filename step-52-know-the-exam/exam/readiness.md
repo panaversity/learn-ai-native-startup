@@ -1,15 +1,15 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **0 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **1 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
-| 1. The AI-Native Founder's Toolkit | missing |  |
+| 1. The AI-Native Founder's Toolkit | 2 of 2 | 100% |
 | 2. Idea Validation and Customer Discovery | missing |  |
 | 3. Market Entry and Defensibility | missing |  |
-| 4. Building Universal AI Applications | missing |  |
+| 4. Building Universal AI Applications | 8 of 8 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | missing |  |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | missing |  |
@@ -21,7 +21,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **0 of 51 steps 
 | --- | --- | --- |
 | 1.1 Working with an AI Teammate Under Human Control | missing |  |
 | 1.2 Directing Code You Did Not Write | missing |  |
-| 1.3 Measuring and Costing an AI Worker | missing |  |
+| 1.3 Measuring and Costing an AI Worker | 2 of 2 | 100% |
 | 2.1 Vertical, Beachhead and Business Model | missing |  |
 | 2.2 The Founding Pair and the Expert's Judgment | missing |  |
 | 2.3 Problem Hypotheses and Markets | missing |  |
@@ -30,7 +30,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **0 of 51 steps 
 | 3.1 Market Entry with the PPP Strategy | missing |  |
 | 3.2 The Moat | missing |  |
 | 4.1 The Universal AI Application | missing |  |
-| 4.2 How AI Workers, Skills and MCP Work | missing |  |
+| 4.2 How AI Workers, Skills and MCP Work | 8 of 8 | 100% |
 | 4.3 Foundation, Architecture and Scope on the Reference Stack | missing |  |
 | 4.4 Durable Workers on Pi Durable and Durable Objects | missing |  |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
@@ -59,7 +59,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **0 of 51 steps 
 | Step | Right | | Missed, with its objective | Left out |
 | --- | --- | --- | --- | --- |
 | 1 | missing | | | |
-| 2 | missing | | | |
+| 2 | 10 of 10 | 100% |  |  |
 | 3 | missing | | | |
 | 4 | missing | | | |
 | 5 | missing | | | |
