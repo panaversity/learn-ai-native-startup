@@ -33,6 +33,8 @@ Five checks, each run as the table's owner and as the Worker's role:
 
 **One thing to check on Neon:** a role made in the Neon console may be allowed to skip row-level security, and then FORCE doesn't bind it. So create `app_worker` with the SQL in `migrations/001_notes.sql`, and connect the Worker only as that role. The first test checks this.
 
+**Checked on Neon on 2026-12-27.** The AI developer ran the migration and the made-up rows on a new project, `closebook-toolkit`, at the founder's request. `app_worker` can't skip row-level security and is a member of no other role. The console's own role, `neondb_owner`, **can** skip it: it saw all three rows with no company set, though FORCE is on. So the Worker must never connect as the owner. The founder sets `app_worker`'s password, and the AI never sees it.
+
 ## Grades, by the AI, for its own work
 
 | Area | Grade | Evidence |

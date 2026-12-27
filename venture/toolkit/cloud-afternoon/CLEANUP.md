@@ -1,6 +1,6 @@
 # Cleanup
 
-**As of 2026-12-22 nothing has been deployed, so there is nothing to delete yet.** Fill in the last column when you delete each one.
+**On 2026-12-27 the Neon project `closebook-toolkit` was made, for this step only. It must be deleted at the end. No Worker is deployed yet.** Fill in the last column when you delete each one.
 
 | Resource | Where | How to delete it | Deleted on |
 | --- | --- | --- | --- |
