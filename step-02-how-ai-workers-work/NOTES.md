@@ -68,7 +68,7 @@ The trace also records how long each call took. The turn cap was broken again on
 
 ## Practice questions
 
-- Score: 10 / 10 on 2026-12-27. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Score: 10 / 10 on 2026-12-27. I answered on my own, without AI. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
 - Domains of misses: none. Two questions were on domain 1 and eight on domain 4.
 
 ## What I would do differently
