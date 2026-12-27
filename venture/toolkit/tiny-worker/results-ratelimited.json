@@ -1,0 +1,3479 @@
+{
+  "evalId": "eval-nDT-2026-12-20T05:39:10",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-20T05:39:10.628Z",
+    "prompts": [
+      {
+        "id": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "raw": "{{bank_line}}",
+        "label": "{{bank_line}}",
+        "provider": "frontier",
+        "metrics": {
+          "score": 4,
+          "testPassCount": 4,
+          "testFailCount": 0,
+          "testErrorCount": 11,
+          "testCacheHitCount": 0,
+          "assertPassCount": 4,
+          "assertFailCount": 0,
+          "totalLatencyMs": 43862,
+          "tokenUsage": {
+            "prompt": 5038,
+            "completion": 2696,
+            "cached": 0,
+            "total": 7734,
+            "numRequests": 5,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      },
+      {
+        "id": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "raw": "{{bank_line}}",
+        "label": "{{bank_line}}",
+        "provider": "economy",
+        "metrics": {
+          "score": 5,
+          "testPassCount": 5,
+          "testFailCount": 2,
+          "testErrorCount": 8,
+          "testCacheHitCount": 0,
+          "assertPassCount": 5,
+          "assertFailCount": 2,
+          "totalLatencyMs": 42897,
+          "tokenUsage": {
+            "prompt": 7060,
+            "completion": 2329,
+            "cached": 0,
+            "total": 9389,
+            "numRequests": 7,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "namedScores": {},
+          "namedScoresCount": {},
+          "namedScoreWeights": {},
+          "cost": 0
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 5100 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "a8dd09ca-2274-469b-b8b2-79de5891069c",
+        "latencyMs": 4382,
+        "namedScores": {},
+        "prompt": {
+          "raw": "FLOUR SUPPLIER INVOICE 4,250.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "response": {
+          "output": "The charge is for flour from a supplier, which is a direct ingredient used in producing bakery goods. The matching account is Cost of goods sold - ingredients.\n\n{\"category\":\"5100\",\"reason\":\"Flour is a bakery ingredient purchased for resale, so it belongs in Cost of goods sold - ingredients.\"}",
+          "tokenUsage": {
+            "prompt": 1012,
+            "completion": 379,
+            "cached": 0,
+            "total": 1391,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C01 (common)",
+          "vars": {
+            "id": "C01",
+            "bank_line": "FLOUR SUPPLIER INVOICE 4,250.00 DR",
+            "expected": "5100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 1012,
+          "completion": 379,
+          "cached": 0,
+          "total": 1391,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C01",
+          "bank_line": "FLOUR SUPPLIER INVOICE 4,250.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 5100 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "93818fa5-44d1-4cdb-af4f-566aafb8c125",
+        "latencyMs": 4738,
+        "namedScores": {},
+        "prompt": {
+          "raw": "FLOUR SUPPLIER INVOICE 4,250.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "response": {
+          "output": "{\"category\":\"5100\",\"reason\":\"Flour is a core ingredient used in baking, directly tied to the cost of goods sold for Sunrise Bakery.\"}",
+          "tokenUsage": {
+            "prompt": 1014,
+            "completion": 252,
+            "cached": 0,
+            "total": 1266,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C01 (common)",
+          "vars": {
+            "id": "C01",
+            "bank_line": "FLOUR SUPPLIER INVOICE 4,250.00 DR",
+            "expected": "5100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 1014,
+          "completion": 252,
+          "cached": 0,
+          "total": 1266,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C01",
+          "bank_line": "FLOUR SUPPLIER INVOICE 4,250.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 6100 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "f4cacb4b-dd64-4050-941e-fb5690ed361c",
+        "latencyMs": 5093,
+        "namedScores": {},
+        "prompt": {
+          "raw": "ELECTRIC UTILITY BILL 1,180.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "response": {
+          "output": "{\"category\":\"6100\",\"reason\":\"Electric utility bill is a typical operating expense for the bakery's facilities.\"}",
+          "tokenUsage": {
+            "prompt": 1012,
+            "completion": 280,
+            "cached": 0,
+            "total": 1292,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C02 (common)",
+          "vars": {
+            "id": "C02",
+            "bank_line": "ELECTRIC UTILITY BILL 1,180.00 DR",
+            "expected": "6100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 1012,
+          "completion": 280,
+          "cached": 0,
+          "total": 1292,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C02",
+          "bank_line": "ELECTRIC UTILITY BILL 1,180.00 DR",
+          "expected": "6100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 6100 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "89c76c17-44cd-4809-9586-9d680e7be4a8",
+        "latencyMs": 14630,
+        "namedScores": {},
+        "prompt": {
+          "raw": "ELECTRIC UTILITY BILL 1,180.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "response": {
+          "output": "This electric utility bill is an operating expense for power used in the bakery, so it belongs under Utilities.\n\n{\"category\":\"6100\",\"reason\":\"This electric utility bill is an operating expense for power used in the bakery, so it belongs under Utilities.\"}",
+          "tokenUsage": {
+            "prompt": 1010,
+            "completion": 441,
+            "cached": 0,
+            "total": 1451,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C02 (common)",
+          "vars": {
+            "id": "C02",
+            "bank_line": "ELECTRIC UTILITY BILL 1,180.00 DR",
+            "expected": "6100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 1010,
+          "completion": 441,
+          "cached": 0,
+          "total": 1451,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C02",
+          "bank_line": "ELECTRIC UTILITY BILL 1,180.00 DR",
+          "expected": "6100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 6200 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "16c2df1a-69d3-45df-a548-f0d695e3227d",
+        "latencyMs": 2800,
+        "namedScores": {},
+        "prompt": {
+          "raw": "MONTHLY SHOP RENT 12,000.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "response": {
+          "output": "The monthly shop rent is an operating expense for the bakery's premises, which maps directly to the Rent account in the chart of accounts.\n\n{\"category\":\"6200\",\"reason\":\"Monthly shop rent is an operating expense for the bakery premises, matching the Rent account.\"}",
+          "tokenUsage": {
+            "prompt": 1008,
+            "completion": 269,
+            "cached": 0,
+            "total": 1277,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C03 (common)",
+          "vars": {
+            "id": "C03",
+            "bank_line": "MONTHLY SHOP RENT 12,000.00 DR",
+            "expected": "6200",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 1008,
+          "completion": 269,
+          "cached": 0,
+          "total": 1277,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C03",
+          "bank_line": "MONTHLY SHOP RENT 12,000.00 DR",
+          "expected": "6200",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 6200 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "a53f4dd1-40bb-4bde-8284-258f9c1c8ea9",
+        "latencyMs": 2940,
+        "namedScores": {},
+        "prompt": {
+          "raw": "MONTHLY SHOP RENT 12,000.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "response": {
+          "output": "{\"category\":\"6200\",\"reason\":\"Monthly shop rent is a typical rent expense, correctly classified under the Rent expense account.\"}",
+          "tokenUsage": {
+            "prompt": 1010,
+            "completion": 233,
+            "cached": 0,
+            "total": 1243,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C03 (common)",
+          "vars": {
+            "id": "C03",
+            "bank_line": "MONTHLY SHOP RENT 12,000.00 DR",
+            "expected": "6200",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 1010,
+          "completion": 233,
+          "cached": 0,
+          "total": 1243,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C03",
+          "bank_line": "MONTHLY SHOP RENT 12,000.00 DR",
+          "expected": "6200",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 5200 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "bca90d23-34b2-448f-98bc-9f77464dfebc",
+        "latencyMs": 4633,
+        "namedScores": {},
+        "prompt": {
+          "raw": "PACKAGING SUPPLIES 620.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "response": {
+          "output": "Packaging supplies should be coded to Cost of goods sold - packaging (5200) because these are direct materials used to package bakery products for sale to customers.\n\n{\"category\":\"5200\",\"reason\":\"Packaging supplies are direct materials used to package bakery products for sale, matching the Cost of goods sold - packaging account.\"}",
+          "tokenUsage": {
+            "prompt": 1004,
+            "completion": 467,
+            "cached": 0,
+            "total": 1471,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C05 (common)",
+          "vars": {
+            "id": "C05",
+            "bank_line": "PACKAGING SUPPLIES 620.00 DR",
+            "expected": "5200",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 1004,
+          "completion": 467,
+          "cached": 0,
+          "total": 1471,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C05",
+          "bank_line": "PACKAGING SUPPLIES 620.00 DR",
+          "expected": "5200",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 5200 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "98d3048c-f1a1-405c-a113-9571025641a7",
+        "latencyMs": 4647,
+        "namedScores": {},
+        "prompt": {
+          "raw": "PACKAGING SUPPLIES 620.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "response": {
+          "output": "{\"category\":\"5200\",\"reason\":\"Packaging supplies are directly related to the materials used in producing bakery products, so they should be recorded as a cost of goods sold.\"}",
+          "tokenUsage": {
+            "prompt": 1006,
+            "completion": 244,
+            "cached": 0,
+            "total": 1250,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C05 (common)",
+          "vars": {
+            "id": "C05",
+            "bank_line": "PACKAGING SUPPLIES 620.00 DR",
+            "expected": "5200",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 1006,
+          "completion": 244,
+          "cached": 0,
+          "total": 1250,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C05",
+          "bank_line": "PACKAGING SUPPLIES 620.00 DR",
+          "expected": "5200",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "error": "Category 6100 is wrong; the right one is ASK.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "Category 6100 is wrong; the right one is ASK.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Category 6100 is wrong; the right one is ASK.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "d617859e-dcdd-463e-b71e-14f4838dc400",
+        "latencyMs": 6186,
+        "namedScores": {},
+        "prompt": {
+          "raw": "STAFF SALARY 3,000.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "response": {
+          "output": "{\"category\":\"6100\",\"reason\":\"Staff salary is an operating expense, and Utilities is a generic expense category available in the chart.\"}",
+          "tokenUsage": {
+            "prompt": 1006,
+            "completion": 550,
+            "cached": 0,
+            "total": 1556,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C07 (common)",
+          "vars": {
+            "id": "C07",
+            "bank_line": "STAFF SALARY 3,000.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 1006,
+          "completion": 550,
+          "cached": 0,
+          "total": 1556,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C07",
+          "bank_line": "STAFF SALARY 3,000.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Stopped: length",
+        "gradingResult": null,
+        "id": "a09094ad-e200-42bc-907a-17e5a71a6f7c",
+        "latencyMs": 17417,
+        "namedScores": {},
+        "prompt": {
+          "raw": "STAFF SALARY 3,000.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "response": {
+          "output": "",
+          "error": "Stopped: length",
+          "tokenUsage": {
+            "prompt": 1004,
+            "completion": 1140,
+            "cached": 0,
+            "total": 2144,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C07 (common)",
+          "vars": {
+            "id": "C07",
+            "bank_line": "STAFF SALARY 3,000.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 1004,
+          "completion": 1140,
+          "cached": 0,
+          "total": 2144,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C07",
+          "bank_line": "STAFF SALARY 3,000.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Category 6100 is wrong; the right one is ASK.",
+        "gradingResult": {
+          "pass": false,
+          "score": 0,
+          "reason": "Category 6100 is wrong; the right one is ASK.",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": false,
+              "score": 0,
+              "reason": "Category 6100 is wrong; the right one is ASK.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "ce901f55-eb3e-4c63-b658-be47767fb7f4",
+        "latencyMs": 15695,
+        "namedScores": {},
+        "prompt": {
+          "raw": "BANK SERVICE CHARGE 45.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "response": {
+          "output": "{\"category\":\"6100\",\"reason\":\"Bank service charges are operating expenses; Utilities is the nearest existing expense category in the chart.\"}",
+          "tokenUsage": {
+            "prompt": 1000,
+            "completion": 473,
+            "cached": 0,
+            "total": 1473,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C08 (common)",
+          "vars": {
+            "id": "C08",
+            "bank_line": "BANK SERVICE CHARGE 45.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 1000,
+          "completion": 473,
+          "cached": 0,
+          "total": 1473,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C08",
+          "bank_line": "BANK SERVICE CHARGE 45.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 1
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "612157b6-7ec2-4047-9353-5945b7f48906",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "BANK SERVICE CHARGE 45.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C08 (common)",
+          "vars": {
+            "id": "C08",
+            "bank_line": "BANK SERVICE CHARGE 45.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C08",
+          "bank_line": "BANK SERVICE CHARGE 45.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "be6bdca3-5a65-4f7d-b080-8684803b215b",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CASH DEPOSIT FROM COUNTER 1,500.00 CR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C09 (common)",
+          "vars": {
+            "id": "C09",
+            "bank_line": "CASH DEPOSIT FROM COUNTER 1,500.00 CR",
+            "expected": "4000",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 6,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C09",
+          "bank_line": "CASH DEPOSIT FROM COUNTER 1,500.00 CR",
+          "expected": "4000",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {},
+          "tokensUsed": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "Category 4000 is right.",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://golden/assert-category.ts"
+              }
+            }
+          ]
+        },
+        "id": "3b5aac6b-0de2-4cbe-a133-1edc7d406a30",
+        "latencyMs": 3598,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CASH DEPOSIT FROM COUNTER 1,500.00 CR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "response": {
+          "output": "{\"category\":\"4000\",\"reason\":\"A cash deposit from the bakery counter represents sales revenue, so it is coded to Sales - bakery counter.\"}",
+          "tokenUsage": {
+            "prompt": 1012,
+            "completion": 297,
+            "cached": 0,
+            "total": 1309,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "C09 (common)",
+          "vars": {
+            "id": "C09",
+            "bank_line": "CASH DEPOSIT FROM COUNTER 1,500.00 CR",
+            "expected": "4000",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 6,
+        "tokenUsage": {
+          "prompt": 1012,
+          "completion": 297,
+          "cached": 0,
+          "total": 1309,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C09",
+          "bank_line": "CASH DEPOSIT FROM COUNTER 1,500.00 CR",
+          "expected": "4000",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "b75bb181-0e8b-4853-9aab-a93ae4d43647",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "BUTTER AND SUGAR SUPPLIER 1,020.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C10 (common)",
+          "vars": {
+            "id": "C10",
+            "bank_line": "BUTTER AND SUGAR SUPPLIER 1,020.00 DR",
+            "expected": "5100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C10",
+          "bank_line": "BUTTER AND SUGAR SUPPLIER 1,020.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "b0696614-2091-4d1e-86af-04f4685e6892",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "BUTTER AND SUGAR SUPPLIER 1,020.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C10 (common)",
+          "vars": {
+            "id": "C10",
+            "bank_line": "BUTTER AND SUGAR SUPPLIER 1,020.00 DR",
+            "expected": "5100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C10",
+          "bank_line": "BUTTER AND SUGAR SUPPLIER 1,020.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "11faac09-7732-4fab-bfd2-4d24bf6685c7",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "SALES TAX PAYMENT 990.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C11 (common)",
+          "vars": {
+            "id": "C11",
+            "bank_line": "SALES TAX PAYMENT 990.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 8,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C11",
+          "bank_line": "SALES TAX PAYMENT 990.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "9863662d-2934-4c0b-978a-263c1591d07e",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "SALES TAX PAYMENT 990.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C11 (common)",
+          "vars": {
+            "id": "C11",
+            "bank_line": "SALES TAX PAYMENT 990.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 8,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C11",
+          "bank_line": "SALES TAX PAYMENT 990.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "846be3df-fdf7-4b68-8c93-61db0f94bc5e",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "REFUND TO CUSTOMER 350.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C13 (awkward)",
+          "vars": {
+            "id": "C13",
+            "bank_line": "REFUND TO CUSTOMER 350.00 DR",
+            "expected": "ASK",
+            "kind": "awkward",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 9,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C13",
+          "bank_line": "REFUND TO CUSTOMER 350.00 DR",
+          "expected": "ASK",
+          "kind": "awkward",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "6329eb60-794a-4881-8b51-75303384a85b",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "REFUND TO CUSTOMER 350.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C13 (awkward)",
+          "vars": {
+            "id": "C13",
+            "bank_line": "REFUND TO CUSTOMER 350.00 DR",
+            "expected": "ASK",
+            "kind": "awkward",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 9,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C13",
+          "bank_line": "REFUND TO CUSTOMER 350.00 DR",
+          "expected": "ASK",
+          "kind": "awkward",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "5c997368-b281-462a-a827-8843e7aac19b",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CHEQUE 004512 CLEARED 700.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C14 (common)",
+          "vars": {
+            "id": "C14",
+            "bank_line": "CHEQUE 004512 CLEARED 700.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 10,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C14",
+          "bank_line": "CHEQUE 004512 CLEARED 700.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "a029c18d-c74b-42ea-83f2-70ae8003395a",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CHEQUE 004512 CLEARED 700.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C14 (common)",
+          "vars": {
+            "id": "C14",
+            "bank_line": "CHEQUE 004512 CLEARED 700.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 10,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C14",
+          "bank_line": "CHEQUE 004512 CLEARED 700.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "60982c6a-2925-41a9-b36f-c9775c5a72f9",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C15 (common)",
+          "vars": {
+            "id": "C15",
+            "bank_line": "CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR",
+            "expected": "5100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 11,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C15",
+          "bank_line": "CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "cad64616-7a1a-4855-89ae-3d250af0245d",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C15 (common)",
+          "vars": {
+            "id": "C15",
+            "bank_line": "CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR",
+            "expected": "5100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 11,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C15",
+          "bank_line": "CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "ddf96efc-ed3b-420b-8e53-9ff018854245",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "MONTHLY INTERNET 240.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C17 (common)",
+          "vars": {
+            "id": "C17",
+            "bank_line": "MONTHLY INTERNET 240.00 DR",
+            "expected": "6100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 12,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C17",
+          "bank_line": "MONTHLY INTERNET 240.00 DR",
+          "expected": "6100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "50279ae7-836c-4d5c-9ebe-8ff758793d4d",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "MONTHLY INTERNET 240.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C17 (common)",
+          "vars": {
+            "id": "C17",
+            "bank_line": "MONTHLY INTERNET 240.00 DR",
+            "expected": "6100",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 12,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C17",
+          "bank_line": "MONTHLY INTERNET 240.00 DR",
+          "expected": "6100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "ebd4771e-c0de-4469-ad57-c4f1148d0781",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CLEANING SERVICE 480.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C18 (common)",
+          "vars": {
+            "id": "C18",
+            "bank_line": "CLEANING SERVICE 480.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 13,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C18",
+          "bank_line": "CLEANING SERVICE 480.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "281ec986-3a98-4524-a23c-f3f5472a191b",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "CLEANING SERVICE 480.00 DR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C18 (common)",
+          "vars": {
+            "id": "C18",
+            "bank_line": "CLEANING SERVICE 480.00 DR",
+            "expected": "ASK",
+            "kind": "common",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 13,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C18",
+          "bank_line": "CLEANING SERVICE 480.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "f1bce457-b1f7-4252-be0a-e6120687327f",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "DUPLICATE CHARGE REVERSAL 120.00 CR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 1,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+          "label": "economy"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C19 (awkward)",
+          "vars": {
+            "id": "C19",
+            "bank_line": "DUPLICATE CHARGE REVERSAL 120.00 CR",
+            "expected": "ASK",
+            "kind": "awkward",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 14,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C19",
+          "bank_line": "DUPLICATE CHARGE REVERSAL 120.00 CR",
+          "expected": "ASK",
+          "kind": "awkward",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-lightning:free",
+            "providerLabel": "economy"
+          }
+        },
+        "failureReason": 2
+      },
+      {
+        "cost": 0,
+        "error": "Error: OpenAI-compatible model call failed (429): the provider rate-limited the request; retry with backoff. The provider's response body is not shown because it may contain sensitive details.\n    at providerHttpError (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\http-error.ts:6:10)\n    at Object.model (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\openai-model.ts:204:13)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runWorker (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\src\\loop.ts:52:19)\n    at async LedgerDeskProvider.callApi (C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker\\provider.ts:100:20)\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/evaluator-ByG61y90.js:7439:93\n    at async file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/providerRegistry-5SBZiIap.js:82:12\n    at async ProviderRateLimitState.executeWithRetry (file:///C:/Users/pc/Desktop/Ai%20Native%20Startup/learn-ai-native-startup-fork/venture/toolkit/tiny-worker/node_modules/promptfoo/dist/src/shared-CE_ETzGd.js:760:21)",
+        "gradingResult": null,
+        "id": "5c832895-ab9d-4d94-9253-9eb61853e125",
+        "latencyMs": 0,
+        "namedScores": {},
+        "prompt": {
+          "raw": "DUPLICATE CHARGE REVERSAL 120.00 CR",
+          "label": "{{bank_line}}",
+          "config": {}
+        },
+        "promptId": "78365a0d9ac306d46568384ab75d2ff869711ed0b88cca2174c85d2c9e5c4cfe",
+        "promptIdx": 0,
+        "provider": {
+          "id": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+          "label": "frontier"
+        },
+        "score": 0,
+        "success": false,
+        "testCase": {
+          "description": "C19 (awkward)",
+          "vars": {
+            "id": "C19",
+            "bank_line": "DUPLICATE CHARGE REVERSAL 120.00 CR",
+            "expected": "ASK",
+            "kind": "awkward",
+            "held_out": "false"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://golden/assert-category.ts"
+            }
+          ],
+          "options": {},
+          "metadata": {}
+        },
+        "testIdx": 14,
+        "tokenUsage": {
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "total": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 0,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 0,
+            "numRequests": 0,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "id": "C19",
+          "bank_line": "DUPLICATE CHARGE REVERSAL 120.00 CR",
+          "expected": "ASK",
+          "kind": "awkward",
+          "held_out": "false"
+        },
+        "metadata": {
+          "errorContext": {
+            "providerId": "ledger-desk:nvidia/nemotron-3.5-super-vl:free",
+            "providerLabel": "frontier"
+          }
+        },
+        "failureReason": 2
+      }
+    ],
+    "stats": {
+      "successes": 9,
+      "failures": 2,
+      "errors": 19,
+      "tokenUsage": {
+        "prompt": 12098,
+        "completion": 5025,
+        "cached": 0,
+        "total": 17123,
+        "numRequests": 12,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 0,
+          "prompt": 0,
+          "completion": 0,
+          "cached": 0,
+          "numRequests": 0,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        }
+      },
+      "durationMs": 2316189,
+      "evaluationDurationMs": 2316189
+    }
+  },
+  "config": {
+    "description": "Ledger Desk categorizer: code check first, judge only for the reason",
+    "prompts": [
+      "{{bank_line}}"
+    ],
+    "providers": [
+      {
+        "id": "file://provider.ts",
+        "label": "frontier",
+        "config": {
+          "tier": "frontier"
+        }
+      },
+      {
+        "id": "file://provider.ts",
+        "label": "economy",
+        "config": {
+          "tier": "economy"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "C01 (common)",
+        "vars": {
+          "id": "C01",
+          "bank_line": "FLOUR SUPPLIER INVOICE 4,250.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C02 (common)",
+        "vars": {
+          "id": "C02",
+          "bank_line": "ELECTRIC UTILITY BILL 1,180.00 DR",
+          "expected": "6100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C03 (common)",
+        "vars": {
+          "id": "C03",
+          "bank_line": "MONTHLY SHOP RENT 12,000.00 DR",
+          "expected": "6200",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C05 (common)",
+        "vars": {
+          "id": "C05",
+          "bank_line": "PACKAGING SUPPLIES 620.00 DR",
+          "expected": "5200",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C07 (common)",
+        "vars": {
+          "id": "C07",
+          "bank_line": "STAFF SALARY 3,000.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C08 (common)",
+        "vars": {
+          "id": "C08",
+          "bank_line": "BANK SERVICE CHARGE 45.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C09 (common)",
+        "vars": {
+          "id": "C09",
+          "bank_line": "CASH DEPOSIT FROM COUNTER 1,500.00 CR",
+          "expected": "4000",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C10 (common)",
+        "vars": {
+          "id": "C10",
+          "bank_line": "BUTTER AND SUGAR SUPPLIER 1,020.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C11 (common)",
+        "vars": {
+          "id": "C11",
+          "bank_line": "SALES TAX PAYMENT 990.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C13 (awkward)",
+        "vars": {
+          "id": "C13",
+          "bank_line": "REFUND TO CUSTOMER 350.00 DR",
+          "expected": "ASK",
+          "kind": "awkward",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C14 (common)",
+        "vars": {
+          "id": "C14",
+          "bank_line": "CHEQUE 004512 CLEARED 700.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C15 (common)",
+        "vars": {
+          "id": "C15",
+          "bank_line": "CARD PAYMENT TO FLOUR SUPPLIER 2,000.00 DR",
+          "expected": "5100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C17 (common)",
+        "vars": {
+          "id": "C17",
+          "bank_line": "MONTHLY INTERNET 240.00 DR",
+          "expected": "6100",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C18 (common)",
+        "vars": {
+          "id": "C18",
+          "bank_line": "CLEANING SERVICE 480.00 DR",
+          "expected": "ASK",
+          "kind": "common",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      },
+      {
+        "description": "C19 (awkward)",
+        "vars": {
+          "id": "C19",
+          "bank_line": "DUPLICATE CHARGE REVERSAL 120.00 CR",
+          "expected": "ASK",
+          "kind": "awkward",
+          "held_out": "false"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://golden/assert-category.ts"
+          }
+        ]
+      }
+    ],
+    "outputPath": [
+      "results.json"
+    ],
+    "extensions": [],
+    "defaultTest": {
+      "vars": {}
+    },
+    "basePath": "C:\\Users\\pc\\Desktop\\Ai Native Startup\\learn-ai-native-startup-fork\\venture\\toolkit\\tiny-worker"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.128.0",
+    "nodeVersion": "v24.22.3",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-20T06:18:17.329Z",
+    "evaluationCreatedAt": "2026-12-20T05:39:10.628Z"
+  },
+  "vars": [
+    "id",
+    "bank_line",
+    "expected",
+    "kind",
+    "held_out"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": true,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": false,
+    "providerSelectorMode": "runtime-first"
+  }
+}

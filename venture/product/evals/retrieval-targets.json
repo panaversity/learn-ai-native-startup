@@ -1,0 +1,5 @@
+{
+  "recall": 0.8,
+  "abstention": 0.8,
+  "note": "PROPOSED by the agent for the pilot; the founder sets the real targets in the decision log. Recall = answerable questions whose expected passage is returned. Abstention = unanswerable and other-company questions the tool correctly declines."
+}

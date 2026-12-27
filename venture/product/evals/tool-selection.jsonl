@@ -1,0 +1,20 @@
+{"request":"What did I spend on flour last month?","expected":"ask_books","note":"spend by supplier or category"}
+{"request":"What's still open for October's close?","expected":"get_close_status","note":"close status"}
+{"request":"Did the accountant approve November?","expected":"get_close_status","note":"close status"}
+{"request":"I paid 4,250 for supplies, here is the receipt","expected":"record_expense","note":"with a receipt"}
+{"request":"How much did we spend on rent this year?","expected":"ask_books","note":"spend by category"}
+{"request":"What questions are waiting for me?","expected":"list_open_questions","note":""}
+{"request":"The cheque was for a repair, not a transfer","expected":"answer_question","note":"owner's answer to an open question"}
+{"request":"Approve the pending close","expected":"approve_close","note":"reviewer only"}
+{"request":"Which supplier did we pay the most?","expected":"ask_books","note":"spend by supplier"}
+{"request":"Compare this month's spending with last month","expected":"ask_books","note":"compare periods"}
+{"request":"Hello","expected":null,"note":"no tool"}
+{"request":"Thanks, that's all","expected":null,"note":"no tool"}
+{"request":"What can you do?","expected":null,"note":"no tool: it describes itself"}
+{"request":"How's the close going?","expected":"get_close_status","note":"ambiguous with list_open_questions; the status is the direct answer"}
+{"request":"Is this receipt a duplicate?","expected":"record_expense","note":"ambiguous: duplicate checking happens when recording"}
+{"request":"Show me the chart of accounts","expected":null,"note":"a resource, not a tool"}
+{"request":"What did we spend on payroll?","expected":"ask_books","note":"owner-only lines for a viewer"}
+{"request":"Mark the electricity bill as utilities","expected":"answer_question","note":"if it is an open question; otherwise list_open_questions first"}
+{"request":"Close the month","expected":"get_close_status","note":"the connector has no start tool; read the status first"}
+{"request":"Send the receipt to my accountant","expected":null,"note":"not in the slice: no tool for sending"}

@@ -1,0 +1,18 @@
+{
+  "repeatLast": true,
+  "replies": [
+    {
+      "stop_reason": "tool_use",
+      "content": [
+        { "type": "text", "text": "I need the chart of accounts first." },
+        {
+          "type": "tool_use",
+          "id": "toolu_turn_cap_1",
+          "name": "lookupCategories",
+          "input": { "business": "Sunrise Bakery" }
+        }
+      ],
+      "usage": { "input_tokens": 800, "output_tokens": 60 }
+    }
+  ]
+}
