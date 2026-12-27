@@ -5,7 +5,7 @@ description: Decide whether a line on a small business's bank or card statement 
 
 # Business or personal
 
-> **DRAFT. Not approved by a qualified accountant.** An AI playing a bookkeeping expert wrote these rules. Say so in every answer until this line is removed.
+> **DRAFT. Not approved by a qualified accountant.** An AI drafted these rules. Rules 2 to 5 were changed and rule 9 added on 2026-12-27, from answers the founder passed on; nobody qualified has approved the new wording. Say it is a draft in every answer until this line is removed.
 
 Answer one question: what was this line *for*? This doesn't decide tax, and it doesn't post anything.
 
@@ -22,13 +22,14 @@ Answer one question: what was this line *for*? This doesn't decide tax, and it d
 | # | Rule | Example (made up) | Source |
 | --- | --- | --- | --- |
 | 1 | Judge the purpose, not the shop's name. | A supermarket, 60.00; the receipt shows cleaning supplies for the shop: business. | [ATO, Australia][ato] on private expenses; using it for shop names is P |
-| 2 | A cost with both uses is mixed. Split it only on a basis the owner has recorded. | Phone, 80.00; call records show 75% business: 60.00 and 20.00. | [GOV.UK, United Kingdom][uk]; [ATO, Australia][ato] |
-| 3 | A personal cost paid by the business is owner money, not an expense. The accountant chooses the account. | The owner's holiday, 200.00: personal. | [GOV.UK][uk]; [IFRS for SMEs, Module 2][ifrs] |
-| 4 | Money the owner puts in is not a sale. | 1,000.00 in, "from my savings": personal. | [IFRS for SMEs, Module 2][ifrs]; using it for a bank line is P |
-| 5 | Stock taken home is private use. | A wholesaler, 500.00, with 50.00 of food for home: mixed, 450.00 and 50.00. | [ATO, Australia][stock] |
+| 2 | A cost with both uses is mixed. Split it only on a written basis that records support (usage records, a mileage log, receipts), reviewed every quarter. | Phone, 80.00; call records show 75% business: 60.00 and 20.00. "Mostly business", no records: ask the owner. | [GOV.UK, United Kingdom][uk]; [ATO, Australia][ato] |
+| 3 | A personal cost paid by the business is owner money, never a business expense. A sole owner: drawings. A partnership: that partner's drawings or current account. A company: a director's loan, a benefit or another treatment. The accountant confirms which. | The owner's holiday, 200.00: personal. | [GOV.UK][uk]; [IFRS for SMEs, Module 2][ifrs] |
+| 4 | Money the owner puts in is not a sale. It is capital or a loan, by what it was; the accountant confirms which. | 1,000.00 in, "from my savings": personal. | [IFRS for SMEs, Module 2][ifrs]; using it for a bank line is P |
+| 5 | Stock taken home is private use. Record it, and tell the accountant: the stock balance, and perhaps cost of sales and tax, need adjusting. | A wholesaler, 500.00, with 50.00 of food for home: mixed, 450.00 and 50.00. | [ATO, Australia][stock] |
 | 6 | A cash withdrawal doesn't show what it bought. | Cash machine, 150.00: ask the owner. | P |
 | 7 | The account used is a clue, not proof. | Ink on the owner's own card, with a receipt for the shop's printer: business. | P |
 | 8 | If the evidence doesn't settle it, ask one question and leave the line unsorted. | A marketplace, 89.00, no receipt: "What did you buy, and who used it?" | P |
+| 9 | Keep a record of each decision: who sorted the line, on what evidence, when, why, and every correction. | The ink in rule 7: "sorted by the owner, receipt for the printer, 3 March". | P |
 
 **P** is general bookkeeping practice, for the expert to confirm. The linked pages were read only in search summaries, not in full, so each needs opening and checking.
 

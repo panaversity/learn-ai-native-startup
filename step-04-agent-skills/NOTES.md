@@ -31,7 +31,8 @@
   3. Which of the eight rules is wrong, or unsafe for your clients?
   4. Is three days around the expected payment date useful for matching?
   5. Would you accept a match on amount and date alone?
-- An AI tool's comments on the eight rules are in `venture/docs/expert-session/ai-suggestions.md`, as questions for that hour. They aren't an approval, and no rule was changed
+- **Answers passed on by the founder on 2026-12-27.** The founder says a real accountant gave them. Not yet written down: the person's kind of work and experience, the date and how they talked. From these answers the AI reworded rules 2 to 5 and added rule 9 (a record of every decision). 9 of 9 fresh-session tests pass. The new wording has not been shown back for approval, so the DRAFT notice stays
+- An AI tool's earlier comments on the eight rules are in `venture/docs/expert-session/ai-suggestions.md`, as questions for that hour. They aren't an approval, and no rule was changed
 - [ ] Change the rules to the expert's words, then remove the DRAFT notice
 - [ ] Open the four linked sources and check that each says what the rule claims
 - [ ] Record a real miss in `TESTS.md` when one happens
