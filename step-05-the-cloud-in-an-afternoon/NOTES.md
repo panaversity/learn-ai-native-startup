@@ -47,11 +47,20 @@ Five checks, each run as the table's owner and as the Worker's role:
 - [ ] Note your Neon plan's limits here:
 - [ ] Approve the deploy, then take `cloud.png` of `/rows`
 - [ ] Delete everything in `CLEANUP.md` yourself
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently, and any decision you made
+
+**Decided on 2026-12-27:** deploy the toolkit on free accounts, with the billing notification first, and delete everything after the screenshot. Until then the choice was not to deploy.
+
+## Practice questions
+
+- Score: 10 / 10 on 2026-12-27. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Domains of misses: none.
+
+## What I would do differently
+
+Shared tables with forced row-level security now, a database per customer later. Secrets stay in a local file or the host's secret store.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: multi-tenant isolation, forced row-level security, keeping secrets out of the config and the code, and that a Worker is stateless.
+- What was hard and how I got past it: that a table's owner can bypass row-level security, and that a Durable Object's name must come from the verified sign-in.
+- What I will learn next on my own: cross-tenant tests, secret management, and what belongs in a Durable Object and what in the database.

@@ -1,15 +1,15 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **3 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **4 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
-| 1. The AI-Native Founder's Toolkit | 12 of 12 | 100% |
+| 1. The AI-Native Founder's Toolkit | 14 of 14 | 100% |
 | 2. Idea Validation and Customer Discovery | missing |  |
 | 3. Market Entry and Defensibility | missing |  |
-| 4. Building Universal AI Applications | 18 of 18 | 100% |
+| 4. Building Universal AI Applications | 26 of 26 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | missing |  |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | missing |  |
@@ -19,7 +19,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **3 of 51 steps 
 
 | Objective | Right | |
 | --- | --- | --- |
-| 1.1 Working with an AI Teammate Under Human Control | missing |  |
+| 1.1 Working with an AI Teammate Under Human Control | 2 of 2 | 100% |
 | 1.2 Directing Code You Did Not Write | 10 of 10 | 100% |
 | 1.3 Measuring and Costing an AI Worker | 2 of 2 | 100% |
 | 2.1 Vertical, Beachhead and Business Model | missing |  |
@@ -32,10 +32,10 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **3 of 51 steps 
 | 4.1 The Universal AI Application | missing |  |
 | 4.2 How AI Workers, Skills and MCP Work | 18 of 18 | 100% |
 | 4.3 Foundation, Architecture and Scope on the Reference Stack | missing |  |
-| 4.4 Durable Workers on Pi Durable and Durable Objects | missing |  |
+| 4.4 Durable Workers on Pi Durable and Durable Objects | 1 of 1 | 100% |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
 | 4.6 The Three Governed Records | missing |  |
-| 4.7 Multi-Tenant Data on Neon and Better Auth | missing |  |
+| 4.7 Multi-Tenant Data on Neon and Better Auth | 7 of 7 | 100% |
 | 4.8 The Product as an MCP Connector | missing |  |
 | 4.9 MCP Apps and Generative UI | missing |  |
 | 4.10 Long Work and Confirmations in the Chat | missing |  |
@@ -62,7 +62,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **3 of 51 steps 
 | 2 | 10 of 10 | 100% |  |  |
 | 3 | 10 of 10 | 100% |  |  |
 | 4 | 10 of 10 | 100% |  |  |
-| 5 | missing | | | |
+| 5 | 10 of 10 | 100% |  |  |
 | 6 | missing | | | |
 | 7 | missing | | | |
 | 8 | missing | | | |

@@ -132,6 +132,7 @@ One row per decision. Who decided is: me, a rail of the academy, an academy defa
 | 2026-12-26 | How practice answers are written down (step 52) | `7.3: A`, one on a line; a table; JSON | an academy default. **The founder may change it before filling it in** | Quick to type, and a bad line can be reported | `exam/scorer/` tests | I find it clumsy |
 | 2026-12-26 | **What to revise first** (step 52) | by the weight of a domain; by the weakest score | **open: mine** | Needs my scores | None yet | The diagnostic |
 | 2026-12-26 | The AI may commit and push in this fork | follow the academy's rule and do it myself; allow it when I say so in chat | me | I wanted the steps done quickly. It costs me the checklist point in step 1 | The commit history names the AI | I commit in GitHub Desktop myself |
+| 2026-12-27 | **Do we deploy the step 5 toolkit?** | deploy on free accounts and delete it after; keep it local and leave the step open | **mine**, as the co-founder recommended: deploy, with a billing notification first, and delete everything after the screenshot | A small practice run that costs nothing if it is deleted | `step-05-the-cloud-in-an-afternoon/NOTES.md` | A free account isn't enough, or a bill appears |
 | 2026-12-23 | **Which two shops, and at what price after success** | | **open: mine, with each sponsor** | | | |
 
 ## Open questions
