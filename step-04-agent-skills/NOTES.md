@@ -34,11 +34,19 @@
 - [ ] Change the rules to the expert's words, then remove the DRAFT notice
 - [ ] Open the four linked sources and check that each says what the rule claims
 - [ ] Record a real miss in `TESTS.md` when one happens
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [ ] The ten practice questions, tried again without AI (see below)
+
+## Practice questions
+
+- Score: 10 / 10 on 2026-12-27, **with an AI's help**, so it doesn't show what I know on my own. An AI tool had checked the answers first sent, and the letters sent afterwards were the same. They aren't in `step-52-know-the-exam/exam/my-answers.md`, so they count in no readiness figure.
+- Domains of misses: not known until I answer them on my own.
+
+## What I would do differently
+
+I would spend more time testing different real-world scenarios and checking the results before using a skill in a project.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: I learned how AI skills help agents follow specific instructions and use expert knowledge to complete tasks more effectively. I also understood why clear instructions and proper organization matter.
+- What was hard and how I got past it: Understanding the difference between skills, hooks, and MCP tools was a bit difficult. I focused on their purpose and how each one is used in a real workflow.
+- What I will learn next on my own: I want to learn how to create and test my own AI skills and improve them through practical examples.
