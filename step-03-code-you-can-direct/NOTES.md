@@ -2,7 +2,7 @@
 
 **Done when:** `venture/toolkit/match-bank-line/` has a one-page spec, tests that were committed before the code and all pass unchanged, and a review that names a real mistake.
 
-**Status on 2026-12-22:** built and tested. Not finished and not tagged: the founder's own parts, listed below, are open.
+**Status on 2026-12-27:** finished. The AI wrote the spec, the tests and the code; the founder reviewed them and made the decisions.
 
 ## What was done, and by whom
 
@@ -29,17 +29,24 @@ Four gaps that pass every test, in `REVIEW.md`. The worst is a reference the ban
 | Safety and privacy | 9.5 | Made-up data only; it suggests and never posts |
 | Clarity | 9 | One page of spec; every rule in the code points to its number |
 
-## Open, and only the founder can do it
+## The founder's part
 
-- [ ] Read `SPEC.md` and `match.test.ts`; change what you disagree with
+- [x] Review the nine rules in `SPEC.md`. **My answer:** I agree with all nine, because they put financial accuracy and customer trust before automation speed. I especially support rule 8: a shortened bank reference could match several invoices, so the system should show all possible matches and ask a person instead of guessing
 - [x] Part 2 of `REVIEW.md`: written on 2026-12-27
 - [x] Decide which gap to close (the "one more test" of the co-founder talk): gap 1, on 2026-12-27, as the co-founder recommended
 - [x] Confirm or change the step 3 row in the decision log: confirmed on 2026-12-27, with my reason
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+
+## Practice questions
+
+- Score: 10 / 10 on 2026-12-27. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Domains of misses: none.
+
+## What I would do differently
+
+I would spend more time defining awkward cases before development and review the code against the original spec instead of relying only on passing tests.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: I learned how important it is to write a clear spec, define edge cases, and create failing tests before asking an AI agent to write code. Passing tests alone does not guarantee that the code follows the actual requirements.
+- What was hard and how I got past it: Understanding how to handle multiple possible matches was a little difficult. I went through the different cases in the spec and focused on why the system should ask for human review instead of making an uncertain decision.
+- What I will learn next on my own: I want to improve my TypeScript code-reading skills, especially understanding matching logic, conditions, and how tests verify different scenarios.

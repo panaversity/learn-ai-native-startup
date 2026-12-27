@@ -1,12 +1,12 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **1 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **2 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
-| 1. The AI-Native Founder's Toolkit | 2 of 2 | 100% |
+| 1. The AI-Native Founder's Toolkit | 12 of 12 | 100% |
 | 2. Idea Validation and Customer Discovery | missing |  |
 | 3. Market Entry and Defensibility | missing |  |
 | 4. Building Universal AI Applications | 8 of 8 | 100% |
@@ -20,7 +20,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **1 of 51 steps 
 | Objective | Right | |
 | --- | --- | --- |
 | 1.1 Working with an AI Teammate Under Human Control | missing |  |
-| 1.2 Directing Code You Did Not Write | missing |  |
+| 1.2 Directing Code You Did Not Write | 10 of 10 | 100% |
 | 1.3 Measuring and Costing an AI Worker | 2 of 2 | 100% |
 | 2.1 Vertical, Beachhead and Business Model | missing |  |
 | 2.2 The Founding Pair and the Expert's Judgment | missing |  |
@@ -60,7 +60,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **1 of 51 steps 
 | --- | --- | --- | --- | --- |
 | 1 | missing | | | |
 | 2 | 10 of 10 | 100% |  |  |
-| 3 | missing | | | |
+| 3 | 10 of 10 | 100% |  |  |
 | 4 | missing | | | |
 | 5 | missing | | | |
 | 6 | missing | | | |

@@ -1,6 +1,6 @@
 # Spec: `matchBankLine`
 
-**Status:** draft. Written by the AI developer with an AI playing a bookkeeping expert, at the founder's request. The founder has not reviewed it yet, and no qualified accountant has checked it.
+**Status:** draft. Written by the AI developer with an AI playing a bookkeeping expert, at the founder's request. The founder reviewed the nine rules on 2026-12-27 and agreed with all of them. No qualified accountant has checked it.
 
 **Job.** Take one bank line and the open documents of the same company, and *suggest* which document it settles. It never posts, never changes its input, and never guesses.
 
