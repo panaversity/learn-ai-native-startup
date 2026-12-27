@@ -23,20 +23,19 @@ Answer one question: what was this line *for*? This doesn't decide tax, and it d
 | --- | --- | --- | --- |
 | 1 | Judge the purpose, not the shop's name. | A supermarket, 60.00; the receipt shows cleaning supplies for the shop: business. | [ATO, Australia][ato] on private expenses; using it for shop names is P |
 | 2 | A cost with both uses is mixed. Split it only on a written basis that records support (usage records, a mileage log, receipts), reviewed every quarter. | Phone, 80.00; call records show 75% business: 60.00 and 20.00. "Mostly business", no records: ask the owner. | [GOV.UK, United Kingdom][uk]; [ATO, Australia][ato] |
-| 3 | A personal cost paid by the business is owner money, never a business expense. A sole owner: drawings. A partnership: that partner's drawings or current account. A company: a director's loan, a benefit or another treatment. The accountant confirms which. | The owner's holiday, 200.00: personal. | [GOV.UK][uk]; [IFRS for SMEs, Module 2][ifrs] |
-| 4 | Money the owner puts in is not a sale. It is capital or a loan, by what it was; the accountant confirms which. | 1,000.00 in, "from my savings": personal. | [IFRS for SMEs, Module 2][ifrs]; using it for a bank line is P |
+| 3 | A personal cost paid by the business is owner money, never a business expense. A sole owner: drawings. A partnership: that partner's drawings or current account. A company: a director's loan, a benefit or another treatment. The accountant confirms which. | The owner's holiday, 200.00: personal. | [GOV.UK][uk], in part: it isn't an expense. The three kinds of business are P |
+| 4 | Money the owner puts in is not a sale. It is capital or a loan, by what it was; the accountant confirms which. | 1,000.00 in, "from my savings": personal. | P |
 | 5 | Stock taken home is private use. Record it, and tell the accountant: the stock balance, and perhaps cost of sales and tax, need adjusting. | A wholesaler, 500.00, with 50.00 of food for home: mixed, 450.00 and 50.00. | [ATO, Australia][stock] |
 | 6 | A cash withdrawal doesn't show what it bought. | Cash machine, 150.00: ask the owner. | P |
 | 7 | The account used is a clue, not proof. | Ink on the owner's own card, with a receipt for the shop's printer: business. | P |
 | 8 | If the evidence doesn't settle it, ask one question and leave the line unsorted. | A marketplace, 89.00, no receipt: "What did you buy, and who used it?" | P |
 | 9 | Keep a record of each decision: who sorted the line, on what evidence, when, why, and every correction. | The ink in rule 7: "sorted by the owner, receipt for the printer, 3 March". | P |
 
-**P** is general bookkeeping practice, for the expert to confirm. The linked pages were read only in search summaries, not in full, so each needs opening and checking.
+**P** is general bookkeeping practice, for the expert to confirm. A check of the links passed on by the founder on 2026-12-27 found that they support rules 1, 2 and 5, and rule 3 only in part. The source first given for rule 4 didn't support it, so it was taken out.
 
 [ato]: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/deductions
 [stock]: https://www.ato.gov.au/businesses-and-organisations/income-deductions-and-concessions/income-and-deductions-for-business/accounting-for-trading-stock/using-stock-for-private-purposes
 [uk]: https://www.gov.uk/expenses-if-youre-self-employed
-[ifrs]: https://www.ifrs.org/content/dam/ifrs/supporting-implementation/smes/2025-modules/module-2.pdf
 
 ## Worked examples
 
