@@ -2,7 +2,7 @@
 
 **Done when:** a qualified accountant has agreed to be our expert, twenty rules in their words are approved and admitted by `ksor build`, and they have signed the review contract.
 
-**Status on 2026-12-22:** prepared for the first session with the accountant. Not finished and not tagged: no rule is approved, and no expert has agreed yet.
+**Status on 2026-12-28:** the pair's hours, pay and last word are settled, and the founder passed on the accountant's first comments on the rules and the contract. Not finished and not tagged: no rule is approved, and the contract isn't signed.
 
 ## What was done, and by whom
 
@@ -33,16 +33,23 @@ In the real record `ksor build` stops with `ksor-record-empty`, which is right u
 
 ## Open, and only the founder can do it
 
-- [ ] Get the accountant's yes, and the hours they can give
+- [x] Get the accountant's yes, and the hours they can give: 2 to 3 a week, as the founder reports
 - [ ] One hour with the sheet: write their words, their examples (no names) and their sources
 - [ ] Give me your rough notes; the AI drafts one KSoR document per rule from them, as drafts
 - [ ] The expert approves each rule, then signs the review contract. Write here how they told you:
-- [ ] Read `founders.md` and change what is wrong
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] Read `founders.md` and change what is wrong: hours, pay and the last word added on 2026-12-28
+
+## Practice questions
+
+- Score: 10 / 10 on 2026-12-28. I answered on my own, without AI. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Domains of misses: none.
+
+## What I would do differently
+
+The expert owns the rules and the builder owns the stack. The worker never works from a draft, and the accountant signs.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: the expert's rules reach the worker only from the approved record, never from a draft, and the review contract makes the checks and the sign-off clear.
+- What was hard and how I got past it: capturing the expert's judgment, and keeping the wall between draft and approved.
+- What I will learn next on my own: getting the twenty rules approved and the review contract signed, and running a pilot close.

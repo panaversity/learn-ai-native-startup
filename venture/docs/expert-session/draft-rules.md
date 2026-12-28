@@ -34,10 +34,16 @@
 | --- | --- | --- | --- |
 | 15 | A month is closed only when the books' bank balance, less items still in transit, agrees with the bank statement. | A difference of 2.00 keeps the month open | |
 | 16 | Every bank line is matched, sorted or on the open list. None disappears. | 210 lines in: 200 matched, 7 sorted, 3 open | |
-| 17 | A bill belongs to the month the goods or service were received, not the month it was paid. | November electricity, paid in December: November | |
+| 17 | A bill belongs to the month the goods or service were received, not the month it was paid. **For a client whose books go by cash received and paid, it belongs to the month it was paid.** | November electricity, paid in December: November; on cash books, December | Changed on 2026-12-28 |
 | 18 | Check for the same bill entered twice before closing. | The same supplier, number and amount on two dates | |
 | 19 | After a close, don't change the month. Correct a mistake with a new dated entry. | A November error found in January | |
 | 20 | Wages, loans, large equipment and tax payments go to the accountant. | A new oven, 7,400.00 | |
+
+## What came back on 2026-12-28
+
+As passed on by the founder: rules 1 to 16 and 18 to 20 fit basic bookkeeping practice, rule 17 needs the change above for clients on cash books, and rule 20 means a referral to the accountant. The worker may only use approved rules.
+
+**This isn't an approval yet.** The answer was conditional, and three things are missing for each rule: the expert's own wording where theirs differs, a source, and a plain yes. So nothing has gone into `venture/ksor/`.
 
 ## Five questions to ask first
 

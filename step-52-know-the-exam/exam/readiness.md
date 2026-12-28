@@ -1,15 +1,15 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **6 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **7 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
 | 1. The AI-Native Founder's Toolkit | 24 of 24 | 100% |
-| 2. Idea Validation and Customer Discovery | 6 of 6 | 100% |
-| 3. Market Entry and Defensibility | 4 of 4 | 100% |
-| 4. Building Universal AI Applications | 26 of 26 | 100% |
+| 2. Idea Validation and Customer Discovery | 12 of 12 | 100% |
+| 3. Market Entry and Defensibility | 5 of 5 | 100% |
+| 4. Building Universal AI Applications | 29 of 29 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | missing |  |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | missing |  |
@@ -23,18 +23,18 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **6 of 51 steps 
 | 1.2 Directing Code You Did Not Write | 10 of 10 | 100% |
 | 1.3 Measuring and Costing an AI Worker | 12 of 12 | 100% |
 | 2.1 Vertical, Beachhead and Business Model | 6 of 6 | 100% |
-| 2.2 The Founding Pair and the Expert's Judgment | missing |  |
+| 2.2 The Founding Pair and the Expert's Judgment | 6 of 6 | 100% |
 | 2.3 Problem Hypotheses and Markets | missing |  |
 | 2.4 Customer Discovery and Prototypes | missing |  |
 | 2.5 Gate Decisions from Evidence | missing |  |
-| 3.1 Market Entry with the PPP Strategy | 4 of 4 | 100% |
+| 3.1 Market Entry with the PPP Strategy | 5 of 5 | 100% |
 | 3.2 The Moat | missing |  |
 | 4.1 The Universal AI Application | missing |  |
 | 4.2 How AI Workers, Skills and MCP Work | 18 of 18 | 100% |
 | 4.3 Foundation, Architecture and Scope on the Reference Stack | missing |  |
 | 4.4 Durable Workers on Pi Durable and Durable Objects | 1 of 1 | 100% |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
-| 4.6 The Three Governed Records | missing |  |
+| 4.6 The Three Governed Records | 3 of 3 | 100% |
 | 4.7 Multi-Tenant Data on Neon and Better Auth | 7 of 7 | 100% |
 | 4.8 The Product as an MCP Connector | missing |  |
 | 4.9 MCP Apps and Generative UI | missing |  |
@@ -65,7 +65,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **6 of 51 steps 
 | 5 | 10 of 10 | 100% |  |  |
 | 6 | 10 of 10 | 100% |  |  |
 | 7 | 10 of 10 | 100% |  |  |
-| 8 | missing | | | |
+| 8 | 10 of 10 | 100% |  |  |
 | 9 | missing | | | |
 | 10 | missing | | | |
 | 11 | missing | | | |
