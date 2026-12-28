@@ -2,7 +2,7 @@
 
 **Done when:** the three routes run on Cloudflare with Neon behind them, tests prove that one company can't see another's rows, `cloud.png` shows it, and every resource is deleted again.
 
-**Status on 2026-12-22:** built and tested on a local Worker and a local Postgres. **Not deployed**, because this needs the founder's Cloudflare and Neon accounts. Not tagged.
+**Status on 2026-12-22:** built and tested on a local Worker and a local Postgres. Deployed and checked on Cloudflare and Neon on 2026-12-28. Not tagged until everything is deleted.
 
 ## What was done, and by whom
 
@@ -35,13 +35,15 @@ Five checks, each run as the table's owner and as the Worker's role:
 
 **Checked on Neon on 2026-12-27.** The AI developer ran the migration and the made-up rows on a new project, `closebook-toolkit`, at the founder's request. `app_worker` can't skip row-level security and is a member of no other role. The console's own role, `neondb_owner`, **can** skip it: it saw all three rows with no company set, though FORCE is on. So the Worker must never connect as the owner. The founder sets `app_worker`'s password, and the AI never sees it.
 
-**The wall failed on the first deploy (2026-12-28), and why.** On Cloudflare, the bakery saw the toy shop's row, and so did a request with no company. The table, the forced policy and `app_worker` were all right on Neon. The likely cause, still to be confirmed by a second run, is that the Worker's connection string signed in as Neon's own role, which skips the policy. Only made-up rows were exposed. The Worker now asks the database whether its role can skip row-level security, and refuses to read a row unless the answer is a clear no. Two new tests hold that, so 12 of 12 pass.
+**The wall failed on the first deploy (2026-12-28), and why.** On Cloudflare, the bakery saw the toy shop's row, and so did a request with no company. The table, the forced policy and `app_worker` were all right on Neon. The cause: the Worker's connection string signed in as a role that skips the policy, most likely Neon's own `neondb_owner`, which its console offers by default. With the guard below, the same string was refused. Only made-up rows were exposed. The Worker now asks the database whether its role can skip row-level security, and refuses to read a row unless the answer is a clear no. Two new tests hold that, so 12 of 12 pass.
+
+**It holds now (2026-12-28).** `scripts/connect-worker.mjs` gives `app_worker` a new password, checks that the role can't skip the policy, hands the string to the Worker without showing it, and calls `/rows` three times. On Cloudflare the bakery got its two rows, nothing when it asked for the toy shop's, and nothing with no company set. See `cloud.png`.
 
 ## Grades, by the AI, for its own work
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 8 | Works locally; not proven on Cloudflare and Neon |
+| Correctness | 9 | Works on Cloudflare and Neon, after the first deploy showed a leak that the local tests couldn't |
 | Safety and isolation | 9 | 10 of 10 wall tests; no secret in Git; database errors aren't shown to the caller |
 | Clarity | 9 | Each line of the policy is explained in the migration |
 
@@ -49,7 +51,7 @@ Five checks, each run as the table's owner and as the Worker's role:
 
 - [ ] Turn on a Cloudflare billing notification **before** the first deploy. **Looked for on 2026-12-27, before any deploy, and not offered on my free account.** Cloudflare's documentation says budget alerts are for pay-as-you-go accounts only
 - [x] Neon's limits on the Free plan, from its documentation on 2026-12-27: 100 compute hours, 1 GB of storage and 5 GB of traffic for each project a month. At the compute limit the project stops until the next month
-- [ ] Approve the deploy, then take `cloud.png` of `/rows`
+- [x] Approve the deploy, then take `cloud.png` of `/rows`: done on 2026-12-28. The founder deployed it
 - [ ] Delete everything in `CLEANUP.md` yourself
 
 **Decided on 2026-12-27:** deploy the toolkit on free accounts, with the billing notification first, and delete everything after the screenshot. Until then the choice was not to deploy.
