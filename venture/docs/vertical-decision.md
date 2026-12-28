@@ -1,6 +1,6 @@
 # Vertical decision (draft, finalized at the Idea gate in step 15)
 
-**Status on 2026-12-22.** The founder chose bookkeeping over teaching. The AI co-founder drafted the rest. The founder accepted its proposals for the beachhead, the business model and the entry route. Anything still marked **proposed** needs the founder's choice. No customer has been interviewed. Web sources were read only as search summaries, so open each one before relying on it.
+**Status on 2026-12-22.** The founder chose bookkeeping over teaching. The AI co-founder drafted the rest. The founder accepted its proposals for the beachhead, the business model and the entry route. The founder wrote the answer to the strongest objection and reviewed the scores on 2026-12-28. No customer has been interviewed. Web sources were read only as search summaries, so open each one before relying on it.
 
 ## 1. The body of work
 
@@ -10,7 +10,7 @@ Done for the shop's owner, every month. The owner gets a closed month (every ban
 
 ## 2. The eight tests
 
-0 fails, 1 is unclear, 2 passes. The scores are **proposed by the AI**. An opinion never earns a 2.
+0 fails, 1 is unclear, 2 passes. The AI proposed the scores. The founder went through them on 2026-12-28, mostly agreed and changed none. An opinion never earns a 2.
 
 | # | Test | Score | Evidence today | Open question, and where it is answered |
 | --- | --- | --- | --- | --- |
@@ -21,7 +21,7 @@ Done for the shop's owner, every month. The owner gets a closed month (every ban
 | 5 | You can reach twenty buyers in a month | 1 | The founder hasn't listed any yet | List twenty shops or the bookkeepers who serve them, outside Git (step 11) |
 | 6 | A person can check the output | 2 | Each bank line is matched or it isn't, and the balance agrees or it doesn't. The matching function in step 3 is tested this way | |
 | 7 | You can get the data, with rights to use it | 1 | The owner can export bank lines and documents, but many small shops may keep them on paper | "Can you show me how last month's bank lines and bills are kept?" (step 12) |
-| 8 | A committed domain expert is on the team | 1 | The founder says an accountant can be found. **Nobody has agreed yet** | Name the expert by role and get their yes (step 8). If nobody commits, this becomes 0 and stops the vertical |
+| 8 | A committed domain expert is on the team | 1 | The founder reports that an accountant is ready to check the rules and the books every month (2026-12-28). **Nothing is agreed in writing yet**, so this stays at 1 | Hours, pay and the review contract, in writing, before the first pilot (step 8). If nobody commits, this becomes 0 and stops the vertical |
 
 **Total: 10 of 16.** The weakest is test 8, because a 0 there ends it.
 
@@ -61,7 +61,9 @@ Written after the founder chose bookkeeping, most serious first.
 4. **The smallest shops may not close monthly or pay for it.** *Wrong if:* most interviewees show last month's close and what it cost.
 5. **The hard part may be chasing missing documents, not matching.** Software that matches well still waits for a receipt. *Wrong if:* interviews put matching among the top costs.
 
-**Answer to the strongest objection (draft, for the founder to rewrite).** We can't show today that our margins would be better. What we do differently is measure it before growing: review minutes and cost per close from the first pilot, a fixed scope (one to three shops), and no growth until a close costs clearly less than its price. If pilots miss that, we change the price, the scope or the model.
+**My answer to the strongest objection** (the founder's, with the accountant, on 2026-12-28; put into English by the AI). As I see it, Bench needed a person's time on every close, and that ate the margin. Ours is a software worker, an accountant's review, a fixed checklist and an audit trail, so a person's time goes only to the exceptions. We reach shops through their bookkeepers, so both winning customers and reviewing the work can scale.
+
+**What the co-founder still doubts.** The linked report says that Bench closed, not why, so the reason is our reading. And "only the exceptions" and "can scale" are plans, not measurements. So we measure review minutes and cost per close from the first pilot, and don't grow until a close costs clearly less than its price. If the pilots miss that, we change the price, the scope or the model.
 
 ## 6. The entry route
 

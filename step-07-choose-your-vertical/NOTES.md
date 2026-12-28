@@ -2,7 +2,7 @@
 
 **Done when:** `vertical-decision.md` has six sections with evidence or an open question behind every score, and the beachhead, the business model and the entry route are my own choices, with my reasons.
 
-**Status on 2026-12-22:** drafted. Not finished and not tagged: the expert and the founder's own parts are open.
+**Status on 2026-12-28:** finished, except that the linked sources were read only as search summaries. The founder's reason, the answer to the strongest objection and the review of the scores are in.
 
 ## What was done, and by whom
 
@@ -21,17 +21,24 @@
 
 ## Open, and only the founder can do it
 
-- [ ] My own reason for choosing bookkeeping, in the decision log
+- [x] My own reason for choosing bookkeeping, in the decision log
 - [x] Beachhead, business model and entry route: the co-founder's suggestions, accepted by the founder on 2026-12-22
-- [ ] Change any of the eight scores I disagree with
-- [ ] Rewrite the answer to the strongest objection in my words
-- [ ] An accountant agrees to be the expert (test 8)
+- [x] Change any of the eight scores I disagree with: none. The 1s are there because we haven't talked to shopkeepers; five to ten conversations should settle them
+- [x] Rewrite the answer to the strongest objection in my words
+- [x] An accountant agrees to be the expert (test 8): the founder reports a yes to checking the rules and books every month. Not in writing yet, so the score stays at 1 until step 8
 - [ ] Do the required reading, and open the six linked sources
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+
+## Practice questions
+
+- Score: 10 / 10 on 2026-12-28. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Domains of misses: none.
+
+## What I would do differently
+
+Not sell software seats, but a finished monthly close at a fixed price, with a person accountable for its quality.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: the vertical must be clear and the beachhead narrow, no score without evidence, and the PPP route is looked at again as evidence comes in.
+- What was hard and how I got past it: deciding between finished work and software, and between piggyback and native first.
+- What I will learn next on my own: reaching buyers, evidence from pilots, and contract tests for the route.
