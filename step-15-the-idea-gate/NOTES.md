@@ -1,10 +1,10 @@
 # Step 15: The Idea Gate — Notes
 
-**Defence 2:** *(the founder's link goes here)*
+**Defence 2:** https://drive.google.com/file/d/1EOu2OuvEY958CW7AHMUpXhVLowKhDUCn/view?usp=sharing
 
 **Done when:** each of the four gates has its evidence for and against, and I have decided to proceed, pivot, start as a service or park, and written what would reverse it.
 
-**Status on 2026-12-28:** the gates are filled in from five interviews, five sessions and a first price. The AI proposes three partly passed and one, the signal, not passed. **The founder decided: start as a service first.** A second AI reviewed the page and would park. The founder kept the decision. Still open: Defence 2 and the reflection. Not tagged.
+**Status on 2026-12-28:** the gates are filled in from five interviews, five sessions and a first price. The AI proposes three partly passed and one, the signal, not passed. **The founder decided: start as a service first.** A second AI reviewed the page and would park. The founder kept the decision. Defence 2 is recorded.
 
 "Pivot", "service first" and "park" pass this step too, if the evidence says so.
 
@@ -17,7 +17,7 @@
 - [x] **The decision**, in your own words
 - [x] Mark `vertical-decision.md` as final
 - [x] A second AI's review of the page (ChatGPT, 2026-12-28): eight findings, listed with what changed in section 6 of `idea-gate.md`. The main changes: lost bills are now a guess and not a fact, one score went back down, and a kill criterion is unsettled
-- [ ] Defence 2, up to five minutes
+- [x] Defence 2, up to five minutes (2026-12-28; anyone with the link can open it)
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
