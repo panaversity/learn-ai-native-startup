@@ -31,11 +31,13 @@
 - [ ] Ask the accountant how long one review takes and what an hour costs: an estimate has come, its source is open
 - [x] Beside the shop's accountant, or instead of them? Beside
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
-- [ ] What you would do differently
+- [x] What you would do differently
 
 ## What I would do differently
 
-The founder hasn't written this yet. The AI's own point: ask in the interviews what part of the accountant's pay is for tax.
+I would try to improve it further, and have no guesses in it.
+
+The AI's own point: ask in the interviews what part of the accountant's pay is for tax.
 
 ## Reflection
 
