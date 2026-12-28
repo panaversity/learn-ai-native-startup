@@ -2,9 +2,9 @@
 
 **Done when:** one spec runs on two foundations, both were killed mid-run and I know what each did, two models are scored on five questions, and the foundation is my choice, priced with our own numbers.
 
-**Status on 2026-12-22:** both workers built and killed. Not finished and not tagged.
+**Status on 2026-12-28:** both workers built and killed, and the memo priced with step 13's numbers in rupees. The two models aren't scored: that needs an Anthropic key with credit. Not tagged.
 
-**Out of order, on purpose:** step 15's gate comes first, and it needs real interviews that haven't happened. The founder asked to start step 16 anyway. If the interviews change the idea, this worker is cheap to throw away; the foundation work stays useful.
+**Out of order, on purpose:** this was built on 2026-12-22, before step 15's gate, which was decided on 2026-12-28. The founder had asked to start step 16 anyway. If the interviews change the idea, this worker is cheap to throw away; the foundation work stays useful.
 
 ## What was done, and by whom
 
