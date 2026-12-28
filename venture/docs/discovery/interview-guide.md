@@ -13,11 +13,13 @@ Written on 2026-12-28 in Roman Urdu, after reading the AI's guide below, so it i
 3. How many days did that month's books take?
 4. What did you do yourself, and how long did it take?
 5. What took the most time? Where did you get stuck?
-6. The last time a bill was lost, had anyone photographed or sent it? What did you do?
-7. When did you last deal with your tax, and what did you need from your books for it?
-8. What did you pay for the books last month, and to whom? When did you last change how it is done, and why?
+6. Was a bill missing last month? *(If yes)* Had anyone photographed or sent it? What did you do?
+7. In the last year, did a mistake in the books cost you anything?
+8. When did you last deal with your tax, and what did you need from your books for it?
+9. What did you pay for the books last month, and to whom? *(Wait for the answer.)*
+10. When did you last change how it is done, and why?
 
-**The AI's audit of it**
+**The AI's audit of the first eight questions.** The founder accepted all three findings the same day, and the list above has them.
 
 | Question | Finding | Suggestion |
 | --- | --- | --- |
