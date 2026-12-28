@@ -1,1 +1,6 @@
 interview_id,role,segment,company_size_band,channel,status,date
+INT-01,shop owner,bakery (relative; not counted),2 shops,in person,done,2026-12-27
+INT-02,shop owner,general store (own books; not counted),1 shop,phone by referral,done,2026-12-27
+INT-03,shop owner,clothing,3 shops,whatsapp by trade association,done,2026-12-27
+INT-04,bookkeeper,part-time,8 clients,phone by referral,done,2026-12-28
+INT-05,bookkeeper,small firm,12 clients,whatsapp by referral,done,2026-12-28
