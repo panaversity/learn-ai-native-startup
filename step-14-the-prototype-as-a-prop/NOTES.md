@@ -2,7 +2,7 @@
 
 **Done when:** five people from the target profile have used the prop while I watched, and at least one thing in the solution concept changed because of what they did.
 
-**Status on 2026-12-28:** the founder has written a prediction, and the screen is now in Roman Urdu and rupees. Three sessions of five are done (`venture/evidence/prototype-sessions.md`).
+**Status on 2026-12-28:** the founder has written a prediction, and the screen is now in Roman Urdu and rupees. Four sessions of five are done (`venture/evidence/prototype-sessions.md`).
 
 **Status on 2026-12-22:** the prop is ready. No session has happened, so `prototype-sessions.md` doesn't exist yet. Not tagged.
 

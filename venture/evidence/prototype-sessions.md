@@ -2,7 +2,7 @@
 
 People using the prop in `venture/prototype/` while the founder watches. Anonymized, and written by the AI from the founder's notes; the AI wasn't there. What people **did** comes first, what they **said** second.
 
-**Three of five so far.**
+**Four of five so far.**
 
 The prediction, written before the first session: owners answer all three questions as asked, without getting stuck (`step-14-the-prototype-as-a-prop/NOTES.md`).
 
@@ -69,3 +69,21 @@ They also asked something at the start, and the founder told them to do whatever
 - **Question 3 is the one that stops people:** three owners of three spoke up there, and nobody finished it without a word from the founder. That is a fault of the screen, whatever it says about lost bills.
 - Two of three said "I don't know" at question 2.
 - "Some of both" leaves the month waiting for a second question, how much of each, which the prop doesn't ask.
+
+## S4: owner of a medical store with two shops, 2026-12-28 (INT-08)
+
+Consent given, as the founder reports. Not noted: how long it took, and whether the sheet of paper was used.
+
+| Question | What they did |
+| --- | --- |
+| 1. What was this payment for? | "For the shop" |
+| 2. Which bill did this customer pay? | "I don't know" |
+| 3. We need the bill for this payment | Took the photo (pretend). The founder had told them that it was a dummy |
+
+**What they said:** that they understood it and that it wasn't difficult.
+
+**What this shows**
+
+- Three of four say "I don't know" at question 2.
+- Question 3 still has no clean answer: in all four sessions the founder said something about it.
+- "Not difficult" is an opinion given to the person who made the thing. It counts for little.
