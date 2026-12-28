@@ -4,7 +4,7 @@
 
 | Resource | Where | How to delete it | Deleted on |
 | --- | --- | --- | --- |
-| Worker `closebook-toolkit`, with its Durable Object `Counter` and the secret `DATABASE_URL` | Cloudflare, Workers & Pages | `npx wrangler delete` in this folder, then check that it is gone from the dashboard. This removes the counters too | |
+| Worker `closebook-toolkit`, with its Durable Object `Counter` and the secret `DATABASE_URL` | Cloudflare, Workers & Pages | `npx wrangler delete` in this folder, then check that it is gone from the dashboard. This removes the counters too | 2026-12-28, by the founder. Wrangler said "Successfully deleted closebook-toolkit". It also warned that it couldn't check for containers; this Worker never had any |
 | Neon toolkit database, with `notes` and the role `app_worker` | Neon console | If the project was made only for this step, delete the project. Otherwise run `DROP TABLE notes; DROP ROLE app_worker;` | |
 | `.dev.vars` | This folder, on your computer | Delete the file | |
 

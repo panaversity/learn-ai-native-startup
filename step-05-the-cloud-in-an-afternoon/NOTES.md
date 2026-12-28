@@ -37,7 +37,7 @@ Five checks, each run as the table's owner and as the Worker's role:
 
 **The wall failed on the first deploy (2026-12-28), and why.** On Cloudflare, the bakery saw the toy shop's row, and so did a request with no company. The table, the forced policy and `app_worker` were all right on Neon. The cause: the Worker's connection string signed in as a role that skips the policy, most likely Neon's own `neondb_owner`, which its console offers by default. With the guard below, the same string was refused. Only made-up rows were exposed. The Worker now asks the database whether its role can skip row-level security, and refuses to read a row unless the answer is a clear no. Two new tests hold that, so 12 of 12 pass.
 
-**It holds now (2026-12-28).** `scripts/connect-worker.mjs` gives `app_worker` a new password, checks that the role can't skip the policy, hands the string to the Worker without showing it, and calls `/rows` three times. On Cloudflare the bakery got its two rows, nothing when it asked for the toy shop's, and nothing with no company set. See `cloud.png`.
+**It holds now (2026-12-28).** `scripts/connect-worker.mjs` gives `app_worker` a new password, checks that the role can't skip the policy, hands the string to the Worker without showing it, and calls `/rows` three times. On Cloudflare the bakery got its two rows, nothing when it asked for the toy shop's, and nothing with no company set. See `cloud.png`. `/count/sample-bakery` and `/count/sample-toyshop` each answered 1, so each company has its own counter; the counting up was seen on the local Worker.
 
 ## Grades, by the AI, for its own work
 
