@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **14 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **15 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,7 +9,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **14 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 24 of 24 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 29 of 29 | 100% |
+| 4. Building Universal AI Applications | 39 of 39 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 5 of 5 | 100% |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | 10 of 10 | 100% |
@@ -31,7 +31,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **14 of 51 steps
 | 3.2 The Moat | 1 of 1 | 100% |
 | 4.1 The Universal AI Application | missing |  |
 | 4.2 How AI Workers, Skills and MCP Work | 18 of 18 | 100% |
-| 4.3 Foundation, Architecture and Scope on the Reference Stack | missing |  |
+| 4.3 Foundation, Architecture and Scope on the Reference Stack | 9 of 9 | 100% |
 | 4.4 Durable Workers on Pi Durable and Durable Objects | 1 of 1 | 100% |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
 | 4.6 The Three Governed Records | 3 of 3 | 100% |
@@ -40,7 +40,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **14 of 51 steps
 | 4.9 MCP Apps and Generative UI | missing |  |
 | 4.10 Long Work and Confirmations in the Chat | missing |  |
 | 4.11 Search with pgvector, Skills over MCP and Distribution | missing |  |
-| 4.12 Running Workers as a Platform with AI Gateway | missing |  |
+| 4.12 Running Workers as a Platform with AI Gateway | 1 of 1 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
 | 4.14 Production Readiness and Release Gates | missing |  |
 | 5.1 Security Review and Threats | missing |  |
@@ -73,7 +73,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **14 of 51 steps
 | 13 | 10 of 10 | 100% |  |  |
 | 14 | 10 of 10 | 100% |  |  |
 | 15 | 10 of 10 | 100% |  |  |
-| 16 | missing | | | |
+| 16 | 10 of 10 | 100% |  |  |
 | 17 | missing | | | |
 | 18 | missing | | | |
 | 19 | missing | | | |

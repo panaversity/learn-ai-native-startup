@@ -40,14 +40,18 @@
 ## Open, and only the founder can do it
 
 - [x] Confirm or change the foundation: Pi Durable, 2026-12-22
-- [ ] An Anthropic key with credit in `.dev.vars` on my computer, then `eval/README.md`; put the scores in the memo
+- [ ] An Anthropic key with credit in `lab/.dev.vars` on my computer, then `lab/README.md`; put the scores in the memo
 - [ ] A Neon project with `production` and `dev` branches
 - [ ] Read `src/pi-worker.ts` against book lesson 33.8's checklist
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
+- [x] What you would do differently
+
+## What I would do differently
+
+I would start by building a small worker on two harnesses, kill both in the middle of a run and write down what each does in a crash. *(The AI built and killed them this time; the founder read the results.)*
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: a durable foundation means that every turn is saved, and that a side effect isn't repeated after a crash.
+- What was hard and how I got past it: the trade-off between cost and effort of the hosted option. So I looked at both the cost of a job and the crash test.
+- What I will learn next on my own: how to switch models safely, with a golden set and a test of the cost per successful job.
