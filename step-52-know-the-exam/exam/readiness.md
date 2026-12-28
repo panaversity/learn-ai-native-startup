@@ -1,14 +1,14 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **13 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **14 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
 | 1. The AI-Native Founder's Toolkit | 24 of 24 | 100% |
-| 2. Idea Validation and Customer Discovery | 55 of 55 | 100% |
-| 3. Market Entry and Defensibility | 7 of 7 | 100% |
+| 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
+| 3. Market Entry and Defensibility | 9 of 9 | 100% |
 | 4. Building Universal AI Applications | 29 of 29 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 5 of 5 | 100% |
 | 6. Product-Market Fit | missing |  |
@@ -26,9 +26,9 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **13 of 51 steps
 | 2.2 The Founding Pair and the Expert's Judgment | 6 of 6 | 100% |
 | 2.3 Problem Hypotheses and Markets | 18 of 18 | 100% |
 | 2.4 Customer Discovery and Prototypes | 25 of 25 | 100% |
-| 2.5 Gate Decisions from Evidence | missing |  |
-| 3.1 Market Entry with the PPP Strategy | 7 of 7 | 100% |
-| 3.2 The Moat | missing |  |
+| 2.5 Gate Decisions from Evidence | 8 of 8 | 100% |
+| 3.1 Market Entry with the PPP Strategy | 8 of 8 | 100% |
+| 3.2 The Moat | 1 of 1 | 100% |
 | 4.1 The Universal AI Application | missing |  |
 | 4.2 How AI Workers, Skills and MCP Work | 18 of 18 | 100% |
 | 4.3 Foundation, Architecture and Scope on the Reference Stack | missing |  |
@@ -72,7 +72,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **13 of 51 steps
 | 12 | 10 of 10 | 100% |  |  |
 | 13 | 10 of 10 | 100% |  |  |
 | 14 | 10 of 10 | 100% |  |  |
-| 15 | missing | | | |
+| 15 | 10 of 10 | 100% |  |  |
 | 16 | missing | | | |
 | 17 | missing | | | |
 | 18 | missing | | | |

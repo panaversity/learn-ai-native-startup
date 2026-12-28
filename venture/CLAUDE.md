@@ -8,6 +8,7 @@ We keep the books of independent retailers with one to three shops, and close th
 - **Beachhead:** shops that already pay an outside bookkeeper, reached through that bookkeeper.
 - **Problem, version 5:** money in the month's books that nobody can explain, because bills go missing, although an accountant is paid. Late books are no longer the claim (`venture/docs/problem.md`).
 - **Price:** PKR 6,000 a month a shop, 5,000 for the first six months, beside the shop's own accountant, who keeps the tax work (`venture/docs/first-price.md`).
+- **Stage:** the Idea gate was decided on 2026-12-28: a service first, for one or two shops, with the product alongside (`venture/docs/idea-gate.md`).
 - **Business model:** sell the finished close at a fixed monthly price, checked by a qualified expert. Not software the shop runs.
 - **Entry route:** native first; connect to other accounting systems later.
 - **Not yet:** a customer or revenue. Five talks that count (INT-07, INT-08, INT-10, INT-11 and INT-12; read `synthesis-2.md`); six more are on hold (`venture/evidence/interviews/`).

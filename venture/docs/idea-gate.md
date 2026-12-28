@@ -1,6 +1,6 @@
 # The Idea gate
 
-**The evidence of 2026-12-28, before the founder's decision.** The marks are the AI's proposals. Only actions count as a signal: a pilot agreed, a letter signed, a friend named, time given. Kind words don't.
+**Decided on 2026-12-28: start as a service first.** The marks are the AI's proposals. Only actions count as a signal: a pilot agreed, a letter signed, a friend named, time given. Kind words don't.
 
 ## 1. The four gates
 
@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | **1. The problem is real and specific** | Four of five owners who pay an accountant gave an amount that was missing or didn't agree, PKR 3,000 to 15,000 ([synthesis 2](../evidence/interviews/synthesis-2.md)). Two of the five spoke of lost bills ([INT-08](../evidence/interviews/INT-08.md), [INT-12](../evidence/interviews/INT-12.md)), and so did the comparison shop ([INT-09](../evidence/interviews/INT-09.md)) | Five talks, the floor, all on one day. None had late books, which was our first claim. **Nobody was asked what the money turned out to be**, so lost bills are a likely cause, not a shown one. In INT-08 the lost bills did no harm | **Partly passed** |
 | **2. The solution fits the problem we found** | Five people used the prop to the end, and four of five didn't guess when unsure ([sessions](../evidence/prototype-sessions.md)). A missing bill now keeps the month open ([concept](solution-concept.md)) | The product was built around closing a month, and the problem is now bills that vanish before that. The one screen that asks for a bill was the one that people didn't understand without a word from the founder | **Partly passed** |
-| **3. Enough signal to build** | Time: five owners gave a talk, and five gave a session. One gave the number of another branch's head, and agreed that the founder may call ([INT-08](../evidence/interviews/INT-08.md)) | **Nobody has agreed to a pilot, signed or paid, and nobody has been asked.** The time went to our questions, not to our product | **Not passed** |
+| **3. Enough signal to build** | Time: five owners gave a talk, and five gave a session. One gave the number of another branch's head, and agreed that the founder may call ([INT-08](../evidence/interviews/INT-08.md)) | **No pilot agreed that we can show, no letter, no payment.** On 2026-12-28 the founder reported a "yes, I'll try", but not from which shop or in which words, so it isn't counted. The time went to our questions, not to our product | **Not passed** |
 | **4. A price that could leave a margin** | PKR 6,000 against PKR 4,000 to 20,000 paid today, with PKR 3,384 left on paper ([first price](first-price.md)) | Every cost is a guess, the review time above all. The owner would pay on top of the accountant, and no owner has heard the price | **Partly passed** |
 
 **Compliments, not signals:** "I understood it" and "it wasn't difficult" in the sessions, and "all right, no problem".
@@ -22,14 +22,35 @@
 
 ## 3. The decision
 
-*(the founder: proceed, pivot, start as a service first, or park. Why, and what would reverse it)*
+**Start as a service first.** The founder's decision, sent in Roman Urdu before the AI argued, and put into English by the AI:
+
+> First do the work of one or two shops by hand, with the help of AI, with the product alongside.
+>
+> **Why:** the problem is real and the price is positive, but there is no pilot or letter of intent yet. So it's better to work as a service first, with AI behind the scenes, and build trust and evidence.
+>
+> **What would change it:** if two shop owners sign a four-week pilot with their own data, or a letter of intent, I go straight on to proceed.
+
+**The AI's view: the decision follows from the evidence.** The case for each of the other exits, and against this one:
+
+| Exit | Strongest case | Why it's weaker |
+| --- | --- | --- |
+| Proceed | The product already runs on made-up shops | That shows that it can be built, not that a shop wants it. Gate 3 isn't passed |
+| Pivot | The first claim, late books, was wrong in all five talks | The problem was already changed to missing bills and money, and four of five gave an amount |
+| Park | Nobody has paid or signed | Four amounts and time given are too much to stop on |
+| **Service first** | It asks one or two shops to act, and shows what the missing money is | **The strongest argument against it:** a careful person can find lost bills by hand, so a good month proves the person, not the product. It also takes the few hours that the founder and the accountant have |
+
+**So that a service month can prove something,** the AI proposes to write down, for each shop: the money that couldn't be explained before and after, the hours spent by hand, and which tasks the AI did.
+
+**What would send it the other way:** the founder named only what would speed things up. The AI proposes a stop as well: no shop agrees to a free month after ten are asked, or the missing money turns out not to come from bills. This is a proposal, not the founder's decision yet.
+
+**Before the first real shop:** the owner's written permission for their data (`data-permission.md`), the pilot terms, and the accountant's hours and pay.
 
 **An honest word about the order.** We built the product before this gate, to learn the academy's technical part with made-up shops. That isn't evidence for "proceed", and the money and time it took are no reason either.
 
 ## 4. The vertical
 
-`vertical-decision.md` stays a draft. Before it is final, the interviews must say which systems the owners' bookkeepers use. **No talk so far asked** (INT-09 keeps a diary, and is a comparison). That decides between native first, which we chose, and piggyback first.
+`vertical-decision.md` is final since 2026-12-28: bookkeeping for shops with one to three branches, native first. The interviews didn't ask which system the shops' accountants use, so the entry route is unchecked. A service month doesn't need a connection to one, and it will show what they use.
 
 ## 5. One thing the founder had missed
 
-**All five shops could already be asked for a pilot, and nobody was.** The talks and sessions ended without a next step. Gate 3 is empty for that reason, not because anyone said no.
+**The talks and sessions ended without a next step.** Five owners gave their time, and nobody was asked for a month's trial while the founder was there. Gate 3 is weak for that reason, not because anyone said no.
