@@ -1,6 +1,6 @@
 # The market
 
-**Pakistan version of 2026-12-28, written by the AI co-founder** after the founder chose the first country. It replaces a draft with United Kingdom figures, which is in Git history (commit `d1adad9`). The links come from web search. The AI read search summaries, **not the pages**: the sites are blocked where it runs. No figure is safe to quote until the founder opens its link (table at the end). Anything marked *assumption* has no source. PKR is Pakistani rupees.
+**Pakistan version of 2026-12-28, written by the AI co-founder** after the founder chose the first country. It replaces a draft with United Kingdom figures, which is in Git history (commit `d1adad9`). The links come from web search. The AI read search summaries, **not the pages**: the sites are blocked where it runs. The founder then opened each one and checked it (table at the end). Anything marked *assumption* has no source. PKR is Pakistani rupees.
 
 **First market: Pakistan, one city first.** The founder's choice: shopkeepers can be found there, and the accountant knows its law.
 
@@ -47,7 +47,7 @@ The DigiKhata complaints are about a government ration payment scheme, not its l
 
 | Step | Calculation | Result | Source or assumption |
 | --- | --- | --- | --- |
-| Price | | PKR 10,000 a month, 120,000 a year | *Assumption.* It sits between local software (PKR 1,000 to 6,000) and a junior accountant's pay (about PKR 36,000 a month: [Payscale](https://www.payscale.com/research/PK/Job=Junior_Accountant/Salary/dd9615d3/Bookkeeping), 435,000, read as a yearly figure). Steps 12 and 13 test it |
+| Price | | PKR 10,000 a month, 120,000 a year | *Assumption.* It sits between local software (PKR 1,000 to 6,000) and a junior accountant's pay (about PKR 36,000 a month: [Payscale](https://www.payscale.com/research/PK/Job=Junior_Accountant/Salary/dd9615d3/Bookkeeping), 435,000 a year). Steps 12 and 13 test it |
 | **SOM** | 10 accountant hours a month ÷ 1 hour a close = 10 shops × PKR 120,000 | **PKR 1.2 million a year** | Hours: the low end of the 2 to 3 a week the founder reports. One hour a close is an *assumption* |
 | Documented retailers | Retailers and restaurants linked to the tax office's till system | 13,731 | [BOL News](https://bolnews.com/business/fbr-integrates-13731-retailers-restaurants-with-pos-system), October 2026 |
 | **SAM** | 13,731 × PKR 120,000 | **about PKR 1.65 billion a year** | |
@@ -90,7 +90,7 @@ The bookkeeper appears twice. If they see us as a rival, this route closes.
 
 ## 6. The road to scale
 
-**The founder's target (2026-12-28): small but profitable, 100 to 300 shops, starting in one city.** The founder gave no valuation or revenue multiple yet.
+**The founder's target (2026-12-28): small but profitable, 100 to 300 shops, starting in one city.** The founder values a firm like this at 1× its yearly revenue, so the target is worth PKR 12 to 36 million. The reason: it is a service with an AI model behind it, and 2× or 3× would first need a software-like margin and customers who stay, both proven.
 
 | Shops | Monthly revenue | Yearly revenue | Share of the SAM (13,731) | Accountant hours a month at 1 hour a close | At 15 minutes a close |
 | --- | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ The bookkeeper appears twice. If they see us as a rival, this route closes.
 | PKR 12 million | 12 million | 24 million | 36 million |
 | PKR 36 million | 36 million | 72 million | 108 million |
 
-The multiples are *assumptions*. A firm that sells people's work often earns less than a software company.
+The multiples are *assumptions*. The founder uses 1×; the others show what proof would be worth.
 
 **So the market is big enough for this target; the accountant's time is the limit.** At one hour a close, 10 hours a month carry 10 shops, not 100. Either a review gets much faster, or the price pays for more accountants.
 
@@ -113,29 +113,31 @@ The multiples are *assumptions*. A firm that sells people's work often earns les
 2. **Other small businesses in Pakistan.** The census counted about [7.1 million places of work](https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf), and most don't pay for books.
 3. **Accounting firms** that pay us to prepare closes. Their number and price are unknown.
 
-**The founder's verdict:** *(to be written, after opening the links)*
+**The founder's verdict** (2026-12-28): yes, the market is big enough for 100 to 300 shops. The biggest obstacle is winning customers and their trust to pay: getting a shopkeeper to pay for a monthly close.
+
+**The co-founder adds a second one:** the accountant's hours in the table above. Winning 100 shops doesn't help if one person can check only 10.
 
 **A sceptic's reply:** "At PKR 10,000 a shop, one accountant hour, the model's cost, the payment fees and the support calls all come out of it. Show me one close that made money before you talk about three hundred."
 
 ## Sources to open
 
-The checklist asks the founder to open every link. Write yes, no or what differs.
+The founder reports opening every link on 2026-12-28, with these answers.
 
 | # | Link used for | Opened, and says this? |
 | --- | --- | --- |
-| 1 | [Moneypex](https://www.moneypex.com/pk/accounting): PKR 2,000, 4,500 and 6,000 a month | |
-| 2 | [AI Munshi](https://www.saasworthy.com/product/ai-munshi/pricing): PKR 1,000 to 2,000 a month | |
-| 3 | [Intuit](https://quickbooks.intuit.com/global/resources/product-update/intuit-ai-agents-quickbooks/): an accounting agent that sorts and matches | |
-| 4 | [DigiKhata](https://www.techjuice.pk/punjab-shopkeepers-boycott-digikhata-over-months-of-unpaid-dues/): shopkeepers' boycott over unpaid dues | |
-| 5 | [Intuit developers](https://developer.intuit.com/) and [apps](https://apps.intuit.com/): an API and a marketplace | |
-| 6 | [Botkeeper](https://www.cpapracticeadvisor.com/2026/02/09/botkeeper-is-closing-its-doors/177677/): closing after about 11 years | |
-| 7 | [Bench reviews](https://uk.trustpilot.com/review/bench.co): books late | |
-| 8 | [QuickBooks reviews](https://www.g2.com/products/quickbooks-online/reviews): rising prices | |
-| 9 | [Payscale](https://www.payscale.com/research/PK/Job=Junior_Accountant/Salary/dd9615d3/Bookkeeping): PKR 435,000, and is it a year? | |
-| 10 | [BOL News](https://bolnews.com/business/fbr-integrates-13731-retailers-restaurants-with-pos-system): 13,731 | |
-| 11 | [Census table 7](https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_7.pdf): 2,779,899 retail shops | |
-| 12 | [Census table 1](https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf): about 7.1 million | |
-| 13 | [Dawn](https://www.dawn.com/news/2033868): 600,000 of 4.3 million file | |
-| 14 | [Dawn](https://www.dawn.com/news/2005581/govt-unveils-fixed-tax-scheme-for-small-traders): the fixed tax, 1%, PKR 25,000 and 200 million | |
-| 15 | [State Bank](https://www.sbp.org.pk/psd/pdf/PS-Review-Q3FY26.pdf): over 2.6 million merchants | |
-| 16 | [Profit](https://profit.pakistantoday.com.pk/?p=211217): the return is too complex without a consultant | |
+| 1 | [Moneypex](https://www.moneypex.com/pk/accounting): PKR 2,000, 4,500 and 6,000 a month | Yes |
+| 2 | [AI Munshi](https://www.saasworthy.com/product/ai-munshi/pricing): PKR 1,000 to 2,000 a month | Yes |
+| 3 | [Intuit](https://quickbooks.intuit.com/global/resources/product-update/intuit-ai-agents-quickbooks/): an accounting agent that sorts and matches | Yes |
+| 4 | [DigiKhata](https://www.techjuice.pk/punjab-shopkeepers-boycott-digikhata-over-months-of-unpaid-dues/): shopkeepers' boycott over unpaid dues | Yes |
+| 5 | [Intuit developers](https://developer.intuit.com/) and [apps](https://apps.intuit.com/): an API and a marketplace | Yes |
+| 6 | [Botkeeper](https://www.cpapracticeadvisor.com/2026/02/09/botkeeper-is-closing-its-doors/177677/): closing after about 11 years | Yes |
+| 7 | [Bench reviews](https://uk.trustpilot.com/review/bench.co): books late | Yes |
+| 8 | [QuickBooks reviews](https://www.g2.com/products/quickbooks-online/reviews): rising prices | Yes |
+| 9 | [Payscale](https://www.payscale.com/research/PK/Job=Junior_Accountant/Salary/dd9615d3/Bookkeeping): PKR 435,000, and is it a year? | Yes. It is a year |
+| 10 | [BOL News](https://bolnews.com/business/fbr-integrates-13731-retailers-restaurants-with-pos-system): 13,731 | Yes, but these are retailers linked to the till system, not all shops |
+| 11 | [Census table 7](https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_7.pdf): 2,779,899 retail shops | Yes |
+| 12 | [Census table 1](https://www.pbs.gov.pk/sites/default/files/ec/tables/Table_1.pdf): about 7.1 million | Yes |
+| 13 | [Dawn](https://www.dawn.com/news/2033868): 600,000 of 4.3 million file | Yes |
+| 14 | [Dawn](https://www.dawn.com/news/2005581/govt-unveils-fixed-tax-scheme-for-small-traders): the fixed tax, 1%, PKR 25,000 and 200 million | Yes |
+| 15 | [State Bank](https://www.sbp.org.pk/psd/pdf/PS-Review-Q3FY26.pdf): over 2.6 million merchants | Yes |
+| 16 | [Profit](https://profit.pakistantoday.com.pk/?p=211217): the return is too complex without a consultant | Yes |

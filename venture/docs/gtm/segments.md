@@ -7,7 +7,7 @@
 | Who | 1 to 50 staff, monthly work for small shops | 1 to 3 shops, up to 9 staff |
 | Buyer | A partner | The owner |
 | User | The accountant who checks | The owner, on the phone |
-| Size | **Unknown.** We have no count | UK as a worked example: 55,024, from 144,800 shops × 38% (`../market.md`) |
+| Size | **Unknown.** We have no count | A stand-in: 13,731 retailers and restaurants linked to the tax office's till system in Pakistan (`../market.md`) |
 | What hurts, *as we believe* | Chasing owners for papers, each month | Questions and a pile at month-end |
 | Proof we have | **none** | **none** |
 | Contribution, *guessed* | About $147 a month for each client, if their own accountant checks and isn't our cost | About $107, if we bring the accountant (`../unit-economics.md`) |

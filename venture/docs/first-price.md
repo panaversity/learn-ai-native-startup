@@ -15,7 +15,7 @@ Run `node report.ts 200` in `venture/toolkit/cost-model/` (Node 24).
 
 **Contribution I, one shop, one month:** at a placeholder price of $200, 200.00 − 42.68 = **$157.32**. It leaves out finding customers, support, payment fees and our own time.
 
-(`market.md` uses £200 for its UK example. Both are placeholders until we choose a country.)
+(`market.md` assumes PKR 10,000 a month for Pakistan, the first country since 2026-12-28. Both are placeholders until shops tell us what they pay.)
 
 ## If one guess is wrong
 
