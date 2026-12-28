@@ -1,24 +1,24 @@
 # The Idea gate
 
-**Not a decision, 2026-12-25.** The AI prepared this page. No interview and no session with the prototype has happened, so no gate can be passed yet. Only actions count as a signal: a pilot agreed, a letter signed, a friend named, time given. Kind words don't.
+**The evidence of 2026-12-28, before the founder's decision.** The marks are the AI's proposals. Only actions count as a signal: a pilot agreed, a letter signed, a friend named, time given. Kind words don't.
 
 ## 1. The four gates
 
-| Gate | For | Against | Today |
+| Gate | For | Against | Proposed |
 | --- | --- | --- | --- |
-| **The problem is real and specific** | Five owners who pay an accountant; four gave a missing amount (`synthesis-2.md`) | Five talks from one day. None had late books, and nobody was asked what the missing money turned out to be | **open:** for the founder to judge at step 15 |
-| **The solution fits the problem we found** | Five people used the prop, and four didn't guess when unsure (`prototype-sessions.md`) | The screen that asks for a missing bill, our main problem, isn't clear, and the founder had to speak there | **open:** five sessions, for the founder to judge at step 15 |
-| **Enough signal to build** | None | Nobody has agreed to anything, and no accountant has committed | **not passed** |
-| **A price that could leave a margin** | PKR 6,000, from what five owners pay; PKR 3,384 left on paper, `first-price.md` | What a review costs is a guess, and an owner may have to pay us on top of their accountant | **open:** no price from a buyer |
+| **1. The problem is real and specific** | Four of five owners who pay an accountant gave an amount that was missing or didn't agree, PKR 3,000 to 15,000 ([synthesis 2](../evidence/interviews/synthesis-2.md)). Three spoke of lost bills ([INT-08](../evidence/interviews/INT-08.md), [INT-12](../evidence/interviews/INT-12.md), and the collecting in [INT-07](../evidence/interviews/INT-07.md)) | Five talks, the floor, all on one day. None had late books, which was our first claim. **Nobody was asked what the money turned out to be**, so lost bills are a likely cause, not a shown one. In INT-08 the lost bills did no harm | **Partly passed** |
+| **2. The solution fits the problem we found** | Five people used the prop to the end, and four of five didn't guess when unsure ([sessions](../evidence/prototype-sessions.md)). A missing bill now keeps the month open ([concept](solution-concept.md)) | The product was built around closing a month, and the problem is now bills that vanish before that. The one screen that asks for a bill was the one that people didn't understand without a word from the founder | **Partly passed** |
+| **3. Enough signal to build** | Time: five owners gave a talk, and five gave a session. One gave the number of another branch's head, who agreed to a call ([INT-08](../evidence/interviews/INT-08.md)) | **Nobody has agreed to a pilot, signed or paid, and nobody has been asked.** The time went to our questions, not to our product | **Not passed** |
+| **4. A price that could leave a margin** | PKR 6,000 against PKR 4,000 to 20,000 paid today, with PKR 3,384 left on paper ([first price](first-price.md)) | Every cost is a guess, the review time above all. The owner would pay on top of the accountant, and no owner has heard the price | **Partly passed** |
+
+**Compliments, not signals:** "I understood it" and "it wasn't difficult" in the sessions, and "all right, no problem".
 
 ## 2. The exit questions
 
-*(answered from the gates, once there is evidence)*
-
-1. Who has this problem, and how do we know?
-2. Why does our solution fit them better than what they do today?
-3. Who has acted, and how?
-4. What would make us stop?
+1. **Who has this problem, and how do we know?** Owners of one or two shops who pay an outside accountant. We know it from five of them, who named amounts from their own books.
+2. **Why does our solution fit them better than what they do today?** Not shown yet. Today bills are gathered by hand and some are lost first. A photo at the right moment could stop that, but no owner has sent us a real bill.
+3. **Who has acted, and how?** Ten sittings of time and one referral. No pilot, no letter, no payment.
+4. **What would make us stop?** The three kill criteria in [problem.md](problem.md), of which none is met and two are close. And if the missing money turns out not to come from bills.
 
 ## 3. The decision
 
@@ -28,8 +28,8 @@
 
 ## 4. The vertical
 
-`vertical-decision.md` stays a draft. Before it is final, the interviews must say which systems the owners' bookkeepers use. That decides between native first, which we chose, and piggyback first.
+`vertical-decision.md` stays a draft. Before it is final, the interviews must say which systems the owners' bookkeepers use. **No talk so far asked** (INT-09 keeps a diary, and is a comparison). That decides between native first, which we chose, and piggyback first.
 
 ## 5. One thing the founder had missed
 
-*(the AI, after reading the interviews)*
+**All five shops could already be asked for a pilot, and nobody was.** The talks and sessions ended without a next step. Gate 3 is empty for that reason, not because anyone said no.

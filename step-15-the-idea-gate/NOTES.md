@@ -4,13 +4,15 @@
 
 **Done when:** each of the four gates has its evidence for and against, and I have decided to proceed, pivot, start as a service or park, and written what would reverse it.
 
-**Status on 2026-12-25:** the page is prepared: `venture/docs/idea-gate.md`. With today's evidence **no gate is passed.** It waits for the interviews of step 12, the sessions of step 14 and a price from a buyer.
+**Status on 2026-12-28:** the gates are filled in from five interviews, five sessions and a first price. The AI proposes three partly passed and one, the signal, not passed. The decision is still the founder's.
 
 "Pivot", "service first" and "park" pass this step too, if the evidence says so.
 
 ## Open, and only the founder can do it
 
-- [ ] Steps 12, 13 and 14 with real people
+- [x] Steps 12, 13 and 14 with real people
+- [ ] Ask the shops which software, book or spreadsheet their accountant uses
+- [ ] Ask at least one shop for a pilot, or say why not
 - [ ] Let the AI fill the gates from that evidence, then argue all four exits
 - [ ] **The decision**, in your own words
 - [ ] Mark `vertical-decision.md` as final
