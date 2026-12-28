@@ -37,7 +37,7 @@ The AI developer built this at the founder's request, in `venture/toolkit/tiny-w
 - [ ] The expert's look at the same 20
 - [ ] The real run on both models
 - [ ] Which model I would choose for this job, and why:
-- [ ] The quality bar needed before charging, in the decision log
+- [x] The quality bar needed before charging, in the decision log: at least 18 of 20, and both costly cases right. Set on 2026-12-28, before any score
 - [ ] A second AI's review (for example Codex), without showing it the grades above
 - [ ] Defence 1: record up to five minutes, with your voice, and link it at the top
 
