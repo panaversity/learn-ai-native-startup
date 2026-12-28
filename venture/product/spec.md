@@ -63,7 +63,14 @@ A page of our own, with a sign-in as the shop's reviewer. The founder added it o
 
 These come from the accountant's own answers on 2026-12-28, passed on by the founder. **They are drafts until the accountant approves them as rules.** "Small" and "large" still need an amount.
 
+## When an accountant must say yes
+
+Only for a doubtful or a large bill, and at once (the founder, 2026-12-28). Doubtful is a possible duplicate, a mismatch or a missing photo. Everything else is seen in the monthly list.
+
 ## Still to decide
+
+- Which accountant: ours, or the shop's own
+- The amount that makes a bill large. The accountant sets it, and until then no bill is passed over for being small
 
 - Whether the daily message is skipped on a day when a bill has already arrived
 

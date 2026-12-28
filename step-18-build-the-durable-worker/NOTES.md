@@ -72,14 +72,25 @@ This isn't a claim of full conformance.
 ## Open, and only the founder can do it
 
 - [ ] Go through the five mistakes of book lesson 33.8 on this code by hand, and write what you found here
-- [ ] Name the choice you are least sure of, and argue it with the AI
+- [x] A design choice, chosen before the AI argued: an accountant's yes only for a doubtful or large bill
 - [ ] An Anthropic key in `.dev.vars` and a Neon `dev` branch, for the real cost report
-- [ ] Explain in your own words what happens when an owner answers three days later, and when the server crashes right after posting
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] Explain in your own words what happens when an owner answers three days later, and when the server crashes right after posting
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
+- [x] What you would do differently
+
+## How it works, in the founder's words
+
+- **The owner answers three days later:** the worker sleeps until then, with no polling and no cost. When the approval comes by signed link, it goes on from its saved turn, not from the start.
+- **The server crashes right after a cost is recorded:** the idempotency key was saved with `api.memo()` before the outside call, and is sent with it. After the restart the worker sends the same key, the other side says it is already done, and nothing is recorded twice.
+
+*AI's note: right in what matters. Two details of ours: an owner answers a question with a message, and the signed link is for the reviewer's approval. And the link only wakes the worker, which then reads the decision from the database.*
+
+## What I would do differently
+
+Before marking a tool `replay: "safe"`, I would ask myself whether it changes anything outside, and whether its key is saved with memo before the call.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: what a durable worker really means. A side effect isn't repeated after a crash, and waiting is free, because it sleeps and doesn't poll.
+- What was hard and how I got past it: finding a side effect hidden in a "safe" tool, because the tests pass. So I wrote two questions for each tool: does it change anything outside, and is the key saved before the call?
+- What I will learn next on my own: to use the checklist of lesson 33.8 on the code myself, above all polling, shared state at module level, and where a signal's `by` comes from.
