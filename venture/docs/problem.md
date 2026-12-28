@@ -22,7 +22,14 @@
 | 3 | Owners of one to three shops spend four hours or more a month matching bank lines, and their books are late. | A number to test. But it names our solution (matching) as the problem, and forgets the bookkeeper they already pay |
 | 4 | The statement above | The buyers from step 7; the owner's own hours; how late the books are; a cost they can name. Missing bills come first, because matching may be the easy part |
 
-**The founder's own version:** the step asks for four sentences written by hand first. On 2026-12-22 the founder read this version, called it right and left the writing to the AI. So this file has no founder's version, and doesn't pretend to.
+**The founder's own version**, written on 2026-12-28 after reading version 4, and put into English by the AI:
+
+> 1. Our buyers are small shops with one to three branches, and their bookkeepers.
+> 2. Closing the books takes time every month, entries stay incomplete, and the owner gets the right numbers late.
+> 3. Today they use a spreadsheet or a part-time bookkeeper, or do it themselves.
+> 4. This costs them late filings, cash shortfalls noticed too late, and accountant's fees and penalties.
+
+It differs from version 4 in two ways. It counts the bookkeeper as a buyer too, and it names the spreadsheet and doing it oneself as what we compete with. It gives no hours or days, so version 4 stays the one the interviews test. On 2026-12-22 the founder had left the writing to the AI.
 
 ## 3. The three riskiest assumptions
 
@@ -45,6 +52,8 @@ They are written for ten interviews. With fewer, use the same share, rounded up.
 - **If false:** change the job, not the buyer. Test collecting documents first, and closing second.
 
 ### 3. They would pay for a finished close from a new firm
+
+**The one the founder fears most** (2026-12-28): that shopkeepers won't pay a fixed price for a monthly close, because they think the bookkeeper or accountant they have is enough.
 
 - **Must be true:** the money they pay today can move to us, or their bookkeeper would pay us to do part of the work.
 - **Ask:** "What did you pay for the books last month? When did you last change who does them, and what made you do it?" And to a bookkeeper: "Which part of a client's month did you last hand to someone else, and what did it cost?"
