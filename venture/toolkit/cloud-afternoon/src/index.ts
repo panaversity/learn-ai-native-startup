@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { Client } from "pg";
-import { readNotes } from "./notes.ts";
+import { readNotes, UnsafeRoleError } from "./notes.ts";
 
 type Bindings = Env & { DATABASE_URL: string };
 
@@ -40,6 +40,9 @@ export default {
       } catch (error) {
         // The message could hold connection details, so it goes to the log only.
         console.error("rows failed", error instanceof Error ? error.message : "unknown");
+        if (error instanceof UnsafeRoleError) {
+          return Response.json({ error: "refused: connect as app_worker" }, { status: 500 });
+        }
         return Response.json({ error: "database unavailable" }, { status: 500 });
       } finally {
         await db.end().catch(() => undefined);

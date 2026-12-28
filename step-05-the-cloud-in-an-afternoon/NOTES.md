@@ -35,6 +35,8 @@ Five checks, each run as the table's owner and as the Worker's role:
 
 **Checked on Neon on 2026-12-27.** The AI developer ran the migration and the made-up rows on a new project, `closebook-toolkit`, at the founder's request. `app_worker` can't skip row-level security and is a member of no other role. The console's own role, `neondb_owner`, **can** skip it: it saw all three rows with no company set, though FORCE is on. So the Worker must never connect as the owner. The founder sets `app_worker`'s password, and the AI never sees it.
 
+**The wall failed on the first deploy (2026-12-28), and why.** On Cloudflare, the bakery saw the toy shop's row, and so did a request with no company. The table, the forced policy and `app_worker` were all right on Neon. The likely cause, still to be confirmed by a second run, is that the Worker's connection string signed in as Neon's own role, which skips the policy. Only made-up rows were exposed. The Worker now asks the database whether its role can skip row-level security, and refuses to read a row unless the answer is a clear no. Two new tests hold that, so 12 of 12 pass.
+
 ## Grades, by the AI, for its own work
 
 | Area | Grade | Evidence |

@@ -5,7 +5,7 @@
 
 import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { readNotes } from "../src/notes.ts";
+import { readNotes, UnsafeRoleError } from "../src/notes.ts";
 
 const roles = { owner: "TEST_DATABASE_URL", app_worker: "TEST_WORKER_URL" };
 
@@ -44,5 +44,21 @@ describe.each(Object.entries(roles))("as %s", (_role, variable) => {
       db.query("INSERT INTO notes VALUES ('sample-toyshop', 'planted')"),
     ).rejects.toThrow(/row-level security/);
     await db.query("ROLLBACK");
+  });
+});
+
+// Found on the first deploy: the Worker was connected as Neon's own role, which
+// skips the policy, and the bakery saw the toy shop's row.
+describe("a role that can skip the policy", () => {
+  it.each([[true], [undefined]])("is refused before any row is read (%s)", async (unsafe) => {
+    const asked: string[] = [];
+    const db = {
+      query: async (sql: string) => {
+        asked.push(sql);
+        return { rows: sql.includes("rolbypassrls") ? [{ unsafe }] : [] };
+      },
+    } as unknown as Parameters<typeof readNotes>[0];
+    await expect(readNotes(db, "sample-bakery")).rejects.toThrow(UnsafeRoleError);
+    expect(asked.some((sql) => sql.includes("FROM notes"))).toBe(false);
   });
 });
