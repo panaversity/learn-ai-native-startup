@@ -2,7 +2,7 @@
 type: Policy
 title: "Judge what the cost was for"
 description: "Rule 8 of 20: judge what the cost was for."
-status: draft
+status: stable
 order: 8
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Judge what a cost was for, not the shop's name.[^expert]

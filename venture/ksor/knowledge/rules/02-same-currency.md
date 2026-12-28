@@ -2,7 +2,7 @@
 type: Policy
 title: "Match only within the same currency"
 description: "Rule 2 of 20: match only within the same currency."
-status: draft
+status: stable
 order: 2
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Match only within the same currency.[^expert]

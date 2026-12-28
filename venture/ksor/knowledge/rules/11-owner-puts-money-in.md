@@ -2,7 +2,7 @@
 type: Policy
 title: "The owner's money is not a sale"
 description: "Rule 11 of 20: the owner's money is not a sale."
-status: draft
+status: stable
 order: 11
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Money the owner puts in is not a sale.[^expert]

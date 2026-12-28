@@ -2,7 +2,7 @@
 type: Policy
 title: "A personal cost is owner money"
 description: "Rule 10 of 20: a personal cost is owner money."
-status: draft
+status: stable
 order: 10
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 A personal cost paid by the business is owner money, not an expense.[^expert]

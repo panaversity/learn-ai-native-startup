@@ -2,7 +2,7 @@
 type: Policy
 title: "A closed month stays closed"
 description: "Rule 19 of 20: a closed month stays closed."
-status: draft
+status: stable
 order: 19
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 After a close, don't change the month. Correct a mistake with a new dated entry.[^expert]

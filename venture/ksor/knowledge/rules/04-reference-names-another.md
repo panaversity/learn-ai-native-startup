@@ -2,7 +2,7 @@
 type: Policy
 title: "A reference to another document stops the match"
 description: "Rule 4 of 20: a reference to another document stops the match."
-status: draft
+status: stable
 order: 4
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 If the bank reference names another document, don't match, even if the amount fits.[^expert]

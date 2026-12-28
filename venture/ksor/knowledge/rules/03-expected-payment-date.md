@@ -2,7 +2,7 @@
 type: Policy
 title: "Compare with the expected payment date"
 description: "Rule 3 of 20: compare with the expected payment date."
-status: draft
+status: stable
 order: 3
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Compare the bank date with the date payment was expected, not with the invoice date. A difference of up to three days is acceptable.[^expert]

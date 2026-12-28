@@ -2,7 +2,7 @@
 type: Policy
 title: "Match only the exact amount"
 description: "Rule 1 of 20: match only the exact amount."
-status: draft
+status: stable
 order: 1
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Match a bank line to a document only when the amount equals the document's open balance exactly. A fee or a part payment goes to a person.[^expert]

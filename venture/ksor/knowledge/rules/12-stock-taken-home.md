@@ -2,7 +2,7 @@
 type: Policy
 title: "Stock taken home is private use"
 description: "Rule 12 of 20: stock taken home is private use."
-status: draft
+status: stable
 order: 12
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Stock the owner takes home is private use.[^expert]

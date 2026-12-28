@@ -2,7 +2,7 @@
 type: Policy
 title: "One payment for several documents"
 description: "Rule 6 of 20: one payment for several documents."
-status: draft
+status: stable
 order: 6
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 One payment for several documents may be allocated when the documents are clear. Otherwise ask a person.[^expert]

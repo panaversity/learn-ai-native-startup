@@ -2,7 +2,7 @@
 type: Policy
 title: "Check for a bill entered twice"
 description: "Rule 18 of 20: check for a bill entered twice."
-status: draft
+status: stable
 order: 18
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Check for the same bill entered twice before closing.[^expert]

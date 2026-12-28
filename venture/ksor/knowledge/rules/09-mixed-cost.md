@@ -2,7 +2,7 @@
 type: Policy
 title: "Split a mixed cost only on a written basis"
 description: "Rule 9 of 20: split a mixed cost only on a written basis."
-status: draft
+status: stable
 order: 9
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Split a cost with both uses only on a basis the owner has recorded in writing. Review that basis every quarter.[^expert]

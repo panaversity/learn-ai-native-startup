@@ -2,7 +2,7 @@
 type: Policy
 title: "The month a bill belongs to"
 description: "Rule 17 of 20: the month a bill belongs to."
-status: draft
+status: stable
 order: 17
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 On accrual books, a bill belongs to the month the goods or service were received, not the month it was paid. A client on cash books is the exception: there it belongs to the month it was paid.[^expert]

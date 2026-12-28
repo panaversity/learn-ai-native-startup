@@ -2,7 +2,7 @@
 type: Policy
 title: "What goes to the accountant"
 description: "Rule 20 of 20: what goes to the accountant."
-status: draft
+status: stable
 order: 20
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Wages, loans, large equipment and tax payments go to the accountant.[^expert]

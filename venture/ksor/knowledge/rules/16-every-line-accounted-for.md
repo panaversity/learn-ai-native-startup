@@ -2,7 +2,7 @@
 type: Policy
 title: "Every bank line is accounted for"
 description: "Rule 16 of 20: every bank line is accounted for."
-status: draft
+status: stable
 order: 16
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 Every bank line is matched, sorted or on the open list. None disappears.[^expert]

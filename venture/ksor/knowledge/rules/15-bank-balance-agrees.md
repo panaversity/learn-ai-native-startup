@@ -2,7 +2,7 @@
 type: Policy
 title: "The bank balance must agree"
 description: "Rule 15 of 20: the bank balance must agree."
-status: draft
+status: stable
 order: 15
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 A month is closed only when the books' bank balance, less items still in transit, agrees with the bank statement.[^expert]

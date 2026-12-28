@@ -2,7 +2,7 @@
 type: Policy
 title: "A returned payment is not new"
 description: "Rule 7 of 20: a returned payment is not new."
-status: draft
+status: stable
 order: 7
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 A returned payment is never a new sale or a new cost.[^expert]

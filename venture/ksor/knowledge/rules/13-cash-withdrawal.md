@@ -2,7 +2,7 @@
 type: Policy
 title: "A cash withdrawal waits for an answer"
 description: "Rule 13 of 20: a cash withdrawal waits for an answer."
-status: draft
+status: stable
 order: 13
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 A cash withdrawal stays unsorted until someone says what it bought.[^expert]

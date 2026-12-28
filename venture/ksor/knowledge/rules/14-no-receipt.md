@@ -2,7 +2,7 @@
 type: Policy
 title: "No receipt and an unclear seller"
 description: "Rule 14 of 20: no receipt and an unclear seller."
-status: draft
+status: stable
 order: 14
 sources:
   - id: expert
@@ -14,6 +14,7 @@ generated:
 ksor:
   owner: human:expert
   audience: [public]
+  approval: { by: "human:expert", at: 2026-12-28T12:40:32Z }
 ---
 
 With no receipt and an unclear seller, ask one question and leave the line unsorted.[^expert]
