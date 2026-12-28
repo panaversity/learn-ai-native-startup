@@ -1,6 +1,6 @@
 # Interviews
 
-**Four count so far: [INT-07](INT-07.md), [INT-08](INT-08.md), [INT-10](INT-10.md) and [INT-11](INT-11.md)**, from notes sent right after each call. [INT-09](INT-09.md) pays nobody for the books, so it is a comparison. [INT-12](INT-12.md) counts once it is known what the accountant is paid.
+**Five count: [INT-07](INT-07.md), [INT-08](INT-08.md), [INT-10](INT-10.md), [INT-11](INT-11.md) and [INT-12](INT-12.md)** ([synthesis 2](synthesis-2.md)), from notes sent right after each call. [INT-09](INT-09.md) pays nobody for the books, so it is a comparison.
 
 > **INT-01 to INT-06 are on hold since 2026-12-28.** The founder says that these were talks with real people. The AI has seen no original it can rely on, so count none of them as evidence ([synthesis 1](synthesis-1.md) covers the first five). The reasons are in the notes of step 12.
 
