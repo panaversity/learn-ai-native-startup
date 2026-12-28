@@ -1,6 +1,6 @@
 # INT-08
 
-- **Interview:** INT-08, shop owner, medical store, two shops, a large one by the founder's account, 2026-12-28, by phone, through a friend of a friend. **Counts**, as long as the person paid for the books is from outside; the notes say "hired someone", and that is being asked
+- **Interview:** INT-08, shop owner, medical store, two shops, a large one by the founder's account, 2026-12-28, by phone, through a friend of a friend. **Counts**: the person paid for the books is from outside, as the founder confirmed when asked
 
 Notes typed by the founder right after the call, in rough Roman Urdu. The AI translated and sorted them, and wasn't on the call. The founder reports that the person agreed. They are a friend of a friend, and a stranger to the founder. Words in quotation marks are from the founder's notes, translated, not verbatim.
 

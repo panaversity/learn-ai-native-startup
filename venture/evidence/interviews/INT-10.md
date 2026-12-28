@@ -1,6 +1,6 @@
-# INT-010
+# INT-10
 
-- **Interview:** INT-10, shop owner, mart, one shop and thinking of a second, 2026-12-28, through a friend's acquaintance; by phone or in person not noted. **Counts**, as long as the accountant is from outside; that is being asked
+- **Interview:** INT-10, shop owner, mart, one shop and thinking of a second, 2026-12-28, through a friend's acquaintance; by phone or in person not noted. **Counts**: the accountant is from outside, as the founder confirmed when asked
 
 Notes typed by the founder right after the talk, in rough Roman Urdu. The AI translated and sorted them, and wasn't there. The founder reports that the person agreed and isn't a relative; they are an acquaintance of a friend. Words in quotation marks are from the founder's notes, translated, not verbatim.
 
