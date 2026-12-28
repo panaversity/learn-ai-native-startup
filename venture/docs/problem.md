@@ -4,7 +4,7 @@
 
 ## 1. The problem statement (version 5)
 
-> Owners of independent retail shops, with one to three branches, who already pay an outside accountant every month, **still have money in the month's books that nobody can explain, a few thousand rupees or more**. Bills go missing before the accountant ever sees them, and collecting them is a large part of the work. Today the owner or the family gathers the paper by hand, the accountant works with what arrives, and the gap stays.
+> Owners of independent retail shops, with one to three branches, who already pay an outside accountant every month, **still have money in the month's books that nobody can explain, a few thousand rupees or more**. **We think** it is mostly because bills go missing before the accountant ever sees them. Today the owner or the family gathers the paper by hand, the accountant works with what arrives, and the gap stays. *(The cause is a guess: nobody was asked what the money turned out to be, and in INT-08 the lost bills did no harm.)*
 
 | Part | The claim | What five talks say | What would prove it wrong |
 | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ Ranked by what being wrong would cost us. The kill criteria are set now, before 
 
 ### Where they stand after five talks
 
-None is met, and two are close: 2 of 5 named collecting bills as the longest part (3 would meet it), and 2 of 5 changed something within two years (1 would meet it). **Version 5 makes the second assumption the most urgent:** if bills are lost before anyone photographs them, a worker that sorts and matches can't find them. The product has to get the photo at the moment of the purchase.
+**One is not met, and two aren't settled.** Assumption 2: 2 of 5 named collecting bills as the longest part, and 3 would meet the criterion. Assumption 3: INT-08 and INT-11 say "this way for one year" and "one and a half years", but not what came before or whether they paid for a change. If neither did, the criterion is met on the owners' side, and no bookkeeper has been asked for the other half. **Version 5 makes the second assumption the most urgent:** if bills are lost before anyone photographs them, a worker that sorts and matches can't find them. The product has to get the photo at the moment of the purchase.
 
 ## 4. The case against
 

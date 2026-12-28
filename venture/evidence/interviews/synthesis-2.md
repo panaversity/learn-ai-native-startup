@@ -28,10 +28,10 @@ The kill criteria are the ones in `venture/docs/problem.md`, written for ten tal
 | For | Against |
 | --- | --- |
 | All five pay someone every month | At least four of the five get tax work for that money, which we don't do |
-| Two changed how the books are done within two years ([INT-08](INT-08.md), [INT-11](INT-11.md)) | Nobody said that they are looking for someone new |
+| Two may have changed how the books are done within two years; neither said what came before ([INT-08](INT-08.md), [INT-11](INT-11.md)) | Nobody said that they are looking for someone new |
 | | One accountant does everything ([INT-10](INT-10.md), [INT-12](INT-12.md)), so we would have to replace that person or work with them |
 
-**Kill criterion** (fewer than 2 of 5 changed or tried something in two years, *and* no bookkeeper has paid to hand work on): 2 of 5. **Not met, by one talk.** No bookkeeper who counts has been asked.
+**Kill criterion** (fewer than 2 of 5 changed or tried something in two years, *and* no bookkeeper has paid to hand work on): **not settled.** At most 2 of 5, and both need checking: what came before, and did money change hands? No bookkeeper who counts has been asked. *(Corrected after the second AI's review; the first version said "not met".)*
 
 ## Price
 

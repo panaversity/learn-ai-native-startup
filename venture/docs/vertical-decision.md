@@ -1,6 +1,6 @@
 # Vertical decision (final)
 
-**Final since 2026-12-28, at the Idea gate:** bookkeeping, shops with one to three branches that already pay an outside accountant, native first, and **a service first** ([the gate](idea-gate.md)). Two things changed with the interviews. The problem is money and bills that go missing, no longer late books. And we work beside the shop's accountant, who keeps the tax work. Two things are still unknown: which system those accountants use, and whether they see us as a rival.
+**Final since 2026-12-28, at the Idea gate:** bookkeeping, shops with one to three branches that already pay an outside accountant, native first, and **a service first** ([the gate](idea-gate.md)). Two things changed with the interviews. The problem is money and bills that go missing, no longer late books. And we work beside the shop's accountant, who keeps the tax work. Three things are still unknown: which system those accountants use, whether they see us as a rival, and whether any of them would send us a client. All five owners were reached directly, none through a bookkeeper.
 
 **How it was made, from 2026-12-22.** The founder chose bookkeeping over teaching. The AI co-founder drafted the rest. The founder accepted its proposals for the beachhead, the business model and the entry route. The founder wrote the answer to the strongest objection and reviewed the scores on 2026-12-28. Five owners who count were interviewed on 2026-12-28. Web sources were read only as search summaries, so open each one before relying on it.
 
@@ -18,14 +18,14 @@ Done for the shop's owner, every month. The owner gets a closed month (every ban
 | --- | --- | --- | --- | --- |
 | 1 | One body of work you can name | 2 | Section 1: one job, one buyer, one deadline | |
 | 2 | It recurs | 2 | All five owners have their books done every month (synthesis 2) | "When did you last close a month, and what did you do?" (step 12) |
-| 3 | It costs the buyer real time or money | 2 | Five owners pay PKR 4,000 to 20,000 a month, and four named a missing amount (synthesis 2). Before that: [One Australian survey][time] of 500 leaders: 21% of owners spend 21 to 40 or more hours a month on *all* financial admin, not only books. [Vendor guides][price] put outsourced bookkeeping at a few hundred US dollars a month or more. Neither describes our buyers | "Who does the books, how long did it take last month, and what did you pay?" (steps 12 and 13) |
+| 3 | It costs the buyer real time or money | 1 | Five owners pay PKR 4,000 to 20,000 a month, but mostly for a package with tax. Four named a missing amount, and nobody knows yet whether it was lost (synthesis 2). Before that: [One Australian survey][time] of 500 leaders: 21% of owners spend 21 to 40 or more hours a month on *all* financial admin, not only books. [Vendor guides][price] put outsourced bookkeeping at a few hundred US dollars a month or more. Neither describes our buyers | "Who does the books, how long did it take last month, and what did you pay?" (steps 12 and 13) |
 | 4 | A buyer can say yes without a committee | 1 | Likely in a shop run by its owner, but this is an assumption | "Who decided the last time you paid for help with the books?" (steps 10 and 12) |
 | 5 | You can reach twenty buyers in a month | 1 | The founder hasn't listed any yet | List twenty shops or the bookkeepers who serve them, outside Git (step 11) |
 | 6 | A person can check the output | 2 | Each bank line is matched or it isn't, and the balance agrees or it doesn't. The matching function in step 3 is tested this way | |
 | 7 | You can get the data, with rights to use it | 1 | The owner can export bank lines and documents, but many small shops may keep them on paper | "Can you show me how last month's bank lines and bills are kept?" (step 12) |
 | 8 | A committed domain expert is on the team | 1 | The founder reports that an accountant is ready to check the rules and the books every month (2026-12-28). The same day they approved the twenty rules in writing and signed the review contract (step 8). The score stays at 1 until the pay is agreed | The amounts, in writing, before the first pilot. If nobody commits, this becomes 0 and stops the vertical |
 
-**Total: 12 of 16.** Tests 2 and 3 went from 1 to 2 after the interviews, as the AI proposes. The weakest is test 8, because a 0 there ends it.
+**Total: 11 of 16.** Test 2 went from 1 to 2 after the interviews, as the AI proposes. The AI had raised test 3 as well, and took that back after the second AI's review. The weakest is test 8, because a 0 there ends it.
 
 ## 3. The beachhead
 
