@@ -4,7 +4,7 @@
 
 ## The problem
 
-Small shops hand their papers over late, and the accountant spends the month-end asking what a payment was. **That is what we believe, and nobody has confirmed it:** we have held [no interviews yet](../../evidence/discovery-tracker.csv). [What we would need to hear, and when we stop](../problem.md).
+Small shops hand their papers over late, and the accountant spends the month-end asking what a payment was. **Five talks with shop owners support part of it:** four gave an amount missing from their books, and none had late books ([synthesis 2](../../evidence/interviews/synthesis-2.md)). Nobody has used or paid for the product. [What we would need to hear, and when we stop](../problem.md).
 
 ## What we have
 

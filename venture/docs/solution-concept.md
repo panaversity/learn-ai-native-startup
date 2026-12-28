@@ -1,6 +1,6 @@
 # Solution concept
 
-**Version 1, 2026-12-22, by the AI co-founder.** It rests on guesses: there are no interviews yet. Version 2 comes after five people have used the prop.
+**Version 1, 2026-12-22, by the AI co-founder.** It was written from guesses, before any interview, and doesn't yet follow version 5 of the problem: bills that go missing. Version 2 comes after five people have used the prop.
 
 ## The solution
 

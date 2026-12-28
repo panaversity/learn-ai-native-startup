@@ -6,7 +6,7 @@
 
 | Gate | For | Against | Today |
 | --- | --- | --- | --- |
-| **The problem is real and specific** | Published figures, in `market.md`. Nobody from the beachhead has said it to us | The devil's advocate in `problem.md`: these owners already pay somebody, and four hours a month is mild | **not passed:** no interviews |
+| **The problem is real and specific** | Five owners who pay an accountant; four gave a missing amount (`synthesis-2.md`) | Five talks from one day. None had late books, and nobody was asked what the missing money turned out to be | **open:** for the founder to judge at step 15 |
 | **The solution fits the problem we found** | A concept and a prop, `solution-concept.md` | Both answer what we assumed. No one has used the prop | **not passed:** no sessions |
 | **Enough signal to build** | None | Nobody has agreed to anything, and no accountant has committed | **not passed** |
 | **A price that could leave a margin** | The cost model runs, `first-price.md` | Its most important lines are guesses: what an owner pays, and what a review costs | **not passed:** no price from a buyer |

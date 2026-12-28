@@ -2,7 +2,7 @@
 
 **Done when:** ten people from the target profile have told me about their last month, each talk is written down without a name on the same day, and two syntheses say what speaks against us as clearly as what speaks for us.
 
-**Status on 2026-12-28:** five talks count, INT-07, INT-08, INT-10, INT-11 and INT-12. INT-09 is a comparison, because the shop pays nobody for its books. Six earlier ones are on hold, for the reasons below. That is the floor. Not tagged yet: the founder confirms the choice about `problem.md` first.
+**Status on 2026-12-28:** five talks count, INT-07, INT-08, INT-10, INT-11 and INT-12. INT-09 is a comparison, because the shop pays nobody for its books. Six earlier ones are on hold, for the reasons below. That is the floor.
 
 **How the notes got here.** The AI held none of the talks and hasn't seen the originals. The founder first sent notes of eight. Two of them repeated answers from earlier ones, and one had a date that hadn't come yet, so the AI stopped and asked. The founder confirmed the first six as real, corrected the date of INT-06 to 28 December, and didn't confirm the other two. Those two aren't recorded. Later the same day came notes of three more, about eleven minutes after the ten questions they follow were written, and one repeated answers from INT-02. The AI didn't record those either. A twelfth followed that was close to one of those three, with a few numbers changed, and it isn't recorded.
 
@@ -38,7 +38,7 @@
 - [ ] The consent and raw notes of each, kept outside the repo. A grader may ask to see one
 - [x] The debriefs of INT-01 to INT-12, and synthesis 1
 - [x] Synthesis 2
-- [x] Decide whether `problem.md` changes: the founder keeps it as it is, version 4
+- [x] Decide whether `problem.md` changes: yes, version 5. The founder first kept version 4, heard the case against it, and then changed it to bills and money that go missing
 
 ## Practice questions
 

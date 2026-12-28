@@ -1,17 +1,21 @@
 # The problem
 
-**Version of 2026-12-22, written by the AI co-founder and accepted by the founder.** Every number below was a guess, put there so that step 12 can prove it wrong. **After five talks (2026-12-28):** the founder keeps this version. The talks support a cost they can name, and contradict "more than ten days": all five had their books in 4 to 9 days ([synthesis 2](../evidence/interviews/synthesis-2.md)).
+**Version 5 of 2026-12-28, after five talks.** The founder chose the direction and the AI wrote the words. It rests on five talks from one day, the floor ([synthesis 2](../evidence/interviews/synthesis-2.md)). Version 4, which the talks tested, is kept below.
 
-## 1. The problem statement (version 4)
+## 1. The problem statement (version 5)
+
+> Owners of independent retail shops, with one to three branches, who already pay an outside accountant every month, **still have money in the month's books that nobody can explain, a few thousand rupees or more**. Bills go missing before the accountant ever sees them, and collecting them is a large part of the work. Today the owner or the family gathers the paper by hand, the accountant works with what arrives, and the gap stays.
+
+| Part | The claim | What five talks say | What would prove it wrong |
+| --- | --- | --- | --- |
+| Who | Owners with one to three shops who pay an outside accountant | All five, by selection | They mostly do the books themselves, or have an employee for it |
+| How often | Every month | Two gave an amount for last month; the others didn't tie it to a month | Most months have no gap |
+| How badly | A few thousand rupees or more | Four gave an amount: PKR 3,000 to 15,000 | The money turns up later, or the owner doesn't mind |
+| Why | Bills are lost before the accountant sees them | Three spoke of lost bills, and two of those called collecting them the slow part. **Nobody was asked what the money turned out to be** | The gaps come from cash or wrong entries, not from bills |
+
+**Version 4, which the talks tested:**
 
 > Owners of independent retail shops, with one to three branches, who already pay an outside bookkeeper, **still spend at least four hours of their own time on each month's books**, mostly finding missing bills and explaining bank lines. **Their books for a month are finished more than ten days after it ends.** Today they send photos and paper to the bookkeeper, answer questions by phone, and judge the business by the bank balance until the books arrive. **In the last twelve months this cost them something they can name**: a late fee, a bill paid twice, a missed payment, or stock they couldn't afford.
-
-| Part | The claim | What would prove it wrong |
-| --- | --- | --- |
-| Who | Owners with one to three shops who pay an outside bookkeeper | They mostly do the books themselves, or have an employee for it |
-| How often | Every month | They close once a year, or never |
-| How badly | Four hours or more of the owner's time, and one nameable cost in a year | The bookkeeper handles it and the owner barely notices |
-| What they do now | Photos, paper and phone calls, then wait | Their system already does this and the books are ready in days |
 
 ## 2. Version history
 
@@ -20,7 +24,8 @@
 | 1 | Small shops hate doing their books. | The starting point. "Hate" can't be measured and "small shops" is anyone |
 | 2 | Owners of one to three shops lose hours every month on bookkeeping. | Names who and how often. "Hours" is still vague, and nothing says what they do now |
 | 3 | Owners of one to three shops spend four hours or more a month matching bank lines, and their books are late. | A number to test. But it names our solution (matching) as the problem, and forgets the bookkeeper they already pay |
-| 4 | The statement above | The buyers from step 7; the owner's own hours; how late the books are; a cost they can name. Missing bills come first, because matching may be the easy part |
+| 4 | Four hours of the owner's time, books after ten days, and a cost they can name | The buyers from step 7; the owner's own hours; how late the books are; a cost they can name. Missing bills come first, because matching may be the easy part |
+| 5 | Money that nobody can explain, although an accountant is paid | All five had their books in 4 to 9 days or about a week, so "late" is out. Only one gave their hours, so those are out until asked. Four gave a missing amount |
 
 **The founder's own version**, written on 2026-12-28 after reading version 4, and put into English by the AI:
 
@@ -29,13 +34,13 @@
 > 3. Today they use a spreadsheet or a part-time bookkeeper, or do it themselves.
 > 4. This costs them late filings, cash shortfalls noticed too late, and accountant's fees and penalties.
 
-It differs from version 4 in two ways. It counts the bookkeeper as a buyer too, and it names the spreadsheet and doing it oneself as what we compete with. It gives no hours or days, so version 4 stays the one the interviews test. On 2026-12-22 the founder had left the writing to the AI.
+It differs from version 4 in two ways. It counts the bookkeeper as a buyer too, and it names the spreadsheet and doing it oneself as what we compete with. It gives no hours or days, so version 4 stayed the one the interviews tested. On 2026-12-22 the founder had left the writing to the AI.
 
 ## 3. The three riskiest assumptions
 
 Ranked by what being wrong would cost us. The kill criteria are set now, before any interview, so that we can't move them later. The AI proposed them, and the founder agreed on 2026-12-22, before any interview.
 
-They are written for ten interviews. With fewer, use the same share, rounded up.
+**They were set for version 4 and haven't been changed.** They are written for ten interviews. With fewer, use the same share, rounded up.
 
 ### 1. The problem still hurts owners who already pay a bookkeeper
 
@@ -61,6 +66,10 @@ They are written for ten interviews. With fewer, use the same share, rounded up.
 - **If false:** nobody is looking for a change. Park the idea or change the vertical.
 
 **Watch for:** "I would use that" counts for nothing here. Only what they did and paid counts.
+
+### Where they stand after five talks
+
+None is met, and two are close: 2 of 5 named collecting bills as the longest part (3 would meet it), and 2 of 5 changed something within two years (1 would meet it). **Version 5 makes the second assumption the most urgent:** if bills are lost before anyone photographs them, a worker that sorts and matches can't find them. The product has to get the photo at the moment of the purchase.
 
 ## 4. The case against
 

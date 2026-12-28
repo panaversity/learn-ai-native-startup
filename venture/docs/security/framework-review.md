@@ -4,7 +4,7 @@
 
 ## Why SOC 2, for now
 
-**We have no evidence.** Nobody has been interviewed, so no buyer has asked us anything. This is the AI's choice, for the founder to change:
+**We have no evidence.** Five shop owners have been interviewed, but not about security, and no buyer has asked us anything. This is the AI's choice, for the founder to change:
 
 - **It doesn't depend on a country,** and we haven't chosen one.
 - It asks about access, change and recovery. Those are what an accountant who signs would want to know.

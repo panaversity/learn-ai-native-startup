@@ -1,6 +1,6 @@
 # First price
 
-**A placeholder of 2026-12-22, from the AI co-founder, not a price yet.** The step sets the price from what interviewees pay today, with their interview IDs. There are no interviews, so **every input below is guessed**. Don't quote this price to anyone.
+**A placeholder of 2026-12-22, from the AI co-founder, not a price yet.** The step sets the price from what interviewees pay today, with their interview IDs. **Every input below is still guessed.** Five talks now give what owners pay (PKR 4,000 to 20,000 a month, tax work often included), and step 13 will use them. Don't quote this price to anyone.
 
 ## One job: one shop's month, kept and closed
 

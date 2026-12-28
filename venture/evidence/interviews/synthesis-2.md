@@ -57,7 +57,7 @@ PKR 4,000, 10,000, 12,000, 15,000 and 20,000 a month. The middle one is 12,000, 
 - **Contradicted:** "finished more than ten days after it ends".
 - **Not expected:** tax seems to be the reason for paying, and bills are lost before the accountant ever sees them.
 
-Whether the statement changes is the founder's decision.
+The founder changed the statement on 2026-12-28, to version 5 (`venture/docs/problem.md`).
 
 ## Ask next
 

@@ -1,6 +1,6 @@
 # The product-market fit verdict
 
-**Not a verdict yet, 2026-12-25.** No real shop has used CloseBook, and nobody has been interviewed. The AI prepared this page so that the numbers have a place, and so that nobody writes the frame after seeing them. The made-up demo shops count nowhere here.
+**Not a verdict yet, 2026-12-25.** No real shop has used CloseBook, and five talks with shop owners were about their problem, not about the product. The AI prepared this page so that the numbers have a place, and so that nobody writes the frame after seeing them. The made-up demo shops count nowhere here.
 
 The targets are copied from `metrics.md`, first written on 2026-12-23, before any user. They don't change because of what appears below.
 
