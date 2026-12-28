@@ -1,6 +1,6 @@
 # INT-11
 
-- **Interview:** INT-11, shop owner, medical store and pharmacy, one shop, a large one by the founder's account, 2026-12-28, by phone. **The books are done by their own employee, so a comparison outside the count**
+- **Interview:** INT-11, shop owner, medical store and pharmacy, one shop, a large one by the founder's account, 2026-12-28, by phone. **Not counted for now.** The founder first said that the shop's own employee does the books, then said that this was a guess. They are asking the owner, so read "employee" below as unconfirmed
 
 Notes typed by the founder right after the call, in rough Roman Urdu, with the consent added when the AI asked. The AI translated and sorted them, and wasn't on the call. The founder reports that the person agreed, isn't a relative, and was reached through a reference. Words in quotation marks are from the founder's notes, translated, not verbatim.
 
