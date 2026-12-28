@@ -2,7 +2,7 @@
 
 **Done when:** ten people from the target profile have told me about their last month, each talk is written down without a name on the same day, and two syntheses say what speaks against us as clearly as what speaks for us.
 
-**Status on 2026-12-28:** six talks on 27 and 28 December, each with consent, as the founder reports. Two are outside the count anyway: INT-01 is with a relative, and INT-02 keeps their own books. Of the other four, one is checked. Not finished and not tagged: at least four more that count are needed.
+**Status on 2026-12-28:** one talk counts, INT-07. Six earlier ones are on hold, for the reasons below. Not finished and not tagged: at least four more that count are needed.
 
 **How the notes got here.** The AI held none of the talks and hasn't seen the originals. The founder first sent notes of eight. Two of them repeated answers from earlier ones, and one had a date that hadn't come yet, so the AI stopped and asked. The founder confirmed the first six as real, corrected the date of INT-06 to 28 December, and didn't confirm the other two. Those two aren't recorded. Later the same day came notes of three more, about eleven minutes after the ten questions they follow were written, and one repeated answers from INT-02. The AI didn't record those either. A twelfth followed that was close to one of those three, with a few numbers changed, and it isn't recorded.
 
@@ -12,20 +12,22 @@
 
 | Talk | What the founder had said | What the image shows | Result |
 | --- | --- | --- | --- |
-| INT-04 | by phone, 28 December | a call of almost 8 minutes, 28 December | agrees: off hold |
-| INT-03 | by WhatsApp, 27 December | a phone call of 15 minutes, 27 December | the channel differs: on hold |
-| INT-05 | by WhatsApp, 28 December | a phone call of almost 10 minutes, 27 December | the channel and the date differ: on hold |
-| INT-06 | by phone, 28 December | a call of 10 minutes, 27 December | the date differs: on hold |
+| INT-04 | by phone, 28 December | a call of almost 8 minutes, 28 December | agrees |
+| INT-03 | by WhatsApp, 27 December | a phone call of 15 minutes, 27 December | the channel differs |
+| INT-05 | by WhatsApp, 28 December | a phone call of almost 10 minutes, 27 December | the channel and the date differ |
+| INT-06 | by phone, 28 December | a call of 10 minutes, 28 December | agrees |
 
-So one talk counts today.
+**All six stay on hold.** The images don't look like direct screenshots: their size differs from the founder's first one, and the same screen is drawn slightly differently in each. And a call log shows that a call took place, not what was said. An earlier version of this table took INT-04 off hold and gave a wrong date for INT-06; both are corrected here.
+
+**Started afresh the same day.** The founder now says when a call starts, and sends rough notes right after it. INT-07 is the first of these, and the count starts from it.
 
 **What this means for the rest:** steps 13 to 35 were built before any talk. So whatever we built rests on guesses about shop owners, and a talk may show that some of it was for nothing. The three kill criteria still decide.
 
 ## Open, and only the founder can do it
 
-- [ ] Ten talks, or five with the reason why not ten. **One counts so far**
+- [ ] Ten talks, or five with the reason why not ten. **One counts so far (INT-07)**
 - [ ] The consent and raw notes of each, kept outside the repo. A grader may ask to see one
-- [x] The debriefs of INT-01 to INT-06, and synthesis 1
+- [x] The debriefs of INT-01 to INT-07, and synthesis 1
 - [ ] The next debriefs, and synthesis 2
 - [ ] Decide whether `problem.md` changes
 

@@ -1,8 +1,10 @@
 # Interviews
 
-> **On hold since 2026-12-28.** The founder says that these were talks with real people. The AI has seen no original, and later notes couldn't be relied on. Count none of them as evidence until each is checked against its original. **Checked so far: INT-04 only** (see the notes of step 12).
+**One counts so far: [INT-07](INT-07.md)**, from notes sent right after the call.
 
-**Six written down, of which one counts today:** INT-04 ([synthesis 1](synthesis-1.md) covers the first five). The founder confirmed on 2026-12-28 that all six were talks with real people. Only talks that really happened go in here, with consent, and without a name, a company name or a contact.
+> **INT-01 to INT-06 are on hold since 2026-12-28.** The founder says that these were talks with real people. The AI has seen no original it can rely on, so count none of them as evidence ([synthesis 1](synthesis-1.md) covers the first five). The reasons are in the notes of step 12.
+
+Only talks that really happened go in here, with consent, and without a name, a company name or a contact.
 
 ## The day of a talk
 
