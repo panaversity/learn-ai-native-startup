@@ -20,6 +20,18 @@ Open `index.html` in any browser. It has no other files, so you can also send it
 
 Write what they **did** first, and what they **said** separately. Keep raw notes outside the repo. Reload the page before the next person.
 
+## What the screen says
+
+The founder chose Roman Urdu for the screen on 2026-12-28, because the first owners are in Pakistan. Everything else in the repo stays in English.
+
+| Question | In English | Answers |
+| --- | --- | --- |
+| 1 | What was this payment for? Rs 3,500 out, by card, at a supermarket | For the shop / Personal / Some of both / I don't know |
+| 2 | Which bill did this customer pay? Rs 45,000 in | Bill 10 / Bill 104, both for Rs 45,000 / I don't know |
+| 3 | We need the bill for this payment. Rs 28,500 out, to a supplier | Take a photo (pretend) / There was no bill / I'll find it later |
+
+Question 3 matters most since version 5 of the problem: bills that go missing.
+
 ## Left out on purpose
 
 See `venture/docs/solution-concept.md`.

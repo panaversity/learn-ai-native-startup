@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ur-Latn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>November: 3 questions</title>
+<title>November: 3 sawal</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #f4f3ef; color: #1d2a26; font: 17px/1.45 system-ui, sans-serif; }
@@ -26,13 +26,14 @@
 <main id="app"></main>
 <script>
   // A prop for a conversation. Made-up data; answers live in memory and vanish on reload.
+  // On-screen text is Roman Urdu, for the shop owners who try it. README.md has the English.
   const questions = [
-    { ask: "What was this payment for?", amount: "$60.00 out", detail: "8 November, card, Green Lane Supermarket",
-      options: ["For the shop", "Personal", "Some of both"], unsure: "I don't know" },
-    { ask: "Which invoice did this customer pay?", amount: "$450.00 in", detail: "11 November, bank transfer, message: \"thank you\"",
-      options: ["Invoice 10: $450.00, sent 27 October", "Invoice 104: $450.00, sent 3 November"], unsure: "I don't know" },
-    { ask: "We need the bill for this payment", amount: "$1,280.50 out", detail: "14 November, bank transfer, flour supplier",
-      options: ["Take a photo of the bill (pretend)", "There was no bill"], unsure: "I'll find it later" },
+    { ask: "Yeh paise kis cheez ke thay?", amount: "Rs 3,500 gaye", detail: "8 November, card se, ek supermarket par",
+      options: ["Dukaan ke liye", "Zaati kharcha", "Dono ka mila jula"], unsure: "Mujhe nahi pata" },
+    { ask: "Gahak ne kaunse bill ke paise diye?", amount: "Rs 45,000 aaye", detail: "11 November, bank transfer, message: \"shukriya\"",
+      options: ["Bill 10: Rs 45,000, 27 October ka", "Bill 104: Rs 45,000, 3 November ka"], unsure: "Mujhe nahi pata" },
+    { ask: "Is payment ka bill chahiye", amount: "Rs 28,500 gaye", detail: "14 November, bank transfer, maal wale supplier ko",
+      options: ["Bill ki photo lein (sirf dikhawa)", "Bill mila hi nahi tha"], unsure: "Baad mein dhoond kar dunga" },
   ];
   const answers = [];
   const app = document.getElementById("app");
@@ -50,7 +51,7 @@
     return node;
   }
   function show(...nodes) {
-    app.replaceChildren(el("p", "Example shop. Nothing here is real.", "demo"), ...nodes);
+    app.replaceChildren(el("p", "Misaal ki dukaan. Yahan kuch bhi asli nahi.", "demo"), ...nodes);
     app.querySelector("h1").focus();
     scrollTo(0, 0);
   }
@@ -59,7 +60,7 @@
     h.tabIndex = -1;
     return h;
   }
-  const back = () => button("Go back", "back", () => { answers.pop(); render(); });
+  const back = () => button("Wapas jayein", "back", () => { answers.pop(); render(); });
 
   function render() {
     const i = answers.length;
@@ -69,7 +70,7 @@
     line.append(el("b", q.amount), el("span", q.detail));
     const answer = (text) => () => { answers.push(text); render(); };
     show(
-      el("p", `November, question ${i + 1} of ${questions.length}`, "step"),
+      el("p", `November, sawal ${i + 1} / ${questions.length}`, "step"),
       heading(q.ask),
       line,
       ...q.options.map((text) => button(text, "", answer(text))),
@@ -84,9 +85,9 @@
     questions.forEach((q, i) => list.append(el("li", `${q.amount}: ${answers[i]}`)));
     show(
       el("p", "November", "step"),
-      heading(open ? `${open} still open. November isn't finished yet.` : "Thank you. Your accountant can now check November."),
+      heading(open ? `${open} baaki. November abhi mukammal nahi.` : "Shukriya. Ab accountant November check kar sakta hai."),
       list,
-      el("p", open ? "Your accountant will see what is missing and follow up." : "You'll hear from us when the month is closed."),
+      el("p", open ? "Jo baaki hai, accountant usay dekh kar aap se poochega." : "Hisaab mukammal hote hi aap ko bata denge."),
       back(),
     );
   }
