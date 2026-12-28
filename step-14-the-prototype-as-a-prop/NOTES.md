@@ -2,7 +2,7 @@
 
 **Done when:** five people from the target profile have used the prop while I watched, and at least one thing in the solution concept changed because of what they did.
 
-**Status on 2026-12-28:** the founder has written a prediction, and the screen is now in Roman Urdu and rupees. Four sessions of five are done (`venture/evidence/prototype-sessions.md`).
+**Status on 2026-12-28:** the founder has written a prediction, and the screen is now in Roman Urdu and rupees. All five sessions are done (`venture/evidence/prototype-sessions.md`).
 
 **Status on 2026-12-22:** the prop is ready. No session has happened, so `prototype-sessions.md` doesn't exist yet. Not tagged.
 
@@ -33,8 +33,9 @@ Run in a browser at phone size: all three questions can be answered, "Go back" w
 ## Open, and only the founder can do it
 
 - [x] My predictions, before the first session: what will each person do at questions 1, 2 and 3?
-- [ ] Five real sessions, each starting with consent
-- [ ] Give the AI the anonymized notes; it writes the session file and version 2 of the concept
+- [x] Five real sessions, each starting with consent
+- [x] Give the AI the anonymized notes; it writes the session file
+- [ ] Choose what changes in the concept; the AI then writes version 2
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
 

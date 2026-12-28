@@ -2,7 +2,7 @@
 
 People using the prop in `venture/prototype/` while the founder watches. Anonymized, and written by the AI from the founder's notes; the AI wasn't there. What people **did** comes first, what they **said** second.
 
-**Four of five so far.**
+**Five of five**, all on 2026-12-28. [The patterns](#patterns) are at the end.
 
 The prediction, written before the first session: owners answer all three questions as asked, without getting stuck (`step-14-the-prototype-as-a-prop/NOTES.md`).
 
@@ -87,3 +87,37 @@ Consent given, as the founder reports. Not noted: how long it took, and whether 
 - Three of four say "I don't know" at question 2.
 - Question 3 still has no clean answer: in all four sessions the founder said something about it.
 - "Not difficult" is an opinion given to the person who made the thing. It counts for little.
+
+## S5: owner of a medical store and pharmacy, 2026-12-28
+
+Consent given, as the founder reports. Not noted: how long it took.
+
+| Question | What they did |
+| --- | --- |
+| 1. What was this payment for? | "For the shop" |
+| 2. Which bill did this customer pay? | "I don't know" |
+| 3. We need the bill for this payment | **"There was no bill"**, the first to choose it |
+
+**What they said:** that they chose it because this is a dummy and there was nothing to show.
+
+**What this shows**
+
+- With no bill at hand, this owner answered truthfully and didn't tap "photo" to please anyone.
+- The answer is about the made-up payment. It says nothing about how often real bills go missing.
+
+## Patterns
+
+| Question | S1 | S2 | S3 | S4 | S5 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | For the shop | For the shop | Some of both | For the shop | For the shop |
+| 2 | Bill 104 | Don't know | Don't know | Don't know | Don't know |
+| 3 | Photo, after a word from the founder | Photo, with a word from the founder | Photo, after an explanation | Photo, told it was a dummy | No bill |
+
+1. **All five got to the end by themselves**, apart from question 3. Nobody handed the phone to someone else.
+2. **Four of five didn't guess** when two bills looked the same. One chose the newer bill.
+3. **Question 3 is unclear.** Nobody gave it a clean answer. They took it as a request for a real bill of their own, and the screen offers nothing for "I don't have it now".
+4. **The prop hides a missing bill.** After "There was no bill" it counts that payment as settled: S5's month showed one open item, not two. That is the very gap our problem statement is about. The AI built it that way and saw it only in S5.
+
+**The prediction** was that all three would be done as asked. Right for question 1. At question 2, "I don't know" was the careful answer, and four gave it. Wrong for question 3.
+
+**What these sessions can't show:** whether owners would do this with their own payments, on their own phone, in a busy month. All five knew the founder already, and the founder spoke during at least four sessions.
