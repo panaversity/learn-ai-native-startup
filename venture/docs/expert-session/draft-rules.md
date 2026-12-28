@@ -43,7 +43,13 @@
 
 As passed on by the founder: rules 1 to 16 and 18 to 20 fit basic bookkeeping practice, rule 17 needs the change above for clients on cash books, and rule 20 means a referral to the accountant. The worker may only use approved rules.
 
-**This isn't an approval yet.** The answer was conditional, and three things are missing for each rule: the expert's own wording where theirs differs, a source, and a plain yes. So nothing has gone into `venture/ksor/`.
+**Later the same day** the founder pasted the accountant's written answer: a verdict and a source for each rule, and the sentence "I approve these 20 rules" (translated).
+
+- **Right as written:** 1, 2, 4, 5, 7, 8, 10 to 16, 18, 19 and 20. Rule 20 again with the note that these go to the accountant.
+- **Changed:** 3 (this wording confirmed, three days is acceptable), 6 (one payment for several clear documents may be allocated, otherwise ask) and 17 (cash books are an exception).
+- **Right, with an addition:** 9 (the basis must be written, and reviewed every quarter).
+
+The rules with these changes are in `venture/ksor/knowledge/rules/`. This sheet stays as the record of what was asked.
 
 ## Five questions to ask first
 

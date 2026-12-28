@@ -1,6 +1,6 @@
 # Review contract, version 1
 
-**DRAFT, not in force.** It rests on draft rules (`expert-session/draft-rules.md`), not approved ones. The expert edits it after approving the rules, and then signs. Four additions came back with the accountant's comments, as passed on by the founder on 2026-12-28; they are marked *(added)*.
+**DRAFT, not in force.** It rests on the twenty rules the accountant approved in writing on 2026-12-28 (`venture/ksor/knowledge/rules/`). It comes into force when the expert signs it. Four additions came back with the accountant's comments, as passed on by the founder on 2026-12-28; they are marked *(added)*.
 
 **What is reviewed:** one shop's month, prepared by the AI Worker, before the owner receives it.
 

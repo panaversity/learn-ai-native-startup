@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "build_id": "sha256:73f1f5ce82b15d8c84f3c18217f5c717cb377673e1429e4b67f2f3e320e48117",
+  "ksor_version": "0.0.71",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": "77af1b26e8af674812da01213cea58a06677d90f",
+  "dirty": true,
+  "as_of": "2026-12-28T11:46:31.893Z",
+  "drafts": "hidden",
+  "instance_sha256": "523f4327a0c2f55f021fa9e9eaa737d502aa5bf5ed2cfcd830de5814f8c53810",
+  "policy_sha256": "c1984d31a639bd383e585c8c750ad17b6b7df914e4294bbce5c75b03995069d2",
+  "people_sha256": "01755a5e3cf0b00cd93a6844a765547fff8c5e22e378098193e13044a9bb4721",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/01-exact-amount.md",
+      "sha256": "abbb599d448c288a7c97f9fd80ab9352b741d810132a40d27e486c5c59e752e2",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/02-same-currency.md",
+      "sha256": "993b2b3d0636451fbf0d15672c47584c4627e643fb32619b94052ed4bce43dcb",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/03-expected-payment-date.md",
+      "sha256": "1166187494ea3452ddc2810ea37fec02d98af34cb5e067a94962e4a41f7b56a8",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/04-reference-names-another.md",
+      "sha256": "bd276d5dc0c22425782eaac7d1c1f721fe7906920cb9b249f6ba0ae3b614bcb6",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/05-two-documents-fit.md",
+      "sha256": "defcf0757f4fe4ba6d0078f8a1c87873f392f08cebdee879ee5948433f777d02",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/06-one-payment-several-documents.md",
+      "sha256": "5f52d35ea26bb336ce562af53109f592ee663ac8313f5c7cdb418d1a9f686252",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/07-returned-payment.md",
+      "sha256": "7a18fa8102949f396e633de196001dc52800cef1d1d19db19acf09e3da6286f9",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/08-what-the-cost-was-for.md",
+      "sha256": "e1a3f9a35fa8c3dd5903ff84f561ff36d948887137ea7b640183c7f4ecee1f34",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/09-mixed-cost.md",
+      "sha256": "6015457be3ee827d0a45371b14eb2a43440f658105e878a37c28bc90c45a8399",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/10-personal-cost.md",
+      "sha256": "a6fc10f09a04314e3a94a02a5d7bd6c7b46abe84f3097dc53e7362fc48ec2f6e",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/11-owner-puts-money-in.md",
+      "sha256": "b995252a5e783c99302380e097140e8eb2cd9f3c314af3108f9d6706e8a65dca",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/12-stock-taken-home.md",
+      "sha256": "a37fc614b19b3b631969def1c7cf97ed47be97836a43640a70b65cd56132bea9",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/13-cash-withdrawal.md",
+      "sha256": "61ac92a49e15f86c4514830758b500cd353555d6a1c31b98339681af93cecd0c",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/14-no-receipt.md",
+      "sha256": "d1a156dd38b6474089ff8b47eab20a562cba3a35fd5d5e4656494034799a38fc",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/15-bank-balance-agrees.md",
+      "sha256": "2f8fb906278d8880ca01597f8b2c60feaa780fae2e67ac2bbcdb80acf3d9eda7",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/16-every-line-accounted-for.md",
+      "sha256": "580c69df76c940751e5c4ee2c95b796c2f9b008fa57a2e3b92954e0157184dc1",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/17-month-of-a-bill.md",
+      "sha256": "b0506e326a91b56d97b87b03b779ae599a1e76ffafe83251eabbcbbe82311fa4",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/18-duplicate-bill.md",
+      "sha256": "e301ae8974ff4dea1a67a9c7c0419a1411f5e551fd571dfd63c6dea3e2ba63f6",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/19-closed-month.md",
+      "sha256": "0eab679f62d993d9fb9d832f3a5d5fd92022c30516fe3a15386d8c6d4f29f594",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/20-refer-to-accountant.md",
+      "sha256": "294d05dc9a5ad60e2d38669aae01dd9492503f365903ae7555c9e5ac10c499c6",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "52b544be9a01c87c689f656917f8d4f819257cd0ccb6b28d0103493c2c22b398"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "242dda6b3c91a9190d744b17156b0ce18a7ae09f5afe8546e292627ec71de3da"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "00e704976d2abebad95604c366f13468ae13081584ef8132a4765a71f31bb007",
+      "files": 1
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 **Done when:** a qualified accountant has agreed to be our expert, twenty rules in their words are approved and admitted by `ksor build`, and they have signed the review contract.
 
-**Status on 2026-12-28:** the pair's hours, pay and last word are settled, and the founder passed on the accountant's first comments on the rules and the contract. Not finished and not tagged: no rule is approved, and the contract isn't signed.
+**Status on 2026-12-28:** the pair's hours, pay and last word are settled, and the founder passed on the accountant's first comments on the rules and the contract. Then came the accountant's written yes to all twenty, with a source for each. Not finished and not tagged: the founder has to record the approval, and the contract isn't signed.
 
 ## What was done, and by whom
 
@@ -34,9 +34,13 @@ In the real record `ksor build` stops with `ksor-record-empty`, which is right u
 ## Open, and only the founder can do it
 
 - [x] Get the accountant's yes, and the hours they can give: 2 to 3 a week, as the founder reports
-- [ ] One hour with the sheet: write their words, their examples (no names) and their sources
-- [ ] Give me your rough notes; the AI drafts one KSoR document per rule from them, as drafts
-- [ ] The expert approves each rule, then signs the review contract. Write here how they told you:
+- [x] The sheet, with the accountant's verdict and source for each rule. The examples are still our made-up ones, and most of the wording is the draft's, which the accountant marked right
+- [x] One KSoR document per rule, written by the AI from that answer, as drafts
+- [x] The expert approves each rule. How they told me: in writing on 2026-12-28, "I approve these 20 rules" (translated), under a verdict for each. The founder pasted it in the chat and keeps the original outside Git; the AI hasn't seen the original
+- [ ] The founder records that approval with `ksor approve`. The AI doesn't: it only rehearsed it on a copy, where all twenty were admitted
+- [ ] The expert signs the review contract
+- [ ] Ask the expert which law or standard is behind rules 10, 11, 12, 15, 17, 19 and 20. The answer says "law" or "standard" without naming one
+- [ ] Rule 6 is wider than the product, which still sends every payment for several documents to a person. That is the careful side, so it can wait
 - [x] Read `founders.md` and change what is wrong: hours, pay and the last word added on 2026-12-28
 
 ## Practice questions
