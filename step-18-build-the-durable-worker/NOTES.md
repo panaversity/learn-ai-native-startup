@@ -2,7 +2,7 @@
 
 **Done when:** a made-up shop's expense and month go from a message to posted entries through the governed door, a crash right after posting never posts twice, and both adapters pass one set of tests.
 
-**Status on 2026-12-22:** built and tested on this computer. Not deployed, and not tagged: a paid model run, Neon and the founder's own review are missing.
+**Status on 2026-12-28:** built on 2026-12-22 for the whole monthly close, and tested on this computer. The first slice is now missing bills only (step 17): it uses this worker and its door, and its own new parts aren't built. Not deployed, and not tagged: the founder's own review and a paid model run are missing. The rest of this page is as it was on 2026-12-22; later steps closed some of its gaps.
 
 ## What was built, in `venture/product/`
 
