@@ -2,7 +2,7 @@
 
 People using the prop in `venture/prototype/` while the founder watches. Anonymized, and written by the AI from the founder's notes; the AI wasn't there. What people **did** comes first, what they **said** second.
 
-**Two of five so far.**
+**Three of five so far.**
 
 The prediction, written before the first session: owners answer all three questions as asked, without getting stuck (`step-14-the-prototype-as-a-prop/NOTES.md`).
 
@@ -49,3 +49,23 @@ The owner went through to the end, where the screen said that one item is open a
 - Leaving one item open didn't bother them, as far as the notes say.
 
 **A flaw in the prop:** both owners read question 3 as asking for a real bill of their own. For the next sessions, hand over a sheet of paper as "the bill" for two of the three, and none for the third, and watch what they do.
+
+## S3: owner of a dairy, 2026-12-28
+
+Consent given, as the founder reports. Not noted: how long it took, whether this is the dairy of INT-12, and whether the sheet of paper planned after S2 was used.
+
+| Question | What they did |
+| --- | --- |
+| 1. What was this payment for? | **"Some of both"**, the first to choose it |
+| 2. Which bill did this customer pay? | "I don't know" |
+| 3. We need the bill for this payment | Stopped and asked the founder about this screen. The founder explained it, and then they took the photo (pretend) |
+
+They also asked something at the start, and the founder told them to do whatever made sense to them.
+
+**What they said:** nothing more was noted.
+
+**What this shows**
+
+- **Question 3 is the one that stops people:** three owners of three spoke up there, and nobody finished it without a word from the founder. That is a fault of the screen, whatever it says about lost bills.
+- Two of three said "I don't know" at question 2.
+- "Some of both" leaves the month waiting for a second question, how much of each, which the prop doesn't ask.
