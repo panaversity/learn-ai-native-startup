@@ -8,7 +8,7 @@ We keep the books of independent retailers with one to three shops, and close th
 - **Beachhead:** shops that already pay an outside bookkeeper, reached through that bookkeeper.
 - **Business model:** sell the finished close at a fixed monthly price, checked by a qualified expert. Not software the shop runs.
 - **Entry route:** native first; connect to other accounting systems later.
-- **Not yet:** a customer or revenue. Five talks so far, of which three count (`venture/evidence/interviews/`).
+- **Not yet:** a customer or revenue. Six talks so far, of which four count (`venture/evidence/interviews/`).
 
 Details and evidence: `venture/docs/vertical-decision.md`.
 
