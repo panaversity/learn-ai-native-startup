@@ -70,7 +70,7 @@ The AI made the design choices and wrote the code, under the founder's general g
 | --- | --- | --- |
 | Correctness | 9 | Real Postgres and the Workflows runtime; four deliberate breaks, all caught in the end |
 | Completeness | 8 | No Neon run, no email channel |
-| Founder's judgment | 2 | The mechanisms are the AI's choice |
+| Founder's judgment | 6 | The founder chose and explained the Workflow for missing bills. The other mechanisms are the AI's choice |
 
 ## Open, and only the founder can do it
 
