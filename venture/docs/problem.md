@@ -1,6 +1,6 @@
 # The problem
 
-**Version of 2026-12-22, written by the AI co-founder and accepted by the founder.** Nobody has been interviewed. Every number below is a guess, put there so that step 12 can prove it wrong.
+**Version of 2026-12-22, written by the AI co-founder and accepted by the founder.** Every number below was a guess, put there so that step 12 can prove it wrong. **After five talks (2026-12-28):** the founder keeps this version. The talks support a cost they can name, and contradict "more than ten days": all five had their books in 4 to 9 days ([synthesis 2](../evidence/interviews/synthesis-2.md)).
 
 ## 1. The problem statement (version 4)
 
