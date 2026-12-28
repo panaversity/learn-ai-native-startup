@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { baseCase, contribution, costOfJob, modelCostOf, sensitivity, validate } from "./model.ts";
+import { PKR_PER_USD, baseCase, contribution, costOfJob, modelCostOf, pakistanCase, sensitivity, validate } from "./model.ts";
 
 const copy = () => structuredClone(baseCase);
 
@@ -50,6 +50,12 @@ describe("cost of one closed month", () => {
     const input = copy();
     input.runtime.value = bad;
     expect(() => costOfJob(input)).toThrow(/runtime/);
+  });
+
+  it("costs a Pakistani review at PKR 1,875, with nothing but guesses", () => {
+    expect(costOfJob(pakistanCase).review * PKR_PER_USD).toBeCloseTo(1875, 6);
+    expect(pakistanCase.reviewMinutes.label).toBe("guessed");
+    expect(pakistanCase.reviewerPerHour.label).toBe("guessed");
   });
 
   it("puts the largest effect first in the sensitivity table", () => {

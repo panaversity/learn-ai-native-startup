@@ -4,6 +4,8 @@
 
 **First market: Pakistan, one city first.** The founder's choice: shopkeepers can be found there, and the accountant knows its law.
 
+**Price since 2026-12-28:** the founder set PKR 6,000 a month ([first price](first-price.md)), not the 10,000 assumed below. At that price the three sizes shrink to 60%: ten shops are PKR 720,000 a year, 13,731 shops about PKR 0.99 billion, and all retail shops about PKR 200 billion.
+
 ## 1. Competitors in four tiers
 
 | Tier | Who | Serves | How they charge | Why they win and we don't |

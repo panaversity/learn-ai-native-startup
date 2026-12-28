@@ -35,6 +35,17 @@ export const baseCase: Job = {
   reviewerPerHour: guess(40),
 };
 
+// Interbank rate of 2026-12-22, as published by the State Bank of Pakistan.
+export const PKR_PER_USD = 276.15;
+
+// The founder sent 30 to 45 minutes and PKR 2,000 to 2,500 an hour as an estimate.
+// The careful end of both is used. Guessed until an accountant is timed on a real close.
+export const pakistanCase: Job = {
+  ...baseCase,
+  reviewMinutes: guess(45),
+  reviewerPerHour: guess(2500 / PKR_PER_USD),
+};
+
 function inputsOf(job: Job): [string, Input][] {
   return [
     ...job.work.flatMap((w): [string, Input][] => [

@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **11 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **12 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -12,7 +12,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **11 of 51 steps
 | 4. Building Universal AI Applications | 29 of 29 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 4 of 4 | 100% |
 | 6. Product-Market Fit | missing |  |
-| 7. Unit Economics, Pricing and Growth | missing |  |
+| 7. Unit Economics, Pricing and Growth | 10 of 10 | 100% |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
 
 ## By objective
@@ -48,8 +48,8 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **11 of 51 steps
 | 5.3 Real People, Privacy and Honest Evidence | 4 of 4 | 100% |
 | 6.1 Measures Before Launch | missing |  |
 | 6.2 Pilots and the Product-Market Fit Verdict | missing |  |
-| 7.1 Pricing per Result and Getting Paid | missing |  |
-| 7.2 Unit Economics | missing |  |
+| 7.1 Pricing per Result and Getting Paid | 8 of 8 | 100% |
+| 7.2 Unit Economics | 2 of 2 | 100% |
 | 7.3 Channels and Go-to-Market | missing |  |
 | 7.4 The Financial Model and the Company Story | missing |  |
 | 8.1 The Founder Bottleneck and Operations on Workers | missing |  |
@@ -70,7 +70,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **11 of 51 steps
 | 10 | 10 of 10 | 100% |  |  |
 | 11 | 10 of 10 | 100% |  |  |
 | 12 | 10 of 10 | 100% |  |  |
-| 13 | missing | | | |
+| 13 | 10 of 10 | 100% |  |  |
 | 14 | missing | | | |
 | 15 | missing | | | |
 | 16 | missing | | | |

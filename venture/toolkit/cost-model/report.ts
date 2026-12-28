@@ -1,10 +1,14 @@
-// Why: prints the figures that first-price.md quotes. Run: node report.ts [price]
-import { baseCase, contribution, costOfJob, modelCostOf, sensitivity } from "./model.ts";
+// Why: prints the figures that first-price.md quotes, in Pakistani rupees.
+// Run: node report.ts [price] [review minutes]
+import { PKR_PER_USD, contribution, costOfJob, modelCostOf, pakistanCase, sensitivity } from "./model.ts";
 
-const price = Number(process.argv[2] ?? 200);
-const usd = (n: number) => n.toFixed(2);
-for (const w of baseCase.work) console.log(w.name.padEnd(20), usd(modelCostOf(w)));
-const c = costOfJob(baseCase);
-console.log(`model ${usd(c.model)} | runtime ${usd(c.runtime)} | review ${usd(c.review)} | total ${usd(c.total)}`);
-console.log(`price ${usd(price)} | contribution ${usd(contribution(baseCase, price))}`);
-console.table(sensitivity(baseCase, price).map((r) => ({ input: r.input, half: usd(r.atHalf), double: usd(r.atDouble) })));
+const pkr = (usd: number) => Math.round(usd * PKR_PER_USD);
+const price = Number(process.argv[2] ?? 6000) / PKR_PER_USD;
+const job = structuredClone(pakistanCase);
+if (process.argv[3]) job.reviewMinutes.value = Number(process.argv[3]);
+
+for (const w of job.work) console.log(w.name.padEnd(20), pkr(modelCostOf(w)));
+const c = costOfJob(job);
+console.log(`model ${pkr(c.model)} | runtime ${pkr(c.runtime)} | review ${pkr(c.review)} | total ${pkr(c.total)}`);
+console.log(`price ${pkr(price)} | contribution ${pkr(contribution(job, price))}`);
+console.table(sensitivity(job, price).map((r) => ({ input: r.input, half: pkr(r.atHalf), double: pkr(r.atDouble) })));

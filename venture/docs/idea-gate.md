@@ -9,7 +9,7 @@
 | **The problem is real and specific** | Five owners who pay an accountant; four gave a missing amount (`synthesis-2.md`) | Five talks from one day. None had late books, and nobody was asked what the missing money turned out to be | **open:** for the founder to judge at step 15 |
 | **The solution fits the problem we found** | A concept and a prop, `solution-concept.md` | Both answer what we assumed. No one has used the prop | **not passed:** no sessions |
 | **Enough signal to build** | None | Nobody has agreed to anything, and no accountant has committed | **not passed** |
-| **A price that could leave a margin** | The cost model runs, `first-price.md` | Its most important lines are guesses: what an owner pays, and what a review costs | **not passed:** no price from a buyer |
+| **A price that could leave a margin** | PKR 6,000, from what five owners pay; PKR 3,384 left on paper, `first-price.md` | What a review costs is a guess, and an owner may have to pay us on top of their accountant | **open:** no price from a buyer |
 
 ## 2. The exit questions
 
