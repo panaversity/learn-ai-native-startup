@@ -20,7 +20,7 @@ The AI wrote the architecture, scope, spec, permission request and session files
 
 ## Checks
 
-- `spec.md` part 1, the first slice, has 13 failure cases, written before any code for it. Part 2, the close, has 17, including all eight the step names.
+- `spec.md` part 1, the first slice, has 15 failure cases, written before any code for it. Part 2, the close, has 17, including all eight the step names.
 - `CLAUDE.md` is under 120 lines.
 - Each part is marked slice or later, with its step.
 - One idea, a cash-flow forecast, was refused by the evidence rule and logged.
@@ -38,7 +38,7 @@ The AI wrote the architecture, scope, spec, permission request and session files
 - [x] Choose the slice again after the interviews: **3, missing bills only** (on 2026-12-22 it was 1, the signed monthly close)
 - [x] Say why: the smallest and most direct for one or two shops, and it works with the accountant instead of repeating their work
 - [x] Choose how we learn that a bill is missing: the bank statement and a daily message to the owner
-- [ ] Choose how often the owner sends the statement
+- [x] Choose how often the owner sends the statement: once a week
 - [ ] Name one thing in `architecture.md` you would draw differently, or say why none
 - [ ] The accountant answers the five questions at the end of `spec.md`
 - [ ] Send the permission request to pilot customers, once there are any

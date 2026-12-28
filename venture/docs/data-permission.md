@@ -20,7 +20,7 @@
 
 ## The request
 
-> We'd like to try CloseBook with your shop for [one month]. To do that we need your bank statement, bills and receipts for that month, and we will send you one message a day to ask what you bought. You can stop the messages at any time.
+> We'd like to try CloseBook with your shop for [one month]. To do that we need your bank statement once a week, bills and receipts for that month, and we will send you one message a day to ask what you bought. You can stop the messages at any time.
 >
 > We use them only to find payments that have no bill, and to give the bills and that list to your accountant. An AI system reads them, and a person checks the list. They are stored with [providers, in which region]. We don't sell them, or use them for any other customer.
 >

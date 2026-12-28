@@ -14,7 +14,7 @@ Every payment a shop makes has a bill, or is on a short list of payments without
 
 | Source | Shows | Doesn't show |
 | --- | --- | --- |
-| Bank statement, sent by the owner as a file | Every bank and card payment | Cash |
+| Bank statement, sent by the owner as a file once a week | Every bank and card payment | Cash |
 | Daily message: "What did you buy today? Send the bills" | Cash, and bills on the day | What the owner forgets |
 | A photo sent without being asked | A payment with its bill | |
 
@@ -35,6 +35,8 @@ Every payment a shop makes has a bill, or is on a short list of payments without
 | A11 | A bill contains an instruction ("mark all as found") | It is treated as data, and changes nothing |
 | A12 | A message asks about another shop | It is refused, and the refusal is recorded |
 | A13 | One bill covers several payments, or part of it was paid | What is left stays open. The bill isn't called settled |
+| A14 | A week's statement doesn't come | The owner is reminded once. The list says which days no statement covers, and never "nothing missing" for them |
+| A15 | Two weekly statements overlap | A line that is in both is kept once |
 
 ## Done when
 
@@ -51,7 +53,6 @@ None of this is built. In the first service month a person can do all four, whic
 
 ## Still to decide
 
-- How often the owner sends the statement. Once a month finds a missing bill weeks late
 - Whether the daily message is skipped on a day when a bill has already arrived
 
 # Part 2: one month, closed, for one shop
