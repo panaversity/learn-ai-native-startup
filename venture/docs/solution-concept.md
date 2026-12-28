@@ -6,7 +6,7 @@
 
 **A missing bill keeps the month open.** The fifth owner tapped "There was no bill", and the prop counted that payment as settled. It hid the very gap that our problem is about. Now it counts as open, and the screen says that the accountant will look at it. The founder approved this one change and wanted no other for now.
 
-**Seen, and left as it is by the founder's choice:** the screen that asks for a bill isn't clear. All five stopped or spoke up there, and nobody was offered "I don't have it now". It's the first thing to test again with real payments.
+**Seen, and left as it is by the founder's choice:** the screen that asks for a bill isn't clear. The founder had to say something in at least four of five sessions, and nobody was offered "I don't have it now". It's the first thing to test again with real payments.
 
 **What held up:** four of five said "I don't know" when two bills looked the same, instead of guessing.
 

@@ -2,7 +2,7 @@
 
 **Done when:** five people from the target profile have used the prop while I watched, and at least one thing in the solution concept changed because of what they did.
 
-**Status on 2026-12-28:** the founder has written a prediction, and the screen is now in Roman Urdu and rupees. All five sessions are done (`venture/evidence/prototype-sessions.md`).
+**Status on 2026-12-28:** done. Five sessions (`venture/evidence/prototype-sessions.md`), one change that came from watching, and version 2 of the concept.
 
 **Status on 2026-12-22:** the prop is ready. No session has happened, so `prototype-sessions.md` doesn't exist yet. Not tagged.
 
@@ -50,5 +50,5 @@ I would try to improve it, and get more explanation from the clients.
 ## Reflection
 
 - What I learned: a prototype needs only one core interaction, with made-up data, and the real signal is what a person does, not what they say.
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What was hard and how I got past it: people asked questions at the screen about the bill, and I had to stay quiet. I noted what they did instead of answering. *(The AI's note: by the founder's own session notes, they did say something there in at least four of five, mostly that it was a dummy. Staying quiet was the aim, and it was hard.)*
+- What I will learn next on my own: how people get to the core interaction without any help.
