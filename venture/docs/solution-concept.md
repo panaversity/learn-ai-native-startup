@@ -1,6 +1,14 @@
 # Solution concept
 
-**Version 1, 2026-12-22, by the AI co-founder.** It was written from guesses, before any interview, and doesn't yet follow version 5 of the problem: bills that go missing. Version 2 comes after five people have used the prop.
+**Version 2, 2026-12-28, after five people used the prop** ([sessions](../evidence/prototype-sessions.md)). Version 1 was written by the AI on 2026-12-22 from guesses, before any interview.
+
+## What changed after watching people
+
+**A missing bill keeps the month open.** The fifth owner tapped "There was no bill", and the prop counted that payment as settled. It hid the very gap that our problem is about. Now it counts as open, and the screen says that the accountant will look at it. The founder approved this one change and wanted no other for now.
+
+**Seen, and left as it is by the founder's choice:** the screen that asks for a bill isn't clear. All five stopped or spoke up there, and nobody was offered "I don't have it now". It's the first thing to test again with real payments.
+
+**What held up:** four of five said "I don't know" when two bills looked the same, instead of guessing.
 
 ## The solution
 

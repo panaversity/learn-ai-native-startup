@@ -18,6 +18,10 @@
 
 **What would show it wrong,** as the AI reads it: someone guesses at question 2, where the two bills can't be told apart; puts off question 3 or says there was no bill; or asks for help.
 
+## The change that came from watching
+
+"There was no bill" now leaves the payment open. The AI had built it as settled, and the fifth session showed the mistake. Checked in a browser: that answer gives one open item, together with an "I don't know" two, and a photo with no other doubt none.
+
 ## Checks
 
 Run in a browser at phone size: all three questions can be answered, "Go back" works, an "I don't know" keeps the month open, nothing runs off the side, and there were no errors.
@@ -35,7 +39,7 @@ Run in a browser at phone size: all three questions can be answered, "Go back" w
 - [x] My predictions, before the first session: what will each person do at questions 1, 2 and 3?
 - [x] Five real sessions, each starting with consent
 - [x] Give the AI the anonymized notes; it writes the session file
-- [ ] Choose what changes in the concept; the AI then writes version 2
+- [x] Choose what changes in the concept: a missing bill stays open (version 2)
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
 - [x] What you would do differently
 
@@ -45,6 +49,6 @@ I would try to improve it, and get more explanation from the clients.
 
 ## Reflection
 
-- What I learned:
+- What I learned: a prototype needs only one core interaction, with made-up data, and the real signal is what a person does, not what they say.
 - What was hard and how I got past it:
 - What I will learn next on my own:

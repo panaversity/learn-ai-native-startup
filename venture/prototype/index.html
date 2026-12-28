@@ -33,7 +33,7 @@
     { ask: "Gahak ne kaunse bill ke paise diye?", amount: "Rs 45,000 aaye", detail: "11 November, bank transfer, message: \"shukriya\"",
       options: ["Bill 10: Rs 45,000, 27 October ka", "Bill 104: Rs 45,000, 3 November ka"], unsure: "Mujhe nahi pata" },
     { ask: "Is payment ka bill chahiye", amount: "Rs 28,500 gaye", detail: "14 November, bank transfer, maal wale supplier ko",
-      options: ["Bill ki photo lein (sirf dikhawa)", "Bill mila hi nahi tha"], unsure: "Baad mein dhoond kar dunga" },
+      options: ["Bill ki photo lein (sirf dikhawa)", "Bill mila hi nahi tha"], unsure: "Baad mein dhoond kar dunga", missing: "Bill mila hi nahi tha" },
   ];
   const answers = [];
   const app = document.getElementById("app");
@@ -80,7 +80,7 @@
   }
 
   function finish() {
-    const open = questions.filter((q, i) => answers[i] === q.unsure).length;
+    const open = questions.filter((q, i) => answers[i] === q.unsure || answers[i] === q.missing).length;
     const list = el("ul");
     questions.forEach((q, i) => list.append(el("li", `${q.amount}: ${answers[i]}`)));
     show(
