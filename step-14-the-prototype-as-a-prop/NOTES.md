@@ -4,8 +4,6 @@
 
 **Status on 2026-12-28:** done. Five sessions (`venture/evidence/prototype-sessions.md`), one change that came from watching, and version 2 of the concept.
 
-**Status on 2026-12-22:** the prop is ready. No session has happened, so `prototype-sessions.md` doesn't exist yet. Not tagged.
-
 ## What was done, and by whom
 
 - The AI wrote version 1 of `solution-concept.md`, chose the core interaction and built the one-page prop with made-up data.
@@ -31,7 +29,7 @@ Run in a browser at phone size: all three questions can be answered, "Go back" w
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Smallness | 9 | One file, one interaction |
-| Clarity | 8 | Not yet seen by a real owner |
+| Clarity | 6 | Questions 1 and 2 worked; question 3 needed a word from the founder |
 | Evidence | 6 | Five sessions, but the founder had to speak at question 3 in at least four |
 
 ## Open, and only the founder can do it
