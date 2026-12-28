@@ -67,6 +67,10 @@ These come from the accountant's own answers on 2026-12-28, passed on by the fou
 
 **Our** accountant, only for a doubtful or a large bill, and at once (the founder, 2026-12-28). Doubtful is a possible duplicate, a mismatch or a missing photo. Everything else is seen in the monthly list.
 
+## What runs it
+
+A Workflow, one per shop and week (the founder, 2026-12-28): match, ask, remind twice, make the list. A bill that arrives wakes it. Its ID is built from the shop and the week, so starting it twice starts it once.
+
 ## Still to decide
 
 - The amount that makes a bill large. The accountant sets it, and until then no bill is passed over for being small

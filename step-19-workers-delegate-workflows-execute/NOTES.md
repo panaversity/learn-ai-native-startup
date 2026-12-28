@@ -2,7 +2,7 @@
 
 **Done when:** a shop's month closes from start to signed as one durable process that starts once, waits days for people, survives a crash, and leaves a case file a new worker can pick up.
 
-**Status on 2026-12-22:** built and tested on this computer with a made-up shop. Not deployed, and not tagged: the run on a Neon `dev` branch and the founder's own part are missing.
+**Status on 2026-12-28:** built and tested on 2026-12-22 for the whole monthly close, with a made-up shop. The founder chose a Workflow for the smaller slice too, and that one isn't built. The founder's part is done. The run on a Neon `dev` branch is missing. Not deployed.
 
 ## What was built, in `venture/product/`
 
@@ -18,7 +18,7 @@
 - **The case file** (`src/closing/case-file.ts`, `migrations/002_process.sql`) is append-only. The code decides each record's origin; the worker's own notes are always `inferred`.
 - **The bank feed door** (`/events/<company>/bank-feed`) checks a signature made with that company's own key, no older than five minutes.
 
-The AI made the design choices and wrote the code, under the founder's general go-ahead. The step asks the founder to choose the mechanisms first, so this part is still open below.
+The AI made the design choices and wrote the code, under the founder's general go-ahead. The step asks the founder to choose the mechanisms first, which they did on 2026-12-28, after it was built.
 
 **The process ID** is `company_<id>_close_<yyyy-mm>_<run>`. Cloudflare allows no colons in it. The run number lets a month that was sent back start again.
 
@@ -74,14 +74,22 @@ The AI made the design choices and wrote the code, under the founder's general g
 
 ## Open, and only the founder can do it
 
-- [ ] Choose a mechanism for each job yourself, compare with the table above, and argue one of them
+- [x] Choose the mechanism yourself, for the search for missing bills: a Workflow, against the worker or a daily schedule. The other rows of the table are the AI's choices
 - [ ] A Neon `dev` branch, and one full run on it
-- [ ] Explain in your own words why starting a close twice starts it once
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] Explain in your own words why starting a close twice starts it once
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
+- [x] What you would do differently
+
+## Why starting twice starts it once, in the founder's words
+
+Every job's ID is made from the shop and the month, such as `company_ali_close_2026-12_1`. When it is started again with the same ID, the system finds the process that is already there and doesn't make a new one. So the second start becomes a lookup, not a second close.
+
+## What I would do differently
+
+I would put work that takes days, such as reminders and the list, into a Workflow from the start, and not leave it to the worker's chat memory.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: a stable ID for each process, from the shop and the month, makes a second start harmless. With an outbox, the change in the database and the event happen together.
+- What was hard and how I got past it: understanding where a workflow goes on after a crash. So I read the run history (retries, waiting, not started) as evidence.
+- What I will learn next on my own: checking a webhook's signature, and corrections in a case file that supersede and never edit or delete.

@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **17 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **18 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,7 +9,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **17 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 25 of 25 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 55 of 55 | 100% |
+| 4. Building Universal AI Applications | 65 of 65 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 7 of 7 | 100% |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
@@ -33,8 +33,8 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **17 of 51 steps
 | 4.2 How AI Workers, Skills and MCP Work | 18 of 18 | 100% |
 | 4.3 Foundation, Architecture and Scope on the Reference Stack | 13 of 13 | 100% |
 | 4.4 Durable Workers on Pi Durable and Durable Objects | 8 of 8 | 100% |
-| 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
-| 4.6 The Three Governed Records | 6 of 6 | 100% |
+| 4.5 Business Processes on Workflows, Queues and Cron Triggers | 7 of 7 | 100% |
+| 4.6 The Three Governed Records | 9 of 9 | 100% |
 | 4.7 Multi-Tenant Data on Neon and Better Auth | 7 of 7 | 100% |
 | 4.8 The Product as an MCP Connector | missing |  |
 | 4.9 MCP Apps and Generative UI | missing |  |
@@ -76,7 +76,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **17 of 51 steps
 | 16 | 10 of 10 | 100% |  |  |
 | 17 | 10 of 10 | 100% |  |  |
 | 18 | 10 of 10 | 100% |  |  |
-| 19 | missing | | | |
+| 19 | 10 of 10 | 100% |  |  |
 | 20 | missing | | | |
 | 21 | missing | | | |
 | 22 | missing | | | |
