@@ -1,6 +1,6 @@
 # Interview guide
 
-**Who wrote it:** the step asks the founder to write this first by hand. The founder asked the AI to do it, so version 1 and the audit are both the AI's. Read it aloud once, and change every question you wouldn't ask in your own words.
+**Who wrote it:** the step asks the founder to write this first by hand. The founder asked the AI to do it, so version 1 and the audit are both the AI's. On 2026-12-28 the founder wrote eight questions of their own for shop owners, below. They are the ones to use.
 
 **Length:** 20 minutes. **Rule:** don't mention our idea. If they ask, say you'll tell them at the end.
 
@@ -26,7 +26,29 @@ Written on 2026-12-28 in Roman Urdu, after reading the AI's guide below, so it i
 | 8 | Two questions in one, and people answer only the last | Ask about the payment, wait, then ask about the change |
 | Missing | Nothing asks for a cost in the last year, and the first kill criterion needs it | Add question 7 of the AI's version below |
 
-## For a shop owner
+## The founder's own eight questions, for a shop owner
+
+Written by the founder on 2026-12-28, after using version 1, and translated by the AI.
+
+1. What is your shop, and who looks after the books: you, or someone from outside?
+2. The last month whose books were finished: how did it go from the start? What did you do first, and then?
+3. How many days did that month's books take to be ready?
+4. What did you do yourself, and how long did it take?
+5. What took the most time? Where did you get stuck?
+6. The last bill that went missing: had anyone photographed or sent it? What did you do?
+7. When did you last deal with your tax, and what did you need from the books for it?
+8. What did you pay for the books last month, and to whom? When did you last change how it is done, and why?
+
+**The AI's audit of these eight**
+
+| Question | What the AI found | Suggestion |
+| --- | --- | --- |
+| All | About the past, none names our idea, none leads | Keep |
+| 8 | Two questions in one; people answer only the first | Ask about the money, wait, then ask about the change |
+| Missing | Nothing asks what a mistake cost, and assumption 1 needs that | Add: "In the last year, did a problem in the books cost you anything?" |
+| Missing | No way to the next talk | End with: "Who else deals with this and might talk to me?" |
+
+## Version 1, for a shop owner, by the AI
 
 1. Tell me about your shop. Who deals with the bills and the bank?
 2. Think of the last month your books were finished. Walk me through it from the start. *(A1)*
