@@ -61,7 +61,7 @@ A page of our own, with a sign-in as the shop's reviewer. The founder added it o
 - Always needs a bill: cash purchases, supplier payments and large costs
 - Until its bill arrives, a payment is an open item, and isn't confirmed as an expense
 
-These come from answers that the founder passed on as the accountant's. **They are drafts, not approved rules.** "Small" and "large" still need an amount.
+These come from the accountant's own answers on 2026-12-28, passed on by the founder. **They are drafts until the accountant approves them as rules.** "Small" and "large" still need an amount.
 
 ## Still to decide
 

@@ -40,7 +40,7 @@ The AI wrote the architecture, scope, spec, permission request and session files
 - [x] Choose how we learn that a bill is missing: the bank statement and a daily message to the owner
 - [x] Choose how often the owner sends the statement: once a week
 - [x] Name one thing in `architecture.md` you would draw differently: a screen with the list for the shop's accountant now, and Claude and ChatGPT later
-- [ ] The accountant checks the failure cases in `spec.md`. Three answers about missing bills came through the founder on 2026-12-28. They use our own words in places, such as "reported", so whose words they are is still to be confirmed
+- [ ] The accountant checks the failure cases in `spec.md`. Three answers about missing bills came through the founder on 2026-12-28, who confirms that the accountant gave them. The cases themselves are still unread
 - [ ] Send the permission request to pilot customers, once there are any
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
 - [x] What you would do differently
