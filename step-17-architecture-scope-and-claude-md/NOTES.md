@@ -2,7 +2,7 @@
 
 **Done when:** a new session can read the files and know what to build, what to refuse and how the parts fit; the accountant has checked the failure cases; and each pilot customer has given written permission, or been asked for it.
 
-**Status on 2026-12-28:** all files were written on 2026-12-22, before the interviews. The Idea gate has since chosen a service first, and the problem is now money and bills that go missing. So the slice is asked again. Step 16 waits for an API key and stays untagged. Not finished and not tagged.
+**Status on 2026-12-28:** all files were written on 2026-12-22, before the interviews. The Idea gate has since chosen a service first, and the problem is now money and bills that go missing. So the founder chose a smaller first slice, and scope, spec, architecture and the permission text follow it. Step 16 waits for an API key and stays untagged. Not finished and not tagged.
 
 ## The candidate slices
 
@@ -20,7 +20,7 @@ The AI wrote the architecture, scope, spec, permission request and session files
 
 ## Checks
 
-- `spec.md` has 17 failure cases, including all eight the step names. It rests on draft rules, and it says so.
+- `spec.md` part 1, the first slice, has 13 failure cases, written before any code for it. Part 2, the close, has 17, including all eight the step names.
 - `CLAUDE.md` is under 120 lines.
 - Each part is marked slice or later, with its step.
 - One idea, a cash-flow forecast, was refused by the evidence rule and logged.
@@ -37,7 +37,8 @@ The AI wrote the architecture, scope, spec, permission request and session files
 
 - [x] Choose the slice again after the interviews: **3, missing bills only** (on 2026-12-22 it was 1, the signed monthly close)
 - [x] Say why: the smallest and most direct for one or two shops, and it works with the accountant instead of repeating their work
-- [ ] Choose how we learn that a bill is missing
+- [x] Choose how we learn that a bill is missing: the bank statement and a daily message to the owner
+- [ ] Choose how often the owner sends the statement
 - [ ] Name one thing in `architecture.md` you would draw differently, or say why none
 - [ ] The accountant answers the five questions at the end of `spec.md`
 - [ ] Send the permission request to pilot customers, once there are any

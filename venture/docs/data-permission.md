@@ -1,6 +1,6 @@
 # Data and permission
 
-**Version 1, 2026-12-22, a draft.** There are no pilot customers, so **no permission has been asked for or given**. A qualified adviser must check this text for the country we start in.
+**Version 2, 2026-12-28, a draft.** There are no pilot customers, so **no permission has been asked for or given**. A qualified adviser must check this text for the country we start in.
 
 ## What the slice touches
 
@@ -10,6 +10,7 @@
 | Invoices, bills, receipts | Evidence for each entry | R2 and Neon | The same | The same |
 | Names of customers and suppliers in those papers | They come with the documents | The same | The same | The same |
 | Names, emails and numbers of the shop's users | Sign-in and messages | Neon | The shop, and us | While a member, then deleted |
+| The owner's daily answers about what they bought | To find cash payments without a bill | Neon | The shop, its accountant, us for support | While a customer |
 | Messages with the worker | To carry out the request | Durable Objects | The sender, and us for support | 12 months |
 | Decisions and approvals | To show who decided what | Neon | The shop, its reviewer | With the books |
 
@@ -19,9 +20,9 @@
 
 ## The request
 
-> We'd like to try CloseBook with your shop for [one month]. To do that we need your bank statement, invoices, bills and receipts for that month.
+> We'd like to try CloseBook with your shop for [one month]. To do that we need your bank statement, bills and receipts for that month, and we will send you one message a day to ask what you bought. You can stop the messages at any time.
 >
-> We use them only to prepare your books. An AI system reads them, and a qualified accountant checks the result. They are stored with [providers, in which region]. We don't sell them, or use them for any other customer.
+> We use them only to find payments that have no bill, and to give the bills and that list to your accountant. An AI system reads them, and a person checks the list. They are stored with [providers, in which region]. We don't sell them, or use them for any other customer.
 >
 > You can stop at any time and ask for a copy, or for deletion, except for what the law makes us keep.
 >

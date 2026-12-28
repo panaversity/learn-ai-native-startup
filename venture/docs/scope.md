@@ -1,8 +1,20 @@
 # Scope of the MVP
 
-**Version 1, 2026-12-22, drafted by the AI co-founder.** Checked again on 2026-12-28, after five interviews and the Idea gate: the talks support items 3 and 4 best, because money and bills go missing. Nobody complained about late books, so items 6 and 7 rest on less. Whether the first slice changes is the founder's decision, and is open.
+**Version 2, 2026-12-28, drafted by the AI co-founder on the founder's two decisions:** the first slice is missing bills, and we find them from the bank statement and a daily message. *(Version 1, 2026-12-22, was the whole signed close.)* Checked again on 2026-12-28, after five interviews and the Idea gate: the talks support items 3 and 4 best, because money and bills go missing. Nobody complained about late books, so items 6 and 7 rest on less. So the first slice became smaller.
 
-## It does
+## The first slice: missing bills
+
+1. The owner sends a photo of a bill on WhatsApp when they pay
+2. A daily message asks what was bought, so that cash payments are noted too
+3. The bank statement shows every payment from the account
+4. Each payment is matched to its bill, and the owner is reminded of a payment that has none
+5. The shop's own accountant gets the bills, and a list of the payments still without one
+
+**It doesn't** sort costs into categories, close or sign the month, record anything in the books, or take the accountant's place.
+
+## Built already, and waiting
+
+The items below were built before the interviews. They stay, tested, and aren't part of the first offer. A shop gets them only when the evidence rule is met.
 
 1. Takes one shop's month of bank lines and documents, in one currency
 2. Matches what is certain, and suggests a category for the rest, with its reason

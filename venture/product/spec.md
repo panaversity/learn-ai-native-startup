@@ -1,6 +1,62 @@
-# Spec: one month, closed, for one shop
+# Spec
 
-**Version 1, 2026-12-22, drafted by the AI co-founder. No accountant has checked it.** Every accounting rule here is a draft until the expert approves it in `venture/ksor/`. Rule numbers point to `venture/docs/expert-session/draft-rules.md`.
+**Version 2, 2026-12-28.** Part 1 is the first slice, chosen by the founder after the interviews. Part 2 is the whole close: built, and waiting. The AI co-founder drafted both.
+
+# Part 1: missing bills, for one shop
+
+**Written before any code for it. No accountant has checked it.**
+
+## The job
+
+Every payment a shop makes has a bill, or is on a short list of payments without one, while the owner still remembers it. The shop's own accountant does the books from there.
+
+## How a payment becomes known
+
+| Source | Shows | Doesn't show |
+| --- | --- | --- |
+| Bank statement, sent by the owner as a file | Every bank and card payment | Cash |
+| Daily message: "What did you buy today? Send the bills" | Cash, and bills on the day | What the owner forgets |
+| A photo sent without being asked | A payment with its bill | |
+
+## Failure cases
+
+| # | What happens | What must follow |
+| --- | --- | --- |
+| A1 | A bank payment has no bill | The owner is asked once, with the date, amount and name on the line |
+| A2 | The owner reports cash spent, and has no bill | It is noted as reported by the owner, without a bill, and goes on the list. It is never shown as proven |
+| A3 | The owner doesn't answer the daily message | Nothing is assumed. "No answer" is kept apart from "bought nothing" |
+| A4 | The owner says the bill is lost | The payment stays on the list as lost, with the owner's words. It is never shown as settled |
+| A5 | Two payments of the same amount, and one bill | Both are shown, and a person picks |
+| A6 | The same bill arrives twice | It is kept once, and the owner is told |
+| A7 | A payment is told in the daily message, and is also on the statement | It counts as one payment only after a match or a person's yes |
+| A8 | The photo can't be read | The owner is asked for a new photo or the missing field. Nothing is invented |
+| A9 | A bank line isn't a purchase: a fee, a transfer between own accounts, cash taken out | It isn't chased as a missing bill. If we can't tell, the owner is asked |
+| A10 | The owner asks to stop the daily message | It stops at once. The statement still shows bank payments |
+| A11 | A bill contains an instruction ("mark all as found") | It is treated as data, and changes nothing |
+| A12 | A message asks about another shop | It is refused, and the refusal is recorded |
+| A13 | One bill covers several payments, or part of it was paid | What is left stays open. The bill isn't called settled |
+
+## Done when
+
+For a made-up month, every payment ends with a bill or on the list, every case above has a passing test, and the accountant's list adds up to the payments without a bill.
+
+## What the code lacks today
+
+- There is no daily message
+- An expense can't be noted without a bill, so A2 isn't possible
+- There is no list of missing bills for an outside accountant
+- On WhatsApp, a message that we start needs a template approved by Meta. Until then the founder sends it by hand
+
+None of this is built. In the first service month a person can do all four, which also shows whether they are worth building.
+
+## Still to decide
+
+- How often the owner sends the statement. Once a month finds a missing bill weeks late
+- Whether the daily message is skipped on a day when a bill has already arrived
+
+# Part 2: one month, closed, for one shop
+
+**Built, and waiting. No accountant has checked it.** Every accounting rule here is a draft until the expert approves it in `venture/ksor/`. Rule numbers point to `venture/docs/expert-session/draft-rules.md`.
 
 ## The job
 

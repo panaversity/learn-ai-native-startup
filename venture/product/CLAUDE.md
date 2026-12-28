@@ -2,7 +2,7 @@
 
 The one codebase the company runs. Company rules: `venture/CLAUDE.md`.
 
-- **The slice:** one shop's month, from bank lines to a close an accountant signed, plus telling it an expense and asking it a question.
+- **The first slice:** missing bills. Find each payment without a bill, from the bank statement and a daily message, and ask the owner for it. The shop's own accountant does the books. The signed monthly close is built, and waits.
 - **What to build:** `spec.md`. **What not to build:** `venture/docs/scope.md`. **How the parts fit:** `docs/architecture.md`.
 - **Each session:** start from `docs/sessions/template.md`, end with an entry in `docs/sessions/log.md`. **What we promise customers:** `venture/docs/security/`.
 

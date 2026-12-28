@@ -2,6 +2,20 @@
 
 **Version 1, 2026-12-22.** The step asks the founder to sketch this first. The founder left it to the AI, so this is the academy's reference design filled in for CloseBook. "Slice" means built in the MVP.
 
+**The first slice, 2026-12-28.** The founder made the first offer smaller: missing bills only. It uses the parts below, and leaves the rest built and waiting.
+
+| Layer | What missing bills uses |
+| --- | --- |
+| Channels | WhatsApp for photos, the daily message and reminders. Our own page for the bank file |
+| 1. Faces | The AI Worker, for the owner. The MCP server, for asking what is missing in Claude or ChatGPT |
+| 2. Core | The matching code and `ask_owner`. New: the daily message, a payment noted without a bill, and the list |
+| 3. Trust | All of it |
+| 4. Data | Neon, and R2 for the photos |
+
+- **KSoR:** the matching rules, 1 to 7. Nothing on categories or closing.
+- **SSoR:** per payment, what the bank showed, what the owner said, what was asked, and what is open. The owner's word is `reported`, a bank line `observed`.
+- **DSoR:** bring records in, attach a document, list transactions. It posts nothing in the books. The accountant's own system could replace the adapter later.
+
 ```text
  Claude, ChatGPT                    WhatsApp, signed links, email
         |                                      |
@@ -88,4 +102,4 @@ Until step 20 there is one fixed test company and made-up data. No real shop's d
 - One founder, with ten hours a week, has to look after all of this.
 - Pi Durable is experimental, and its stored data can't move back a version.
 - WhatsApp needs business verification from Meta, which takes time. Signed links work without it.
-- The slice is wide. If time runs short, drop WhatsApp first and keep signed links.
+- The first slice depends on WhatsApp. Without Meta's verification, the founder sends the messages by hand.
