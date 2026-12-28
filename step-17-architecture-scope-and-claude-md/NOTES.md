@@ -6,7 +6,7 @@
 
 ## The candidate slices
 
-The step asks the founder to write these. The founder left that to the AI, and then chose number 1 on 2026-12-22.
+The step asks the founder to write these. The founder left that to the AI, and then chose number 1 on 2026-12-22, and **number 3 on 2026-12-28**, after the interviews.
 
 | Candidate | What the customer pays for | Leaves out |
 | --- | --- | --- |
@@ -35,8 +35,9 @@ The AI wrote the architecture, scope, spec, permission request and session files
 
 ## Open, and only the founder can do it
 
-- [ ] Choose the slice again after the interviews (on 2026-12-22: the signed monthly close)
-- [ ] Say why, in one line of your own
+- [x] Choose the slice again after the interviews: **3, missing bills only** (on 2026-12-22 it was 1, the signed monthly close)
+- [x] Say why: the smallest and most direct for one or two shops, and it works with the accountant instead of repeating their work
+- [ ] Choose how we learn that a bill is missing
 - [ ] Name one thing in `architecture.md` you would draw differently, or say why none
 - [ ] The accountant answers the five questions at the end of `spec.md`
 - [ ] Send the permission request to pilot customers, once there are any
