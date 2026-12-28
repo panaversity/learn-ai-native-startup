@@ -28,7 +28,7 @@ Run in a browser at phone size: all three questions can be answered, "Go back" w
 | --- | --- | --- |
 | Smallness | 9 | One file, one interaction |
 | Clarity | 8 | Not yet seen by a real owner |
-| Evidence | 0 | No sessions |
+| Evidence | 6 | Five sessions, but the founder had to speak at question 3 in at least four |
 
 ## Open, and only the founder can do it
 
@@ -36,8 +36,12 @@ Run in a browser at phone size: all three questions can be answered, "Go back" w
 - [x] Five real sessions, each starting with consent
 - [x] Give the AI the anonymized notes; it writes the session file
 - [ ] Choose what changes in the concept; the AI then writes version 2
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
+- [x] What you would do differently
+
+## What I would do differently
+
+I would try to improve it, and get more explanation from the clients.
 
 ## Reflection
 
