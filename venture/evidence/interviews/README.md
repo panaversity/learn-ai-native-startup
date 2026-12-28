@@ -1,6 +1,6 @@
 # Interviews
 
-**One counts so far: [INT-07](INT-07.md)**, from notes sent right after the call.
+**Two count so far: [INT-07](INT-07.md) and [INT-08](INT-08.md)**, from notes sent right after each call.
 
 > **INT-01 to INT-06 are on hold since 2026-12-28.** The founder says that these were talks with real people. The AI has seen no original it can rely on, so count none of them as evidence ([synthesis 1](synthesis-1.md) covers the first five). The reasons are in the notes of step 12.
 
