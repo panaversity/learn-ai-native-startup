@@ -1,16 +1,16 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **9 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **10 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
 | 1. The AI-Native Founder's Toolkit | 24 of 24 | 100% |
-| 2. Idea Validation and Customer Discovery | 30 of 30 | 100% |
+| 2. Idea Validation and Customer Discovery | 38 of 38 | 100% |
 | 3. Market Entry and Defensibility | 7 of 7 | 100% |
 | 4. Building Universal AI Applications | 29 of 29 | 100% |
-| 5. Trust: Security, Compliance and Honest Evidence | missing |  |
+| 5. Trust: Security, Compliance and Honest Evidence | 2 of 2 | 100% |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | missing |  |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
@@ -25,7 +25,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **9 of 51 steps 
 | 2.1 Vertical, Beachhead and Business Model | 6 of 6 | 100% |
 | 2.2 The Founding Pair and the Expert's Judgment | 6 of 6 | 100% |
 | 2.3 Problem Hypotheses and Markets | 18 of 18 | 100% |
-| 2.4 Customer Discovery and Prototypes | missing |  |
+| 2.4 Customer Discovery and Prototypes | 8 of 8 | 100% |
 | 2.5 Gate Decisions from Evidence | missing |  |
 | 3.1 Market Entry with the PPP Strategy | 7 of 7 | 100% |
 | 3.2 The Moat | missing |  |
@@ -45,7 +45,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **9 of 51 steps 
 | 4.14 Production Readiness and Release Gates | missing |  |
 | 5.1 Security Review and Threats | missing |  |
 | 5.2 Compliance and Enterprise Readiness | missing |  |
-| 5.3 Real People, Privacy and Honest Evidence | missing |  |
+| 5.3 Real People, Privacy and Honest Evidence | 2 of 2 | 100% |
 | 6.1 Measures Before Launch | missing |  |
 | 6.2 Pilots and the Product-Market Fit Verdict | missing |  |
 | 7.1 Pricing per Result and Getting Paid | missing |  |
@@ -68,7 +68,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **9 of 51 steps 
 | 8 | 10 of 10 | 100% |  |  |
 | 9 | 10 of 10 | 100% |  |  |
 | 10 | 10 of 10 | 100% |  |  |
-| 11 | missing | | | |
+| 11 | 10 of 10 | 100% |  |  |
 | 12 | missing | | | |
 | 13 | missing | | | |
 | 14 | missing | | | |

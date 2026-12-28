@@ -2,7 +2,7 @@
 
 **Done when:** I can run a 20-minute interview from the guide without mentioning our idea, I have a private list of about 30 people to ask, and the tracker can't hold anything that identifies them.
 
-**Status on 2026-12-22:** the plan is ready to use. Not tagged: the founder's items are open. No one has been contacted.
+**Status on 2026-12-28:** the plan is ready to use and the founder has a private list of 30 people. Not tagged yet: the founder's own questions are open.
 
 ## What was done, and by whom
 
@@ -24,15 +24,23 @@
 
 ## Open, and only the founder can do it
 
+- [ ] Write six to eight questions of my own, for the AI to audit
 - [ ] Read the guide aloud and change what doesn't sound like me
 - [ ] Rehearse once with the AI in chat
-- [ ] A private list of about 30 people, outside the repo
+- [x] A private list of about 30 people, outside the repo: 22 shop owners and 8 bookkeepers, reached through the wholesale market, a trade association, bookkeepers' referrals, WhatsApp groups and two owners' referrals
 - [ ] Send the first messages
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+
+## Practice questions
+
+- Score: 10 / 10 on 2026-12-28. I answered on my own, without AI. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Domains of misses: none.
+
+## What I would do differently
+
+No pitch. Ask only about time already spent and what it costs today.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: ask about the past, don't mention the idea, ask nothing leading or about the future, get consent first, and keep the tracker anonymous.
+- What was hard and how I got past it: wording questions that don't give the idea away and still get an answer that can be tested.
+- What I will learn next on my own: evidence of pain, time and payment, from 10 to 15 interviews.

@@ -16,6 +16,7 @@
 8. The last time you had to decide on a big order, how did you check that you could afford it? *(A1)*
 9. What did you pay for the books last month, and to whom? *(A3)*
 10. When did you last change how the books are done, or try to? What made you do it, or stop? *(A3)*
+11. When did you last deal with your tax? What did you need from your books for it? *(A1, A3; added on 2026-12-28, because Pakistan's fixed tax may leave a shop with less need of books)*
 
 **Close:** "What should I have asked?" and "Who else deals with this and might talk to me?"
 
