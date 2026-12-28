@@ -11,7 +11,7 @@
 | Who | Owners with one to three shops who pay an outside accountant | All five, by selection | They mostly do the books themselves, or have an employee for it |
 | How often | Every month | Two gave an amount for last month; the others didn't tie it to a month | Most months have no gap |
 | How badly | A few thousand rupees or more | Four gave an amount: PKR 3,000 to 15,000 | The money turns up later, or the owner doesn't mind |
-| Why | Bills are lost before the accountant sees them | Three spoke of lost bills, and two of those called collecting them the slow part. **Nobody was asked what the money turned out to be** | The gaps come from cash or wrong entries, not from bills |
+| Why | Bills are lost before the accountant sees them | Two of the five spoke of lost bills, and so did the comparison shop. Two called collecting bills the slow part. **Nobody was asked what the money turned out to be** | The gaps come from cash or wrong entries, not from bills |
 
 **Version 4, which the talks tested:**
 

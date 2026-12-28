@@ -17,6 +17,8 @@ Notes typed by the founder right after the call, in rough Roman Urdu. The AI tra
 - **Paid last month:** PKR 10,000 to that person, tax returns included
 - **Last change:** this way for one year. What came before wasn't noted
 
+- **A referral:** the owner gave the number of the person who runs the other branch, and agreed that the founder may call. No call yet
+
 ## Debrief
 
 **Challenged**
