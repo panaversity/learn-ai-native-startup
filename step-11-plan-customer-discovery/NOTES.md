@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | Correctness | 8 | Every main question is about the past or a fact; not tried on a real person |
 | Privacy | 9.5 | No identifying columns; consent covers notes, recording and AI use |
-| Founder's voice | 4 | The AI wrote it |
+| Founder's voice | 7 | The founder's own eight questions, but written after the AI's |
 
 ## Open, and only the founder can do it
 

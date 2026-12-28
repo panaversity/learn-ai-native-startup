@@ -1,5 +1,7 @@
 # Interviews
 
+> **On hold since 2026-12-28.** The founder is asked to check these notes against the originals. Until that is done, count none of them as evidence.
+
 **Five so far, of which three count** ([synthesis 1](synthesis-1.md)). Only talks that really happened go in here, with consent, and without a name, a company name or a contact.
 
 ## The day of a talk

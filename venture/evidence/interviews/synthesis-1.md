@@ -1,5 +1,7 @@
 # Synthesis 1: the first five talks
 
+> **On hold since 2026-12-28.** The founder is asked to check these notes against the originals. Until that is done, count none of them as evidence.
+
 **Written by the AI on 2026-12-28 from INT-01 to INT-05.** Five talks, of which **three count** towards the ten: INT-03, INT-04 and INT-05. INT-01 is a relative of the founder, and INT-02 keeps their own books. Both are a comparison, as `target-profile.md` decided before any talk. Three talks prove nothing yet; they say what to ask next.
 
 ## A1. The problem still hurts owners who already pay a bookkeeper
