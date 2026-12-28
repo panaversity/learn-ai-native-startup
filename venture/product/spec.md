@@ -46,10 +46,22 @@ For a made-up month, every payment ends with a bill or on the list, every case a
 
 - There is no daily message
 - An expense can't be noted without a bill, so A2 isn't possible
-- There is no list of missing bills for an outside accountant
+- There is no list of missing bills, and no page for it
 - On WhatsApp, a message that we start needs a template approved by Meta. Until then the founder sends it by hand
 
 None of this is built. In the first service month a person can do all four, which also shows whether they are worth building.
+
+## The accountant's list
+
+A page of our own, with a sign-in as the shop's reviewer. The founder added it on 2026-12-28.
+
+- Each line: date, amount, supplier or description, and what is missing
+- Ready between the 5th and the 7th of the next month, before the accountant starts the close
+- No bill needed, the bank line is enough: bank fees, small utility bills, and government payments that give no receipt
+- Always needs a bill: cash purchases, supplier payments and large costs
+- Until its bill arrives, a payment is an open item, and isn't confirmed as an expense
+
+These come from answers that the founder passed on as the accountant's. **They are drafts, not approved rules.** "Small" and "large" still need an amount.
 
 ## Still to decide
 

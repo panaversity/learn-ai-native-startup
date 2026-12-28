@@ -6,8 +6,8 @@
 
 | Layer | What missing bills uses |
 | --- | --- |
-| Channels | WhatsApp for photos, the daily message and reminders. Our own page for the bank file |
-| 1. Faces | The AI Worker, for the owner. The MCP server, for asking what is missing in Claude or ChatGPT |
+| Channels | WhatsApp for photos, the daily message and reminders. Our own pages: for the bank file, and **the accountant's list, the founder's addition** |
+| 1. Faces | The AI Worker, for the owner. The MCP server is built, and is offered to shops later (the founder's choice) |
 | 2. Core | The matching code and `ask_owner`. New: the daily message, a payment noted without a bill, and the list |
 | 3. Trust | All of it |
 | 4. Data | Neon, and R2 for the photos |

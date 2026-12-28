@@ -1,16 +1,16 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **15 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **16 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
-| 1. The AI-Native Founder's Toolkit | 24 of 24 | 100% |
+| 1. The AI-Native Founder's Toolkit | 25 of 25 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 39 of 39 | 100% |
-| 5. Trust: Security, Compliance and Honest Evidence | 5 of 5 | 100% |
+| 4. Building Universal AI Applications | 47 of 47 | 100% |
+| 5. Trust: Security, Compliance and Honest Evidence | 6 of 6 | 100% |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | 10 of 10 | 100% |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
@@ -20,7 +20,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **15 of 51 steps
 | Objective | Right | |
 | --- | --- | --- |
 | 1.1 Working with an AI Teammate Under Human Control | 2 of 2 | 100% |
-| 1.2 Directing Code You Did Not Write | 10 of 10 | 100% |
+| 1.2 Directing Code You Did Not Write | 11 of 11 | 100% |
 | 1.3 Measuring and Costing an AI Worker | 12 of 12 | 100% |
 | 2.1 Vertical, Beachhead and Business Model | 6 of 6 | 100% |
 | 2.2 The Founding Pair and the Expert's Judgment | 6 of 6 | 100% |
@@ -29,12 +29,12 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **15 of 51 steps
 | 2.5 Gate Decisions from Evidence | 8 of 8 | 100% |
 | 3.1 Market Entry with the PPP Strategy | 8 of 8 | 100% |
 | 3.2 The Moat | 1 of 1 | 100% |
-| 4.1 The Universal AI Application | missing |  |
+| 4.1 The Universal AI Application | 2 of 2 | 100% |
 | 4.2 How AI Workers, Skills and MCP Work | 18 of 18 | 100% |
-| 4.3 Foundation, Architecture and Scope on the Reference Stack | 9 of 9 | 100% |
+| 4.3 Foundation, Architecture and Scope on the Reference Stack | 13 of 13 | 100% |
 | 4.4 Durable Workers on Pi Durable and Durable Objects | 1 of 1 | 100% |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | missing |  |
-| 4.6 The Three Governed Records | 3 of 3 | 100% |
+| 4.6 The Three Governed Records | 5 of 5 | 100% |
 | 4.7 Multi-Tenant Data on Neon and Better Auth | 7 of 7 | 100% |
 | 4.8 The Product as an MCP Connector | missing |  |
 | 4.9 MCP Apps and Generative UI | missing |  |
@@ -45,7 +45,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **15 of 51 steps
 | 4.14 Production Readiness and Release Gates | missing |  |
 | 5.1 Security Review and Threats | missing |  |
 | 5.2 Compliance and Enterprise Readiness | missing |  |
-| 5.3 Real People, Privacy and Honest Evidence | 5 of 5 | 100% |
+| 5.3 Real People, Privacy and Honest Evidence | 6 of 6 | 100% |
 | 6.1 Measures Before Launch | missing |  |
 | 6.2 Pilots and the Product-Market Fit Verdict | missing |  |
 | 7.1 Pricing per Result and Getting Paid | 8 of 8 | 100% |
@@ -74,7 +74,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **15 of 51 steps
 | 14 | 10 of 10 | 100% |  |  |
 | 15 | 10 of 10 | 100% |  |  |
 | 16 | 10 of 10 | 100% |  |  |
-| 17 | missing | | | |
+| 17 | 10 of 10 | 100% |  |  |
 | 18 | missing | | | |
 | 19 | missing | | | |
 | 20 | missing | | | |
