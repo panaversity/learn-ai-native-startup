@@ -75,7 +75,8 @@ The AI made the design choices and wrote the code, under the founder's general g
 ## Open, and only the founder can do it
 
 - [x] Choose the mechanism yourself, for the search for missing bills: a Workflow, against the worker or a daily schedule. The other rows of the table are the AI's choices
-- [ ] A Neon `dev` branch, and one full run on it
+- [x] A Neon `dev` branch (2026-12-28, empty)
+- [ ] Run the migrations on it, and one full close
 - [x] Explain in your own words why starting a close twice starts it once
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
 - [x] What you would do differently
