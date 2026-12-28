@@ -66,3 +66,7 @@ The founder's answer: a shop on the fixed tax must still keep simple records of 
 | Lines and exceptions a month | The accountant, and the first pilots |
 | Tokens | The step 6 eval, once it runs on a real model |
 | Runtime | The bill, once the product runs |
+
+## After step 17: the offer became smaller
+
+The first slice is now missing bills only (2026-12-28), and this page was priced for a whole month. Our accountant looks only at doubtful or large bills, so the review should take less than 45 minutes: at PKR 2,500 an hour, 15 minutes would cost 625, not 1,875. That is a guess. The price stays as it is until the first service month has measured the minutes, and an owner has heard the smaller offer.
