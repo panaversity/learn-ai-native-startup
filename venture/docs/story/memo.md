@@ -19,7 +19,7 @@ A product that is [built and tested, with made-up shops, on one computer](../lau
 ## What we don't have
 
 - [A customer, a payment or a pilot](../../evidence/pilots/README.md)
-- [An accountant](../founders.md). So [no rule is approved](../../product/docs/learning-rules.md), and every unsure line goes to a person
+- A close an accountant has checked. One has approved [our twenty rules](../../ksor/knowledge/rules/index.md) and signed the [review contract](../review-contract.md), but no rule sets a limit or a category in code yet, so every unsure line goes to a person
 - [An outside review of our security, or a certificate](../security/security-page.md)
 - A live service. Nothing is deployed
 
