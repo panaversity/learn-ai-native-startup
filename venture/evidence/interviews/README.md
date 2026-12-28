@@ -1,6 +1,6 @@
 # Interviews
 
-> **On hold since 2026-12-28.** The founder is asked to check these notes against the originals. Until that is done, count none of them as evidence.
+> The founder was asked twice on 2026-12-28 whether INT-01 to INT-05 were talks with real people, and said yes. The AI has seen no original.
 
 **Five so far, of which three count** ([synthesis 1](synthesis-1.md)). Only talks that really happened go in here, with consent, and without a name, a company name or a contact.
 
