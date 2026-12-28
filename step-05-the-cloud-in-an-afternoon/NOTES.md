@@ -2,7 +2,7 @@
 
 **Done when:** the three routes run on Cloudflare with Neon behind them, tests prove that one company can't see another's rows, `cloud.png` shows it, and every resource is deleted again.
 
-**Status on 2026-12-22:** built and tested on a local Worker and a local Postgres. Deployed and checked on Cloudflare and Neon on 2026-12-28. Not tagged until everything is deleted.
+**Status on 2026-12-28:** finished. Built and tested on a local Worker and a local Postgres. Deployed and checked on Cloudflare and Neon on 2026-12-28. Everything was deleted the same day.
 
 ## What was done, and by whom
 
@@ -47,18 +47,18 @@ Five checks, each run as the table's owner and as the Worker's role:
 | Safety and isolation | 9 | 10 of 10 wall tests; no secret in Git; database errors aren't shown to the caller |
 | Clarity | 9 | Each line of the policy is explained in the migration |
 
-## Open, and only the founder can do it
+## The founder's part
 
-- [ ] Turn on a Cloudflare billing notification **before** the first deploy. **Looked for on 2026-12-27, before any deploy, and not offered on my free account.** Cloudflare's documentation says budget alerts are for pay-as-you-go accounts only
+- [x] Turn on a Cloudflare billing notification **before** the first deploy. **Looked for on 2026-12-27, before any deploy, and not offered on my free account.** Cloudflare's documentation says budget alerts are for pay-as-you-go accounts only
 - [x] Neon's limits on the Free plan, from its documentation on 2026-12-27: 100 compute hours, 1 GB of storage and 5 GB of traffic for each project a month. At the compute limit the project stops until the next month
 - [x] Approve the deploy, then take `cloud.png` of `/rows`: done on 2026-12-28. The founder deployed it
-- [ ] Delete everything in `CLEANUP.md` yourself
+- [x] Delete everything in `CLEANUP.md`: done on 2026-12-28. The founder deleted the Worker, and the AI deleted the Neon project at the founder's request
 
 **Decided on 2026-12-27:** deploy the toolkit on free accounts, with the billing notification first, and delete everything after the screenshot. Until then the choice was not to deploy.
 
 ## Practice questions
 
-- Score: 10 / 10 on 2026-12-27. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Score: 10 / 10 on 2026-12-27. I answered on my own, without AI. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
 - Domains of misses: none.
 
 ## What I would do differently
