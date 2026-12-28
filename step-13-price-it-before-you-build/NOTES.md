@@ -2,7 +2,7 @@
 
 **Done when:** the cost model's tests pass, and the price per closed month comes from what real interviewees pay today, with their interview IDs.
 
-**Status on 2026-12-28:** the founder has set a price from five interviews, and the cost model works in rupees. Not tagged: the founder still has to say whether the review time and fees are the accountant's own answers, and whether we are paid beside the shop's accountant or instead of them.
+**Status on 2026-12-28:** the founder has set a price from five interviews, and the cost model works in rupees. The founder chose to be paid beside the shop's accountant, not instead of them. Where the review time and fees came from is left open on purpose, so they stay `guessed`. The line that matters most among the costs is review time, and it will be timed on the first three closes.
 
 ## What was done, and by whom
 
@@ -29,9 +29,13 @@
 
 - [x] At least five interviews, then set the price from what they pay
 - [ ] Ask the accountant how long one review takes and what an hour costs: an estimate has come, its source is open
-- [ ] Beside the shop's accountant, or instead of them?
+- [x] Beside the shop's accountant, or instead of them? Beside
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
+
+## What I would do differently
+
+The founder hasn't written this yet. The AI's own point: ask in the interviews what part of the accountant's pay is for tax.
 
 ## Reflection
 

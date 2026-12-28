@@ -46,11 +46,11 @@ The founder's own sum gave about 4,900 (82%): 30 minutes at PKR 2,000, and 50 to
 **Price** moves the contribution most. Among the costs it is **review time**.
 
 - **Test the review time:** time an accountant on the first three closes.
-- **Test the price:** ask an owner, "If your accountant only did the tax, what would you pay them?"
+- **Test the price:** ask an owner, "The money that didn't agree last month: what was it, and what did you do or pay to find it?" Then ask the first pilots to pay.
 
 ## The case against this price
 
-1. **Together or instead?** In at least four of the five talks the money also buys tax work, and we don't do tax. An owner who keeps the accountant for tax pays us **on top**: the dairy would go from 12,000 to 18,000. "Below the full package" only works if the accountant's bill falls by 6,000 or more, and nobody was asked.
+1. **Together or instead?** The founder's choice on 2026-12-28: **beside the accountant**, who keeps the tax work, while we catch missing bills and money that doesn't agree. This is what it has to overcome. In at least four of the five talks the money also buys tax work, and we don't do tax. An owner who keeps the accountant for tax pays us **on top**: the dairy would go from 12,000 to 18,000. So the comparison is no longer the accountant's package. It is the money that goes missing, PKR 3,000 to 15,000 in four talks, and nobody knows yet how much of that we would find.
 2. **It is more than the smallest shop pays now.** INT-07 pays 4,000.
 3. **A retainer would eat the margin at the start.** The estimate allows PKR 1,500 to 2,500 a close, *or* a retainer of 5,000 to 8,000 for three to five shops. With one shop, a retainer of 5,000 takes the whole first price. Pay per close until there are at least four shops.
 
