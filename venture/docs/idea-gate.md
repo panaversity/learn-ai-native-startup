@@ -71,3 +71,5 @@ ChatGPT read the gate and its evidence on 2026-12-28, without the AI's grades. *
 | 8 | Accountants as a channel is an assumption | **Taken.** All five owners were reached directly |
 
 It found no wrong sums.
+
+**After reading it, the founder kept the decision: a service first.** The co-founder agrees, because one shop's month is the cheapest way to learn what the missing money is. The founder's own answer to the case for parking is in Defence 2.

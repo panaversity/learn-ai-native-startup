@@ -4,7 +4,7 @@
 
 **Done when:** each of the four gates has its evidence for and against, and I have decided to proceed, pivot, start as a service or park, and written what would reverse it.
 
-**Status on 2026-12-28:** the gates are filled in from five interviews, five sessions and a first price. The AI proposes three partly passed and one, the signal, not passed. **The founder decided: start as a service first.** A second AI reviewed the page and would park. Still open: whether the founder keeps the decision, Defence 2 and the reflection. Not tagged.
+**Status on 2026-12-28:** the gates are filled in from five interviews, five sessions and a first price. The AI proposes three partly passed and one, the signal, not passed. **The founder decided: start as a service first.** A second AI reviewed the page and would park. The founder kept the decision. Still open: Defence 2 and the reflection. Not tagged.
 
 "Pivot", "service first" and "park" pass this step too, if the evidence says so.
 
