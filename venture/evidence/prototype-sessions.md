@@ -2,7 +2,7 @@
 
 People using the prop in `venture/prototype/` while the founder watches. Anonymized, and written by the AI from the founder's notes; the AI wasn't there. What people **did** comes first, what they **said** second.
 
-**One of five so far.**
+**Two of five so far.**
 
 The prediction, written before the first session: owners answer all three questions as asked, without getting stuck (`step-14-the-prototype-as-a-prop/NOTES.md`).
 
@@ -27,3 +27,25 @@ The owner did it alone, went through to the end and handed the phone to nobody. 
 - **Against the prediction:** question 3 wasn't done as asked. On question 2 it isn't clear.
 
 **For the next session:** at "I don't have the bill", say only "What would you do, then?"
+
+## S2: owner of a mart, 2026-12-28
+
+Consent given, as the founder reports. Not noted: how long it took, and whether this is the mart of INT-10.
+
+| Question | What they did |
+| --- | --- |
+| 1. What was this payment for? | "For the shop" |
+| 2. Which bill did this customer pay? | **"I don't know"** |
+| 3. We need the bill for this payment | Took the photo (pretend), and said that they don't have this one. The founder told them that it was a dummy; the notes don't say whether that was before or after the tap |
+
+The owner went through to the end, where the screen said that one item is open and November isn't finished.
+
+**What they said:** that they don't have the bill, then "all right, no problem", and that they understood how it would work.
+
+**What this shows**
+
+- **Question 2 worked as meant:** faced with two equal bills, this owner didn't guess. S1 chose one.
+- **The second owner in a row says "I don't have it" at question 3.** Part of that may be the made-up payment, which really isn't theirs. So it can't be counted as a lost bill.
+- Leaving one item open didn't bother them, as far as the notes say.
+
+**A flaw in the prop:** both owners read question 3 as asking for a real bill of their own. For the next sessions, hand over a sheet of paper as "the bill" for two of the three, and none for the third, and watch what they do.
