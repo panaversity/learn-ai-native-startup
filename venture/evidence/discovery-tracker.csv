@@ -9,4 +9,4 @@ INT-07,shop owner,general store,1 shop,phone; a stranger,done,2026-12-28
 INT-08,shop owner,medical,2 shops,phone; friend of a friend,done,2026-12-28
 INT-09,shop owner,clothing (own books; not counted),1 shop,phone,done,2026-12-28
 INT-10,shop owner,mart,1 shop,friend's acquaintance,done,2026-12-28
-INT-11,shop owner,medical (own employee; not counted),1 shop,phone by reference,done,2026-12-28
+INT-11,shop owner,medical,1 shop,phone by reference,done,2026-12-28
