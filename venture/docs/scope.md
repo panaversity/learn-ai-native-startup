@@ -1,6 +1,6 @@
 # Scope of the MVP
 
-**Version 1, 2026-12-22, drafted by the AI co-founder.** No interview supports it yet. The step 15 gate may change it.
+**Version 1, 2026-12-22, drafted by the AI co-founder.** Checked again on 2026-12-28, after five interviews and the Idea gate: the talks support items 3 and 4 best, because money and bills go missing. Nobody complained about late books, so items 6 and 7 rest on less. Whether the first slice changes is the founder's decision, and is open.
 
 ## It does
 
@@ -38,4 +38,4 @@ A competitor having it, or it being quick to build, isn't evidence.
 
 ## The rule in use
 
-**Idea:** a cash-flow forecast for the next 30 days. **Evidence:** none; no customers and no interviews. **Decision:** refused. It comes back if three pilots ask.
+**Idea:** a cash-flow forecast for the next 30 days. **Evidence:** none; no customers, and none of the five owners interviewed mentioned it. **Decision:** refused. It comes back if three pilots ask.

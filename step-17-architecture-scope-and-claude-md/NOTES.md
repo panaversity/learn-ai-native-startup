@@ -2,7 +2,7 @@
 
 **Done when:** a new session can read the files and know what to build, what to refuse and how the parts fit; the accountant has checked the failure cases; and each pilot customer has given written permission, or been asked for it.
 
-**Status on 2026-12-22:** all files written. Not finished and not tagged. Step 15's gate still comes first; the founder chose to go ahead while the interviews are pending.
+**Status on 2026-12-28:** all files were written on 2026-12-22, before the interviews. The Idea gate has since chosen a service first, and the problem is now money and bills that go missing. So the slice is asked again. Step 16 waits for an API key and stays untagged. Not finished and not tagged.
 
 ## The candidate slices
 
@@ -35,7 +35,7 @@ The AI wrote the architecture, scope, spec, permission request and session files
 
 ## Open, and only the founder can do it
 
-- [x] Choose the slice: the signed monthly close
+- [ ] Choose the slice again after the interviews (on 2026-12-22: the signed monthly close)
 - [ ] Say why, in one line of your own
 - [ ] Name one thing in `architecture.md` you would draw differently, or say why none
 - [ ] The accountant answers the five questions at the end of `spec.md`
