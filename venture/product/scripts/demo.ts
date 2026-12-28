@@ -52,8 +52,10 @@ function wrangler(args: string[], hear: (all: string) => void) {
 }
 const hearing = (args: string[], what: RegExp, seconds: number, also: (all: string) => void = () => {}) =>
   new Promise<string>((found, failed) => {
-    const timer = setTimeout(() => failed(new Error(`No answer after ${seconds} seconds from: wrangler ${args[0]}`)), seconds * 1000);
-    wrangler(args, (all) => { also(all); const m = what.exec(all); if (m) { clearTimeout(timer); found(m[0]); } });
+    let said = ""; // shown if it never gets ready, without this computer's passwords
+    const hide = (text: string) => Object.values(secret).reduce((t, s) => t.replaceAll(s, "***"), text);
+    const timer = setTimeout(() => failed(new Error(`No answer after ${seconds} seconds from: wrangler ${args[0]}\nIts last words:\n${hide(said).slice(-1500) || "(none)"}`)), seconds * 1000);
+    wrangler(args, (all) => { said = all; also(all); const m = what.exec(all); if (m) { clearTimeout(timer); found(m[0]); } });
   });
 
 async function database() {
@@ -124,7 +126,7 @@ try {
   const key = existsSync(".dev.vars") ? /^ANTHROPIC_API_KEY=.+$/m.exec(readFileSync(".dev.vars", "utf8"))?.[0] : undefined;
   const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, "ALERT_EMAIL=founder@example.com", ...(["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
   writeFileSync(`${DIR}/vars`, vars.join("\n"), { mode: 0o600 });
-  await hearing(["dev", "--local", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 90, letters);
+  await hearing(["dev", "--local", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 300, letters) // a slow computer needs minutes the first time;
 
   console.log(`\nCloseBook is running.\n\n  Open:                       ${link}\n  Connector for an AI app:    ${link}/mcp\n
 Every email shows here instead of being sent. Use any made-up address, such as olive@example.com.
