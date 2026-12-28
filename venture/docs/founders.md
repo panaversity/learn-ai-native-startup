@@ -1,6 +1,6 @@
 # The founding pair
 
-**Written by the AI co-founder on 2026-12-22; hours, pay and disagreements settled on 2026-12-28.** The founder is the builder. The founder reports that the accountant agreed to the hours and the split below. Nothing is signed yet. People appear here by role only.
+**Written by the AI co-founder on 2026-12-22; hours, pay and disagreements settled on 2026-12-28.** The founder is the builder. The founder reports that the accountant agreed to the hours and the split below. The accountant signed the review contract that day; the amounts of the pay aren't agreed. People appear here by role only.
 
 ## Who owns what
 

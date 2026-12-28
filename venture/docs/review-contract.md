@@ -1,6 +1,6 @@
 # Review contract, version 1
 
-**DRAFT, not in force.** It rests on the twenty rules the accountant approved in writing on 2026-12-28 (`venture/ksor/knowledge/rules/`). It comes into force when the expert signs it. Four additions came back with the accountant's comments, as passed on by the founder on 2026-12-28; they are marked *(added)*.
+**In force since 2026-12-28.** It rests on the twenty rules the accountant approved in writing on 2026-12-28 (`venture/ksor/knowledge/rules/`). Four additions came back with the accountant's comments, as passed on by the founder on 2026-12-28; they are marked *(added)*.
 
 **What is reviewed:** one shop's month, prepared by the AI Worker, before the owner receives it.
 
@@ -44,4 +44,4 @@ The reviewer writes a short reason.
 
 | Role | Date | Signed (yes or no; keep the signed original outside Git) |
 | --- | --- | --- |
-| Expert (accountant) | | **Not signed.** On 2026-12-28 the founder passed on a conditional yes: the accountant signs once the rules are approved in the record and this version is final |
+| Expert (accountant) | 2026-12-28 | Yes. "I sign review contract version 1" (translated), as the founder passed it on |

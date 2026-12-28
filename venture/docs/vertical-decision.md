@@ -21,7 +21,7 @@ Done for the shop's owner, every month. The owner gets a closed month (every ban
 | 5 | You can reach twenty buyers in a month | 1 | The founder hasn't listed any yet | List twenty shops or the bookkeepers who serve them, outside Git (step 11) |
 | 6 | A person can check the output | 2 | Each bank line is matched or it isn't, and the balance agrees or it doesn't. The matching function in step 3 is tested this way | |
 | 7 | You can get the data, with rights to use it | 1 | The owner can export bank lines and documents, but many small shops may keep them on paper | "Can you show me how last month's bank lines and bills are kept?" (step 12) |
-| 8 | A committed domain expert is on the team | 1 | The founder reports that an accountant is ready to check the rules and the books every month (2026-12-28). **Nothing is agreed in writing yet**, so this stays at 1 | Hours, pay and the review contract, in writing, before the first pilot (step 8). If nobody commits, this becomes 0 and stops the vertical |
+| 8 | A committed domain expert is on the team | 1 | The founder reports that an accountant is ready to check the rules and the books every month (2026-12-28). The same day they approved the twenty rules in writing and signed the review contract (step 8). The score stays at 1 until the pay is agreed | The amounts, in writing, before the first pilot. If nobody commits, this becomes 0 and stops the vertical |
 
 **Total: 10 of 16.** The weakest is test 8, because a 0 there ends it.
 

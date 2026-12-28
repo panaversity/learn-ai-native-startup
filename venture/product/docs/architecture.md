@@ -62,7 +62,7 @@ Until step 20 there is one fixed test company and made-up data. No real shop's d
 
 ## The three records
 
-**KSoR, the rules.** The slice needs the rules behind matching (1 to 7), business or personal (8 to 14) and closing (15 to 20). **None is approved yet.** The worker loads only what `ksor build` admitted. With no approved rule for a line, it sends the line to a person.
+**KSoR, the rules.** The slice needs the rules behind matching (1 to 7), business or personal (8 to 14) and closing (15 to 20). **All twenty were approved on 2026-12-28.** They are text a person or a search reads; none sets a limit or a category in code yet. The worker loads only what `ksor build` admitted. With no approved rule for a line, it sends the line to a person.
 
 **SSoR, the case file.** For one shop's month: what arrived, what was asked and answered, what we believe and why, each decision with the rule versions it used, and what is still open. Each record has an origin that the server sets (observed, confirmed, reported or inferred) and two times. Corrections are new records. A case file never gives permission to act.
 

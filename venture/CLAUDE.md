@@ -8,7 +8,7 @@ We keep the books of independent retailers with one to three shops, and close th
 - **Beachhead:** shops that already pay an outside bookkeeper, reached through that bookkeeper.
 - **Business model:** sell the finished close at a fixed monthly price, checked by a qualified expert. Not software the shop runs.
 - **Entry route:** native first; connect to other accounting systems later.
-- **Not yet:** a customer, an interview, revenue, or an accounting expert who has agreed in writing.
+- **Not yet:** a customer, an interview or revenue.
 
 Details and evidence: `venture/docs/vertical-decision.md`.
 
@@ -49,7 +49,7 @@ Details and evidence: `venture/docs/vertical-decision.md`.
 - `venture/docs/security/`: what we tell customers about security, and the gaps. Preparation, never a certificate
 - `venture/evidence/`: anonymized evidence, from step 11 on
 - `venture/skills/`: our Agent Skills, copied to `.claude/skills/` and `.agents/skills/`
-- `venture/ksor/`: rules the expert approved (none yet). An AI never records an approval
+- `venture/ksor/`: the twenty rules the expert approved on 2026-12-28. An AI never records an approval
 - `venture/toolkit/`: practice code from steps 2 to 6, and `demo-shops/` (made-up data, never evidence)
 - `venture/docs/founder-list.md`: what waits for the founder in steps 1 to 54. `idea-gate.md`: a frame, no decision
 - `venture/docs/channel.md`, `funnel.md`, `gtm/` and `venture/product/outreach/`: how shops and accountants hear of us. A claim needs a proof

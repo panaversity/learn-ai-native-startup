@@ -28,7 +28,7 @@ The book's lesson 37.9, read on 2026-12-25, lists what the first one must prove.
 
 - **It hasn't closed one real month.**
 - With a real model it was never run: the tests use recorded answers. So how well it reads and asks isn't known.
-- It decides nothing by itself. No rule is approved, so every unsure line goes to a person.
+- It decides nothing by itself. No approved rule sets a limit or a category in code yet, so every unsure line goes to a person.
 - One country and one currency for each shop, no payroll, no tax return.
 - It learns inside one company only. Each change needs a person's yes.
 - Pi Durable is experimental, and pinned.

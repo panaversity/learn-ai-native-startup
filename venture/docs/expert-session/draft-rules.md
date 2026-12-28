@@ -51,6 +51,8 @@ As passed on by the founder: rules 1 to 16 and 18 to 20 fit basic bookkeeping pr
 
 The rules with these changes are in `venture/ksor/knowledge/rules/`. This sheet stays as the record of what was asked.
 
+**Which law or standard?** For rules 10, 11, 12, 15, 17, 19 and 20 the accountant named the IFRS for SMEs and Pakistan's Income Tax Ordinance with FBR practice. Rule 15 is general bookkeeping practice. They didn't say which of the two stands behind which rule. For a shop in another country, a local accountant checks these seven again.
+
 ## Five questions to ask first
 
 1. Walk me through the last month you closed for a small shop. What did you check first?

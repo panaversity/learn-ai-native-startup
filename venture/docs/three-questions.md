@@ -16,7 +16,7 @@ One founder directed, and an AI wrote the code and drafted the papers. [Who deci
 | --- | --- | --- |
 | **Durable workers** | A conversation goes on after a crash. A close waits days for an answer | `product/test/closing.test.ts`, `product/lab/` |
 | **MCP Apps** | Questions, review and overview, as screens in the chat | `product/test/screens/`, `product/test/mcp/` |
-| **KSoR knows** | Only rules that an expert approved | [learning rules](../product/docs/learning-rules.md). **None is approved yet** |
+| **KSoR knows** | Only rules that an expert approved | [learning rules](../product/docs/learning-rules.md). **Twenty were approved on 2026-12-28** |
 | **SSoR tracks** | A case file for each month. Corrections are added, never written over | `product/test/closing.test.ts` |
 | **DSoR acts** | One door to the books, which decides before it acts | `product/test/door.test.ts`, `product/test/contract/` |
 
