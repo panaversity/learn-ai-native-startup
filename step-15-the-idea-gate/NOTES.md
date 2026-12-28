@@ -21,8 +21,16 @@
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| The evidence is real and linked | 7 | Every mark links to its files; five talks from one day, in the founder's short notes |
+| The evidence against is weighed fairly | 8 | After the second AI's review: two of the AI's own marks were too kind, and were corrected |
+| The decision follows from the evidence | 8 | A service asks a shop to act, which is what gate 3 lacks; the second AI would park instead |
+
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: after the interviews the problem changed, and a signal is what a buyer does, not a compliment.
+- What was hard and how I got past it: ChatGPT said to stop, because work done by hand doesn't prove the product, and I had to defend starting with a service.
+- What I will learn next on my own: how to write up the move from a service to a product, with evidence.
