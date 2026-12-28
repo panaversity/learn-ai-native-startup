@@ -1,6 +1,6 @@
 # Interviews
 
-> The founder was asked twice on 2026-12-28 whether INT-01 to INT-05 were talks with real people, and said yes. The AI has seen no original.
+> **On hold since 2026-12-28.** The founder says that these were talks with real people. The AI has seen no original, and later notes couldn't be relied on. Count none of them as evidence until each is checked against its original.
 
 **Six so far, of which four count:** INT-03 to INT-06 ([synthesis 1](synthesis-1.md) covers the first five). The founder confirmed on 2026-12-28 that all six were talks with real people. Only talks that really happened go in here, with consent, and without a name, a company name or a contact.
 

@@ -1,6 +1,6 @@
 # Synthesis 1: the first five talks
 
-> The founder was asked twice on 2026-12-28 whether INT-01 to INT-05 were talks with real people, and said yes. The AI has seen no original.
+> **On hold since 2026-12-28.** The founder says that these were talks with real people. The AI has seen no original, and later notes couldn't be relied on. Count none of them as evidence until each is checked against its original.
 
 **Written by the AI on 2026-12-28 from INT-01 to INT-05.** Five talks, of which **three count** towards the ten: INT-03, INT-04 and INT-05. INT-01 is a relative of the founder, and INT-02 keeps their own books. Both are a comparison, as `target-profile.md` decided before any talk. Three talks prove nothing yet; they say what to ask next.
 
