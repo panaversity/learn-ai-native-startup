@@ -35,9 +35,9 @@ Notes typed by the founder right after the call, in rough Roman Urdu, with a few
 
 **Weak evidence**
 
-- They are thinking of paying someone PKR 5,000 a month, and the founder adds that they mean to start next month. That is a plan, not a payment.
+- They are thinking of paying someone PKR 5,000 a month, and the founder adds that they mean to start next month. That is a plan, not a payment. Later the same day the founder added that the shop had agreed with someone and paid PKR 2,000 in advance. **It stays outside the count:** the talk was about a month they did alone, so it can't say what paying someone changes.
 
 **Ask next time**
 
 - What has stopped them from hiring someone so far?
-- Call again in a month: did they hire someone, whom, and for how much? If they did, this talk can count.
+- Call again in a month: did they hire someone, whom, and for how much? A new talk about a month that person closed can count.
