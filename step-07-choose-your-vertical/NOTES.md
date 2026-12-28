@@ -30,7 +30,7 @@
 
 ## Practice questions
 
-- Score: 10 / 10 on 2026-12-28. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
+- Score: 10 / 10 on 2026-12-28. I answered on my own, without AI. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
 - Domains of misses: none.
 
 ## What I would do differently
