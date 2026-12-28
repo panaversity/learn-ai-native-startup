@@ -4,6 +4,28 @@
 
 **Length:** 20 minutes. **Rule:** don't mention our idea. If they ask, say you'll tell them at the end.
 
+## The founder's own version
+
+Written on 2026-12-28 in Roman Urdu, after reading the AI's guide below, so it isn't a first draft by hand. Translated by the AI. This is the version to use with owners.
+
+1. What is your shop, and who looks after the books: you, or someone from outside?
+2. When last month's books were finished, how did it go from the start? What came first, and what next?
+3. How many days did that month's books take?
+4. What did you do yourself, and how long did it take?
+5. What took the most time? Where did you get stuck?
+6. The last time a bill was lost, had anyone photographed or sent it? What did you do?
+7. When did you last deal with your tax, and what did you need from your books for it?
+8. What did you pay for the books last month, and to whom? When did you last change how it is done, and why?
+
+**The AI's audit of it**
+
+| Question | Finding | Suggestion |
+| --- | --- | --- |
+| 1 to 5, 7 | About the past or a fact, and none gives the idea away | Keep |
+| 6 | Assumes that a bill was lost | Start with "Was a bill missing last month?" and allow a "no" |
+| 8 | Two questions in one, and people answer only the last | Ask about the payment, wait, then ask about the change |
+| Missing | Nothing asks for a cost in the last year, and the first kill criterion needs it | Add question 7 of the AI's version below |
+
 ## For a shop owner
 
 1. Tell me about your shop. Who deals with the bills and the bank?

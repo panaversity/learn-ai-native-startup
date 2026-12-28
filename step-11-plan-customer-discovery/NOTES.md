@@ -2,7 +2,7 @@
 
 **Done when:** I can run a 20-minute interview from the guide without mentioning our idea, I have a private list of about 30 people to ask, and the tracker can't hold anything that identifies them.
 
-**Status on 2026-12-28:** the plan is ready to use and the founder has a private list of 30 people. Not tagged yet: the founder's own questions are open.
+**Status on 2026-12-28:** the plan is ready to use and the founder has a private list of 30 people. The founder's own questions are in the guide, with an audit. Not tagged yet.
 
 ## What was done, and by whom
 
@@ -24,7 +24,8 @@
 
 ## Open, and only the founder can do it
 
-- [ ] Write six to eight questions of my own, for the AI to audit
+- [x] Write questions of my own, for the AI to audit: eight, written after reading the AI's guide. The audit's three findings are in the guide
+- [ ] Accept or refuse the three findings
 - [ ] Read the guide aloud and change what doesn't sound like me
 - [ ] Rehearse once with the AI in chat
 - [x] A private list of about 30 people, outside the repo: 22 shop owners and 8 bookkeepers, reached through the wholesale market, a trade association, bookkeepers' referrals, WhatsApp groups and two owners' referrals
