@@ -2,7 +2,7 @@
 
 **Done when:** a made-up shop's expense and month go from a message to posted entries through the governed door, a crash right after posting never posts twice, and both adapters pass one set of tests.
 
-**Status on 2026-12-28:** built on 2026-12-22 for the whole monthly close, and tested on this computer. The first slice is now missing bills only (step 17): it uses this worker and its door, and its own new parts aren't built. Not deployed, and not tagged: the founder's own review and a paid model run are missing. The rest of this page is as it was on 2026-12-22; later steps closed some of its gaps.
+**Status on 2026-12-28:** built on 2026-12-22 for the whole monthly close, and tested on this computer. The first slice is now missing bills only (step 17): it uses this worker and its door, and its own new parts aren't built. Not deployed, and not tagged: a paid model run is missing, so the cost report rests on estimates. The rest of this page is as it was on 2026-12-22; later steps closed some of its gaps.
 
 ## What was built, in `venture/product/`
 
@@ -67,16 +67,30 @@ This isn't a claim of full conformance.
 | --- | --- | --- |
 | Correctness | 9 | Real kills and a real Postgres; two deliberate breaks were caught |
 | Completeness | 7 | No PDF, no paid model, no Neon |
-| Founder's judgment | 2 | The design choices are the AI's |
+| Founder's judgment | 5 | The founder chose when an accountant must say yes, and who. The other design choices are the AI's |
 
 ## Open, and only the founder can do it
 
-- [ ] Go through the five mistakes of book lesson 33.8 on this code by hand, and write what you found here
+- [x] Go through the five mistakes of book lesson 33.8 on this code by hand: see below
 - [x] A design choice, chosen before the AI argued: an accountant's yes only for a doubtful or large bill
 - [ ] An Anthropic key in `.dev.vars` and a Neon `dev` branch, for the real cost report
 - [x] Explain in your own words what happens when an owner answers three days later, and when the server crashes right after posting
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-28, as the founder reports. Domains of misses: none
 - [x] What you would do differently
+
+## The founder's review: the five mistakes of lesson 33.8
+
+On 2026-12-28 the AI picked out the lines and asked one question about each. The founder read them and answered. It covers those lines, not the whole code. A first set of answers described the lesson and not our code, so it wasn't used.
+
+| # | Mistake | Lines read | What the founder found |
+| --- | --- | --- | --- |
+| 1 | A Pi API that doesn't exist | The four Pi calls the worker makes | None of the lesson's invented names |
+| 2 | A side effect in a "safe" tool | `record_expense` in `src/tools/acting.ts` | The key is saved with memo before `propose` is called |
+| 3 | Code that keeps the object awake | The `sleep` return in `src/closebook-worker.ts` | The worker sleeps, and doesn't stay awake. *(The AI searched that file and the tools for timers and loops: none)* |
+| 4 | Trusting a signal | The checks in `src/approval-page.ts` | If Bilal opens Ali's link, the members don't match, and he is refused. He can't approve in Ali's name |
+| 5 | Shared state between conversations | The constants above the worker's class | No shop's name, amount or bill in them: only fixed values, a helper and a pattern |
+
+*(Ali and Bilal are made-up names.)*
 
 ## How it works, in the founder's words
 
