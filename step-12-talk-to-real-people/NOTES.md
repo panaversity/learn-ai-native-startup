@@ -23,6 +23,15 @@
 
 **What this means for the rest:** steps 13 to 35 were built before any talk. So whatever we built rests on guesses about shop owners, and a talk may show that some of it was for nothing. The three kill criteria still decide.
 
+## Grades, by the AI, for its own work
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Correctness | 7.5 | Every point in synthesis 2 links to a debrief; the debriefs rest on the founder's short notes, and one was corrected after the call |
+| Completeness | 6 | Five talks, the floor; hours are missing in four, and no bookkeeper counts |
+| Honesty | 9 | Six talks on hold with the reasons, and the evidence against the statement is written beside it |
+| Privacy | 9 | No name, shop name or contact in the files or the tracker |
+
 ## Open, and only the founder can do it
 
 - [x] Ten talks, or five with the reason why not ten. Five count (INT-07, INT-08, INT-10, INT-11, INT-12). **Why not ten, as the founder puts it:** "People are hard to find. I looked for ten, and five of them were right, so I took those five."
