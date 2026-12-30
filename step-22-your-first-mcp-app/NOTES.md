@@ -79,6 +79,7 @@ Two people signed in through the real pages, with three connected apps. The scre
 
 - [ ] Read `docs/screens.md`, and change what you would do differently
 - [x] Decide: may the accountant sign in the chat, or only on our page? In the chat
+- [x] Decide the screen's main job for the owner: explaining a payment. The co-founder argued for also asking for the bill's photo there, and the founder kept the choice on 2026-12-30
 - [ ] Approve a staging deploy, then `claude.png` and `chatgpt.png`
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
