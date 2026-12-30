@@ -163,7 +163,7 @@ async function openCompany(request: Request, env: Env, fields: Record<string, st
   return out.ok ? goTo("/", out.headers.getSetCookie()) : sorry(400, "It couldn't be opened.");
 }
 
-const PATHS = /^\/($|sign-in$|sign-out$|sign-out-everywhere$|unlink$|company$|switch$|invitation\/([\w-]+)$|invite$|remove$|answer$|whatsapp$|connect$|disconnect$)/;
+const PATHS = /^\/($|sign-in$|sign-out$|sign-out-everywhere$|unlink$|company$|switch$|invitation\/([\w-]+)$|invite$|remove$|answer$|bill$|whatsapp$|connect$|disconnect$)/;
 
 /** Null when the address isn't one of these pages. */
 export async function pages(request: Request, env: Env): Promise<Response | null> {
