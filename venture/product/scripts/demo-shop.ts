@@ -61,5 +61,7 @@ export async function fillShop(base: string, letter: NextLetter): Promise<void> 
   const approval = /\/approve\/[\w.-]+/.exec(await letter(RAE, /\/approve\//))![0];
   const payloadHash = /name="payloadHash"[^>]*value="([^"]+)"/.exec((await rae(approval)).text)?.[1] ?? "";
   must("Rae checks them", (await rae(approval, { decision: "approve", payloadHash, note: "", minutes: "1" })).text.includes("Approved"));
+  await letter(OLIVE, /You can start the close/); // the records reach the books a moment after the yes
   must("the close starts", (await olive("/api/v1/closes", { json: { period: MONTH } })).status < 300);
+  await letter(OLIVE, /What did this payment buy/); // it asked her, so the month is ready to talk about
 }

@@ -2,7 +2,7 @@
 
 **Done when:** an owner connects their own AI app to their shop, asks about the month and gets exact, cited answers, and nobody can reach another shop or approve a close through it.
 
-**Status on 2026-12-22:** built and tested on this computer with made-up shops, and working in the MCP Inspector. **Not yet:** the tool-selection score, Claude, ChatGPT, and the tag. Those need an API key, a deployed copy and the founder's accounts.
+**Status on 2026-12-30:** built and tested with made-up shops, working in the MCP Inspector and in Claude. **Not yet:** the tool-selection score (needs an API key), ChatGPT, and the tag.
 
 ## What was built, in `venture/product/`
 
@@ -62,13 +62,21 @@ Two made-up shops, signed in through the real pages on a running copy. The bank 
 | Bob reads the bank line | It comes back as data |
 | Bob, the owner, asks to approve his own month | Refused: another role |
 
+## A real run, in Claude
+
+On 2026-12-30 the founder started the demo on their own computer, added its link to Claude as a custom connector, signed in as the made-up owner, and asked: "Using CloseBook, what does my shop need from me? And which payments are unclear?" ([claude.png](claude.png)).
+
+- **It worked:** Claude used the connector, showed our screen, and listed the four unclear payments with date, amount and bank text. They match the made-up file.
+- **It showed a real fault.** Claude said the owner "hasn't been asked" about them, and the month was already with the accountant. That was true, and wrong of us: the close had started a moment before the month's records were in, saw an empty month, asked nothing, and went on. The demo script started it too early, and the product allowed it. Now a close with no bank statement and no lines stops at once and says so. A test for it failed first (`test/closing.test.ts`). The picture is from before the fix.
+- **The free link was slow.** Cloudflare published its address some minutes late, so Claude first said "no response".
+
 ## The tool-selection eval
 
 Written, checked, and **not run**: there is no API key here. Score: *not known*. `venture/product/evals/README.md` says how to run it.
 
 ## Known gaps
 
-- **Claude and ChatGPT haven't been tried.** Both need a public address, so a deployed staging copy. The security review of step 24 was meant to come first, so the founder decides when.
+- **ChatGPT hasn't been tried.** Claude has, once, through the demo's temporary link and not a deployed copy.
 - **Apps register themselves.** The newer way, a client ID document, makes our server fetch an address a stranger names. The library asks for a guarded network call that a Worker can't make, so it is off. Check that both AI apps still accept registration.
 - **The connector has no limit on calls per person yet.** Sign-in has one.
 - **No page marks an account as owner-only.** It is set in the database for now, so a new shop's wages are visible to its viewers until someone does.
@@ -79,14 +87,15 @@ Written, checked, and **not run**: there is no API key here. Score: *not known*.
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 9 | Real sign-in, real Postgres, the Inspector, five deliberate breaks caught |
-| Completeness | 6 | No eval score, no Claude, no ChatGPT |
-| Founder's judgment | 2 | The tools and choices are the AI's |
+| Completeness | 7 | It works in Claude. No eval score, no ChatGPT |
+| Founder's judgment | 4 | The founder chose the three tools an owner needs most, and ran it in Claude. The other choices are the AI's |
 
 ## Open, and only the founder can do it
 
 - [x] Which tools would a customer really use? Open questions, unclear payments and record an expense
 - [ ] An Anthropic key in `.dev.vars`, then `npm run eval:tools`, and decide on each miss
-- [ ] Approve a staging deploy, then connect Claude and ChatGPT: `claude.png`, `chatgpt.png`
+- [x] Connect Claude: `claude.png`
+- [ ] Connect ChatGPT: `chatgpt.png`
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-30, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 

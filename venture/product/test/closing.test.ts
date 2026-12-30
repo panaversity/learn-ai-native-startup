@@ -136,6 +136,16 @@ describe("closing a month from start to end", () => {
     expect(await reaches("needs_person")).toBe("needs_person");
     expect((await file()).at(-1)!.body).toContain("2.00");
   });
+
+  it("started before the month's records are in, it stops there: nothing is decided or sent to the accountant", async () => {
+    const { olive, reaches, file, count } = await open();
+    await startClose(env, olive, "2026-10");
+    expect(await reaches("needs_person")).toBe("needs_person");
+    const records = await file();
+    expect(records.at(-1)!.body).toContain("no bank statement");
+    expect(records.some((r) => r.kind === "decision")).toBe(false); // it stopped at once: records that arrive a moment later can't reach the accountant unasked
+    expect(await count("proposals")).toBe(0);
+  });
 });
 
 describe("the handoff", () => {

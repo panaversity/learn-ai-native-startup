@@ -84,12 +84,15 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     await say("matching", `Run ${run} has started`);
 
     const read = await step.do("read and match the month", retry, async () => {
-      const closed = await door.read(caller, "list_transactions", async (books) => (await books.statement(caller, period))?.closed ?? false);
+      const statement = await door.read(caller, "list_transactions", async (books) => ({ found: await books.statement(caller, period) }));
+      const found = statement.status === "OK" ? statement.value.found : null;
       const draft = await this.draft(door, caller, period, new Map());
       const lines = draft.entries.length + draft.openLines.length + draft.questions.length;
-      return { closed: closed.status === "OK" && closed.value, lines, draft: lines > MONTH_HOLDS ? null : draft };
+      return { closed: found?.closed ?? false, empty: statement.status === "OK" && !found && !lines, lines, draft: lines > MONTH_HOLDS ? null : draft };
     });
     if (read.closed) return { status: "closed", why: "The books already show it as closed" };
+    // Records that arrive a moment later would else reach the accountant without the owner being asked.
+    if (read.empty) return { status: "needs_person", why: `There is no bank statement for ${period} yet. Bring in its records, and start it again` };
     const first = read.draft;
     if (!first) return { status: "needs_person", why: `${period} has ${read.lines} lines to book, and one close holds ${MONTH_HOLDS}. Nobody was asked anything` };
 
