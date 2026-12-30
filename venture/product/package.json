@@ -1,0 +1,70 @@
+{
+  "name": "ledger-desk-product",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build:screens": "node scripts/build-screens.mjs",
+    "test": "vitest run",
+    "dev": "wrangler dev",
+    "db:migrate": "node src/dsor/migrate.mjs",
+    "demo:step19": "node scripts/run-step19-workflow-dev.mjs",
+    "demo:step20": "node scripts/run-step20-demo-dev.mjs",
+    "demo:step21": "node scripts/run-step21-demo-dev.mjs",
+    "demo:step29": "node scripts/run-step29-weekly-routing-dev.mjs",
+    "delete:conversation": "esbuild scripts/delete-conversation.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/delete-conversation.mjs && node .wrangler/delete-conversation.mjs",
+    "delete:company": "esbuild scripts/delete-company.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/delete-company.mjs && node .wrangler/delete-company.mjs",
+    "search:publish-ksor": "esbuild scripts/publish-ksor-search.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/publish-ksor-search.mjs && node .wrangler/publish-ksor-search.mjs",
+    "bench:50": "esbuild scripts/run-50-jobs-dev.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/run-50-jobs-dev.mjs && node .wrangler/run-50-jobs-dev.mjs",
+    "report:weekly": "tsx scripts/run-weekly-report-dev.ts",
+    "build:eval": "esbuild src/pi-runtime.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/pi-runtime.mjs",
+    "ksor:check": "node scripts/check-ksor-build.mjs",
+    "eval:mcp-tools": "esbuild src/tools/index.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/mcp-tools-catalog.mjs && node evals/run-tool-selection.mjs",
+    "eval:intents": "esbuild src/tools/index.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/mcp-tools-catalog.mjs && esbuild src/mcp/intent-eval.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/intent-eval.mjs && node evals/run-intent-eval.mjs",
+    "eval:connector": "esbuild src/tools/index.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/mcp-tools-catalog.mjs && esbuild src/mcp/connector-eval.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/connector-eval.mjs && esbuild src/mcp/intent-eval.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/intent-eval.mjs && node evals/connector/run-connector-eval.mjs",
+    "eval:connector:live": "promptfoo eval -c evals/connector/promptfooconfig.yaml --no-cache -o .wrangler/connector-promptfoo-live.json",
+    "eval:learning": "esbuild src/learning/index.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/step43-learning-bundle.mjs && node evals/learning/run-dream-and-gate-dev.mjs",
+    "load:10x": "esbuild src/dsor/index.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/load-harness-bundle.mjs && esbuild src/observability/otel.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/load-otel-bundle.mjs && node test/load/run-10x-load-dev.mjs",
+    "restore:verify": "esbuild src/observability/restore-verify.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/restore-verify.mjs && node scripts/verify-restore-drill.mjs",
+    "report:contribution": "esbuild reports/contribution.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/step36-contribution.mjs && node scripts/run-contribution-report.mjs",
+    "report:sensitivity": "esbuild reports/contribution.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/step36-contribution.mjs && esbuild reports/sensitivity.ts --bundle --format=esm --platform=node --packages=external --outfile=.wrangler/step36-sensitivity.mjs && node scripts/run-sensitivity-report.mjs",
+    "eval:redteam": "node evals/redteam/run-redteam.mjs",
+    "eval": "npm run build:eval && promptfoo eval --no-cache -o .wrangler/promptfoo-results.json",
+    "eval:model-trial": "npm run build:eval && promptfoo eval -c evals/promptfoo-model-trial.yaml --no-cache -o .wrangler/model-trial-results.json"
+  },
+  "overrides": {
+    "undici": "^7.30.1",
+    "cross-spawn": "^7.1.1",
+    "tar": "^8.2.3"
+  },
+  "dependencies": {
+    "@better-auth/mcp": "^1.7.31",
+    "@earendil-works/pi-ai": "~1.8.0",
+    "@earendil-works/pi-durable": "~1.8.0",
+    "@modelcontextprotocol/ext-apps": "^2.2.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@openai/agents": "~0.23.0",
+    "agents": "~0.35.0",
+    "better-auth": "^1.7.31",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-pool-workers": "^0.23.0",
+    "@cloudflare/workers-types": "^4.0.0",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "promptfoo": "0.126.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.0",
+    "wrangler": "^4.176.0"
+  }
+}

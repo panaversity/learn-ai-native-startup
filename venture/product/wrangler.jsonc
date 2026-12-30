@@ -1,0 +1,316 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ledger-desk-product",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PI_WORKER",
+        "class_name": "PiLedgerWorker"
+      },
+      {
+        "name": "SDK_WORKER",
+        "class_name": "SdkLedgerWorker"
+      },
+      {
+        "name": "COMPANY_COORDINATOR",
+        "class_name": "CompanyCoordinatorDO"
+      },
+      {
+        "name": "GLOBAL_COORDINATOR",
+        "class_name": "GlobalCoordinatorDO"
+      },
+      {
+        "name": "ORG_PROCESS_STORE",
+        "class_name": "OrgProcessStoreDO"
+      },
+      {
+        "name": "AUTH_DOOR",
+        "class_name": "AuthDoorDO"
+      },
+      {
+        "name": "REVIEW_DRAFT",
+        "class_name": "ReviewDraftDO"
+      },
+      {
+        "name": "PLATFORM_CONTROL",
+        "class_name": "PlatformControlDO"
+      },
+      {
+        "name": "API_KEY_DIRECTORY",
+        "class_name": "ApiKeyDirectoryDO"
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "monthly-close",
+      "binding": "MONTHLY_CLOSE_WORKFLOW",
+      "class_name": "MonthlyCloseWorkflow"
+    },
+    {
+      "name": "document-ingest",
+      "binding": "DOCUMENT_INGEST_WORKFLOW",
+      "class_name": "DocumentIngestWorkflow"
+    },
+    {
+      "name": "dream",
+      "binding": "DREAM_WORKFLOW",
+      "class_name": "DreamWorkflow"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENTS_QUEUE",
+        "queue": "ledger-desk-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "ledger-desk-events",
+        "max_batch_size": 10
+      }
+    ]
+  },
+  "triggers": {
+    "crons": ["0 4 * * *", "0 3 * * 1", "0 1 * * 0"]
+  },
+  "r2_buckets": [
+    {
+      "binding": "RECEIPTS_BUCKET",
+      "bucket_name": "ledger-desk-receipts-local"
+    }
+  ],
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["PiLedgerWorker", "SdkLedgerWorker"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": [
+        "CompanyCoordinatorDO",
+        "GlobalCoordinatorDO",
+        "OrgProcessStoreDO"
+      ]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["AuthDoorDO"]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": ["ReviewDraftDO"]
+    },
+    {
+      "tag": "v5",
+      "new_sqlite_classes": ["PlatformControlDO", "ApiKeyDirectoryDO"]
+    }
+  ],
+  // Step 26 Staging & Production Environment Scaffolding (local-only until Step 15 deploy freeze lifts).
+  // Security rail: ZERO test bypass flags, ZERO secrets, ZERO DATABASE_URL here.
+  // Secrets are set solely via `wrangler secret put --env staging|production` (see docs/deploy.md).
+  // Add `"hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<hyperdrive-id>" }]` per env once provisioned.
+  // Step 31 Cloudflare Container (`standard-1`: 4 GiB RAM, 0.5 vCPU, 8 GB disk; Workers Paid plan required):
+  // See `privacy-filter/wrangler.container.example.jsonc` and add `"containers"` + `"PRIVACY_FILTER_CONTAINER"`
+  // DO binding to `staging` and `production` once the deploy freeze lifts (never `lite`/`basic` — <4 GiB cannot hold the q4 model).
+  "env": {
+    "staging": {
+      "name": "ledger-desk-staging",
+      "observability": {
+        "enabled": true,
+        "head_sampling_rate": 1
+      },
+      "vars": {
+        "APP_ENV": "staging",
+        "BETTER_AUTH_BASE_URL": "https://ledger-desk-staging.workers.dev",
+        "TRUSTED_ORIGINS": "https://ledger-desk-staging.workers.dev"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "PI_WORKER",
+            "class_name": "PiLedgerWorker"
+          },
+          {
+            "name": "SDK_WORKER",
+            "class_name": "SdkLedgerWorker"
+          },
+          {
+            "name": "COMPANY_COORDINATOR",
+            "class_name": "CompanyCoordinatorDO"
+          },
+          {
+            "name": "GLOBAL_COORDINATOR",
+            "class_name": "GlobalCoordinatorDO"
+          },
+          {
+            "name": "ORG_PROCESS_STORE",
+            "class_name": "OrgProcessStoreDO"
+          },
+          {
+            "name": "AUTH_DOOR",
+            "class_name": "AuthDoorDO"
+          },
+          {
+            "name": "REVIEW_DRAFT",
+            "class_name": "ReviewDraftDO"
+          },
+          {
+            "name": "PLATFORM_CONTROL",
+            "class_name": "PlatformControlDO"
+          },
+          {
+            "name": "API_KEY_DIRECTORY",
+            "class_name": "ApiKeyDirectoryDO"
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "name": "monthly-close-staging",
+          "binding": "MONTHLY_CLOSE_WORKFLOW",
+          "class_name": "MonthlyCloseWorkflow"
+        },
+        {
+          "name": "document-ingest-staging",
+          "binding": "DOCUMENT_INGEST_WORKFLOW",
+          "class_name": "DocumentIngestWorkflow"
+        },
+        {
+          "name": "dream-staging",
+          "binding": "DREAM_WORKFLOW",
+          "class_name": "DreamWorkflow"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      },
+      "queues": {
+        "producers": [
+          {
+            "binding": "EVENTS_QUEUE",
+            "queue": "ledger-desk-events-staging"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "ledger-desk-events-staging",
+            "max_batch_size": 10
+          }
+        ]
+      },
+      "triggers": {
+        "crons": ["0 4 * * *", "0 3 * * 1", "0 1 * * 0"]
+      },
+      "r2_buckets": [
+        {
+          "binding": "RECEIPTS_BUCKET",
+          "bucket_name": "ledger-desk-receipts-staging"
+        }
+      ]
+    },
+    "production": {
+      "name": "ledger-desk-prod",
+      "observability": {
+        "enabled": true,
+        "head_sampling_rate": 1
+      },
+      "vars": {
+        "APP_ENV": "production",
+        "BETTER_AUTH_BASE_URL": "https://ledger-desk-prod.workers.dev",
+        "TRUSTED_ORIGINS": "https://ledger-desk-prod.workers.dev"
+      },
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "PI_WORKER",
+            "class_name": "PiLedgerWorker"
+          },
+          {
+            "name": "SDK_WORKER",
+            "class_name": "SdkLedgerWorker"
+          },
+          {
+            "name": "COMPANY_COORDINATOR",
+            "class_name": "CompanyCoordinatorDO"
+          },
+          {
+            "name": "GLOBAL_COORDINATOR",
+            "class_name": "GlobalCoordinatorDO"
+          },
+          {
+            "name": "ORG_PROCESS_STORE",
+            "class_name": "OrgProcessStoreDO"
+          },
+          {
+            "name": "AUTH_DOOR",
+            "class_name": "AuthDoorDO"
+          },
+          {
+            "name": "REVIEW_DRAFT",
+            "class_name": "ReviewDraftDO"
+          },
+          {
+            "name": "PLATFORM_CONTROL",
+            "class_name": "PlatformControlDO"
+          },
+          {
+            "name": "API_KEY_DIRECTORY",
+            "class_name": "ApiKeyDirectoryDO"
+          }
+        ]
+      },
+      "workflows": [
+        {
+          "name": "monthly-close-prod",
+          "binding": "MONTHLY_CLOSE_WORKFLOW",
+          "class_name": "MonthlyCloseWorkflow"
+        },
+        {
+          "name": "document-ingest-prod",
+          "binding": "DOCUMENT_INGEST_WORKFLOW",
+          "class_name": "DocumentIngestWorkflow"
+        },
+        {
+          "name": "dream-prod",
+          "binding": "DREAM_WORKFLOW",
+          "class_name": "DreamWorkflow"
+        }
+      ],
+      "ai": {
+        "binding": "AI"
+      },
+      "queues": {
+        "producers": [
+          {
+            "binding": "EVENTS_QUEUE",
+            "queue": "ledger-desk-events-prod"
+          }
+        ],
+        "consumers": [
+          {
+            "queue": "ledger-desk-events-prod",
+            "max_batch_size": 10
+          }
+        ]
+      },
+      "triggers": {
+        "crons": ["0 4 * * *", "0 3 * * 1", "0 1 * * 0"]
+      },
+      "r2_buckets": [
+        {
+          "binding": "RECEIPTS_BUCKET",
+          "bucket_name": "ledger-desk-receipts-prod"
+        }
+      ]
+    }
+  }
+}
