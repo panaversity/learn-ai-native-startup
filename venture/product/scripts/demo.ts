@@ -108,6 +108,15 @@ function door(host: string) {
   });
 }
 
+async function tunnelName(page: string): Promise<string | null> {
+  for (let tries = 0; tries < 200 && !stopping; tries += 1) {
+    const said = await fetch(`http://${page}/quicktunnel`).then((r) => r.json(), () => null) as { hostname?: string } | null;
+    if (/^[\w-]+\.trycloudflare\.com$/.test(said?.hostname ?? "")) return said!.hostname!;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
+  return null;
+}
+
 const shown = new Set<string>();
 const post: { to: string; text: string }[] = []; // what --ready still has to read
 async function nextLetter(to: string, about: RegExp): Promise<string> {
@@ -134,7 +143,16 @@ try {
   console.log("Starting. The first time takes a few minutes.");
   await database();
   let link = values.url ?? `http://localhost:${DOOR}`;
-  if (!values.local && !values.url) link = await hearing(["tunnel", "quick-start", `http://127.0.0.1:${DOOR}`], /https:\/\/[\w-]+\.trycloudflare\.com/, 90);
+  if (!values.local && !values.url) {
+    // The link is printed, and the tunnel program also tells it on a small page of its own. On one computer the first never came.
+    let asked = false;
+    link = await new Promise<string>((found, failed) => {
+      hearing(["tunnel", "quick-start", `http://127.0.0.1:${DOOR}`], /https:\/\/[\w-]+\.trycloudflare\.com/, 240, (all) => {
+        const page = /metrics server on (127\.0\.0\.1:\d+)/.exec(all)?.[1];
+        if (page && !asked) { asked = true; void tunnelName(page).then((name) => { if (name) found(`https://${name}`); }); }
+      }).then(found, failed);
+    });
+  }
   await new Promise<void>((ready, failed) => door(new URL(link).host).on("error", failed).listen(DOOR, "127.0.0.1", ready));
 
   const key = existsSync(".dev.vars") ? /^ANTHROPIC_API_KEY=.+$/m.exec(readFileSync(".dev.vars", "utf8"))?.[0] : undefined;
