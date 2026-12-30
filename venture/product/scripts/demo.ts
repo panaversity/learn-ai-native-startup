@@ -117,6 +117,16 @@ async function tunnelName(page: string): Promise<string | null> {
   return null;
 }
 
+/** Cloudflare can publish a new link's address minutes late. We ask a public address book, and not this computer, which would remember a no. */
+async function outside(host: string) {
+  console.log("\nThe link itself may need some minutes. Wait for the next line before you open it.");
+  for (let tries = 0; tries < 120 && !stopping; tries += 1) {
+    const said = await fetch(`https://dns.google/resolve?name=${host}`).then((r) => r.json(), () => null) as { Status?: number } | null;
+    if (said?.Status === 0) return console.log("\nThe link works from outside now.");
+    await new Promise((r) => setTimeout(r, 15_000));
+  }
+}
+
 const shown = new Set<string>();
 const post: { to: string; text: string }[] = []; // what --ready still has to read
 async function nextLetter(to: string, about: RegExp): Promise<string> {
@@ -169,6 +179,7 @@ try {
   console.log(`\nCloseBook is running.\n\n  Open:                       ${link}\n  Connector for an AI app:    ${link}/mcp\n
 Every email shows here instead of being sent. Use any made-up address, such as olive@example.com.
 Use made-up data only. ${key ? "" : "There is no Anthropic key, so messages and receipts aren't read. All else works.\n"}The walk-through: docs/demo.md. To stop: Ctrl+C.`);
+  if (!values.local && !values.url) void outside(new URL(link).host);
 } catch (error) {
   console.error(error instanceof Error ? error.message : "The database didn't start");
   console.error(`More is in ${LOG}`);

@@ -19,6 +19,7 @@ npm run demo
 The first time takes a few minutes. It brings its own database, and gets Cloudflare's small tunnel program. Then it prints a link that works anywhere, and one for an AI app.
 
 - **The link lives as long as the terminal.** Each start makes a new one, so connect the AI app again then. The made-up shops stay. `npm run demo -- --fresh` forgets them.
+- **A new link can take up to a quarter of an hour to work,** and says "site can't be reached" until then. Cloudflare publishes its address late: [a known fault](https://github.com/cloudflare/cloudflared/issues/1835), seen here on 2026-12-30. Leave the demo running, and wait for "The link works from outside now" in the terminal. A new start begins the wait again.
 - **Emails show in the terminal** instead of being sent. So a judge who has the link can look at the sign-in page, and only you can sign in.
 - **In a hurry,** `npm run demo -- --fresh --ready`. It does steps 1 to 6 below by itself: Olive's shop, Rae as reviewer, November's records brought in and checked, and the close started. Sign in as `olive@example.com`, and go on from step 7. It forgets the made-up shops of last time.
 - **Without the internet,** `npm run demo -- --local`.
