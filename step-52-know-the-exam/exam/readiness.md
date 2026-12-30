@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **18 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **19 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,8 +9,8 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **18 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 25 of 25 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 65 of 65 | 100% |
-| 5. Trust: Security, Compliance and Honest Evidence | 7 of 7 | 100% |
+| 4. Building Universal AI Applications | 74 of 74 | 100% |
+| 5. Trust: Security, Compliance and Honest Evidence | 8 of 8 | 100% |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
@@ -35,7 +35,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **18 of 51 steps
 | 4.4 Durable Workers on Pi Durable and Durable Objects | 8 of 8 | 100% |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | 7 of 7 | 100% |
 | 4.6 The Three Governed Records | 9 of 9 | 100% |
-| 4.7 Multi-Tenant Data on Neon and Better Auth | 7 of 7 | 100% |
+| 4.7 Multi-Tenant Data on Neon and Better Auth | 16 of 16 | 100% |
 | 4.8 The Product as an MCP Connector | missing |  |
 | 4.9 MCP Apps and Generative UI | missing |  |
 | 4.10 Long Work and Confirmations in the Chat | missing |  |
@@ -43,7 +43,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **18 of 51 steps
 | 4.12 Running Workers as a Platform with AI Gateway | 1 of 1 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
 | 4.14 Production Readiness and Release Gates | missing |  |
-| 5.1 Security Review and Threats | 1 of 1 | 100% |
+| 5.1 Security Review and Threats | 2 of 2 | 100% |
 | 5.2 Compliance and Enterprise Readiness | missing |  |
 | 5.3 Real People, Privacy and Honest Evidence | 6 of 6 | 100% |
 | 6.1 Measures Before Launch | missing |  |
@@ -77,7 +77,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **18 of 51 steps
 | 17 | 10 of 10 | 100% |  |  |
 | 18 | 10 of 10 | 100% |  |  |
 | 19 | 10 of 10 | 100% |  |  |
-| 20 | missing | | | |
+| 20 | 10 of 10 | 100% |  |  |
 | 21 | missing | | | |
 | 22 | missing | | | |
 | 23 | missing | | | |

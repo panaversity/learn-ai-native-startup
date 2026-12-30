@@ -2,7 +2,7 @@
 
 **Done when:** people sign in to their own shop with one role each, nobody and nothing can reach another shop, and an owner can record an expense from a WhatsApp photo.
 
-**Status on 2026-12-30:** built and tested on 2026-12-22 with made-up shops. The founder tried to break in three ways, and couldn't. Not deployed, and not tagged. No real email or WhatsApp message has been sent yet: that needs the founder's accounts.
+**Status on 2026-12-30:** built and tested on 2026-12-22 with made-up shops. The founder tried to break in three ways, and couldn't. Not deployed. No real email or WhatsApp message has been sent yet: that needs the founder's accounts.
 
 ## What was built, in `venture/product/`
 
@@ -122,11 +122,15 @@ One entry, with the photo kept as its receipt, through the governed door.
 - [x] Defend the role table with the AI, and change it where you disagree: the shop's own accountant gets a role of their own, which sees the list and approves nothing. Not built yet
 - [ ] Meta for Developers: an app with a free test number, and business verification started early
 - [ ] A domain for sending email, and the Neon `dev` branch
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-30, as the founder reports. Domains of misses: none
+- [x] What you would do differently
+
+## What I would do differently
+
+I would always take the company's ID from the signed-in session, never from the request body, and check the role in the database again on every action.
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: the tenant module belongs in one place, where the first check happens. Cross-tenant tests aren't made of "show me my data", but of asking for somebody else's and being refused.
+- What was hard and how I got past it: understanding that an approval link doesn't work on an old role. So I kept the rule that authority is checked again at the moment of the action.
+- What I will learn next on my own: on a messaging channel too, to take the company from the linked number, and to allow approvals only by signed link, never by a chat reply.
