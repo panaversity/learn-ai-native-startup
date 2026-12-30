@@ -8,13 +8,14 @@ One page, inside the person's AI app. It is on two tools that already answer in 
 
 | Person | Decision | Why a screen beats text |
 | --- | --- | --- |
-| Owner | For each unclear payment: is the suggestion right? | Ten questions one by one in a chat take twenty messages |
+| Owner | For each unclear payment: do I have its bill, and if not, what was it? | Ten questions one by one in a chat take twenty messages |
 | Accountant | Is this month right, and do I sign it? | Entries are read as a table, not as sentences |
 
 ## What the owner sees
 
 - How many questions wait. Each with its date, amount and the bank's words.
 - A suggestion with its reason, when there is one: "The owner said this about the same bank text on 2026-10-20". It is there only if every earlier answer about that text was the same. No model makes it.
+- **For money that went out, the bill first:** a button that opens our page for its photo. Writing an answer there means that there is no bill. The founder decided this on 2026-12-30.
 - Three choices: use the suggestion, write another answer, or "I don't know". Nothing is chosen in advance.
 - **Send answers.** Only what was chosen is sent. What isn't chosen stays.
 
@@ -35,6 +36,7 @@ If the month is too large for the screen, it says so and links to our page. Nobo
 | --- | --- | --- | --- |
 | Open, refresh | `list_open_questions`, `review_close` | owner or reviewer; reviewer | yes |
 | Choose or write | `save_review_draft` | owner | no |
+| Send a photo of the bill | `send_bill`, for the link | owner | yes |
 | Send answers | `answer_question`, once for each | owner | yes |
 | Approve, send back, and about how many minutes it took, if they want to say | `decide_close` | reviewer | no |
 
@@ -46,7 +48,7 @@ Hiding a tool protects nothing. Every call is checked on the server, like any ot
 
 ## The text answer
 
-The same facts and the same actions, for apps without screens: the questions with IDs and suggestions, answered with `answer_question`; the entries and open lines, with a link to our page where the accountant signs in and decides.
+The same facts and the same actions, for apps without screens: the questions with IDs and suggestions, answered with `answer_question`, or with a photo through the link from `send_bill`; the entries and open lines, with a link to our page where the accountant signs in and decides.
 
 ## The page behind an emailed link
 

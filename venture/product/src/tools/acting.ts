@@ -112,6 +112,23 @@ export const answerQuestionTool = tool({
   },
 });
 
+export const sendBill = tool({
+  name: "send_bill",
+  title: "Send the bill",
+  description: "Get the link where the owner sends a photo of the bill for one open question about money that went out, by its ID from list_open_questions. The photo answers the question. Use it when they have the bill. If there is none, send what they say it was for with answer_question. For a new cost that no question is about, use record_expense.",
+  input: z.strictObject({ questionId: z.string().min(1).max(200) }),
+  output: z.object({ url: z.string() }),
+  annotations: { readOnlyHint: true, destructiveHint: false },
+  async run({ questionId }, t) {
+    const allowed = await t.door.read(t.caller, "send_bill", () => t.db.tx(t.caller.companyId, (q) =>
+      q("SELECT 1 FROM questions q JOIN bank_lines l ON l.bank_id = q.subject WHERE q.question_id = $1 AND q.status = 'waiting' AND l.direction = 'out'", [questionId])));
+    if (allowed.status !== "OK") return { text: `${allowed.code}: ${allowed.reason}`, isError: true };
+    if (!allowed.value.length) return { text: "This question isn't waiting for a bill. See list_open_questions for what still waits.", isError: true };
+    const { url } = await t.uploads.link(questionId);
+    return { text: `Nothing is sent yet. Give the owner this link to send the photo, which works for one hour:\n${url}`, data: { url } };
+  },
+});
+
 export const saveReviewDraft = tool({
   name: "save_review_draft",
   title: "Keep a choice for later",

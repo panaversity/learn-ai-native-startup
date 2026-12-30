@@ -37,7 +37,7 @@ Use two browser windows, one of them private, because there are two people.
 | 4 | Olive | "Records": month `2026-11`, start `2000.00`, end `5322.20`, and the three files from `demo/` | "Change one amount and it refuses all of it. It never guesses." |
 | 5 | Rae | Open the link from the terminal, look, approve | "The AI can't let anything into the books by itself." |
 | 6 | Olive | In Claude or ChatGPT: "Start the close of November 2026" | "She only talks." |
-| 7 | Olive | "What still waits for me?", then answer the four questions | "It asks what only she can know." |
+| 7 | Olive | "What still waits for me?", then answer the four questions. For one of the two payments, send any made-up picture as its bill | "It asks what only she can know." |
 | 8 | Rae | Open the new link in the terminal, check, sign | "A person signs. That is the product." |
 | 9 | Olive | Ask again: the month is closed | |
 

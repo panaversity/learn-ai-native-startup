@@ -23,7 +23,7 @@ function inTransit(entries: Entry[]): OpenDocument[] {
   });
 }
 
-export function buildMonth(m: { lines: BankLine[]; documents: OpenDocument[]; entries: Entry[]; currency: string; rules: Rule[]; answers: Answers }): Draft {
+export function buildMonth(m: { lines: BankLine[]; documents: OpenDocument[]; entries: Entry[]; currency: string; rules: Rule[]; answers: Answers; /** The lines whose bill the owner sent. */ bills?: Set<string> }): Draft {
   const draft: Draft = { entries: [], openLines: [], questions: [], rules: [] };
   const booked = new Set(m.entries.map((e) => e.bankId));
   const lines = m.lines.filter((l) => !booked.has(l.bankId));
@@ -57,10 +57,11 @@ export function buildMonth(m: { lines: BankLine[]; documents: OpenDocument[]; en
       draft.questions.push({ bankId, question: `${what}: ${line.money.amount} ${line.money.currency} on ${line.date}? The bank calls it "${line.reference.slice(0, 100)}".` });
       continue;
     }
-    if (answer === null) { open("The owner was asked twice more, and gave no answer"); continue; }
+    const bill = line.direction !== "out" ? "" : m.bills?.has(bankId) ? "The bill is here. " : "No bill. ";
+    if (answer === null) { open(`${bill}The owner was asked twice more, and gave no answer`); continue; }
     const category = line.direction === "out" ? categoryFor(m.rules, answer) : null;
-    if (!category) { open(`No approved rule covers it. The owner said: ${answer}`); continue; }
-    book(category.account, `Owner: ${answer}`);
+    if (!category) { open(`${bill}No approved rule covers it. The owner said: ${answer}`); continue; }
+    book(category.account, `${bill}Owner: ${answer}`);
     const { document, version } = category.rule;
     if (!draft.rules.some((r) => r.document === document)) draft.rules.push({ document, version, result: category.account });
   }

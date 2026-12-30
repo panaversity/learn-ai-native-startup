@@ -26,6 +26,14 @@ export async function keepReceipt(env: Env, companyId: string, conversationId: s
   return sha256;
 }
 
+/** The photo as it came, for a person of this shop. Nothing in it can run. */
+export async function readReceipt(env: Env, companyId: string, sha256: string): Promise<Response | null> {
+  const file = await env.RECEIPTS.get(keyFor(companyId, sha256));
+  const type = file?.httpMetadata?.contentType ?? "";
+  if (!file || !STARTS[type]) return null;
+  return new Response(file.body, { headers: { "content-type": type, "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "no-store", "referrer-policy": "same-origin" } });
+}
+
 export async function hasReceipt(bucket: R2Bucket, companyId: string, sha256: string): Promise<boolean> {
   return (await bucket.head(keyFor(companyId, sha256))) !== null;
 }

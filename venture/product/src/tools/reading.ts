@@ -1,4 +1,5 @@
 // Why: the tools that only look.
+import { SENT } from "../bills.ts";
 import { z } from "zod";
 import { matchBankLine } from "../../../toolkit/match-bank-line/match.ts";
 import type { MatchResult } from "../../../toolkit/match-bank-line/types.ts";
@@ -153,6 +154,7 @@ const Draft = z.object({ choice: z.enum(["suggestion", "change", "unknown"]), te
 const QuestionOut = z.object({
   id: z.string(), about: z.string().describe("The bank line or receipt it is about"), question: z.string(),
   date: z.string().nullable(), amount: z.string().nullable(), currency: z.string().nullable(), reference: z.string().nullable(),
+  billWanted: z.boolean().describe("Money went out, so ask for its bill first: send_bill. If there is none, ask what it was for"),
   suggestion: z.object({ answer: z.string(), why: z.string() }).nullable().describe("What the owner said before about the same bank text. Only the owner can say that it is right this time"),
   draft: Draft.nullable().describe("What this person chose on the screen and hasn't sent. It isn't an answer"),
 });
@@ -162,26 +164,26 @@ type AskedRow = Omit<QuestionView, "suggestion" | "draft"> & { said: string | nu
 const UNKNOWN = "I don't know";
 // A suggestion only if every earlier answer about the same bank text, in the same direction, was the same.
 const WAITING = `
-  SELECT q.question_id AS id, q.subject AS about, q.question, to_char(l.date, 'YYYY-MM-DD') AS date, l.amount::text AS amount, l.currency, l.reference, s.said, s.said_on
+  SELECT q.question_id AS id, q.subject AS about, q.question, to_char(l.date, 'YYYY-MM-DD') AS date, l.amount::text AS amount, l.currency, l.reference, COALESCE(l.direction = 'out', false) AS "billWanted", s.said, s.said_on
   FROM questions q
   LEFT JOIN bank_lines l ON l.bank_id = q.subject
   LEFT JOIN LATERAL (
     SELECT min(a.answer) AS said, to_char(max(b.date), 'YYYY-MM-DD') AS said_on
     FROM questions a JOIN bank_lines b ON b.bank_id = a.subject
-    WHERE a.status = 'answered' AND a.answer <> $1 AND b.reference = l.reference AND b.direction = l.direction AND b.bank_id <> l.bank_id
+    WHERE a.status = 'answered' AND a.answer <> ALL($1) AND b.reference = l.reference AND b.direction = l.direction AND b.bank_id <> l.bank_id
     HAVING count(DISTINCT a.answer) = 1) s ON true
   WHERE q.status = 'waiting' ORDER BY l.date, q.subject`;
 
 export const listOpenQuestions = tool({
   name: "list_open_questions",
   title: "Questions for the owner",
-  description: "List the questions that wait for the owner's answer, with their IDs, on a screen where the owner answers them. In a chat without screens, show them to the owner, then send each answer with answer_question. A suggestion or a draft isn't an answer: never send one unless the owner says so. For payments nobody has been asked about, use list_exceptions.",
+  description: "List the questions that wait for the owner's answer, with their IDs, on a screen where the owner answers them. In a chat without screens, show them to the owner, then send each answer with answer_question, or get a link for the bill's photo with send_bill. A suggestion or a draft isn't an answer: never send one unless the owner says so. For payments nobody has been asked about, use list_exceptions.",
   input: z.strictObject({}),
   output: z.object({ readAt: z.string(), mayAnswer: z.boolean(), more: z.int().describe("Questions that didn't fit here"), questions: z.array(QuestionOut) }),
   annotations,
   screen: "review",
   async run(_, t) {
-    const out = await t.door.read(t.caller, "list_open_questions", () => t.db.tx(t.caller.companyId, (q) => q<AskedRow>(WAITING, [UNKNOWN])));
+    const out = await t.door.read(t.caller, "list_open_questions", () => t.db.tx(t.caller.companyId, (q) => q<AskedRow>(WAITING, [[UNKNOWN, SENT]])));
     if (out.status !== "OK") return refused(out.code, out.reason);
     const [drafts, role] = [out.value.length ? await t.drafts.load() : {}, await t.door.role(t.caller, t.caller.memberId)];
     const all: QuestionView[] = out.value.map(({ said, said_on, ...q }) => ({ ...q, suggestion: said === null ? null : { answer: said, why: `The owner said this about the same bank text on ${said_on}` }, draft: drafts[q.id] ?? null }));

@@ -285,7 +285,7 @@ export class CloseBookWorker extends DurableObject<Env> {
             startClose: (period) => startClose(this.env, caller, period, { correlationId }), answer: (questionId, text) => answerQuestion(this.env, caller, questionId, text),
             approvalUrl: (proposalId, expiresAt) => approvalUrl(this.env, caller.companyId, caller.memberId, proposalId, new Date(expiresAt)),
             search: (question) => search(this.env, caller.companyId, question),
-            drafts: draftsOf(this.env, caller), uploads: { link: () => uploadLink(this.env, caller, conversationId), find: (id) => findUpload(this.env, caller, id) },
+            drafts: draftsOf(this.env, caller), uploads: { link: (questionId) => uploadLink(this.env, caller, conversationId, questionId), find: (id) => findUpload(this.env, caller, id) },
             memo: (name, value) => api.memo(name, value, context), wakeSender: () => wakeSender(this.env, caller.companyId),
           });
           if ("sleepUntil" in result) {

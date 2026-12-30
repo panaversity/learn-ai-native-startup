@@ -190,13 +190,13 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
     return null;
   }
 
-  private async draft(door: Door, caller: Caller, period: string, answers: Answers): Promise<Draft> {
+  private async draft(door: Door, caller: Caller, period: string, answers: Answers, bills = new Set<string>()): Promise<Draft> {
     const out = await door.read(caller, "match_lines", async (books) => {
       const [lines, documents, before, now, statement] = await Promise.all([
         books.listTransactions(caller, period), books.listOpenDocuments(caller),
         books.listEntries(caller, monthBefore(period)), books.listEntries(caller, period), books.statement(caller, period),
       ]);
-      return buildMonth({ lines, documents, entries: [...before, ...now], currency: statement?.currency ?? "", rules: this.rules(), answers });
+      return buildMonth({ lines, documents, entries: [...before, ...now], currency: statement?.currency ?? "", rules: this.rules(), answers, bills });
     });
     if (out.status !== "OK") throw new Error(out.reason);
     return out.value;
@@ -240,13 +240,13 @@ export class MonthlyClose extends WorkflowEntrypoint<Env, CloseParams> {
   private async decide(id: string, door: Door, caller: Caller, period: string) {
     const { companyId, memberId } = caller;
     const said = await this.tx(companyId, async (q) => {
-      const lines = await q<{ question_id: string; subject: string; answer: string | null }>("SELECT question_id, subject, answer FROM questions WHERE status <> 'waiting' AND subject IN (SELECT bank_id FROM bank_lines WHERE period = $1)", [period]);
+      const lines = await q<{ question_id: string; subject: string; answer: string | null; bill: string | null }>("SELECT question_id, subject, answer, bill FROM questions WHERE status <> 'waiting' AND subject IN (SELECT bank_id FROM bank_lines WHERE period = $1)", [period]);
       for (const a of lines) {
         if (a.answer !== null) await reported(q, companyId, { matterId: period, key: `${id}:answer:${a.subject}`, kind: "claim", topic: `answer:${a.subject}`, source: memberId, body: a.answer, evidence: a.question_id });
       }
       return lines;
     });
-    const draft = await this.draft(door, caller, period, new Map(said.map((a) => [a.subject, a.answer])));
+    const draft = await this.draft(door, caller, period, new Map(said.map((a) => [a.subject, a.answer])), new Set(said.filter((a) => a.bill).map((a) => a.subject)));
     // Lines that arrived after the owner was asked: they go to the reviewer, not back to the start.
     const openLines = [...draft.openLines, ...draft.questions.map((q) => ({ bankId: q.bankId, why: "It arrived late, and the owner wasn't asked" }))];
     await this.tx(companyId, (q) =>

@@ -34,7 +34,7 @@ export async function approvalPage(request: Request, env: Env, token: string): P
     if (p.status !== "PENDING" || Date.now() > p.expiresAt) return page(410, "There is nothing left to decide", `<p>Its status is ${escape(p.status)}.</p>`);
     const view = await door.read(caller, "review_close", (books) => approvalView(books, caller, p));
     if (view.status !== "OK") return wrong;
-    return page(200, view.value.title, approvalHtml(view.value, p.payloadHash));
+    return page(200, view.value.title, `${p.operation === "close_month" ? `<p><a href="/bills?month=${escape(p.payload.posting.period)}">The bills of ${escape(p.payload.posting.period)}</a></p>` : ""}${approvalHtml(view.value, p.payloadHash)}`);
   }
   if (request.method !== "POST") return new Response("Not allowed", { status: 405 });
 

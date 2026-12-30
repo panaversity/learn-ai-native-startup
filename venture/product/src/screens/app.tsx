@@ -103,6 +103,7 @@ type Part = { app: App; say(s: Say): void; refresh(): Promise<void> };
 function Questions({ app, view, say, refresh }: Part & { view: QuestionsView }) {
   const [mine, setMine] = useState<Record<string, Draft | null>>({});
   const [busy, setBusy] = useState(false);
+  const [away, setAway] = useState(false); // they went to our page to send a photo
   const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
   const saving = useRef<Promise<unknown>>(Promise.resolve());
 
@@ -147,6 +148,18 @@ function Questions({ app, view, say, refresh }: Part & { view: QuestionsView }) 
     if (sent) void tellChat(app, `On the review screen, the owner sent ${sent} answers. Use list_open_questions to see what still waits.`);
   };
 
+  // A photo can't be sent from inside an AI app, so our page takes it.
+  const bill = async (q: QuestionView) => {
+    say({});
+    const out = await call(app, "send_bill", { questionId: q.id });
+    if (out.isError) return say({ bad: words(out) });
+    const { url } = out.structuredContent as { url: string };
+    const opened = await app.openLink({ url }).catch(() => ({ isError: true }));
+    if (opened.isError) say({ bad: `Your app didn't open the page. Copy this address: ${url}` });
+    else say({ done: "Send the photo on the page that opened. Then press Look again." });
+    setAway(true);
+  };
+
   const { questions, mayAnswer, more } = view;
   if (!questions.length) return <h1>Nothing waits for an answer</h1>;
   return (
@@ -167,8 +180,9 @@ function Questions({ app, view, say, refresh }: Part & { view: QuestionsView }) 
             {q.amount && !q.question.includes(q.amount) && <p className="soft">{`${q.date}, ${q.amount} ${q.currency}, ${q.reference}`}</p>}
             {mayAnswer && (
               <>
+                {q.billWanted && <button disabled={busy} aria-label={`Send a photo of the bill: ${q.question}`} onClick={() => void bill(q)}>Send a photo of the bill</button>}
                 {q.suggestion && <>{pick("suggestion", `Use: ${q.suggestion.answer}`, `why-${q.id}`)}<p className="soft" id={`why-${q.id}`}>{q.suggestion.why}</p></>}
-                {pick("change", q.suggestion ? "Write another answer" : "Write an answer")}
+                {pick("change", q.billWanted ? "No bill. Write what it was for" : q.suggestion ? "Write another answer" : "Write an answer")}
                 {now?.choice === "change" && <label>Your answer<textarea rows={2} maxLength={2000} value={now.text ?? ""} disabled={busy} onChange={(e) => choose(q, { choice: "change", text: e.currentTarget.value }, SAVE_MS)} /></label>}
                 {pick("unknown", "I don't know")}
               </>
@@ -176,6 +190,7 @@ function Questions({ app, view, say, refresh }: Part & { view: QuestionsView }) 
           </fieldset>
         );
       })}
+      {away && <button disabled={busy} onClick={() => void refresh()}>Look again</button>}
       {more > 0 && <p>{`${more} more come after these.`}</p>}
       {mayAnswer && <button className="main" disabled={busy || !ready.length} onClick={() => void send()}>{busy ? "Sending…" : ready.length ? `Send ${ready.length} ${ready.length === 1 ? "answer" : "answers"}` : "Send answers"}</button>}
     </>

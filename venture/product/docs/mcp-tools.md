@@ -22,6 +22,7 @@ None of the three lists missing bills as such: `list_exceptions` shows payments 
 | `ask_books` | Any question about totals: spending, income, profit, cash | You want one payment | what to ask, month, and optionally a month to compare, a grouping, one thing | exact total, date read, whether closed, gaps, entries | everyone; see below | read-only |
 | `show_dashboard` | A question that needs more than one number: "Where does our money go? Are we growing?" | One simple fact: `ask_books`, `get_close_status` | one to four approved parts, and what each shows, from fixed lists: `docs/parts.md` | each part with its values, source and gaps | everyone, and each part asks for its own role | read-only |
 | `list_open_questions` | "What do you need from me?" | Nobody was asked yet: `list_exceptions` | none | questions with IDs, suggestions and drafts | owner, reviewer | read-only |
+| `send_bill` | "I have the bill for that payment" | There is no bill: `answer_question`. A new cost: `record_expense` | question ID | a link to our page for the photo | owner | read-only: the photo is sent on the page |
 | `answer_question` | The owner has answered | The owner hasn't said it | question ID, answer | taken | owner | writes |
 | `list_exceptions` | "Which payments are unclear?" | You want all payments | month | lines, with why | owner, reviewer | read-only |
 | `find_double_payments` | "Did I pay anything twice?" | Payments that fit no invoice: `list_exceptions` | month | pairs, with the days between them. Never that one is a mistake | owner, reviewer | read-only |

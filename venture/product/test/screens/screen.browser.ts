@@ -36,6 +36,19 @@ describe("the owner's questions", () => {
     expect(calls.some((c) => c.name === "answer_question")).toBe(true);
   });
 
+  it("asks for the bill first, opens our page for its photo, and writing means there is none", async () => {
+    const { screen, calls, heard } = await show("list_open_questions", asked([question("q1", { billWanted: true }), question("q2")]),
+      (name) => (name === "send_bill" ? { content: [{ type: "text", text: "Open it" }], structuredContent: { url: "https://closebook.test/receipt/a.b" } } : asked([question("q2")])));
+    const [paid, came] = [screen.getByRole("group", { name: /q1/ }), screen.getByRole("group", { name: /q2/ })];
+    await paid.getByRole("radio", { name: /No bill/ }).waitFor();
+    expect(await came.getByRole("button", { name: /photo/i }).count()).toBe(0); // money that came in has no bill
+    await paid.getByRole("button", { name: /photo of the bill/i }).click();
+    await until(() => heard.some((h) => h.kind === "link" && h.value === "https://closebook.test/receipt/a.b"));
+    expect(calls.map((c) => c.name)).toEqual(["send_bill"]); // opening the page answers nothing
+    await screen.getByRole("button", { name: "Look again" }).click();
+    await until(() => calls.at(-1)!.name === "list_open_questions");
+  });
+
   it("someone who may not answer sees the questions and no controls", async () => {
     const { screen } = await show("list_open_questions", asked([question("q1")], { mayAnswer: false }));
     await screen.getByText("What did q1 buy?").waitFor();

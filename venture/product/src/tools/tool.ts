@@ -24,7 +24,7 @@ export type ToolContext = {
   /** The page where this member decides. It needs their own sign-in. */
   approvalUrl(proposalId: string, expiresAt: number): Promise<string>;
   /** Where a photo can be sent when the conversation can't carry one, and what has arrived there. */
-  uploads: { link(): Promise<{ url: string; receiptId: string }>; find(receiptId: string): Promise<string | null> };
+  uploads: { link(questionId?: string): Promise<{ url: string; receiptId: string }>; find(receiptId: string): Promise<string | null> };
   /** Finds passages in the shop's documents and in the approved rules. */
   search(question: string): Promise<{ found: Found[]; by: "meaning and words" | "words only" }>;
   /** What this person chose on the review screen and hasn't sent. */

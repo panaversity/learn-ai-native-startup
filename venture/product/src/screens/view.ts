@@ -10,6 +10,7 @@ export type Draft = { choice: Choice; text: string | null };
 export type QuestionView = {
   id: string; about: string; question: string;
   date: string | null; amount: string | null; currency: string | null; reference: string | null;
+  /** Money went out, so there should be a bill. */ billWanted: boolean;
   suggestion: { answer: string; why: string } | null; draft: Draft | null;
 };
 export type QuestionsView = { readAt: string; mayAnswer: boolean; more: number; questions: QuestionView[] };

@@ -20,7 +20,7 @@ const sorry = (status: number, why: string) => page(status, "That didn't work", 
 const Email = z.string().trim().toLowerCase().pipe(z.email());
 
 /** Only our own pages that need a sign-in. Anything else is dropped, so a link can't send people elsewhere. */
-const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|keys|sso|desk|ai-apps|billing|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
+const nextPage = (value: unknown) => (typeof value === "string" && /^\/(records|feedback|keys|sso|desk|ai-apps|billing|bills(\?month=\d{4}-\d{2})?|(approve|receipt)\/[\w-]+\.[\w-]+|invitation\/[\w-]+|api\/auth\/oauth2\/authorize\?[^\s"'<>\\]{1,4000})$/.test(value) ? value : "/");
 
 /** An AI app sent them here. After signing in they go back to the app's own request, which is then checked from the start. */
 function whereNext(params: URLSearchParams): string {

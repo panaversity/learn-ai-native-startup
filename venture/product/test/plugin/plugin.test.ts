@@ -29,7 +29,7 @@ const INPUT: Record<string, object> = {
   ask_books: { ask: "spend", period },
   show_dashboard: { parts: [{ part: "status_board", show: "closes", to: period, months: 3 }] },
   record_expense: { receiptId: null, supplier: "Corner Shop", date: "2026-11-25", amount: "10.00", currency: "USD", tax: null, what: "Cleaning cloths", paidFrom: "bank" },
-  start_close: { period }, get_job_status: { jobId: "none" }, answer_question: { questionId: "none", answer: "x" }, review_close: { period },
+  start_close: { period }, get_job_status: { jobId: "none" }, answer_question: { questionId: "none", answer: "x" }, send_bill: { questionId: "none" }, review_close: { period },
   approve_close: { period, proposalId: none }, save_review_draft: { questionId: "none", choice: "unknown", text: null }, decide_close: { proposalId: none, decision: "reject", note: "x" },
 };
 

@@ -2,7 +2,7 @@
 
 **Done when:** an owner answers the month's questions and an accountant signs the month on a screen inside their own AI app, the same can be done by text, and no click or tool call gets past the server's checks.
 
-**Status on 2026-12-23:** built and tested on this computer, in a real browser against the real Worker, with a made-up shop. **Not yet:** Claude, ChatGPT and the tag. Those need a deployed copy and the founder's accounts.
+**Status on 2026-12-30:** built and tested in a real browser against the real Worker, with a made-up shop. The owner's screen now asks for the bill first, as the founder decided. **Not yet:** answering on the screen in Claude and ChatGPT, and the tag.
 
 ## What was built, in `venture/product/`
 
@@ -16,6 +16,18 @@
 - **Checks on GitHub** (`.github/workflows/product.yml`): types, tests and screen tests on every push.
 
 The AI made the design and wrote the code, under the founder's general go-ahead.
+
+## The founder's change: the bill first
+
+On 2026-12-30 the founder chose what the owner's screen is for: ask for the photo of the bill, and if there is none, one line about what the payment was. Until then the screen only asked for words, so nobody could see whether a bill was missing.
+
+- **On the screen,** each payment that went out has **Send a photo of the bill** first, then **No bill. Write what it was for**, then **I don't know**. Money that came in has no bill, so it isn't asked for one.
+- **The photo goes through a page of ours,** because an AI app can't pass a file. The link names one person and one question, ends after an hour, and takes one photo. The photo answers the question. A line about what it was for is optional there.
+- **By text,** the same: the tool `send_bill` gives the link.
+- **The accountant** sees "The bill is here" or "No bill" on each such line, and a page, `/bills`, with those without a bill first and the photos of the others.
+- **Not done:** nobody reads the photo yet, so its amount isn't compared with the payment. It needs an API key. The same on WhatsApp, and the daily message, aren't built.
+
+Five new tests, written first and failing: four on the server (`test/screens/bills.test.ts`, with another shop and the wrong role), one in the browser.
 
 ## How a click signs a month, and a model can't
 
@@ -73,14 +85,15 @@ Two people signed in through the real pages, with three connected apps. The scre
 | --- | --- | --- |
 | Correctness | 9 | A real run from question to closed month, eight deliberate breaks caught |
 | Completeness | 6 | No Claude and no ChatGPT |
-| Founder's judgment | 2 | The design is the AI's |
+| Founder's judgment | 5 | The founder decided what the owner's screen is for, and that accountants may sign in the chat. The layout is the AI's |
 
 ## Open, and only the founder can do it
 
 - [ ] Read `docs/screens.md`, and change what you would do differently
 - [x] Decide: may the accountant sign in the chat, or only on our page? In the chat
 - [x] Decide the screen's main job for the owner: explaining a payment. The co-founder argued for also asking for the bill's photo there, and the founder kept the choice on 2026-12-30
-- [ ] Approve a staging deploy, then `claude.png` and `chatgpt.png`
+- [x] Decide: what is the owner's screen for? The bill first, then words
+- [ ] Answer on the screen in Claude and ChatGPT: `claude.png` and `chatgpt.png`
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
 

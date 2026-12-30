@@ -5,6 +5,7 @@ import { authorizeApp, forAiApps } from "./auth.ts";
 import { mcpDoor } from "./mcp.ts";
 import { opsErase, opsSwitch } from "./ops.ts";
 import { guarded, readWithin } from "./front.ts";
+import { billsPage } from "./bills.ts";
 import { uploadPage } from "./upload-page.ts";
 import { whatsappWebhook } from "./channels/whatsapp.ts";
 import { pages } from "./pages.ts";
@@ -47,6 +48,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/ops/switch") return opsSwitch(request, env);
   if (pathname === "/ops/erase") return opsErase(request, env);
   if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
+  if (pathname === "/bills" || pathname === "/bills/photo") return billsPage(request, env);
   if (pathname === "/documents") return documentsPage(request, env);
   if (pathname === "/plans") return plansPage();
   if (pathname === "/billing") return billingPage(request, env);
