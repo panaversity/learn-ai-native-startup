@@ -2,7 +2,7 @@
 
 **Done when:** an owner answers the month's questions and an accountant signs the month on a screen inside their own AI app, the same can be done by text, and no click or tool call gets past the server's checks.
 
-**Status on 2026-12-30:** built and tested in a real browser against the real Worker, with a made-up shop. The owner's screen now asks for the bill first, as the founder decided. It works in Claude and ChatGPT: the owner answered from the screen in each. **Not yet:** the practice questions, the reflection and the tag.
+**Status on 2026-12-30:** built and tested in a real browser against the real Worker, with a made-up shop. The owner's screen now asks for the bill first, as the founder decided. It works in Claude and ChatGPT: the owner answered from the screen in each.
 
 ## What was built, in `venture/product/`
 
@@ -104,11 +104,13 @@ Two people signed in through the real pages, with three connected apps. The scre
 - [x] Decide the screen's main job for the owner: explaining a payment. The co-founder argued for also asking for the bill's photo there, and the founder kept the choice on 2026-12-30
 - [x] Decide: what is the owner's screen for? The bill first, then words
 - [x] Answer on the screen in Claude and ChatGPT: `claude.png` and `chatgpt.png`
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-30, as the founder reports. Domains of misses: none
+- [x] What you would do differently: next time I would keep the screen's payload small, with only the items to review, and write the text answer in full too, so that text-only apps get the same answer
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: writing in the chat and clicking on a screen are two different things. After a click the server still checks the role and the company, and a "hidden tool" isn't a trusted one.
+- What was hard and how I got past it: understanding that the screen runs in a sandbox and talks to the server only through the host. So I took a check on the server for every click as the default.
+- What I will learn next on my own: keeping the screen portable between Claude and ChatGPT with the standard MCP Apps API, and always showing customer data as text, never as code.
+
+The founder wrote these in Roman Urdu. The AI translated them.

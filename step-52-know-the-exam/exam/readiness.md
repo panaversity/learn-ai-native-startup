@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **20 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **21 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,8 +9,8 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **20 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 25 of 25 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 84 of 84 | 100% |
-| 5. Trust: Security, Compliance and Honest Evidence | 8 of 8 | 100% |
+| 4. Building Universal AI Applications | 93 of 93 | 100% |
+| 5. Trust: Security, Compliance and Honest Evidence | 9 of 9 | 100% |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
@@ -37,13 +37,13 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **20 of 51 steps
 | 4.6 The Three Governed Records | 9 of 9 | 100% |
 | 4.7 Multi-Tenant Data on Neon and Better Auth | 18 of 18 | 100% |
 | 4.8 The Product as an MCP Connector | 7 of 7 | 100% |
-| 4.9 MCP Apps and Generative UI | missing |  |
+| 4.9 MCP Apps and Generative UI | 9 of 9 | 100% |
 | 4.10 Long Work and Confirmations in the Chat | missing |  |
 | 4.11 Search with pgvector, Skills over MCP and Distribution | missing |  |
 | 4.12 Running Workers as a Platform with AI Gateway | 1 of 1 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
 | 4.14 Production Readiness and Release Gates | missing |  |
-| 5.1 Security Review and Threats | 2 of 2 | 100% |
+| 5.1 Security Review and Threats | 3 of 3 | 100% |
 | 5.2 Compliance and Enterprise Readiness | missing |  |
 | 5.3 Real People, Privacy and Honest Evidence | 6 of 6 | 100% |
 | 6.1 Measures Before Launch | missing |  |
@@ -79,7 +79,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **20 of 51 steps
 | 19 | 10 of 10 | 100% |  |  |
 | 20 | 10 of 10 | 100% |  |  |
 | 21 | 10 of 10 | 100% |  |  |
-| 22 | missing | | | |
+| 22 | 10 of 10 | 100% |  |  |
 | 23 | missing | | | |
 | 24 | missing | | | |
 | 25 | missing | | | |
