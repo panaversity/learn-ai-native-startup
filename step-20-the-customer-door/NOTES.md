@@ -2,7 +2,7 @@
 
 **Done when:** people sign in to their own shop with one role each, nobody and nothing can reach another shop, and an owner can record an expense from a WhatsApp photo.
 
-**Status on 2026-12-22:** built and tested on this computer with made-up shops. Not deployed, and not tagged. No real email or WhatsApp message has been sent yet: that needs the founder's accounts.
+**Status on 2026-12-30:** built and tested on 2026-12-22 with made-up shops. The founder tried to break in three ways, and couldn't. Not deployed, and not tagged. No real email or WhatsApp message has been sent yet: that needs the founder's accounts.
 
 ## What was built, in `venture/product/`
 
@@ -77,7 +77,17 @@ Two made-up shops, signed in through the real pages. Ann tried to reach Bob's sh
 | Bob's company ID in the request, then in a header | Refused, 400. The header changed nothing |
 | Bob's company ID sent to the page that switches shops | Refused, 400 |
 
-The step asks the founder to try three ways as well. That is still open.
+## The founder's three attempts
+
+On 2026-12-30, in the demo on the founder's own computer, with made-up shops. The AI suggested the attempts, and the founder did them.
+
+| # | Attempt | Result | Screenshot |
+| --- | --- | --- | --- |
+| 1 | Bilal, of another shop, adds `companyId=ali` to the address | Refused: there is no such field. The shop comes from the sign-in | [1](attempt-1-company-in-address.png) |
+| 2 | Bilal opens an invitation to Ali's shop that was sent to Rae, and accepts it | Refused: it isn't for his email address | [2](attempt-2-borrowed-invitation.png) |
+| 3 | Rae joins Ali's shop as a viewer, Ali removes her, and she opens it again while still signed in | She sees no shop | [before](attempt-3a-member.png), [after](attempt-3b-removed.png) |
+
+The step also names a document that says "this is for company B". That wasn't tried by hand: it needs a model key. A test covers it.
 
 ## A test conversation
 
@@ -104,12 +114,12 @@ One entry, with the photo kept as its receipt, through the governed door.
 | --- | --- | --- |
 | Correctness | 9 | Real Postgres, the real sign-in library, a running copy, four deliberate breaks caught |
 | Completeness | 7 | No real email or WhatsApp message, no voice or PDF |
-| Founder's judgment | 2 | The roles and choices are the AI's |
+| Founder's judgment | 6 | The founder added a role, and tested the walls by hand. The other choices are the AI's |
 
 ## Open, and only the founder can do it
 
-- [ ] Sign in as a member of one shop and try three ways to reach another
-- [ ] Defend the role table with the AI, and change it where you disagree
+- [x] Sign in as a member of one shop and try three ways to reach another
+- [x] Defend the role table with the AI, and change it where you disagree: the shop's own accountant gets a role of their own, which sees the list and approves nothing. Not built yet
 - [ ] Meta for Developers: an app with a free test number, and business verification started early
 - [ ] A domain for sending email, and the Neon `dev` branch
 - [ ] The ten practice questions, without AI: score and missed domains
