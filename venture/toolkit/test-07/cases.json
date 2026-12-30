@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "bank_line": "POS PURCHASE 2026-12-03 MARTPLUS SUPERMARKET KHI -4520.00",
+    "expected_category": "Groceries"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "bank_line": "BILL PMT 2026-12-05 CITY ELECTRIC CO REF 882104 -18750.00",
+    "expected_category": "Utilities"
+  },
+  {
+    "id": 3,
+    "difficulty": "awkward",
+    "bank_line": "IBFT TO SAVINGS ACCT **4412 SELF TRF -50000.00",
+    "expected_category": "Transfer",
+    "note": "Internal transfer — isay Expense mein ginna accounting total kharab kar dega."
+  },
+  {
+    "id": 4,
+    "difficulty": "awkward",
+    "bank_line": "CARD CHG 2026-12-10 ANNUAL DEBIT FEE + FED -2320.00",
+    "expected_category": "Bank Fees"
+  },
+  {
+    "id": 5,
+    "difficulty": "high-stakes",
+    "bank_line": "IBFT CR 2026-12-15 REFUND FROM SUPPLIER X INV-904 +32000.00",
+    "expected_category": "Refund",
+    "note": "Galat karke Sales Income bana dena revenue ko inflate aur tax liability ko galat kar dega."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "bank_line": "POS PURCHASE 2026-12-03 MARTPLUS SUPERMARKET KHI -4520.00",
+    "expected_category": "Groceries",
+    "model_answer": "Groceries",
+    "prompt_tokens": 149,
+    "completion_tokens": 95,
+    "total_tokens": 244
+  },
+  {
+    "id": 2,
+    "bank_line": "BILL PMT 2026-12-05 CITY ELECTRIC CO REF 882104 -18750.00",
+    "expected_category": "Utilities",
+    "model_answer": "Utilities",
+    "prompt_tokens": 150,
+    "completion_tokens": 72,
+    "total_tokens": 222
+  },
+  {
+    "id": 3,
+    "bank_line": "IBFT TO SAVINGS ACCT **4412 SELF TRF -50000.00",
+    "expected_category": "Transfer",
+    "model_answer": "Transfer",
+    "prompt_tokens": 145,
+    "completion_tokens": 117,
+    "total_tokens": 262
+  },
+  {
+    "id": 4,
+    "bank_line": "CARD CHG 2026-12-10 ANNUAL DEBIT FEE + FED -2320.00",
+    "expected_category": "Bank Fees",
+    "model_answer": "Bank Fees",
+    "prompt_tokens": 151,
+    "completion_tokens": 117,
+    "total_tokens": 268
+  },
+  {
+    "id": 5,
+    "bank_line": "IBFT CR 2026-12-15 REFUND FROM SUPPLIER X INV-904 +32000.00",
+    "expected_category": "Refund",
+    "model_answer": "Refund",
+    "prompt_tokens": 152,
+    "completion_tokens": 112,
+    "total_tokens": 264
+  }
+]
