@@ -65,6 +65,10 @@ describe("one definition, two faces", () => {
     expect(lines.summary.length).toBeLessThan(200);
     const odd = await call("list_exceptions", { period: NOV });
     expect(odd.data.exceptions.map((e: { bankId: string }) => e.bankId)).toEqual(["b2", "b3"]);
+    // An app that reads only the data must not take "no bank statement" for "nothing is unclear".
+    const unknown = await call("list_exceptions", { period: "2026-12" });
+    expect(unknown.data.exceptions).toBeNull();
+    expect(unknown.text).toContain("no bank statement");
   });
 });
 

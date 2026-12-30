@@ -198,14 +198,15 @@ export const listOpenQuestions = tool({
 export const listExceptions = tool({
   name: "list_exceptions",
   title: "Unclear payments",
-  description: "List the bank lines of one month that fit no invoice or bill, or more than one, with the reason, and whether the owner was asked. Use it for 'which payments are unclear?'. For all bank lines use list_transactions.",
+  description: "List the bank lines of one month that fit no invoice or bill, or more than one, with the reason, and whether the owner was asked. Use it for 'which payments are unclear?'. If the person names no month, use the last full month and say which one. For all bank lines use list_transactions.",
   input: z.strictObject({ period: Period }),
-  output: z.object({ period: Period, exceptions: z.array(BankLineOut.extend({ why: z.string(), asked: z.enum(["no", "waiting", "answered", "open"]) })) }),
+  output: z.object({ period: Period, exceptions: z.array(BankLineOut.extend({ why: z.string(), asked: z.enum(["no", "waiting", "answered", "open"]) })).nullable().describe("null: there is no bank statement, so it isn't known. That isn't the same as none") }),
   annotations,
   async run({ period }, t) {
     const out = await t.door.read(t.caller, "list_exceptions", async (books) => ({ lines: await books.listTransactions(t.caller, period), entries: await books.listEntries(t.caller, period), documents: await books.listOpenDocuments(t.caller), statement: await books.statement(t.caller, period) }));
     if (out.status !== "OK") return refused(out.code, out.reason);
     const { lines, entries, documents, statement } = out.value;
+    if (!statement && !lines.length) return { data: { period, exceptions: null }, text: `There is no bank statement for ${period}, so I can't say. That isn't the same as nothing being unclear. Another month may have one.` };
     const booked = new Set(entries.map((e) => e.bankId));
     const left = lines.filter((l) => !booked.has(l.bankId));
     const [results, asked] = [matchAll(left, documents), await questionsAbout(t, left.map((l) => l.bankId))];
