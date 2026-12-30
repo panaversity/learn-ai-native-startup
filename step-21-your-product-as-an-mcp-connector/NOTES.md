@@ -84,10 +84,10 @@ Written, checked, and **not run**: there is no API key here. Score: *not known*.
 
 ## Open, and only the founder can do it
 
-- [ ] Read `docs/mcp-tools.md` and change it: which tools would a customer really use?
+- [x] Which tools would a customer really use? Open questions, unclear payments and record an expense
 - [ ] An Anthropic key in `.dev.vars`, then `npm run eval:tools`, and decide on each miss
 - [ ] Approve a staging deploy, then connect Claude and ChatGPT: `claude.png`, `chatgpt.png`
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-30, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection

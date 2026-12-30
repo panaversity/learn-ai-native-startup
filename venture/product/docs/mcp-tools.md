@@ -2,7 +2,9 @@
 
 What a person's own AI app, such as Claude or ChatGPT, can do in CloseBook. The code is in `src/tools/`, and the worker uses the same definitions.
 
-**Drafted by the AI on 2026-12-22.** The step asks the founder to write this design. Read it against how you would ask, and change what you disagree with.
+**Drafted by the AI on 2026-12-22.** On 2026-12-30 the founder chose the three that a shop owner needs for missing bills: `list_open_questions`, `list_exceptions` and `record_expense`. The others stay, and are for the accountant or for later.
+
+None of the three lists missing bills as such: `list_exceptions` shows payments that aren't clear. A list of payments without a bill comes with the first slice.
 
 ## Rules for every tool
 
