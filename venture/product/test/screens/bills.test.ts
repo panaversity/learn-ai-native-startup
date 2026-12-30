@@ -65,6 +65,17 @@ describe("the bill of a payment", () => {
     expect((await visit(companyId, "olive", `/bills/photo?q=${encodeURIComponent(first.id)}`).then((r) => r.arrayBuffer()).then((b) => new Uint8Array(b)[4]))).toBe(1);
   });
 
+  it("our own home page asks for it too, only for money that went out", async () => {
+    const { companyId, first } = await asking();
+    expect((await (await visit(companyId, "olive", "/")).text()).match(/action="\/bill"/g)).toHaveLength(2);
+    const press = (who: string, question: string) => visit(companyId, who, "/bill", { method: "POST", body: new URLSearchParams({ question }) });
+    const sent = await press("olive", first.id);
+    expect(sent.status).toBe(303);
+    expect((await send(companyId, "olive", new URL(sent.headers.get("location")!, "https://closebook.test").href, photo(3))).status).toBe(200);
+    expect((await press("olive", first.id)).status).toBe(409);
+    expect((await press("rae", first.id)).status).toBe(403);
+  });
+
   it("another shop and the wrong role get no link, no list and no photo", async () => {
     const [mine, theirs] = [await asking(), await asking()];
     await send(theirs.companyId, "olive", await link(theirs.owner, theirs.first.id), photo(7));

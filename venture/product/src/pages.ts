@@ -4,6 +4,8 @@ import { z } from "zod";
 import { callAuth, connectedApps, disconnectApp, mcpUrl, withAuth } from "./auth.ts";
 import { letSign } from "./app-rights.ts";
 import { answerConnect, askToConnect } from "./connect-page.ts";
+import { billWanted } from "./bills.ts";
+import { uploadLink } from "./upload-page.ts";
 import { approvalUrl } from "./channels/send.ts";
 import { linkNumber, unlinkMember } from "./channels/link.ts";
 import type { Work } from "./events.ts";
@@ -80,7 +82,7 @@ ${rest}`);
   const { companyId, memberId } = open.caller;
   const [people, questions, approvals, [phone]] = await database(env.DATABASE_URL).tx(companyId, async (q) => [
     await q<{ member_id: string; email: string | null; role: string }>("SELECT member_id, email, role FROM members WHERE active ORDER BY email"),
-    await q<{ question_id: string; question: string }>("SELECT question_id, question FROM questions WHERE status = 'waiting' ORDER BY subject"),
+    await q<{ question_id: string; question: string; paid: boolean }>("SELECT q.question_id, q.question, COALESCE(l.direction = 'out', false) AS paid FROM questions q LEFT JOIN bank_lines l ON l.bank_id = q.subject WHERE q.status = 'waiting' ORDER BY q.subject"),
     await q<{ proposal_id: string; period: string; expires_at: Date }>("SELECT proposal_id, period, expires_at FROM proposals WHERE status = 'PENDING' AND reviewer_id = $1 AND expires_at > now()", [memberId]),
     await q<{ number: string }>("SELECT number FROM whatsapp_links WHERE member_id = $1", [memberId]),
   ] as const);
@@ -89,7 +91,7 @@ ${rest}`);
   const links = await Promise.all(approvals.map(async (p) => `<li><a href="${escape(await approvalUrl(env, companyId, memberId, p.proposal_id, p.expires_at))}">${escape(p.period)}</a></li>`));
   return page(200, open.company, `<p>Signed in as ${escape(visitor.email)}, ${open.role}.</p>
 ${can("decide") && links.length ? `<h2>Waiting for you to check</h2><ul>${links.join("")}</ul>` : ""}
-${can("answer_question") && questions.length ? `<h2>Questions for you</h2>${questions.map((q) => form("/answer", `<input type="hidden" name="question" value="${escape(q.question_id)}"><label>${escape(q.question)} <input name="text" maxlength="2000" required></label>`, "Answer")).join("")}` : ""}
+${can("answer_question") && questions.length ? `<h2>Questions for you</h2>${questions.map((q) => { const id = `<input type="hidden" name="question" value="${escape(q.question_id)}">`; return q.paid ? `<p>${escape(q.question)}</p>${form("/bill", id, "Send a photo of the bill")}${form("/answer", `${id}<label>No bill. What was it for? <input name="text" maxlength="2000" required></label>`, "Answer")}` : form("/answer", `${id}<label>${escape(q.question)} <input name="text" maxlength="2000" required></label>`, "Answer"); }).join("")}` : ""}
 <h2>People</h2><table>${people.map((p) => `<tr><td>${escape(p.email ?? p.member_id)}<td>${escape(p.role)}<td>${can("remove_member") && p.member_id !== memberId ? form("/remove", `<input type="hidden" name="memberId" value="${escape(p.member_id)}">`, "Remove") : ""}`).join("")}</table>
 ${can("invite") ? form("/invite", `<label>Invite, by email <input name="email" type="email" required></label><label>As <select name="role">${roleList}</select></label>`, "Invite") : ""}
 <h2>WhatsApp</h2>${phone ? `<p>Linked to the number that ends in ${escape(phone.number.slice(-4))}. Send STOP from it to end this. If the phone is lost, unlink it here.</p>${form("/unlink", "", "Unlink this number")}` : `<p>Send any message to CloseBook on WhatsApp. It answers with a code. Enter it here to use that number, and to agree to get messages there.</p>${form("/whatsapp", '<label>Your number, with the country code <input name="number" inputmode="tel" required></label><label>Code <input name="code" inputmode="numeric" required></label>', "Link this number")}`}
@@ -123,6 +125,10 @@ const ACTIONS: Record<string, { action: string; run: Act }> = {
     const out = await callAuth(env, request, "/organization/remove-member", { memberIdOrEmail: member.email, organizationId: tenant.caller.companyId });
     if (out.ok) await env.EVENTS.send({ kind: "people_changed", companyId: tenant.caller.companyId, memberId: fields.memberId! } satisfies Work);
     return out.ok ? goTo("/") : sorry(400, "They couldn't be removed. A shop needs an owner.");
+  } },
+  "/bill": { action: "send_bill", async run({ env, tenant }, fields) {
+    if (!(await billWanted(env, tenant.caller, fields.question ?? ""))) return sorry(409, "This payment has its answer already.");
+    return goTo(new URL((await uploadLink(env, tenant.caller, "page:bill", fields.question)).url).pathname);
   } },
   "/answer": { action: "answer_question", async run({ env, tenant }, fields) {
     const text = (fields.text ?? "").trim();

@@ -45,11 +45,11 @@ For a made-up month, every payment ends with a bill or on the list, every case a
 ## What the code lacks today
 
 - There is no daily message
-- An expense can't be noted without a bill, so A2 isn't possible
-- There is no list of missing bills, no page for it, and no role for the shop's own accountant
+- Cash spent can't be noted without a bill, so A2 isn't possible
+- There is no role for the shop's own accountant. Since step 22, `/bills` lists the bank payments of a month without a bill, for the owner and our reviewer
 - On WhatsApp, a message that we start needs a template approved by Meta. Until then the founder sends it by hand
 
-None of this is built. In the first service month a person can do all four, which also shows whether they are worth building.
+None of the rest is built. In the first service month a person can do all four, which also shows whether they are worth building.
 
 ## The accountant's list
 
