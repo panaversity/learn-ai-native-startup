@@ -2,7 +2,7 @@
 
 **Done when:** an owner answers the month's questions and an accountant signs the month on a screen inside their own AI app, the same can be done by text, and no click or tool call gets past the server's checks.
 
-**Status on 2026-12-30:** built and tested in a real browser against the real Worker, with a made-up shop. The owner's screen now asks for the bill first, as the founder decided. It opens in Claude and ChatGPT. **Not yet:** an answer sent from the screen inside them, and the tag.
+**Status on 2026-12-30:** built and tested in a real browser against the real Worker, with a made-up shop. The owner's screen now asks for the bill first, as the founder decided. It works in Claude and ChatGPT: the owner answered from the screen in each. **Not yet:** the practice questions, the reflection and the tag.
 
 ## What was built, in `venture/product/`
 
@@ -35,7 +35,9 @@ On 2026-12-30 the founder connected both to the demo, signed in as the made-up o
 
 - **Claude** ([claude.png](claude.png)) opened the review screen itself, with all four questions, in its own dark colours. The bill is asked for on the two payments that went out, and not on the two that came in.
 - **ChatGPT** ([chatgpt.png](chatgpt.png)) opened our overview instead, with the same four questions and a button beside each that leads to the review screen.
-- No answer was sent from inside either app yet, so that is only shown by our browser tests.
+- **An answer was sent from the screen in each.** In Claude the bank fee, as "No bill" with a line ([claude-sent.png](claude-sent.png)): four questions became three. In ChatGPT the hardware payment ([chatgpt-sent.png](chatgpt-sent.png)): three became two, so both apps work on the same review.
+- **The words above or below the screen don't change after a click.** ChatGPT's own text still says four questions wait. Only the screen is up to date.
+- Not tried there: sending a photo, and the accountant signing.
 
 ## How a click signs a month, and a model can't
 
@@ -82,7 +84,7 @@ Two people signed in through the real pages, with three connected apps. The scre
 
 ## Known gaps
 
-- **In Claude and ChatGPT the screen was opened, not used.** They may differ in how they open the page for a photo.
+- **Sending a photo and signing haven't been tried in Claude or ChatGPT.** They may differ in how they open our page.
 - **Accountants haven't seen it.** Is the month's start and end balance enough before signing, or do they need totals per category?
 - **By text, the accountant signs on our page,** not in the chat. That is on purpose.
 - **Suggestions need the same bank text, letter for letter.** Many banks add a changing number.
@@ -92,7 +94,7 @@ Two people signed in through the real pages, with three connected apps. The scre
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 9 | A real run from question to closed month, eight deliberate breaks caught |
-| Completeness | 6 | No Claude and no ChatGPT |
+| Completeness | 8 | Used in Claude and ChatGPT by the owner. No photo and no signing there |
 | Founder's judgment | 5 | The founder decided what the owner's screen is for, and that accountants may sign in the chat. The layout is the AI's |
 
 ## Open, and only the founder can do it
@@ -101,7 +103,7 @@ Two people signed in through the real pages, with three connected apps. The scre
 - [x] Decide: may the accountant sign in the chat, or only on our page? In the chat
 - [x] Decide the screen's main job for the owner: explaining a payment. The co-founder argued for also asking for the bill's photo there, and the founder kept the choice on 2026-12-30
 - [x] Decide: what is the owner's screen for? The bill first, then words
-- [ ] Answer on the screen in Claude and ChatGPT: `claude.png` and `chatgpt.png`
+- [x] Answer on the screen in Claude and ChatGPT: `claude.png` and `chatgpt.png`
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
 
