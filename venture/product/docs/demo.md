@@ -20,6 +20,7 @@ The first time takes a few minutes. It brings its own database, and gets Cloudfl
 
 - **The link lives as long as the terminal.** Each start makes a new one, so connect the AI app again then. The made-up shops stay. `npm run demo -- --fresh` forgets them.
 - **Emails show in the terminal** instead of being sent. So a judge who has the link can look at the sign-in page, and only you can sign in.
+- **In a hurry,** `npm run demo -- --fresh --ready`. It does steps 1 to 6 below by itself: Olive's shop, Rae as reviewer, November's records brought in and checked, and the close started. Sign in as `olive@example.com`, and go on from step 7. It forgets the made-up shops of last time.
 - **Without the internet,** `npm run demo -- --local`.
 - **If something goes wrong,** look in `.demo/log.txt`. It holds sign-in codes of the demo, so don't post it whole.
 

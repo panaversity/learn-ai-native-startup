@@ -1,6 +1,7 @@
 // Why: shows the whole product for nothing: no account, no domain, no card. Made-up shops only.
 //   npm run demo                a free public link from Cloudflare, new each time, for as long as this runs
 //   npm run demo -- --local     only on this computer
+//   npm run demo -- --ready     fills a made-up shop first: records in, checked, and its November close started
 //   npm run demo -- --fresh     forgets the made-up shops of last time first
 // Emails aren't sent: this terminal shows them. So nobody else can sign in, also when they have the link.
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
@@ -9,8 +10,9 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileS
 import { createServer, request as call } from "node:http";
 import { parseArgs } from "node:util";
 import EmbeddedPostgres from "embedded-postgres";
+import { fillShop, OLIVE } from "./demo-shop.ts";
 
-const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, url: { type: "string" } } });
+const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, ready: { type: "boolean", default: false }, url: { type: "string" } } });
 const [DOOR, WORKER, POSTGRES] = [8790, 8791, 25490];
 const DIR = ".demo"; // Git ignores it
 if (values.fresh) rmSync(DIR, { recursive: true, force: true });
@@ -107,12 +109,24 @@ function door(host: string) {
 }
 
 const shown = new Set<string>();
+const post: { to: string; text: string }[] = []; // what --ready still has to read
+async function nextLetter(to: string, about: RegExp): Promise<string> {
+  for (let tries = 0; tries < 240; tries += 1) {
+    const at = post.findIndex((l) => l.to === to && about.test(l.text));
+    if (at >= 0) return post.splice(at, 1)[0]!.text;
+    await new Promise((r) => setTimeout(r, 500));
+  }
+  throw new Error(`No email came for ${to}`);
+}
+let filling = values.ready;
 /** Wrangler keeps each email in a file, and names it. */
 function letters(all: string) {
   for (const [, to, subject, file] of all.matchAll(/To: ([^\r\n]+)\r?\nSubject: ([^\r\n]+)[\s\S]*?Text: ([^\r\n]+\.txt)\r?\n/g)) {
     if (shown.has(file!)) continue;
     shown.add(file!);
-    console.log(`\n--- Email to ${to}: ${subject}\n${readFileSync(file!, "utf8").trim()}\n---`);
+    const text = readFileSync(file!, "utf8").trim();
+    if (filling) post.push({ to: to!, text });
+    else console.log(`\n--- Email to ${to}: ${subject}\n${text}\n---`);
   }
 }
 
@@ -128,6 +142,12 @@ try {
   writeFileSync(`${DIR}/vars`, vars.join("\n"), { mode: 0o600 });
   await hearing(["dev", "--local", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 300, letters); // a slow computer needs minutes the first time
 
+  if (values.ready) {
+    console.log("Filling the made-up shop. This takes a minute or two.");
+    await fillShop(`http://127.0.0.1:${DOOR}`, nextLetter);
+    filling = false;
+    console.log(`Olive Shop is ready, and the close of November 2026 has started. Sign in as ${OLIVE}.`);
+  }
   console.log(`\nCloseBook is running.\n\n  Open:                       ${link}\n  Connector for an AI app:    ${link}/mcp\n
 Every email shows here instead of being sent. Use any made-up address, such as olive@example.com.
 Use made-up data only. ${key ? "" : "There is no Anthropic key, so messages and receipts aren't read. All else works.\n"}The walk-through: docs/demo.md. To stop: Ctrl+C.`);
