@@ -1,0 +1,8 @@
+{
+  "name": "ledger-desk",
+  "displayName": "Ledger Desk",
+  "version": "0.1.0",
+  "description": "Keep a small shop's udhaar (credit) book from Claude: record entries the owner confirms, see who owes what, and today's list. Connects to the Ledger Desk connector; your shop and role come from your sign-in.",
+  "author": { "name": "Ledger Desk" },
+  "keywords": ["udhaar", "bookkeeping", "kiryana", "small-business"]
+}

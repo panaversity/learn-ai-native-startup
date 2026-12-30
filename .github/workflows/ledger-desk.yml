@@ -1,0 +1,36 @@
+# Ledger Desk checks (step 28). Runs on every push and pull request. Uses no secret and no API key:
+# model answers are replayed from evals/recorded/, and the Neon tests run on PGlite.
+# To make it block merges to main: Settings > Branches > Add branch protection rule for "main" >
+# "Require status checks to pass before merging" > choose "checks".
+name: ledger-desk
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Cross-tenant suite (must always pass)
+        run: npx vitest run test/tenant test/cross-tenant test/import test/feedback
+      - name: All tests
+        run: npm test
+      - name: Tool-selection eval (recorded answers, no key)
+        run: npm run tool-selection -- --replay
+      - name: Connector eval (step 34, recorded answers, no key; blocks below the target)
+        if: hashFiles('venture/product/evals/recorded/connector.json') != ''
+        run: npm run connector-eval -- --replay

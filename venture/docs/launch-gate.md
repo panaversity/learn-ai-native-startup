@@ -1,0 +1,15 @@
+# Launch gate (step 42): draft status, updated 17 Dec 2026
+
+The decision (**go on to Scale** or **stay in Launch**) is the founder's, made in Defence 6. This draft only says where the evidence stands today, honestly.
+
+| Part | Passes when | Where it stands (17 Dec) | Evidence |
+| --- | --- | --- | --- |
+| Repeatable growth with known unit economics | One channel brings customers at a known CAC; LTV and payback known | **Not met yet.** Channel chosen (shop-to-shop referral). Experiment 1 day 1: 3 of 5 owners told others, 1 shop wrote in on its own, 0 started or paid. Experiments 2 and 3 not run; no CAC (needs customers won); LTV unknown (no shop has stayed a month). 1 payment of PKR 500 (16 Dec), during the free pilot month, no repeat yet. Contribution breaks even only at her own valuation of Rs 200 an hour (not measured); at Rs 400 each shop loses Rs 500 | `docs/channel.md`, `docs/funnel.md`, `docs/unit-economics.md`, `evidence/channel/experiment-01.md`, `evidence/payments/payments.md` |
+| A product that holds production load | Load, service levels, alerts, restores and a drill, all evidenced | **Mostly met.** Load test on **staging only**: run 1 26/150, run 2 146/150, run 3 150/150 (17 Dec); production runs the same code (29aa5662) but was not load-tested. "10x pilot volume" means 150 entries against one pilot day (16 entries from 5 shops on 17 Dec, the day the test ran), sent in one burst of about 5 minutes, 5 at a time, so the rate is far above 10x a real day; restore drills on dev and production; service levels and `/status`; second AI review done. Missing: the runbook drill with a real person | `product/docs/load-report.md`, `restore-drill.md`, `service-levels.md`, `runbook.md`, `second-ai-review.md` |
+| Operations that run without the founder | The routine runs on schedule by written rules; she can name what she stopped doing | **Partly.** The schedule runs (night list, reminders, weekly brief); outreach follow-ups are **not** automated (deferred: test number only, Meta approval); founder audit shortened to 2 days (17 and 18 Dec) by her decision; the step asks for two weeks | `docs/operations/` |
+
+**Missing before Defence 6:** experiments 2 and 3 (hypothesis first), CAC in `funnel.md`, the audit sorted into automate, delegate and founder-only, the runbook drill, a second AI's review of this file, and her decision with the strongest case against it.
+
+**Her decision (17 Dec 2026, 16:44 UTC): stay in Launch** ("stay rakhte hain"). The co-founder's reading was the same: The product and the pilot are real; the channel has one day of data.
+
+**Second AI review:** ChatGPT, 17 Dec 2026, agrees with "stay"; its points and the co-founder's verdicts are in [`launch-gate-review.md`](launch-gate-review.md). **The strongest case against going further (its words, kept):** the product is still founder-dependent: 5 shops came through the partner, the pilot runs by hand on WhatsApp, one payment doesn't show a shop will pay every month, and 77% first-time accuracy (target 90%) questions the time saved.

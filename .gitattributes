@@ -1,0 +1,5 @@
+# Keep LF everywhere so files compare the same on Windows and Linux.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary

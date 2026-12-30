@@ -1,0 +1,14 @@
+// Step 5 toolkit Worker. Free plan: Durable Objects must use the SQLite backend
+// (new_sqlite_classes), which is the only kind the Workers Free plan allows.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ledger-desk-toolkit",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "COUNTER", "class_name": "CompanyCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CompanyCounter"] }]
+  // DATABASE_URL is a secret: .dev.vars locally, `wrangler secret put DATABASE_URL` when deployed.
+}

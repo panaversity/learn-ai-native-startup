@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ledger-desk": {
+      "type": "http",
+      "url": "https://ledger-desk-prod.kiryana-ai.workers.dev/mcp"
+    }
+  }
+}

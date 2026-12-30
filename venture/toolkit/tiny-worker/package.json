@@ -1,0 +1,26 @@
+{
+  "name": "ledger-desk-tiny-worker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Steps 2 and 6: a tiny AI worker for Ledger Desk (one tool, a loop, caps, a trace) and its eval: a golden set, code checks first, a judge for the reason, cost per job on two models.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "tsx --env-file=.env src/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "report": "node scripts/report.mjs results/visible.json results/held-out.json"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "promptfoo": "^0.127.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

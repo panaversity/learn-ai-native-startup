@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Desk prop (synthetic data)</title>
+<style>
+  :root { --bg:#ece5dd; --me:#d9fdd3; --them:#ffffff; --ink:#1f2328; --muted:#667085; --accent:#0b7a5a; --warn:#b54708; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#d0d5dd; }
+  .phone { max-width:420px; height:100vh; margin:0 auto; display:flex; flex-direction:column; background:var(--bg); }
+  header { background:var(--accent); color:#fff; padding:10px 14px; display:flex; align-items:center; gap:10px; }
+  header .dot { width:36px; height:36px; border-radius:50%; background:#fff3; display:grid; place-items:center; font-weight:700; }
+  header small { display:block; opacity:.85; font-size:12px; }
+  .mode { margin-left:auto; font-size:12px; background:#fff2; border:1px solid #fff6; color:#fff; border-radius:12px; padding:4px 8px; cursor:pointer; }
+  .banner { background:#fffaeb; color:var(--warn); font-size:12px; text-align:center; padding:4px; }
+  #chat { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .msg { max-width:82%; padding:8px 10px; border-radius:8px; box-shadow:0 1px 1px #0001; white-space:pre-wrap; }
+  .me { align-self:flex-end; background:var(--me); }
+  .them { align-self:flex-start; background:var(--them); }
+  .msg img { width:100%; border-radius:6px; display:block; }
+  .time { font-size:11px; color:var(--muted); text-align:right; margin-top:2px; }
+  .btns { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+  .btns button { flex:1; min-width:96px; border:1px solid var(--accent); background:#fff; color:var(--accent); border-radius:16px; padding:8px; font:inherit; font-size:14px; cursor:pointer; }
+  .btns button[disabled] { opacity:.45; cursor:default; }
+  footer { padding:8px; display:flex; gap:6px; background:#f0f2f5; align-items:center; }
+  footer input { flex:1; border:0; border-radius:20px; padding:10px 14px; font:inherit; }
+  footer button { border:0; border-radius:50%; width:42px; height:42px; background:var(--accent); color:#fff; font-size:18px; cursor:pointer; }
+  .tray { display:none; gap:6px; padding:8px; background:#f0f2f5; overflow-x:auto; }
+  .tray.open { display:flex; }
+  .tray img { width:90px; border-radius:6px; cursor:pointer; border:2px solid transparent; }
+  .tray img:hover { border-color:var(--accent); }
+  .log { font-size:11px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="dot">LD</div>
+    <div>Ledger Desk<small>aap ki dukaan ka hisaab</small></div>
+    <button class="mode" id="mode" title="Session mode">Har entry par jawab</button>
+  </header>
+  <div class="banner">PROTOTYPE: sab data farzi hai (synthetic). Koi asli entry nahi hoti.</div>
+  <div id="chat"></div>
+  <div class="tray" id="tray"></div>
+  <footer>
+    <button id="attach" title="Parchi ki photo">📎</button>
+    <input id="text" placeholder="Likhiye, jaise: bijli ka bill 7340 diya" autocomplete="off">
+    <button id="send" title="Bhejein">➤</button>
+  </footer>
+</div>
+<script>
+// A prop, not a product: every "understanding" below is scripted (Wizard of Oz). No AI, no network, no storage.
+// All shops, suppliers and amounts are MADE UP.
+const PARCHIS = [
+  { id: "p1", img: "parchis/p1-flour.svg", understood: { party: "Sample Flour Mills (farzi)", what: "Atta, 4 bori", amount: 18500, how: "udhaar (baad mein dena hai)", category: "Maal ki khareed" } },
+  { id: "p2", img: "parchis/p2-milk.svg", understood: { party: "Doodh wala (farzi)", what: "Doodh, 40 litre", amount: 4400, how: "naqd (cash) diya", category: "Maal ki khareed" } },
+  { id: "p3", img: "parchis/p3-handwritten.svg", understood: { party: "Daal supplier (farzi)", what: "Daal chana, 25 kg (likhai saaf nahi)", amount: 6250, how: "pata nahi", category: "Maal ki khareed" }, unsure: true },
+];
+const TEXTS = [
+  { match: /bijli|bill|electric/i, understood: { party: "Bijli ka bill", what: "Dukaan ka meter", amount: null, how: "naqd", category: "Bijli/Gas" } },
+  { match: /ghar|home|rashan|school|fee/i, personal: true },
+  { match: /udhaar|udhar/i, understood: { party: "Customer (naam?)", what: "Udhaar par saman", amount: null, how: "udhaar", category: "Udhaar" } },
+];
+let mode = "each"; // "each" = reply per entry; "daily" = one summary at the end of the day
+const pending = [];
+const log = [];
+const chat = document.getElementById("chat");
+const now = () => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+const rs = (n) => (n == null ? "Rs ?" : "Rs " + n.toLocaleString("en-PK"));
+
+function bubble(who, html, buttons) {
+  const d = document.createElement("div");
+  d.className = "msg " + who;
+  d.innerHTML = html + `<div class="time">${now()}</div>`;
+  if (buttons) {
+    const b = document.createElement("div");
+    b.className = "btns";
+    for (const [label, fn] of buttons) {
+      const btn = document.createElement("button");
+      btn.textContent = label;
+      btn.onclick = () => { b.querySelectorAll("button").forEach((x) => (x.disabled = true)); record("tap", label); fn(); };
+      b.appendChild(btn);
+    }
+    d.appendChild(b);
+  }
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+function record(kind, detail) { log.push({ t: Date.now(), kind, detail }); }
+
+function understood(u, unsure) {
+  return `${unsure ? "⚠️ Parchi saaf nahi parhi gayi. Yeh samjha:\n" : "Yeh samjha:\n"}` +
+    `<b>${u.party}</b>\n${u.what}\n${rs(u.amount)}, ${u.how}\nKhaata: ${u.category}`;
+}
+function confirmFlow(u, unsure) {
+  if (mode === "daily") {
+    pending.push(u);
+    bubble("them", `✔️ Mil gaya. Shaam ko din ki list bhejunga, tab ek dafa haan karein. (${pending.length} aaj)`);
+    return;
+  }
+  bubble("them", understood(u, unsure) + "\n\nSahi hai?", [
+    ["Haan, sahi ✓", () => bubble("them", "Entry ho gayi ✓ (farzi)")],
+    ["Ghalat ✗", () => askCorrection(u)],
+  ]);
+}
+function askCorrection(u) {
+  bubble("them", "Kya ghalat hai?", [
+    ["Raqam", () => bubble("them", "Sahi raqam likh dein, main badal doonga.")],
+    ["Naqd / udhaar", () => bubble("them", "Theek. Naqd diya ya udhaar hai? Likh dein.")],
+    ["Kuch aur", () => bubble("them", "Likh kar ya awaz mein bata dein.")],
+  ]);
+}
+function personalQuestion() {
+  bubble("them", "Yeh kharcha dukaan ka hai ya ghar ka?", [
+    ["Dukaan", () => bubble("them", "Dukaan ke kharche mein likh diya ✓ (farzi)")],
+    ["Ghar", () => bubble("them", "Ghar ke kharche (drawings) mein likh diya, dukaan ke munafe mein nahi ✓ (farzi)")],
+    ["Dono", () => bubble("them", "Kitna hissa dukaan ka? Pichle mahine jaisa hisaab lagaun?")],
+  ]);
+}
+function sendText() {
+  const input = document.getElementById("text");
+  const t = input.value.trim();
+  if (!t) return;
+  input.value = "";
+  record("text", t.length + " chars");
+  bubble("me", t.replace(/</g, "&lt;"));
+  const hit = TEXTS.find((x) => x.match.test(t));
+  const amount = (t.match(/\d[\d,]*/) || [])[0];
+  setTimeout(() => {
+    if (!hit) return bubble("them", "Samajh nahi aaya. Raqam aur kis cheez ka kharcha hai, likh dein?");
+    if (hit.personal) return personalQuestion();
+    confirmFlow({ ...hit.understood, amount: amount ? Number(amount.replace(/,/g, "")) : null });
+  }, 700);
+}
+function sendParchi(p) {
+  document.getElementById("tray").classList.remove("open");
+  record("photo", p.id);
+  bubble("me", `<img src="${p.img}" alt="farzi parchi">`);
+  setTimeout(() => confirmFlow(p.understood, p.unsure), 900);
+}
+function daySummary() {
+  if (!pending.length) return bubble("them", "Aaj koi entry nahi aayi.");
+  const lines = pending.map((u, i) => `${i + 1}. ${u.party}: ${rs(u.amount)}, ${u.how}`).join("\n");
+  bubble("them", `Aaj ki ${pending.length} entries:\n${lines}\n\nSab sahi hain?`, [
+    ["Sab sahi ✓", () => { bubble("them", `${pending.length} entries ho gayin ✓ (farzi)`); pending.length = 0; }],
+    ["Ek ghalat hai", () => bubble("them", "Kaunsa number? Likh dein.")],
+  ]);
+}
+document.getElementById("send").onclick = sendText;
+document.getElementById("text").addEventListener("keydown", (e) => { if (e.key === "Enter") sendText(); });
+document.getElementById("attach").onclick = () => document.getElementById("tray").classList.toggle("open");
+const tray = document.getElementById("tray");
+for (const p of PARCHIS) { const i = document.createElement("img"); i.src = p.img; i.alt = "farzi parchi " + p.id; i.onclick = () => sendParchi(p); tray.appendChild(i); }
+document.getElementById("mode").onclick = () => {
+  if (mode === "each") { mode = "daily"; document.getElementById("mode").textContent = "Din ki ek list"; }
+  else { daySummary(); }
+};
+// Press "s" (on a keyboard) to show the session log for your notes; the owner never sees it.
+document.addEventListener("keydown", (e) => { if (e.key === "s" && document.activeElement.id !== "text") console.table(log); });
+bubble("them", "Assalam o alaikum! Kharche ki parchi ki photo bhejein, ya likh dein kya diya ya liya. Main samajh kar aap se poochunga, phir hi likhunga.");
+</script>
+</body>
+</html>

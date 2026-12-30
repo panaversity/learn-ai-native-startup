@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "build_id": "sha256:f4654d90387187bb6415554b8d5b8617be4d66e584551d002f0465a825f0e382",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": "2dc6292035af7d8e953d1424dce77eae4aa4ebe0",
+  "dirty": false,
+  "as_of": "2026-12-20T02:43:01.804Z",
+  "drafts": "hidden",
+  "instance_sha256": "f12e89e34e2b699da884efc843d46cc9a7a7f7f0756b9ac28354ddb09fd85a93",
+  "policy_sha256": "756ef2bb571c9d3ae94bd30dbab65b88cebca606f516e8d169cef64b7020fd92",
+  "people_sha256": "1d702048e265cc748b9f1d45fe1bc885dc744f3d1f2bddec4a24644ed945aa16",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [
+      "team"
+    ],
+    "viewers": {
+      "public": [
+        "public"
+      ],
+      "team": [
+        "public",
+        "team"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/r01-check-the-parchi-then-ask.md",
+      "sha256": "ee624a8967efbfbe261a589a7bbb2c2f67111322260c37639e40f39249435856",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r02-shop-running-costs-are-business.md",
+      "sha256": "be4c9319b03bb27074e66428c592fd5ce8af8a65db7c37401373bf914ee801bb",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r03-household-spending-is-personal.md",
+      "sha256": "88d9a039e2cf4f96233522c8e6da55696280ab11f2ebb608cefc14cb01759b48",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r04-goods-taken-home-at-purchase-rate.md",
+      "sha256": "2a0a0ee6d928571b9d0dd6e79dc074f47362301147eb0d5aa0374f18743c7971",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r05-shared-bills-split-by-calculation.md",
+      "sha256": "81338bd250686910a4f933f6939f701298877e901f762dcfaa41347753b96bb1",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r06-relatives-pay.md",
+      "sha256": "c59c75b39a0a891686538c5e9adf7854869429985a20b08202c742660ccc66b4",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r07-staff-salary-separate.md",
+      "sha256": "1d571e61200ae67c3e5b9a85a148d8c98b791f9092415fb4c508b9838a3160dd",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r08-hard-cases-go-to-the-accountant.md",
+      "sha256": "04841ce9088ec23624df0fdb3ff6a1e2bfd35b12a183c5dced180193952e9820",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r09-daily-sales-one-total.md",
+      "sha256": "e8ebfec89ce185b29ab9e60c5ac287e3049e1b834540b60c266a1206bcf02103",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r10-udhaar-per-customer.md",
+      "sha256": "4182a0a6d961d9198ab7047583f3d6ee80f68c8e855cdbafed1a47b99e534023",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r11-supplier-dues-per-supplier.md",
+      "sha256": "ef7497ede471498e17a2f5b4755dc2f1c0adebbb9772d74f4420571fa628ee06",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r12-keep-the-parchi.md",
+      "sha256": "97e74239600b405c105a2319fbce3de8c8f339d959642f10b5b64f4b9c88ed24",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    },
+    {
+      "path": "rules/r13-correct-a-wrong-entry.md",
+      "sha256": "5c056aa4ee74e23bb3f0bbf227f7433cbb0a68790a682545a360b8fff42e234b",
+      "status": "stable",
+      "audience": [
+        "team"
+      ],
+      "admitted": [
+        "team"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "7a19bd37f28b281d4ff59a689d718b32f714f67e261c60f6e3ab702309f09607"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "1e69db948001a75482695c39e08c4ab94e010b950eba6aa9f03936764cbaedf3"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "17b8b8e8374e00798ff49be157c17cfa414d36b80fad73aa55bc5f67aac8252d",
+      "files": 1
+    },
+    {
+      "viewer": "team",
+      "sha256": "c712ef9035f4a21c02e57108758223ff33ced8eee35bbc592163f766289ce07d",
+      "files": 15
+    }
+  ]
+}
