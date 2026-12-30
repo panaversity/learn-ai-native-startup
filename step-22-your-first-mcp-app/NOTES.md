@@ -2,7 +2,7 @@
 
 **Done when:** an owner answers the month's questions and an accountant signs the month on a screen inside their own AI app, the same can be done by text, and no click or tool call gets past the server's checks.
 
-**Status on 2026-12-30:** built and tested in a real browser against the real Worker, with a made-up shop. The owner's screen now asks for the bill first, as the founder decided. **Not yet:** answering on the screen in Claude and ChatGPT, and the tag.
+**Status on 2026-12-30:** built and tested in a real browser against the real Worker, with a made-up shop. The owner's screen now asks for the bill first, as the founder decided. It opens in Claude and ChatGPT. **Not yet:** an answer sent from the screen inside them, and the tag.
 
 ## What was built, in `venture/product/`
 
@@ -28,6 +28,14 @@ On 2026-12-30 the founder chose what the owner's screen is for: ask for the phot
 - **Not done:** nobody reads the photo yet, so its amount isn't compared with the payment. It needs an API key. The same on WhatsApp, and the daily message, aren't built.
 
 Five new tests, written first and failing: four on the server (`test/screens/bills.test.ts`, with another shop and the wrong role), one in the browser.
+
+## In Claude and ChatGPT
+
+On 2026-12-30 the founder connected both to the demo, signed in as the made-up owner, and asked: "Using CloseBook, what still waits for me?"
+
+- **Claude** ([claude.png](claude.png)) opened the review screen itself, with all four questions, in its own dark colours. The bill is asked for on the two payments that went out, and not on the two that came in.
+- **ChatGPT** ([chatgpt.png](chatgpt.png)) opened our overview instead, with the same four questions and a button beside each that leads to the review screen.
+- No answer was sent from inside either app yet, so that is only shown by our browser tests.
 
 ## How a click signs a month, and a model can't
 
@@ -74,7 +82,7 @@ Two people signed in through the real pages, with three connected apps. The scre
 
 ## Known gaps
 
-- **Claude and ChatGPT haven't been tried.** They may differ in colours, height and how they open links.
+- **In Claude and ChatGPT the screen was opened, not used.** They may differ in how they open the page for a photo.
 - **Accountants haven't seen it.** Is the month's start and end balance enough before signing, or do they need totals per category?
 - **By text, the accountant signs on our page,** not in the chat. That is on purpose.
 - **Suggestions need the same bank text, letter for letter.** Many banks add a changing number.
