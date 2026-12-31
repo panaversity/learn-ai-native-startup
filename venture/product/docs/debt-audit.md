@@ -51,7 +51,7 @@ The book lessons 33.8, 34.8 and 35.8 weren't read: the site can't be opened from
 
 | # | Where | Evidence |
 | --- | --- | --- |
-| D17 | `.github/workflows/product.yml` | Actions were named by a tag that can be moved. A red check didn't stop a merge to `main`, and still doesn't until the founder sets it |
+| D17 | `.github/workflows/product.yml` | Actions were named by a tag that can be moved. A red check didn't stop a merge to `main`, until the founder set the rule on 2026-12-31 |
 | D18 | `src/pi-worker.ts`, `src/sdk-worker.ts` | The lab of step 16 ships with the product, and brings a second agent framework along, which `CLAUDE.md` says to avoid |
 
 ## Looked at, and fine

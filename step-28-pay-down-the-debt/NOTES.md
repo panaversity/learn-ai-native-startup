@@ -2,7 +2,7 @@
 
 **Done when:** the audit has evidence for each finding, every finding is sorted, sprint 1 is fixed with tests that failed first, and a red check blocks a merge to `main`.
 
-**Status on 2026-12-31:** all of it. The founder set the rule on `main` that day, and we tried it: [pull request 1](https://github.com/taha12-ok/learn-ai-native-startup/pull/1) had one test that failed on purpose. The check ran, went red at "The walls between shops", and GitHub reported the merge as blocked. Nobody merged it. It is closed, and its branch is deleted. The same code without that test was green just before (commit `19b3db3`). **Not tried yet:** that a green pull request can be merged by the founder alone.
+**Status on 2026-12-31:** all of it. The founder set the rule on `main` that day, and we tried it: [pull request 1](https://github.com/taha12-ok/learn-ai-native-startup/pull/1) had one test that failed on purpose. The check ran, went red at "The walls between shops", and GitHub reported the merge as blocked. Nobody merged it. It is closed. The AI isn't allowed to delete a branch on GitHub, so the founder deletes `claude/ci-block-check`. The same code without that test was green just before (commit `19b3db3`). **Not tried yet:** that a green pull request can be merged by the founder alone.
 
 ## What was done
 
