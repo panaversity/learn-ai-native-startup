@@ -115,7 +115,17 @@ describe("the monthly review", () => {
   });
 });
 
+/** What the founder decided on 2026-12-31. Migration 026 writes it down. */
+const PERIODS = { access_log: 365, conversations: 90, feedback: 90, messages: 90, sign_ins: 30 };
+const asDecided = () => owner().tx("", async (q) => { for (const [name, days] of Object.entries(PERIODS)) await q("UPDATE retention SET keep_days = $2 WHERE data_class = $1", [name, days]); });
+
 describe("keeping data only as long as was decided", () => {
+  it("starts with the founder's periods", async () => {
+    const now = await owner().tx("", (q) => q<{ data_class: string; keep_days: number }>("SELECT data_class, keep_days FROM retention"));
+    expect(Object.fromEntries(now.map((r) => [r.data_class, r.keep_days]))).toEqual(PERIODS);
+  });
+
+
   it("deletes nothing until somebody decides, and then only what is too old, in this shop", async () => {
     const [a, b] = [await shop(), await shop()];
     for (const id of [a, b]) await later(id, `INSERT INTO feedback (company_id, at, kind, role, body) VALUES ('${id}', now() - interval '61 days', 'bug', 'owner', 'old'), ('${id}', now() - interval '59 days', 'bug', 'owner', 'young');
@@ -129,6 +139,7 @@ describe("keeping data only as long as was decided", () => {
       feedback: (await rows<{ body: string }>(id, "SELECT body FROM feedback ORDER BY at")).map((r) => r.body), outbox: (await rows<{ body: string }>(id, "SELECT body FROM outbox WHERE message_id IN ('old', 'unsent') ORDER BY message_id")).map((r) => r.body),
       log: (await rows(id, "SELECT 1 FROM access_log WHERE company_id <> 'all' AND at < now() - interval '60 days'")).length });
     const before = await look(a);
+    await later("", "UPDATE retention SET keep_days = NULL");
     await expire(env, a);
     await expireSignIns(env);
     expect(await look(a)).toEqual(before);
@@ -139,10 +150,12 @@ describe("keeping data only as long as was decided", () => {
       await expire(env, a);
       await expireSignIns(env);
       expect(await look(a)).toEqual({ feedback: ["young"], outbox: ["[expired]", "canary"], log: 0 });
+      // The proof: what went and how many, and never what it said.
+      expect((await rows<{ about: string; detail: string }>(a, "SELECT about, detail FROM access_log WHERE action = 'expired' ORDER BY about"))).toEqual([{ about: "feedback", detail: "1 deleted" }, { about: "messages", detail: "1 deleted" }]);
       expect(await look(b)).toEqual(before);
       expect(await oldConversations(owner(), a)).toEqual(["old-chat"]);
       expect((await owner().tx("", (q) => q<{ id: string }>("SELECT id FROM auth.session WHERE id = ANY($1)", [[stale, live]]))).map((s) => s.id)).toEqual([live]);
-    } finally { await later("", "UPDATE retention SET keep_days = NULL"); }
+    } finally { await asDecided(); }
     await expect(later("", "UPDATE retention SET keep_days = 3")).rejects.toThrow(/check constraint/);
   });
 });

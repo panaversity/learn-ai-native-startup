@@ -34,7 +34,7 @@
 | CC7.3 to CC7.5: we answer, and recover | A stop switch `src/ops.ts:39`, `product/docs/runbook.md`, `product/docs/restore-drill.md` | Partly. A plan, and a restore rehearsed with made-up data. No drill with people, and none with Neon |
 | CC8.1: changes are checked before they go live | Tests, `product/docs/deploy.md`, `npm run check:deploy` | Partly. No second person |
 | CC9.2: suppliers are looked at | `subprocessors.md` | Partly. Their terms weren't read in full |
-| Confidentiality: data is deleted when its time is over | Deletion `src/deletion/`, periods `src/retention.ts` | Built. **Gap:** no period is decided |
+| Confidentiality: data is deleted when its time is over | Deletion `src/deletion/`, periods `src/retention.ts` | Built, and the periods are decided. **Gap:** old chats need a person to run a script |
 | Privacy | `privacy-filter-eval.md`, `venture/docs/privacy-notice.md` | **Gap.** The notice has empty brackets, and the filter misses one name in four |
 
 ## What to fix, in this order

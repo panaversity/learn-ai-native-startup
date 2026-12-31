@@ -11,7 +11,7 @@
 | Names of customers and suppliers in those papers | They come with the documents | The same | The same | The same |
 | Names, emails and numbers of the shop's users | Sign-in and messages | Neon | The shop, and us | While a member, then deleted |
 | The owner's daily answers about what they bought | To find cash payments without a bill | Neon | The shop, its accountant, us for support | While a customer |
-| Messages with the worker | To carry out the request | Durable Objects | The sender, and us for support | 12 months |
+| Messages with the worker | To carry out the request | Durable Objects | The sender, and us for support | 90 days after its last use |
 | Decisions and approvals | To show who decided what | Neon | The shop, its reviewer | With the books |
 
 **It also passes through:** a model provider (only what a task needs), WhatsApp if the owner uses it, Cloudflare and Neon.

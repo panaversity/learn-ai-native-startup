@@ -31,19 +31,23 @@ If it breaks off, run the same command again. It goes on with the same plan.
 
 ## How long we keep what
 
-**This is the founder's decision, with a lawyer and the accountant. Nothing is decided, so nothing is deleted by date.** The machine is ready and waits for a number. The one exception is `placeholders`: 30 days, set by the AI in step 31.
+**The founder decided these periods on 2026-12-31.** `migrations/026_kept_for.sql` sets them in every new database. A lawyer and the accountant haven't looked at them yet. `placeholders` is 30 days, set by the AI in step 31.
 
-| Class | What goes | How | The AI's suggestion, to argue with |
+What goes by itself leaves a line in the shop's access log: which kind, how many and when, and never what it said. For the access log's own lines, only our server log says so.
+
+**One kind isn't automatic yet:** `conversations`. The founder wants all of it to be. Deleting a chat needs the tables' owner's login, which the Worker doesn't have on purpose, so a person runs a script each month. Once there is a real server, that script must run on a schedule somewhere that may hold that login.
+
+| Class | What goes | How | Kept for |
 | --- | --- | --- | --- |
-| `conversations` | A chat nobody has used for that long | a person runs `npm run expire:conversations`, monthly | 365 days: does anybody need it once the year is over? |
-| `messages` | The words of messages already sent. The line stays, so nothing is sent twice | by itself, every ten minutes | 365 days |
-| `feedback` | What people told us | by itself | 365 days |
-| `access_log` | Who got in, and what changed | by itself | as long as the books. A dispute may come late |
-| `sign_ins` | Ended sessions with their internet addresses, and unused codes | by itself, once a day | 30 days |
+| `conversations` | A chat nobody has used for that long | a person runs `npm run expire:conversations`, monthly | **90 days** |
+| `messages` | The words of messages already sent. The line stays, so nothing is sent twice | by itself, every ten minutes | **90 days** |
+| `feedback` | What people told us | by itself | **90 days** |
+| `access_log` | Who got in, and what changed | by itself | **1 year** |
+| `sign_ins` | Ended sessions with their internet addresses, and unused codes | by itself, once a day | **30 days** |
 | Books, receipts, approvals, the audit, case files | **Never by date** | with the shop | The law says who keeps them, and for how long. After a shop leaves: 30 days, in case its copy is bad |
 | Usage | Never by date | with the shop | until an invoice can't be questioned any more |
 
-Decide one with `npm run retention -- --class feedback --days 365`. At least 30 days, and `--days never` stops it. It needs the tables' owner's login, and the decision shows in every owner's access log. **What has gone can't come back.**
+Change one with `npm run retention -- --class feedback --days 365`. At least 30 days, and `--days never` stops it. It needs the tables' owner's login, and the decision shows in every owner's access log. **What has gone can't come back.**
 
 An auditor or a court may order that something is kept. Then don't run the script, and write down why.
 
