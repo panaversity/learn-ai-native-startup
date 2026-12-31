@@ -1,5 +1,4 @@
 // Why: the tools that only look.
-import { SENT } from "../bills.ts";
 import { z } from "zod";
 import { matchBankLine } from "../../../toolkit/match-bank-line/match.ts";
 import type { MatchResult } from "../../../toolkit/match-bank-line/types.ts";
@@ -7,6 +6,7 @@ import { type BankLine, type OpenDocument, Period, type Statement } from "../dso
 import { Money, toMinor } from "../money.ts";
 import { categoryFor } from "../rules/rules.ts";
 import { answerFromBooks, Answer, inWords, Question } from "../books.ts";
+import { SENT } from "../sent.ts";
 import { type QuestionView, thatFit } from "../screens/view.ts";
 import { dashboardInWords, fill, tooMany } from "../dashboard.ts";
 import { Dashboard, Layout } from "../screens/layout.ts";

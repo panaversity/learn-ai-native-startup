@@ -5,10 +5,8 @@ import { openDoor } from "./doors.ts";
 import { BANK, type Caller, PERIOD } from "./dsor/port.ts";
 import { escape, page, signInFirst } from "./html.ts";
 import { readReceipt } from "./receipts.ts";
+import { SENT } from "./sent.ts";
 import { visitorOf } from "./tenant.ts";
-
-/** The owner's answer when the photo says it all. */
-export const SENT = "I sent the bill";
 
 /** Only money that went out has a bill, and only while its question waits. */
 export async function billWanted(env: Env, { companyId }: Caller, questionId: string): Promise<boolean> {

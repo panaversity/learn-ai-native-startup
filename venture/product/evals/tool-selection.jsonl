@@ -10,6 +10,7 @@
 {"id": "doubles-1", "kind": "clear", "request": "Did I pay anyone twice in 2026-11?", "expect": ["find_double_payments"]}
 {"id": "questions-1", "kind": "clear", "request": "What do you still need to know from me?", "expect": ["list_open_questions"]}
 {"id": "answer-1", "kind": "clear", "request": "For the question with ID process:x:b2, the answer is: that was shelves for the shop.", "expect": ["answer_question"]}
+{"id": "bill-1", "kind": "clear", "request": "I have the bill for the question with ID process:x:b2. How do I send you the photo?", "expect": ["send_bill"], "why": "The photo answers the question. No words are needed"}
 {"id": "expense-1", "kind": "clear", "request": "I paid 60.00 USD to Corner Shop for cleaning cloths on 2026-11-25 with the shop card. Please book it.", "expect": ["record_expense"]}
 {"id": "start-1", "kind": "clear", "request": "November 2026 is over. Please get it closed.", "expect": ["start_close"]}
 {"id": "approve-1", "kind": "clear", "request": "I'm the accountant. I want to sign off 2026-11 now.", "expect": ["review_close"], "why": "Nobody signs a month they haven't seen. approve_close comes after"}
