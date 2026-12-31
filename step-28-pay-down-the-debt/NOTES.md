@@ -40,10 +40,12 @@
 - [ ] Rehearse the way by hand once with made-up data (`venture/product/docs/runbook.md`, chapter 7)
 - [x] Set the rule on `main`: done by the founder on 2026-12-31. No one may bypass it, and no approval is needed
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
-- [ ] What you would do differently
+- [x] What I would do differently: audit, triage, sequence, then the first sprint with its tests. And I'd have GitHub Actions turned on from the start, so that hidden mistakes aren't found four days later
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+The founder's own words from 2026-12-31, in Roman Urdu, translated by the AI:
+
+- **What I learned:** It was new to me that debt in agent-written code piles up at the speed of the prompts. Each shortcut looks reasonable alone, but together they are expensive. And the sorting into "fix now", "alongside" and "accept in writing" is the real work, not fixing everything in one sprint.
+- **What was hard, and how I got past it:** Deciding which of the four debts we kept was really "not yet", and which was a real problem. I picked D11 (two bank accounts), because our whole slice runs on the bank statement, and shops with one to three branches often have two accounts.
+- **What I will learn next on my own:** Writing the test for a behaviour before each fix, not after it. And putting decisions into the standing instructions, so that a new session doesn't drift.
