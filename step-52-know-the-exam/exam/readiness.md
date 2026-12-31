@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **24 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **25 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,9 +9,9 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **24 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 25 of 25 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 103 of 103 | 100% |
-| 5. Trust: Security, Compliance and Honest Evidence | 19 of 19 | 100% |
-| 6. Product-Market Fit | 10 of 10 | 100% |
+| 4. Building Universal AI Applications | 105 of 105 | 100% |
+| 5. Trust: Security, Compliance and Honest Evidence | 20 of 20 | 100% |
+| 6. Product-Market Fit | 17 of 17 | 100% |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
 
@@ -35,19 +35,19 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **24 of 51 steps
 | 4.4 Durable Workers on Pi Durable and Durable Objects | 8 of 8 | 100% |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | 7 of 7 | 100% |
 | 4.6 The Three Governed Records | 9 of 9 | 100% |
-| 4.7 Multi-Tenant Data on Neon and Better Auth | 18 of 18 | 100% |
+| 4.7 Multi-Tenant Data on Neon and Better Auth | 19 of 19 | 100% |
 | 4.8 The Product as an MCP Connector | 7 of 7 | 100% |
 | 4.9 MCP Apps and Generative UI | 9 of 9 | 100% |
 | 4.10 Long Work and Confirmations in the Chat | 10 of 10 | 100% |
 | 4.11 Search with pgvector, Skills over MCP and Distribution | missing |  |
 | 4.12 Running Workers as a Platform with AI Gateway | 1 of 1 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
-| 4.14 Production Readiness and Release Gates | missing |  |
+| 4.14 Production Readiness and Release Gates | 1 of 1 | 100% |
 | 5.1 Security Review and Threats | 12 of 12 | 100% |
 | 5.2 Compliance and Enterprise Readiness | missing |  |
-| 5.3 Real People, Privacy and Honest Evidence | 7 of 7 | 100% |
+| 5.3 Real People, Privacy and Honest Evidence | 8 of 8 | 100% |
 | 6.1 Measures Before Launch | 10 of 10 | 100% |
-| 6.2 Pilots and the Product-Market Fit Verdict | missing |  |
+| 6.2 Pilots and the Product-Market Fit Verdict | 7 of 7 | 100% |
 | 7.1 Pricing per Result and Getting Paid | 8 of 8 | 100% |
 | 7.2 Unit Economics | 3 of 3 | 100% |
 | 7.3 Channels and Go-to-Market | missing |  |
@@ -83,7 +83,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **24 of 51 steps
 | 23 | 10 of 10 | 100% |  |  |
 | 24 | 10 of 10 | 100% |  |  |
 | 25 | 10 of 10 | 100% |  |  |
-| 26 | missing | | | |
+| 26 | 10 of 10 | 100% |  |  |
 | 27 | missing | | | |
 | 28 | missing | | | |
 | 29 | missing | | | |

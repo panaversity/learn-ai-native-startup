@@ -25,7 +25,7 @@ The migration, `011_retry_later.sql`, adds two columns with constant values. Tha
 | D9 Three connections for one read | 2 | Done in step 35: two, and a full database is asked again. `load-report.md` |
 | D7 Nobody hears about lost work | 2 | Done in step 35: it rings, and the work is tried every three hours |
 | D15 A budget in dollars | 2 | Done in step 29 |
-| D16 Nothing is deleted | 2 | Done in step 30, except by age: that waits for the retention periods |
+| D16 Nothing is deleted | 2 | Done in step 30, and by age on 2026-12-31. Old chats still need a person to run a script |
 | D18 The lab ships with the product | 2 | Done in step 29: it is in `lab/`, with its own settings |
 | D12 Recorded answers | 3 | As soon as there is a key: about a dollar |
 | D13 One real email, one real message | 3 | Staging |

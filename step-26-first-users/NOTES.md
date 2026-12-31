@@ -82,7 +82,7 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 - [ ] Three cycles in `iteration-log.md`
 - [ ] Argue this step's rows in the decision log
 - [ ] Lesson 33.7
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection
