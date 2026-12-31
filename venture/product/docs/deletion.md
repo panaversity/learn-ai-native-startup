@@ -44,7 +44,7 @@ What goes by itself leaves a line in the shop's access log: which kind, how many
 | `feedback` | What people told us | by itself | **90 days** |
 | `access_log` | Who got in, and what changed | by itself | **1 year** |
 | `sign_ins` | Ended sessions with their internet addresses, and unused codes | by itself, once a day | **30 days** |
-| Books, receipts, approvals, the audit, case files | **Never by date** | with the shop | The law says who keeps them, and for how long. After a shop leaves: 30 days, in case its copy is bad |
+| Books, receipts, approvals, the audit, case files | **Never by date** | with the shop | The law says who keeps them, and for how long. After a shop leaves: **90 days** from the day it has its copy (the founder, 2026-12-31), until a lawyer and the accountant say what the law asks. Nothing counts these days yet: a person must run `delete:company` |
 | Usage | Never by date | with the shop | until an invoice can't be questioned any more |
 
 Change one with `npm run retention -- --class feedback --days 365`. At least 30 days, and `--days never` stops it. It needs the tables' owner's login, and the decision shows in every owner's access log. **What has gone can't come back.**

@@ -2,7 +2,7 @@
 
 **Done when:** a test tries to cross between two shops in every store we have and fails to, on every push, and a made-up shop can be deleted with a record that shows each store was looked at afterwards.
 
-**Status on 2026-12-25:** built and tested on this computer. Not run on a Neon branch or on real Cloudflare: there are no accounts. **The retention periods aren't chosen.**
+**Status on 2026-12-25:** built and tested on this computer. Not run on a Neon branch or on real Cloudflare: there are no accounts. The founder chose the retention periods on 2026-12-31.
 
 ## What was done
 
@@ -34,7 +34,7 @@ Printed by `npm run delete:company` against a local server and Postgres on 2026-
 
 - **Backups:** a restored database brings deleted rows back. The deletions must be run again, from the records kept outside.
 - **The shop's copy has no photos.**
-- **Nothing is deleted by age.** That waits for the retention periods.
+- **A shop that has left isn't deleted by itself after 90 days.** A person must run the script, and nothing reminds them.
 - **AI Gateway's counts** must be deleted by hand.
 - **The lessons weren't read:** the site can't be opened from the AI's computer.
 
@@ -45,11 +45,12 @@ Printed by `npm run delete:company` against a local server and Postgres on 2026-
 | Walls | 8 | Every table by a loop over the database's own list, so a new one can't be forgotten |
 | Deletion | 7 | 12 tests that look for themselves, and one real run. Never on Neon |
 | Honest limits | 8 | Written down one by one |
-| Retention | 2 | Questions only: it isn't ours to decide |
+| Retention | 6 | The founder set the periods, and most run by themselves. No lawyer has seen them |
 
 ## Open, and only the founder can do it
 
-- [ ] **Decide how long each kind of record is kept, and why:** the table in `deletion.md`. Ask a lawyer and the accountant
+- [x] **Decide how long each kind of record is kept:** 2026-12-31, the table in `deletion.md`
+- [ ] Ask a lawyer and the accountant about these periods
 - [ ] Say how soon a deletion is done after somebody asks
 - [ ] Answer the security reviewer's questions of instruction 6 yourself
 - [ ] Run a deletion on a Neon branch from staging, once there is one
