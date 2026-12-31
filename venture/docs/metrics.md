@@ -2,7 +2,7 @@
 
 **Written on 2026-12-23, before any user.** There are no users, pilots, interviews or payments. The AI co-founder drafted every target, and **the founder hasn't argued them yet**. They are guesses for a pilot of five shops. After the first shop arrives, a target may be made harder, never easier. A change is a new dated line at the bottom.
 
-`docs/idea-gate.md` doesn't exist, because steps 12, 14 and 15 wait for real people. So nothing here rests on what customers said.
+When this was first written, no owner had been interviewed. Since then there have been talks, and `docs/idea-gate.md` was decided on 2026-12-28. No shop has used the product or paid.
 
 ## What counts
 
@@ -23,7 +23,7 @@
 | **Day 7** | A person at the shop acted in days 7 to 13 after it opened | 4 of 5 shops | They only answered our phone call. One curious evening, and nothing for the books |
 | **Day 30** | An activated shop signed another month within 45 days of its first | 3 of 5 shops, counting those never activated as lost | They closed an old month, only to see it work. They still pay somebody else for the same month |
 | **Day 60** | The same, for a third month within 75 days | 3 of 5 shops | They stay because it is free |
-| **Revenue** | After the free pilot, the shop paid the asked price for a month, by its own choice | 2 of 5 shops | A friend paid. A discount we wouldn't repeat. A promise, or an invoice nobody paid |
+| **Revenue** | After the free pilot, the shop paid the asked price for a month, by its own choice. The price is PKR 5,000 a month, the founder's price for the first six months | 3 of 5 shops, **the founder's** | A friend paid. A discount we wouldn't repeat. A promise, or an invoice nobody paid |
 | **Referral** | Somebody at the shop named another owner, who then talked to us | 1 of 5 shops, without being asked | "I'll tell my friends." An introduction that we asked for. An accountant who sends clients for a fee |
 
 Day 30 and 60 are about months, because books are closed monthly. Weekly use would be the wrong thing to want.
@@ -60,4 +60,5 @@ Five shops can show that something is broken. They can't show product-market fit
 | 2026-12-23 | First version | | 0 |
 | 2026-12-23 | No target changed. Made exact while building the report: Day 30 is judged 66 days after opening (21 and 45), and Day 60 after 96, so that lost shops and kept ones are judged on the same day. A job that was sent back at any point counts as corrected. Minutes are asked on our page and on the review screen, and not when somebody signs by a chat's question or a code. We mark by hand which shops count | The report needed one answer to each | 0 |
 | 2026-12-23 | No target changed. Bringing records in is the shop's own work, so it isn't one of our jobs. An expense that is taken back later makes the job that recorded it a corrected one, also if the accountant had accepted it | Both would have made the verified autonomy rate look better than it is | 0 |
+| 2026-12-31 | Harder: 3 of 5 shops must pay, and not 2. The founder's number | Paying is the number that counts most | 0 |
 | 2026-12-31 | No target changed. The founder chose revenue as the number that counts most | It is the hardest one to get by accident | 0 |
