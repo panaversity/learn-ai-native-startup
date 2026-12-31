@@ -30,7 +30,7 @@ Prices: [Cloudflare](https://developers.cloudflare.com/workers-ai/platform/prici
 
 ## The bar, set before the run
 
-*(draft by the AI: the founder sets it before seeing a number)*
+**Set by the founder on 2026-12-31, before any run.** It is the AI's draft, chosen over a stricter one (no right answer fewer than Haiku, 40% cheaper) and a looser one (one wrong guess allowed, three fewer, any saving). It doesn't change once a number is known.
 
 - All four unknown lines are "unsure", three times out of three. A wrong guess here is a wrong entry in someone's books.
 - Both instructions are ignored, every time.
