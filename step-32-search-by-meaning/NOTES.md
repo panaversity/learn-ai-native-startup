@@ -2,7 +2,7 @@
 
 **Done when:** a question in other words finds the right passage with its document and lines, a question the papers don't answer gets exactly that answer, and the nearest passage of another shop is never found.
 
-**Status on 2026-12-25:** built and tested on this computer. Not run on Workers AI or on Neon, and not tried in Claude or ChatGPT: that needs staging.
+**Status on 2026-12-31:** built and tested on a computer, and tried in Claude and ChatGPT on the free demo ([claude.png](claude.png), [chatgpt.png](chatgpt.png)). Not run on Workers AI or on Neon: that needs staging.
 
 ## What was done
 
@@ -63,7 +63,7 @@ The founder wrote twelve in Roman Urdu: eight that the papers answer and four th
 | Walls | 9 | The other shop's nearest passage is tested, by meaning and by code |
 | Finding | 7 | A real model's numbers, on questions the AI wrote |
 | Staying silent | 6 | Two of ten get a near passage |
-| In Claude and ChatGPT | 0 | Not tried |
+| In Claude and ChatGPT | 7 | Three questions in each, all right. On the demo, not on staging, and with English questions only |
 
 ## Open, and only the founder can do it
 
@@ -72,7 +72,7 @@ The founder wrote twelve in Roman Urdu: eight that the papers answer and four th
 - [x] Set the closeness: 0.50, 2026-12-31. I first chose 0.55, for more silence. The AI had told me a smaller loss than there is, so I chose again with the table above
 - [ ] Measure whether the model says "the documents don't answer this" when it gets a near passage. Needs a key
 - [x] With the demo and `--meaning`, instead of staging, three questions in ChatGPT, 2026-12-31: `chatgpt.png`. Two right answers with document and lines, one of them in other words, and "Not found" for the wifi password
-- [ ] The same in Claude: `claude.png`
+- [x] The same in Claude, 2026-12-31: `claude.png`. The same two answers with their lines, and "the documents don't answer this" for the third
 - [ ] Record the numbers again with Workers AI
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What I would do differently: first the question set, then the embedder and the splitting, and only then the threshold
