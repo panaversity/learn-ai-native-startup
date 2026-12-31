@@ -2,7 +2,7 @@
 
 **Done when:** the targets and what a false positive looks like are written and committed before any user, every job leaves rows under one ID that only its own shop can read, and one command prints the week's numbers as `metrics.md` defines them.
 
-**Status on 2026-12-23:** the AI's part is done on this computer. **Not yet:** the founder's own targets and predictions, and a run on Neon's dev branch, which doesn't exist yet. There are no users, so there is no real number anywhere in this step.
+**Status on 2026-12-31:** done, with the founder's own targets and predictions. The report runs on a local database with made-up data. **Not yet:** a run on Neon's dev branch, which exists and is empty. There are no users, so there is no real number anywhere in this step.
 
 ## What was done
 
@@ -13,7 +13,7 @@
 - **`npm run report`:** active shops, activation, retention by the week a shop opened, jobs, cost, and the share accepted without a correction.
 - **`venture/docs/sean-ellis-survey.md`:** three questions, whom to ask and when, and how to read few answers.
 
-The AI drafted all of this, the targets too, under the founder's general go-ahead.
+The AI drafted all of this, under the founder's general go-ahead. On 2026-12-31 the founder went through the targets and made two harder.
 
 ## The made-up baseline
 
@@ -35,7 +35,7 @@ Fifty made-up jobs in five made-up shops: `venture/product/docs/weekly-report-ma
 
 - **No real model has been called,** so no cost was compared with a bill. Costs come from the price list.
 - **A call whose answer never arrives** may be billed, and has no row.
-- **The dev branch of Neon doesn't exist.** The report ran on a local Postgres 16.
+- **The dev branch of Neon is empty.** The report ran on a local Postgres 16.
 - **Lessons 24.6, 29.6, 35.6 and 36.8 weren't read:** the site can't be opened from the AI's computer.
 - **"Accepted" is only as good as the accountant's look.** So read the minutes next to it.
 
@@ -57,23 +57,25 @@ Fifty made-up jobs in five made-up shops: `venture/product/docs/weekly-report-ma
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 8 | 29 tests, twelve deliberate breaks, one real run, a report checked by hand |
-| Completeness | 6 | No dev branch, no real model, four lessons unread, no predictions |
-| Founder's judgment | 1 | The targets are the AI's |
+| Completeness | 6 | No dev branch, no real model, four lessons unread |
+| Founder's judgment | 8 | The founder chose the number that counts most, made two targets harder, predicted to miss one, and decided what happens then |
 
 ## Open, and only the founder can do it
 
 - [x] Which number counts most, and its target: paid the full price, 3 of 5 shops
 - [x] The activation target: it stays 3 of 5. So if only three shops start, all three must pay
-- [ ] Argue the other targets: Day 7, Day 30, Day 60, referral, minutes and cost.  Change what you don't believe in `metrics.md`, with a dated line
+- [x] Argue the other targets: Day 7, Day 30, Day 60, referral, minutes and cost.  Change what you don't believe in `metrics.md`, with a dated line
 - [x] Write the predictions above
-- [ ] Put the survey in your own words
+- [x] Put the survey's main question in your own words
 - [ ] Go through lessons 24.6, 29.6, 35.6 and 36.8
-- [ ] Create the Neon project, then run the report on its dev branch
+- [ ] Run the report on Neon's dev branch, after the migrations
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
-- [ ] What you would do differently
+- [x] What you would do differently: write the targets first and not make them easier later. And follow each group of shops from its first close to the second, the third and the payment, and not be glad about sign-ups
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*The founder's words, sent in Roman Urdu on 2026-12-31 and translated by the AI.*
+
+- What I learned: targets must be written before there are users, or else you see the numbers and want to change the goal. And a target and a prediction are different things: my target is 3 and my prediction is 2, and I shouldn't hide that gap.
+- What was hard and how I got past it: the target for review time was 60 minutes, and the price counted on 45. I made the target 45, so the margin holds too. And deciding what we do if only 2 shops pay: stop, and ask why.
+- What I will learn next on my own: to measure the verified autonomy rate and the accountant's real minutes in the pilot, and to report the Sean Ellis survey together with how many people answered.

@@ -1,6 +1,6 @@
 # What success would look like
 
-**Written on 2026-12-23, before any user.** There are no users, pilots, interviews or payments. The AI co-founder drafted every target, and **the founder hasn't argued them yet**. They are guesses for a pilot of five shops. After the first shop arrives, a target may be made harder, never easier. A change is a new dated line at the bottom.
+**Written on 2026-12-23, before any user.** There are no users, pilots, interviews or payments. The AI co-founder drafted the targets. **On 2026-12-31 the founder went through each one,** made two harder and kept the rest, still before any user. They are guesses for a pilot of five shops. After the first shop arrives, a target may be made harder, never easier. A change is a new dated line at the bottom.
 
 When this was first written, no owner had been interviewed. Since then there have been talks, and `docs/idea-gate.md` was decided on 2026-12-28. No shop has used the product or paid.
 
@@ -33,7 +33,7 @@ Day 30 and 60 are about months, because books are closed monthly. Weekly use wou
 | Measure | Definition | Target |
 | --- | --- | --- |
 | **Verified autonomy rate** | Of the jobs whose result a person decided on, the share they accepted without a correction | No target yet. The first pilot month is the baseline. Below half, we stop and find out why before adding a shop |
-| **Review minutes** | What the accountant says a month took, asked when they sign | 60 or less, the guess in `first-price.md` |
+| **Review minutes** | What the accountant says a month took, asked when they sign | 45 or less, **the founder's**, as the price in `first-price.md` counts on |
 | **Model cost of a month** | All model calls for one shop in one calendar month | Under $2, against an estimate of $0.77 |
 
 A job that nobody checked isn't counted as accepted. It is shown apart, as "not decided". A high rate with many of those says little.
@@ -63,5 +63,6 @@ Five shops can show that something is broken. They can't show product-market fit
 | 2026-12-23 | No target changed. Bringing records in is the shop's own work, so it isn't one of our jobs. An expense that is taken back later makes the job that recorded it a corrected one, also if the accountant had accepted it | Both would have made the verified autonomy rate look better than it is | 0 |
 | 2026-12-31 | Added what we do if fewer than 3 of 5 pay | The founder expects 2, so it is decided before the numbers come | 0 |
 | 2026-12-31 | Activation stays 3 of 5, confirmed by the founder. If only three shops start, all three must pay to reach the revenue target | The founder keeps it at what they expect to happen | 0 |
+| 2026-12-31 | Harder: 45 review minutes, and not 60. The founder kept Day 7, Day 30, Day 60, referral and cost | The price counts on 45. At 60 we would meet the target and lose margin | 0 |
 | 2026-12-31 | Harder: 3 of 5 shops must pay, and not 2. The founder's number | Paying is the number that counts most | 0 |
 | 2026-12-31 | No target changed. The founder chose revenue as the number that counts most | It is the hardest one to get by accident | 0 |

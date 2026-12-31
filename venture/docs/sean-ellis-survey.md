@@ -1,6 +1,6 @@
 # The Sean Ellis survey
 
-**Draft, 2026-12-23. Never sent.** The founder should change the words until they sound like the founder.
+**Never sent.** Question 1 is in the founder's words since 2026-12-31. They ask it in Roman Urdu, and this is the translation. The rest is still the AI's draft of 2026-12-23.
 
 It asks what someone would lose, because "do you like it?" gets a polite yes.
 
@@ -21,12 +21,12 @@ The founder sends it by hand, by email. Nothing in the product sends it.
 >
 > Your second month is closed. I have three questions, and they take about two minutes. "I wouldn't miss it" is as useful to me as praise. Your answer doesn't change your service or your price.
 >
-> **1. How would you feel if you could no longer use CloseBook?**
+> **1. Imagine that from tomorrow CloseBook is closed for good, and is gone. How would you feel?**
 >
 > - Very disappointed
 > - Somewhat disappointed
 > - Not disappointed
-> - I already stopped using it
+> - I had already stopped using it
 >
 > **2. What is the main thing you get from it?**
 >
