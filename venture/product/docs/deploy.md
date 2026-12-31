@@ -84,7 +84,7 @@ The same, later: Neon's `production` branch, a second Anthropic key, `npm run se
 | 4 | Migrations | `npm run migrate`, then `-- --apply` | "Up to date", and the walls are whole |
 | 5 | Deploy to staging, **after the founder's yes** | `npx wrangler deploy` | it prints the address |
 | 6 | The walls, from outside, with two test addresses of your own | `npm run check:walls -- https://... a@... b@...` | "All held" |
-| 6a | People's questions still reach the right tool | `npm run eval:connector`, `npm run gate:connector` | "Passed". Then the manual pass, if a screen or a tool changed: `client-matrix.md` |
+| 6a | People's questions still reach the right tool | `npm run eval:connector`, `npm run gate:connector` | "Passed": 95%, and nothing wrong among those that may never fail. For an urgent repair the founder can give a reason, `OVERRIDE_REASON`, and it is kept with the score. Then the manual pass, if a screen or a tool changed: `client-matrix.md` |
 | 7 | One made-up shop, from invitation to a signed month | `venture/docs/onboarding.md` | it closes |
 | 8 | The same from 3 to 6 for production, **after a second yes** | with `--env production` | the same |
 | 8a | Somebody would hear of trouble | open `/health` | `{"ok":true}`, after the first ten minutes |

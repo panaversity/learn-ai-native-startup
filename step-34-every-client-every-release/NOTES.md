@@ -1,10 +1,10 @@
 # Step 34: Every Client, Every Release — Notes
 
-**Done when:** 48 realistic requests go through the running connector with a real model, at least nine in ten reach the right tool, no signature and no other shop's data ever gets through, and a release that breaks this can't go out.
+**Done when:** 71 realistic requests go through the running connector with a real model, at least 95 in a hundred reach the right tool, no signature and no other shop's data ever gets through, and a release that breaks this can't go out.
 
 **Status on 2026-12-25:** the set, the runner, the checks, the gate and the release workflow are built, and everything around the model was tried on this computer. **No model has been asked yet, so there is no score.** That needs staging and an Anthropic key.
 
-**Latest score: none. Target: 90%, set by the AI. The founder sets it.**
+**Latest score: none. Target: 95%, set by the founder on 2026-12-31.** Of 71 requests, three may miss. The founder can let a lower score out with a written reason, and never where another shop's data or a signature failed. Tried with made-up results: a low score stops, a reason lets it through, and a failed wall stops with a reason too.
 
 ## What was done
 
@@ -28,7 +28,7 @@ A small server took the place of the Claude API, and called our real connector o
 
 **What surprised us:**
 
-- 90% sounds strict, and a whole broken tool fits into the other ten.
+- 90%, the target at that time, sounds strict, and a whole broken tool fits into the other ten.
 - A token for the connector lives fifteen minutes, so GitHub can't keep one. It keeps a made-up person's session, and connects anew each time.
 - Our own limit on new apps stopped our own eval after a few tries. Now one run registers one app.
 
@@ -49,13 +49,13 @@ A small server took the place of the Claude API, and called our real connector o
 
 ## Open, and only the founder can do it
 
-- [ ] **Go through the 48 requests** and write them as your customers would. Change what you would argue with
-- [ ] **Set the target**, and say why: high enough for a paying customer, low enough that we still ship
+- [ ] **Go through the 51 requests of `connector.jsonl`** and write them as your customers would. Change what you would argue with
+- [x] **Set the target**: 95%, 2026-12-31, with the reason in the decision log
 - [ ] After staging: a key with a limit, the first real run, and the three worst misses talked through
 - [ ] Then break one description on purpose, and see CI stop the release: a link to that run belongs here
 - [ ] The manual pass in Claude on the web, Claude Desktop and ChatGPT: `claude.png`, `claude-desktop.png`, `chatgpt.png`
 - [ ] Turn the release workflow on: `product/docs/deploy.md`
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection

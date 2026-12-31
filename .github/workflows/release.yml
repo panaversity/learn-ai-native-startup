@@ -4,6 +4,10 @@
 name: release
 on:
   workflow_dispatch:
+    inputs:
+      override_reason:
+        description: "Only for an urgent repair below the target: why it goes out. Never helps where another shop's data or a signature failed"
+        required: false
   schedule:
     - cron: "23 4 * * 1,4" # twice, because the made-up people's sessions end after seven days without use
 permissions:
@@ -46,6 +50,8 @@ jobs:
           EVAL_REVIEWER_SESSION: ${{ secrets.EVAL_REVIEWER_SESSION }}
       - name: The gate
         run: npm run gate:connector
+        env:
+          OVERRIDE_REASON: ${{ inputs.override_reason }} # empty on the schedule
       - name: Show the report
         if: always()
         run: cat evals/connector/report-*.md >> "$GITHUB_STEP_SUMMARY" || true
