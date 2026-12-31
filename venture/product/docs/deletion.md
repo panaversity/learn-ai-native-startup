@@ -11,7 +11,7 @@ What we can delete, how we show it, and what we can't. Every place the data is: 
 **When a shop leaves, two things happen (the founder, 2026-12-31):**
 
 1. Within 30 days of asking: `npm run leave:company -- --company <ID> --asked-by owner --handed-over`. Its chats, feedback, access log, sign-ins, apps, numbers and keys go. Nobody can open it any more. The words people wrote in a chat go from the proposals too.
-2. Its books, bills, approvals and closes stay apart for 90 days, as evidence if there is a dispute, **also when the owner asks us to delete them.** Then `npm run leave:company -- --overdue` names the shop, and with `--delete` the rest goes. A person must run it, and nothing reminds them yet. An accountant's unfinished draft of a review goes then as well.
+2. Its books, bills, approvals and closes stay apart for 90 days, as evidence if there is a dispute, **also when the owner asks us to delete them.** Then `npm run leave:company -- --overdue` names the shop, and with `--delete` the rest goes. A person must run it, and an alarm goes to `ALERT_EMAIL` when it is due. An accountant's unfinished draft of a review goes then as well.
 
 `delete:company` deletes everything at once. It is for made-up shops, and for a lawyer's or a court's order.
 

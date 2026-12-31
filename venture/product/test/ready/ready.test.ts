@@ -43,6 +43,8 @@ describe("what a customer would feel", () => {
     ["an accountant refused three times", Array(3).fill("INSERT INTO audit (company_id, kind, operation, outcome, member_id, via) VALUES ($S, 'decision', 'decide', 'DENY', 'rae', 'direct')"), ["no_approvals"]],
     ["refused twice", Array(2).fill("INSERT INTO audit (company_id, kind, operation, outcome, member_id, via) VALUES ($S, 'decision', 'decide', 'DENY', 'rae', 'direct')"), []],
     ["jobs at four times the price", [...SPENT("3 days", 0.01), ...SPENT("1 hour", 0.04)], ["dear_jobs"]],
+    ["a shop that left, a day after its books should be gone", ["INSERT INTO left_shops (company_id, asked_by, books_until) VALUES ($S, 'owner', now() - interval '1 day')"], ["late_deletion"]],
+    ["a shop that left, a day before", ["INSERT INTO left_shops (company_id, asked_by, books_until) VALUES ($S, 'owner', now() + interval '1 day')"], []],
     ["jobs at twice the price", [...SPENT("3 days", 0.01), ...SPENT("1 hour", 0.02)], []],
   ])("%s", async (_, sql, expected) => {
     const id = await shop();

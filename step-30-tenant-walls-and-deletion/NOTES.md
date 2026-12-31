@@ -22,7 +22,7 @@
 
 1. **How do you know that shop A can never see shop B's books?** The founder: 61 tests in `test/cross-tenant/` on every push, over every table and store, with a test that fails if a table isn't listed; the injected invoice; a secret of its own for each bank feed. And honestly: not yet on real Cloudflare or Neon, so "never" can't be claimed. *Reviewer: accepted, with two corrections. The tests do run on GitHub too, against a real Postgres. And they can't be run on staging, since they write rows of their own: `npm run check:walls` is for that, from outside, and it hasn't run on a real server.*
 2. **How do you know that a lesson from shop A isn't used for shop B?** The founder: the test "one shop's lesson never comes up in another" finds nothing for B, by meaning or by words, even when B is told of A's lessons. It doesn't test two shops that learned the same lesson. *Reviewer: accepted, with one correction: it is B's question that was made the same as A's lesson, and not the two lessons. The gap was real, and there is a test for it now, in `test/learning/learning.test.ts`.*
-3. **How would you prove a deletion?** *(open)*
+3. **A shop left four months ago and doesn't believe that its data is gone. What do you show, and what is weak in it?** The founder: the table that `delete:company` prints, store by store, with what was found and that 0 is left; the test that looks for itself; and the periods. Weak: it ran on a local server and never on Neon or Cloudflare; a restored backup brings rows back, so the deletion must be run again; nobody is reminded to delete the books after 90 days; AI Gateway's counts go by hand. *Reviewer: accepted, with three corrections. The table in these notes is of a made-up shop: this customer must see the record of their own deletion. Their access log isn't kept for a year, since the founder decided that it goes within 30 days when a shop leaves. And what the founder didn't name: what Anthropic and Meta keep, we can't delete at all. The missing reminder was real, and is an alarm now.*
 
 ## A deletion, on a made-up shop
 
@@ -42,7 +42,7 @@ Printed by `npm run delete:company` against a local server and Postgres on 2026-
 
 - **Backups:** a restored database brings deleted rows back. The deletions must be run again, from the records kept outside.
 - **The shop's copy has no photos.**
-- **The books of a shop that has left aren't deleted by themselves after 90 days.** `npm run leave:company -- --overdue` names the shop, and nothing reminds a person to run it.
+- **The books of a shop that has left aren't deleted by themselves after 90 days.** `npm run leave:company -- --overdue` deletes them, and an alarm reminds us.
 - **AI Gateway's counts** must be deleted by hand.
 - **The lessons weren't read:** the site can't be opened from the AI's computer.
 

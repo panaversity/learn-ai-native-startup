@@ -109,6 +109,10 @@ One object, the coordinator, says yes before any close starts (finding D8). If i
 - **Afterwards:** don't type the list into the database, and don't mark the month as closed. When work may start again, the owner starts the close and gives the same answers. Compare its list with the one made by hand, and write down each difference.
 - **Good when:** a close starts in one shop, and then in the others.
 
+## 8. A shop that left is still here
+
+We promised to delete its books 90 days after it left. `npm run leave:company -- --overdue` names the shop, and `npm run leave:company -- --overdue --delete` deletes what is left of it. Keep the page it prints outside the database. Don't run it for a shop whose records a court or a lawyer told us to keep.
+
 ## Tell customers
 
 **Within half an hour, also if you know little.** What they notice, whether their records are safe, what they should do, and when they hear from you next. Never guess a cause. Never name a shop.

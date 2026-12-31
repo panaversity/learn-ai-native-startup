@@ -17,6 +17,7 @@ export const ALARMS = {
   no_approvals: { says: "An accountant tries to decide, and is refused again and again", see: 3 },
   worse_release: { says: "People corrected a new release of lessons more often, and code took it back", see: 5 },
   late_ticket: { says: "Something at our own desk wasn't taken in time", see: 6 },
+  late_deletion: { says: "A shop left over 90 days ago, and its books are still here", see: 8 },
   dear_jobs: { says: "A job costs over three times what it did last week", see: 4 },
 } as const;
 export type Alarm = keyof typeof ALARMS;
@@ -30,6 +31,7 @@ const FOUND: Record<Exclude<Alarm, "database" | "lost_work">, string> = {
   no_approvals: "SELECT 1 FROM audit WHERE operation = 'decide' AND outcome = 'DENY' AND at > now() - interval '1 hour' OFFSET 2",
   worse_release: "SELECT 1 FROM releases WHERE status = 'rolled_back' AND ended_by = 'code' AND ended_at > now() - interval '1 day'",
   late_ticket: "SELECT 1 FROM tickets WHERE due_at < now() AND taken_at IS NULL",
+  late_deletion: "SELECT 1 FROM left_shops WHERE books_until < now()",
   // Five jobs at least, so that one long talk isn't an alarm.
   dear_jobs: `SELECT 1 FROM (SELECT at > now() - interval '1 day' AS fresh, sum(cost_usd) / count(DISTINCT job) AS each, count(DISTINCT job) AS n FROM usage WHERE part = 'model' AND at > now() - interval '8 days' GROUP BY 1) d
     HAVING max(each) FILTER (WHERE fresh AND n >= 5) > 3 * max(each) FILTER (WHERE NOT fresh AND n >= 5)`,
