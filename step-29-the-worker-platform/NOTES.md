@@ -45,7 +45,9 @@ Four weeks from 2026-10-05, on the fifty made-up jobs of `scripts/made-up-jobs.t
 
 ## Open, and only the founder can do it
 
-- [ ] **Write the policy in your own words:** each worker's job, and which model may see which data. Read Anthropic's commercial terms for it
+- [x] Which model may see which data: the founder's rule is in the policy, 2026-12-31
+- [ ] What each worker may do alone, and what may be done from ChatGPT and WhatsApp
+- [ ] Read the terms of Anthropic, OpenAI and Meta: training, and how long data is kept
 - [ ] Choose the open-weight candidate, set the bar, run the trial, decide
 - [ ] Accept or overrule the refused routing change
 - [ ] Set the two budgets: $5 for a shop and $100 for all are the AI's guess

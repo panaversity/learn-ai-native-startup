@@ -32,6 +32,15 @@ describe("finding the sign-in", () => {
 });
 
 describe("a person connects their AI app", () => {
+  it("hears before they allow it which company gets what it reads, and the same for WhatsApp", async () => {
+    const shop = await seed(demoShop());
+    const olive = await as(shop.companyId, "olive");
+    const { page } = await askAccess(olive);
+    const text = await (await olive.get(page)).text();
+    expect(text).toMatch(/OpenAI for ChatGPT, Anthropic for Claude/);
+    expect(text.indexOf("OpenAI")).toBeLessThan(text.indexOf('value="allow"'));
+    expect(await (await olive.get("/")).text()).toMatch(/Meta, which runs WhatsApp/);
+  });
   it("signs in, sees who asks for which shop, allows it, and the app gets in", async () => {
     const shop = await seed(demoShop());
     const olive = await as(shop.companyId, "olive");

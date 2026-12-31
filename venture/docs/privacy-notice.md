@@ -24,9 +24,17 @@ Please don't send bank passwords, card numbers, or anything about staff pay or h
 ## Who else sees it
 
 - **An AI provider:** [Anthropic], for the text and photos a task needs. Its terms: [link, and whether it trains on this data, checked on date].
-- **Cloudflare and Neon** store it and run our software.
-- **WhatsApp (Meta),** if you link a number.
-- **An AI app you connect,** such as Claude or ChatGPT, sees what your role may see. Its own terms apply.
+- **Cloudflare and Neon** store it and run our software. A small model at Cloudflare also reads the documents you give us, such as an expense policy, and your questions about them, so that they can be found by meaning. Names are masked first where our filter finds them.
+- **The company behind the way you use us.** You choose it, and we name it before you connect:
+
+| You use CloseBook | Who gets what is asked and answered there, besides us, Cloudflare and Neon |
+| --- | --- |
+| On our own pages | Nobody else. Our worker uses Anthropic's Claude for some tasks, as above |
+| In Claude | Anthropic, under its terms with you |
+| In ChatGPT | OpenAI, under its terms with you |
+| On WhatsApp | Meta, and Anthropic for the worker's answer |
+
+  An AI app sees what your role may see. A month is signed only on our page.
 - **Your accountant** sees your books, and **our team** only to help you or fix a fault.
 
 We don't sell your data. We don't use one shop's records for another.

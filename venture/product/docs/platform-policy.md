@@ -2,6 +2,18 @@
 
 **A draft by the AI, 2026-12-25. This is the founder's policy to write.** The step asks the founder to write it, because it says what we promise about people's data. Change what you disagree with, then change the code to match: the tests read the code, not this page.
 
+## The founder's rule, 2026-12-31
+
+> Our worker reads your books with Claude. If you use CloseBook in ChatGPT or WhatsApp, the message also passes through that company: OpenAI or Meta sees it too. Whichever app you choose, we tell you first where the data goes. It is up to you.
+
+*The founder's words, translated from Roman Urdu by the AI.* What it means in the code:
+
+- Only Claude answers about a shop's books. No other company's model takes over when it is down.
+- ChatGPT and WhatsApp stay open. The page where a person connects one names the company that gets the data, before they allow it. A line in the chat would come after the data had gone, and we can't make another company's app show it.
+- A month is signed only on our page (step 23).
+- **One exception, which the founder hasn't ruled on yet:** the model that finds documents by meaning, `bge-m3` at Cloudflare, reads a shop's documents and the questions about them, with names masked where the filter finds them. It writes no answers and doesn't read the books.
+- **Still to do by the founder:** read the terms of Anthropic, OpenAI and Meta: is the data used for training, and how long is it kept?
+
 ## The workers
 
 | Worker | Its job | Its tools | Model | Data it sees |
