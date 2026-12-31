@@ -1,7 +1,9 @@
 // Why: the owner sends the bill of a payment, or says there is none, and the accountant sees which.
 import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
+import { openDoor } from "../../src/doors.ts";
 import { signLink } from "../../src/links.ts";
+import { keepReceipt } from "../../src/receipts.ts";
 import { connect } from "../mcp/connect.ts";
 import { cookieFor, eventually } from "../people.ts";
 import { demoShop, rows, seed } from "../seed.ts";
@@ -74,6 +76,27 @@ describe("the bill of a payment", () => {
     expect((await send(companyId, "olive", new URL(sent.headers.get("location")!, "https://closebook.test").href, photo(3))).status).toBe(200);
     expect((await press("olive", first.id)).status).toBe(409);
     expect((await press("rae", first.id)).status).toBe(403);
+  });
+
+  it("the accountant opens the photo behind each expense recorded in the chat, and another shop can't", async () => {
+    const [mine, theirs] = [(await seed(demoShop("native-neon"))).companyId, (await seed(demoShop("native-neon"))).companyId];
+    const receiptId = await keepReceipt(env, mine, "c1", { mimeType: "image/jpeg", bytes: new Uint8Array(await photo(9).arrayBuffer()) });
+    const caller = { companyId: mine, memberId: "olive", via: "agent" as const };
+    const out = await openDoor(env).propose(caller, "record_expense", { receiptId, supplier: "Metro Flour", date: "2026-11-25", money: { amount: "12.50", currency: "USD" }, what: "cleaning cloths", paidFrom: "cash" }, "k1", { conversationId: "c1" });
+    if (!("proposalId" in out)) throw new Error(JSON.stringify(out));
+    if (out.status === "PENDING") {
+      const [p] = await rows<{ payload_hash: string }>(mine, "SELECT payload_hash FROM proposals");
+      await openDoor(env).decide({ companyId: mine, memberId: "rae", via: "direct" }, out.proposalId, "approve", p!.payload_hash);
+    }
+    expect(await openDoor(env).execute(caller, out.proposalId)).toMatchObject({ status: "COMMITTED" });
+
+    const page = await (await visit(mine, "rae", `/bills?month=${NOV}`)).text();
+    expect(page).toMatch(/Metro Flour.*12\.50 USD.*Cash/s);
+    const address = page.match(/\/bills\/photo\?r=[0-9a-f]{64}/)![0];
+    expect(new Uint8Array(await (await visit(mine, "rae", address)).arrayBuffer())[4]).toBe(9);
+    expect((await visit(theirs, "rae", address)).status).toBe(404);
+    expect(await (await visit(theirs, "rae", `/bills?month=${NOV}`)).text()).not.toContain("Metro Flour");
+    expect((await visit(mine, "vic", address)).status).toBe(403);
   });
 
   it("another shop and the wrong role get no link, no list and no photo", async () => {

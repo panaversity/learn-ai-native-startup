@@ -15,6 +15,7 @@
 | Another customer | A competitor's books |
 | An outsider with no account | Data, free AI, or our name on their message |
 | Somebody inside the shop | A month signed, or an expense hidden, without the accountant |
+| **The shop's own worker,** who knows the shop, the cash and the habits. The founder named this one first, on 2026-12-31 | Cash from the till, shown as an expense that never was |
 | A document that gives orders | To make the model act for whoever wrote it |
 | A confused model or AI app | Nothing. It does the wrong thing with real rights |
 | A careless founder | Nothing. A key in Git, a test door left open, no way to stop |
@@ -63,6 +64,7 @@ Line numbers are those of commit `1f7300b`, before the fixes. "How we know" name
 | ID | Severity | Where | How it is used | Fix | How we know |
 | --- | --- | --- | --- | --- | --- |
 | F2 | **High** | `src/dsor/operations.ts:129` | A false receipt under the limit is recorded at once. The accountant signs the month and never sees it | What was recorded during the month is on the list they sign. A later addition voids the signature | `F2`, two tests, and one in a browser |
+| F16 | Medium | `src/bills.ts` | Found on 2026-12-31, from the founder's first attack. Someone with the owner's phone sends a false bill for a small cash expense. The accountant saw the line and never the photo, so nobody could see that the bill was false | "Bills" now lists each expense recorded in the chat, with what paid it, when it was recorded and its photo | `test/screens/bills.test.ts` |
 | F4 | Medium | `src/channels/whatsapp.ts:15` | A number moves to a new owner. An old signed message, sent again, is obeyed as theirs, or its STOP cuts them off | Messages written before the number was linked are ignored | `F4` |
 | F5 | Medium | `src/channels/send.ts:63`, `src/auth.ts:68` | Pay a shop one cent with a link as the reference, or name a shop "Your account is locked, see evil.example". The victim gets that link from us | Every link but our own is made impossible to tap. Twenty open invitations at most | `F5`, two tests. The limit on invitations has none |
 | F6 | Medium | `src/channels/whatsapp.ts`, `src/events.ts` | Strangers send huge bodies, which we held in memory before checking who they are | At most 3 MB, or 10 MB for a receipt photo, counted while reading | `F6` |
@@ -98,7 +100,7 @@ The AI proposes these. **They count only when the founder has confirmed them.**
 
 | ID | Risk | Why we accept it | Look again |
 | --- | --- | --- | --- |
-| A1 | Even an allowed app may sign without really asking | The accountant chose that app, was told this, and gets an email | 2027-01-31, or before the first pilot signs in a chat |
+| A1 | ~~Even an allowed app may sign without really asking~~ | **Gone on 2026-12-31:** the founder decided that months are signed only on our page, so no app may sign | If `SIGN_IN_CHAT` is ever turned on |
 | A2 | Any AI app may register itself | Claude and ChatGPT need it. It gives nothing until a person signs in and agrees. Looked at in step 34: still so, and new ones are limited | Step 40 |
 | A3 | An owner can invite their own second address as the accountant | We can't know who is behind an address. The pilot terms forbid it, and we name the accountant with each pilot shop | Before the first pilot |
 | A4 | Timed deletion is built and waits for the founder's periods | Until then we delete by hand | Before the first real shop |
