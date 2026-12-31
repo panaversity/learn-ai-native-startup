@@ -11,6 +11,10 @@
 - **A window counts only when it is over.** A shop that opened yesterday hasn't failed Day 7.
 - With five shops, we write "3 of 5", never "60%".
 
+## The number that counts most
+
+**Revenue,** chosen by the founder on 2026-12-31, before any user. The other numbers can fool us more easily: a first month may be curiosity, a second one may come because it is free, and an accountant may approve without looking. Paying the full price by choice shows that the owner gains something. It comes late, about two months after a shop opens, so the others are read as early signs and not as proof.
+
 ## The numbers
 
 | Measure | Definition | Target | It looks good, and isn't, when |
@@ -56,3 +60,4 @@ Five shops can show that something is broken. They can't show product-market fit
 | 2026-12-23 | First version | | 0 |
 | 2026-12-23 | No target changed. Made exact while building the report: Day 30 is judged 66 days after opening (21 and 45), and Day 60 after 96, so that lost shops and kept ones are judged on the same day. A job that was sent back at any point counts as corrected. Minutes are asked on our page and on the review screen, and not when somebody signs by a chat's question or a code. We mark by hand which shops count | The report needed one answer to each | 0 |
 | 2026-12-23 | No target changed. Bringing records in is the shop's own work, so it isn't one of our jobs. An expense that is taken back later makes the job that recorded it a corrected one, also if the accountant had accepted it | Both would have made the verified autonomy rate look better than it is | 0 |
+| 2026-12-31 | No target changed. The founder chose revenue as the number that counts most | It is the hardest one to get by accident | 0 |
