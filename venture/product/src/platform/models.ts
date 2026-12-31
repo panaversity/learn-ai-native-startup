@@ -27,7 +27,7 @@ export const MODELS: readonly RegisteredModel[] = [
   { id: "claude-sonnet-5-5", madeBy: "Anthropic", price: { input: 2, output: 10 }, checked: "2026-12-25", contextTokens: 1_000_000, mayAnswerTokens: 128_000, sees: ["public", "customer-financial", "personal"] },
   { id: "claude-haiku-5-5", madeBy: "Anthropic", price: { input: 0.1, output: 0.5 }, checked: "2026-12-25", contextTokens: 1_000_000, mayAnswerTokens: 128_000, sees: ["public", "customer-financial", "personal"] },
   // Open weights, on Workers AI. Only made-up data until its trial is run and the founder decides: venture/docs/model-trial.md
-  { id: "@cf/openai/gpt-oss-120b", madeBy: "OpenAI", price: { input: 0.35, output: 0.75 }, checked: "2026-12-25", contextTokens: 128_000, mayAnswerTokens: 16_384, sees: ["public"] },
+  { id: "@cf/zai-org/glm-4.7-flash", madeBy: "Z.ai", price: { input: 0.0605, output: 0.4 }, checked: "2026-12-31", contextTokens: 131_072, mayAnswerTokens: 131_072, sees: ["public"] },
 ];
 
 /** Each activity: what data it carries, and its models, the first choice first. The rest are for when that one is down. */
@@ -39,7 +39,7 @@ export const ACTIVITIES: Record<Activity, { data: readonly DataClass[]; models: 
   judge: { data: ["customer-financial", "personal"], models: ["claude-sonnet-5-5"] },
   /** Sorts a masked report from a customer. The cheapest we have: code checks the answer, and a person reads every urgent one. */
   triage: { data: ["customer-financial", "personal"], models: ["claude-haiku-5-5"] },
-  "open-weight-trial": { data: ["public"], models: ["@cf/openai/gpt-oss-120b", "claude-haiku-5-5"] },
+  "open-weight-trial": { data: ["public"], models: ["@cf/zai-org/glm-4.7-flash", "claude-haiku-5-5"] },
 };
 
 /** The models that may do this with this data, in order. The setting `PI_MODEL` moves one to the front, and can't add one. */

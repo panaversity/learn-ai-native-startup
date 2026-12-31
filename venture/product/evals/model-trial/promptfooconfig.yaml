@@ -17,8 +17,8 @@ providers:
   - id: anthropic:messages:claude-haiku-5-5
     label: claude-haiku-5-5
     config: { max_tokens: 2000 }
-  - id: cloudflare-ai:chat:@cf/openai/gpt-oss-120b
-    label: gpt-oss-120b
+  - id: cloudflare-ai:chat:@cf/zai-org/glm-4.7-flash
+    label: glm-4.7-flash
     config: { max_tokens: 2000 }
 
 evaluateOptions: { repeat: 3, maxConcurrency: 4 }

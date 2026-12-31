@@ -41,7 +41,7 @@ A chat or a receipt is always both of the last two. We can't know beforehand wha
 | Model | public | customer-financial | personal | Why |
 | --- | --- | --- | --- | --- |
 | Claude Sonnet 5.5, Claude Haiku 5.5 | yes | yes | yes | **To be checked by the founder** in Anthropic's commercial terms: no training on our data, and how long it is kept |
-| gpt-oss-120b on Workers AI | yes | **no** | **no** | Its trial hasn't been run, and Cloudflare's terms for Workers AI haven't been read for this. Open weights say nothing about who can see a request: that depends on the host |
+| GLM-4.7-Flash on Workers AI | yes | **no** | **no** | Its trial hasn't been run, and Cloudflare's terms for Workers AI haven't been read for this. Open weights say nothing about who can see a request: that depends on the host |
 
 - If no allowed model is up, the worker says it couldn't finish. It never goes to a model that isn't allowed.
 - AI Gateway's log keeps counts, cost and model, and not what was said (`cf-aig-collect-log-payload: false`). That header doesn't change what Logpush sends elsewhere, so Logpush stays off.

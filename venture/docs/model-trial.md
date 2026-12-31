@@ -17,7 +17,7 @@ Can a model with open weights suggest the category of a bank line as well as Cla
 
 Prices: [Cloudflare](https://developers.cloudflare.com/workers-ai/platform/pricing/), as a search showed them on 2026-12-25 (I couldn't open the page), and the price list installed with Pi. Check them before you run it.
 
-**What the prices already say:** gpt-oss-120b costs more than Haiku, in and out. It can't win on price, only on where it runs or on not depending on one company. GLM-4.7-Flash is cheaper, by less than half. The AI chose gpt-oss-120b for the config; **the choice of candidate is the founder's.**
+**What the prices already say:** gpt-oss-120b costs more than Haiku, in and out. It can't win on price, only on where it runs or on not depending on one company. GLM-4.7-Flash is cheaper, by less than half. **The founder chose GLM-4.7-Flash on 2026-12-31.** The AI had put gpt-oss-120b in the config before.
 
 ## How it is run
 

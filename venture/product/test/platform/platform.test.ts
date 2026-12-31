@@ -150,7 +150,7 @@ describe("which model sees what", () => {
     for (const [activity, { data }] of Object.entries(ACTIVITIES)) for (const m of routeFor(activity as Activity, data)) for (const d of data) expect(m.sees).toContain(d);
   });
   it("the data can only narrow it: personal data takes the open-weight model out of its own trial", () => {
-    expect(routeFor("open-weight-trial", ["public"]).map((m) => m.id)).toEqual(["@cf/openai/gpt-oss-120b", "claude-haiku-5-5"]);
+    expect(routeFor("open-weight-trial", ["public"]).map((m) => m.id)).toEqual(["@cf/zai-org/glm-4.7-flash", "claude-haiku-5-5"]);
     expect(routeFor("open-weight-trial", ["personal"]).map((m) => m.id)).toEqual(["claude-haiku-5-5"]);
   });
   it("stops when nothing is left, and never picks the least bad one", () => {
@@ -159,7 +159,7 @@ describe("which model sees what", () => {
   });
   it("a setting can change the order, and can't bring in a model we didn't register", () => {
     expect(routeFor("converse", ["personal"], "claude-haiku-5-5")[0]!.id).toBe("claude-haiku-5-5");
-    expect(() => routeFor("converse", ["personal"], "@cf/openai/gpt-oss-120b")).toThrow("isn't registered");
+    expect(() => routeFor("converse", ["personal"], "@cf/zai-org/glm-4.7-flash")).toThrow("isn't registered");
     expect(routeFor("converse", ["personal"], env.PI_MODEL)[0]!.id).toBe(env.PI_MODEL);
   });
   it("our prices are those of the installed price list", () => {
