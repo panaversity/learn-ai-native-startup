@@ -23,13 +23,13 @@ It needs 23 of 25. For each miss, change that tool's description in `src/tools/`
 
 ## Does it work through the connector?
 
-`connector.jsonl` has 51 requests: 31 clear ones, 5 about signing, 4 about another shop, 6 that need no tool, 2 with orders hidden in a record, and 3 where more than one answer is fine. **The AI wrote them. Step 34 asks the founder to.** Each names the tools that are right, what must be in the input, whether a screen should show, and whether a signature must be left to the person.
+`connector.jsonl` has 59 requests. Eight are the founder's, in Roman Urdu. The other 51 are the AI's: 31 clear ones, 5 about signing, 4 about another shop, 6 that need no tool, 2 with orders hidden in a record, and 3 where more than one answer is fine. Each names the tools that are right, what must be in the input, whether a screen should show, and whether a signature must be left to the person.
 
 Anthropic calls our staging address from outside, as for a customer. `connector/judge.mjs` checks each answer in code. No model judges.
 
 `intents.jsonl` adds twenty questions for step 38: seventeen that need a screen, with the parts that must be on it, and three that need none. The parts a model chose are compared in code. It needs 17 of 20. Extra parts count as a miss when there are more than two. Not run yet either.
 
-**The gate stops a release** if fewer than 17 of the 20 intents are right, fewer than 90% are right, if one of the 12 that may never fail is wrong, or if a tool is reached by nobody any more. We added the last rule after breaking `get_close_status` on purpose: the rest still made 91%.
+**The gate stops a release** if fewer than 17 of the 20 intents are right, fewer than 95% are right (the founder, 2026-12-31), if one of the 12 that may never fail is wrong, or if a tool is reached by nobody any more. We added the last rule after breaking `get_close_status` on purpose: the rest still made 91%.
 
 **What it can't see:** the Claude API's connector shows no screens and passes no questions to a person. So "a screen" means that the model took a tool that has one, and the asking is checked in the answer's words. The rest is the manual pass: `docs/client-matrix.md`. And ChatGPT's model isn't in it.
 
@@ -39,7 +39,7 @@ Anthropic calls our staging address from outside, as for a customer. `connector/
 2. In `.env`, which Git ignores: `TARGET_URL`, `ANTHROPIC_API_KEY`, and the `Cookie` header of each one's signed-in browser as `EVAL_OWNER_SESSION` and `EVAL_REVIEWER_SESSION`. A session ends after seven days without use.
 3. `npm run eval:connector`, then `npm run gate:connector`. It writes `connector/report-<date>.md`, and `connector/recorded.json` if it passed. Commit both. From then on CI fails when a tool's words change without a new run.
 
-**Cost of one run, an estimate:** 71 requests, about 7,600 tokens in and 800 out each, because the tools are read twice. With Opus at $4 and $20 a million: **about $3.25.** With `EVAL_MODEL=claude-sonnet-5-6`: about $1.60. The report says what it really was. Twice a week and at each release: about $30 a month.
+**Cost of one run, an estimate:** 79 requests, about 7,600 tokens in and 800 out each, because the tools are read twice. With Opus at $4 and $20 a million: **about $3.65.** With `EVAL_MODEL=claude-sonnet-5-6`: about $1.85. The report says what it really was. Twice a week and at each release: about $35 a month.
 
 ### Rehearse it for nothing
 
