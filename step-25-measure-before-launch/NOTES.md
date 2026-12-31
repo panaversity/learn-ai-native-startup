@@ -41,16 +41,16 @@ Fifty made-up jobs in five made-up shops: `venture/product/docs/weekly-report-ma
 
 ## My predictions, before the first shop
 
-*Only the founder fills these in, before step 26, and doesn't change them afterwards.*
+*Given by the founder on 2026-12-31, before any shop, and translated by the AI. They don't change afterwards.*
 
 | Of the first five shops | I predict |
 | --- | --- |
-| How many close a first month in 21 days | |
-| How many close a second one | |
-| How many pay | |
-| Of ten decisions, how many the accountant accepts without a correction | |
-| Minutes the accountant needs for a month | |
-| What I'm most likely wrong about | |
+| How many close a first month in 21 days | 3 |
+| How many close a second one | 2 |
+| How many pay | 2. The target is 3, so I expect to miss it |
+| Of ten decisions, how many the accountant accepts without a correction | 8 |
+| Minutes the accountant needs for a month | 35 |
+| What I'm most likely wrong about | Whether shopkeepers will really pay PKR 5,000 of their own money. I don't expect more than 2, because they already pay an accountant for tax |
 
 ## Grades, by the AI, for its own work
 
@@ -62,8 +62,9 @@ Fifty made-up jobs in five made-up shops: `venture/product/docs/weekly-report-ma
 
 ## Open, and only the founder can do it
 
-- [ ] Argue each target in `metrics.md`. Change what you don't believe, with a dated line
-- [ ] Write the predictions above
+- [x] Which number counts most, and its target: paid the full price, 3 of 5 shops
+- [ ] Argue the other targets, activation first: with 3 of 5, every shop that starts would have to pay.  In `metrics.md`: Change what you don't believe, with a dated line
+- [x] Write the predictions above
 - [ ] Put the survey in your own words
 - [ ] Go through lessons 24.6, 29.6, 35.6 and 36.8
 - [ ] Create the Neon project, then run the report on its dev branch
