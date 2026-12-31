@@ -1,6 +1,6 @@
 # Pilot terms
 
-**Draft 1, 2026-12-23. Not offered to anyone, and not legal advice.** A lawyer should read this before real customer data arrives. Fill in every [bracket].
+**Draft 1, 2026-12-23. Not offered to anyone, and not legal advice.** It still describes a whole month, closed and signed, and must be changed to the first slice, missing bills, before a lawyer reads it. A lawyer should read this before real customer data arrives. Fill in every [bracket].
 
 Between [our legal name] and [the shop], from [date] to [date].
 
@@ -28,7 +28,7 @@ An expense under the limit your accountant agreed to is recorded without asking.
 
 ## Price
 
-[Price from the pilot offer, or free], for the whole pilot. Nothing renews by itself.
+PKR 5,000 for the month, from the [pilot offer](pilot-offer.md). Nothing renews by itself.
 
 ## Data
 

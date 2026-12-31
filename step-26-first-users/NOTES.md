@@ -65,11 +65,12 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 | --- | --- | --- |
 | Correctness | 8 | Tests, twelve deliberate breaks, a run on a local server |
 | Completeness | 3 | No deploy, no shop, no cycle |
-| Founder's judgment | 1 | The choices are the AI's |
+| Founder's judgment | 3 | The founder chose the offer. The other choices are the AI's |
 
 ## Open, and only the founder can do it
 
-- [ ] Predictions in step 25's notes, before the first shop
+- [x] Predictions in step 25's notes, before the first shop
+- [x] What we offer the first two shops: PKR 5,000 from the first day. How to ask, and what must be ready before we take papers or money: `venture/docs/pilot-offer.md`
 - [ ] A person who reviews the code, a lawyer for the two texts, and a yes or no to each risk in `security-review.md`
 - [ ] The accountant: approve the first rules, sign the review contract
 - [ ] Run `npm run demo` on your own computer, go through it with Claude or ChatGPT, and take screenshots
