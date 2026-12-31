@@ -2,7 +2,7 @@
 
 **Done when:** a person starts a close from their AI app and gets a handle at once, hears when they must do something, and a month is signed only after they confirm it, while nobody outside the shop can see or steer any of it.
 
-**Status on 2026-12-31:** built and tested on this computer, with a made-up shop and test clients. The founder decided that months are signed only on our page. **Not yet:** Claude, ChatGPT and the tag.
+**Status on 2026-12-31:** built and tested on this computer, with a made-up shop and test clients. The founder decided that months are signed only on our page. The founder ran it in Claude and ChatGPT the same day. **Not yet:** the tag.
 
 ## What was built, in `venture/product/`
 
@@ -76,6 +76,7 @@ On 2026-12-31 the founder connected both to the demo, as the made-up owner.
 - **The owner can't sign, seen by accident** ([chatgpt-owner-refused.png](chatgpt-owner-refused.png)). ChatGPT was still connected as the owner when it was told to approve. It was refused, and said that only the accountant can.
 - **ChatGPT needed the code** ([chatgpt-code.png](chatgpt-code.png)), as the table below expected. We sent it by email, and nothing was signed until then.
 - **With the code, ChatGPT still didn't sign** ([chatgpt-not-signed.png](chatgpt-not-signed.png), the code blacked out). It said that "a security check" blocked the request. Whether that was ChatGPT's own check or our refusal isn't known yet. It told the accountant truthfully that the month isn't signed.
+- **The accountant then signed on our page** ([our-page-signed.png](our-page-signed.png)), which is the only way in the product.
 
 ## Which fallback each app needs
 
@@ -100,7 +101,7 @@ From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/c
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 9 | Two real runs, eleven deliberate breaks, one of which led to a better test |
-| Completeness | 6 | No Claude, no ChatGPT, no webhook |
+| Completeness | 8 | Run by the founder in Claude and ChatGPT. No webhook, and the code didn't work in ChatGPT |
 | Founder's judgment | 5 | The founder decided where a month is signed, and it changed the product. The lists are still the AI's |
 
 ## Open, and only the founder can do it
@@ -109,7 +110,8 @@ From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/c
 - [x] Decide: is a code by email good enough for signing, or only our page? **Only our page**, on 2026-12-31. The chat only starts the process
 - [x] `claude.png` and `chatgpt.png`, with the free demo: a close started in one, and followed in the other
 - [x] A confirmation asked before signing: a question in Claude, a code by email in ChatGPT
-- [ ] Find out who refused the code in ChatGPT, and sign the month on our page
+- [x] Sign the month on our page
+- [ ] Find out who refused the code in ChatGPT
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What you would do differently: next time I would start long work, such as a close of 20 minutes, as a task and return the handle at once, instead of keeping a tool call open. Signing would be on our page and not in the chat
 
