@@ -20,12 +20,12 @@ Not in it, and it should be: the payment company's fee, support, and our own hou
 
 ## The same at the pilot's price, PKR 5,000
 
-The offer of step 26, at PKR 276.15 to the dollar. Model and runtime: PKR 740, the guesses above. **PKR 1,500 an hour and 40 minutes a month are what the founder's accountant said on 2026-12-31.** Said, and not timed on a month of ours. Payment fees, shared bills and our own hours aren't in it.
+The offer of step 26, at PKR 276.15 to the dollar. Model and runtime: PKR 740, the guesses above. **PKR 1,500 an hour is what the founder's accountant said. At least about 40 minutes is what the founder saw, sitting beside them** while they checked the made-up month (reported on 2026-12-31). One person, one month, and no exact time. Payment fees, shared bills and our own hours aren't in it.
 
 | Checking takes | Accountant, PKR | Contribution I, PKR | Of the price |
 | --- | --- | --- | --- |
 | 30 minutes | 750 | 3,510 | 70% |
-| **40 minutes, as the accountant said** | 1,000 | 3,260 | 65% |
+| **40 minutes, as the founder saw** | 1,000 | 3,260 | 65% |
 | 52 minutes, 30% more | 1,300 | 2,960 | 59% |
 | 60 minutes | 1,500 | 2,760 | 55% |
 | 90 minutes: the price goes up | 2,250 | 2,010 | 40% |
@@ -58,7 +58,7 @@ The dollar tables below still hold the older guesses, $150 a month and $40 an ho
 | Four times the context in every call | 43.62 | 106.38 | 71% |
 | Runtime costs five times as much | 50.68 | 99.32 | 66% |
 
-**The number to trust least:** the minutes. An accountant said 40, and nobody has timed an accountant on one of our months.
+**The number to trust least:** the minutes. The founder saw about 40, once, on a made-up month. Nobody has timed an accountant on one of our months.
 
 ## The price floor
 

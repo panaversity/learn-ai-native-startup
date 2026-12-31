@@ -34,11 +34,11 @@ It reads one shop at a time with the Worker's own login, under row-level securit
 ## Open, and only the founder can do it
 
 - [ ] After a real month: run it, put the bills beside it, explain what is over 5%
-- [x] Ask the accountant: PKR 1,500 an hour, about 40 minutes a month, as the founder reports on 2026-12-31
-- [ ] Time them on one made-up month. **This needs no customer**
+- [x] The accountant's fee: PKR 1,500 an hour, as they told the founder
+- [x] One made-up month checked, with the founder sitting beside the accountant: at least about 40 minutes, as the founder reports on 2026-12-31. The next one with a clock
 - [x] Decide who pays for the checking, 2026-12-31: we do, for the first five shops. Above 1.5 hours a month the price goes up, at 2 hours we stop
 - [ ] CAC from your own hours of outreach. A guess is in: 5 hours at PKR 3,000
-- [x] The number the founder trusts least: the accountant's minutes, and then the fee an hour. Both were guesses, and are now what the accountant said
+- [x] The number the founder trusts least: the accountant's minutes, and then the fee an hour. Both were guesses, and now come from the accountant
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports, without looking at the answers first. Domains of misses: none
 - [ ] What you would do differently
 
