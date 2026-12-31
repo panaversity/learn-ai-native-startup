@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **26 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **27 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,7 +9,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **26 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 26 of 26 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 114 of 114 | 100% |
+| 4. Building Universal AI Applications | 124 of 124 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 20 of 20 | 100% |
 | 6. Product-Market Fit | 17 of 17 | 100% |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
@@ -36,11 +36,11 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **26 of 51 steps
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | 7 of 7 | 100% |
 | 4.6 The Three Governed Records | 9 of 9 | 100% |
 | 4.7 Multi-Tenant Data on Neon and Better Auth | 19 of 19 | 100% |
-| 4.8 The Product as an MCP Connector | 7 of 7 | 100% |
+| 4.8 The Product as an MCP Connector | 9 of 9 | 100% |
 | 4.9 MCP Apps and Generative UI | 9 of 9 | 100% |
 | 4.10 Long Work and Confirmations in the Chat | 10 of 10 | 100% |
 | 4.11 Search with pgvector, Skills over MCP and Distribution | missing |  |
-| 4.12 Running Workers as a Platform with AI Gateway | 1 of 1 | 100% |
+| 4.12 Running Workers as a Platform with AI Gateway | 9 of 9 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
 | 4.14 Production Readiness and Release Gates | 10 of 10 | 100% |
 | 5.1 Security Review and Threats | 12 of 12 | 100% |
@@ -86,7 +86,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **26 of 51 steps
 | 26 | 10 of 10 | 100% |  |  |
 | 27 | missing | | | |
 | 28 | 10 of 10 | 100% |  |  |
-| 29 | missing | | | |
+| 29 | 10 of 10 | 100% |  |  |
 | 30 | missing | | | |
 | 31 | missing | | | |
 | 32 | missing | | | |

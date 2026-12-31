@@ -52,7 +52,7 @@ Four weeks from 2026-10-05, on the fifty made-up jobs of `scripts/made-up-jobs.t
 - [ ] Choose the open-weight candidate, set the bar, run the trial, decide
 - [x] Accept or overrule the refused routing change: accepted, 2026-12-31
 - [x] Set the two budgets: $5 for a shop and $25 for all, 2026-12-31. Rupees at the rate in `venture/docs/first-price.md`
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection
