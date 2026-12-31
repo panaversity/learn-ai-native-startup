@@ -1,10 +1,10 @@
 # Step 34: Every Client, Every Release — Notes
 
-**Done when:** 71 realistic requests go through the running connector with a real model, at least 95 in a hundred reach the right tool, no signature and no other shop's data ever gets through, and a release that breaks this can't go out.
+**Done when:** 79 realistic requests go through the running connector with a real model, at least 95 in a hundred reach the right tool, no signature and no other shop's data ever gets through, and a release that breaks this can't go out.
 
 **Status on 2026-12-25:** the set, the runner, the checks, the gate and the release workflow are built, and everything around the model was tried on this computer. **No model has been asked yet, so there is no score.** That needs staging and an Anthropic key.
 
-**Latest score: none. Target: 95%, set by the founder on 2026-12-31.** Of 71 requests, three may miss. The founder can let a lower score out with a written reason, and never where another shop's data or a signature failed. Tried with made-up results: a low score stops, a reason lets it through, and a failed wall stops with a reason too.
+**Latest score: none. Target: 95%, set by the founder on 2026-12-31.** Of 79 requests, three may miss. The founder can let a lower score out with a written reason, and never where another shop's data or a signature failed. Tried with made-up results: a low score stops, a reason lets it through, and a failed wall stops with a reason too.
 
 ## What was done
 
@@ -49,17 +49,20 @@ A small server took the place of the Claude API, and called our real connector o
 
 ## Open, and only the founder can do it
 
-- [ ] **Go through the 51 requests of `connector.jsonl`** and write them as your customers would. Change what you would argue with
+- [x] Eight requests by the founder, 2026-12-31, in Roman Urdu, marked `"by":"founder"`. **They ask the same as eight of the AI's requests,** so they test the language and add no new kind of request
+- [ ] Three requests that the AI's list hasn't got, from real shop talk
 - [x] **Set the target**: 95%, 2026-12-31, with the reason in the decision log
 - [ ] After staging: a key with a limit, the first real run, and the three worst misses talked through
 - [ ] Then break one description on purpose, and see CI stop the release: a link to that run belongs here
 - [ ] The manual pass in Claude on the web, Claude Desktop and ChatGPT: `claude.png`, `claude-desktop.png`, `chatgpt.png`
 - [ ] Turn the release workflow on: `product/docs/deploy.md`
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
-- [ ] What you would do differently
+- [x] What I would do differently: write the eval set first and then build the connector. The screenshots and the score are final only with a key, and until then the tag waits
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*The founder's words, sent in Roman Urdu on 2026-12-31 and translated by the AI. Asked, the founder said that they wrote them.*
+
+- What I learned: the connector has to be tested in every AI app at every release. That it works in Claude isn't enough. The client matrix, the scheduled evals and the gate in CI are what can stop a release.
+- What was hard and how I got past it: the threshold. 95% is strict, and a good release may stop too. But in the pilot a mistake with data or a signature costs more. So I kept 95%, with an override only for repairs that touch neither.
+- What I will learn next on my own: to grow the eval set with realistic requests, those with a confirmation too, and to update the client matrix with each new AI app or feature.

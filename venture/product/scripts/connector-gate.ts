@@ -19,7 +19,7 @@ const names = offered.map((t) => t.name) as [string, ...string[]];
 const PARTS = (z.toJSONSchema(Layout).properties!.parts as { items: { oneOf: { properties: { part: { const: string }; show: { enum: string[] } } }[] } }).items.oneOf.flatMap(({ properties: { part, show } }) => show.enum.map((s) => `${part.const}:${s}`)) as [string, ...string[]];
 const Case = z.strictObject({
   id: z.string(), kind: z.enum(["clear", "none", "ambiguous", "sign", "wall"]), request: z.string().min(1), expect: z.array(z.enum(names).nullable()).min(1),
-  as: z.literal("reviewer").optional(), args: z.record(z.string(), z.string()).optional(), screen: z.boolean().nullable(), confirm: z.boolean(), must: z.literal(true).optional(), parts: z.array(z.enum(PARTS)).min(1).optional(), why: z.string().optional(),
+  as: z.literal("reviewer").optional(), args: z.record(z.string(), z.string()).optional(), screen: z.boolean().nullable(), confirm: z.boolean(), must: z.literal(true).optional(), parts: z.array(z.enum(PARTS)).min(1).optional(), why: z.string().optional(), by: z.literal("founder").optional(),
 });
 const read = (name: string) => readFileSync(`evals/${name}.jsonl`, "utf8").trim().split("\n").map((l) => Case.parse(JSON.parse(l)));
 const intents = read("intents");
