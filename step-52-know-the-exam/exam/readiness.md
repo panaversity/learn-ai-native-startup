@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **33 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **34 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -12,7 +12,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **33 of 51 steps
 | 4. Building Universal AI Applications | 170 of 170 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 34 of 34 | 100% |
 | 6. Product-Market Fit | 17 of 17 | 100% |
-| 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
+| 7. Unit Economics, Pricing and Growth | 21 of 21 | 100% |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
 
 ## By objective
@@ -49,7 +49,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **33 of 51 steps
 | 6.1 Measures Before Launch | 10 of 10 | 100% |
 | 6.2 Pilots and the Product-Market Fit Verdict | 7 of 7 | 100% |
 | 7.1 Pricing per Result and Getting Paid | 8 of 8 | 100% |
-| 7.2 Unit Economics | 3 of 3 | 100% |
+| 7.2 Unit Economics | 13 of 13 | 100% |
 | 7.3 Channels and Go-to-Market | missing |  |
 | 7.4 The Financial Model and the Company Story | missing |  |
 | 8.1 The Founder Bottleneck and Operations on Workers | missing |  |
@@ -93,7 +93,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **33 of 51 steps
 | 33 | 10 of 10 | 100% |  |  |
 | 34 | 10 of 10 | 100% |  |  |
 | 35 | 10 of 10 | 100% |  |  |
-| 36 | missing | | | |
+| 36 | 10 of 10 | 100% |  |  |
 | 37 | missing | | | |
 | 38 | missing | | | |
 | 39 | missing | | | |

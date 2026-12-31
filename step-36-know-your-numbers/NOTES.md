@@ -38,7 +38,7 @@ It reads one shop at a time with the Worker's own login, under row-level securit
 - [ ] Decide who pays for the checking
 - [ ] CAC from your own hours of outreach
 - [ ] The investor talk with your co-founder: which number are you least sure of?
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports, without looking at the answers first. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection
