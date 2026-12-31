@@ -15,6 +15,7 @@ import { type CloseNews, forApps } from "./app-events.ts";
 import { settleBills } from "./billing/billing.ts";
 import { startClose, wakeForPerson } from "./closing/start.ts";
 import { database, type Query } from "./db.ts";
+import { tellOwners } from "./expense-list.ts";
 import { openDoor } from "./doors.ts";
 import { Day, Period } from "./dsor/port.ts";
 import { logFailure, timed } from "./log.ts";
@@ -84,6 +85,7 @@ export type Work =
   | { kind: "sweep"; companyId: string }
   | { kind: "webhooks"; companyId: string }
   | { kind: "send"; companyId: string }
+  | { kind: "expense_list"; companyId: string; week: string }
   | { kind: "dream"; companyId: string; week: string }
   | { kind: "report"; companyId: string; feedbackId: string }
   | { kind: "founder_brief"; week: string }
@@ -151,6 +153,7 @@ async function perform(work: Work, env: Env): Promise<void> {
     case "usage": return database(env.DATABASE_URL).tx(work.companyId, (q) => insertUsage(q, work.companyId, work.row));
     case "sweep": return relay(env, work.companyId).then(() => settleBills(env, work.companyId)).then(() => askForReview(env, work.companyId)).then(() => sendWaiting(env, work.companyId)).then(() => sendWebhooks(env, work.companyId)).then(() => forgetOld(env, work.companyId)).then(() => collect(env, work.companyId)).then(() => watchCanary(env, work.companyId)).then(() => watchRenewal(env, work.companyId)).then(() => expire(env, work.companyId)).finally(() => lookAt(env, work.companyId)); // also when the rest failed
     case "webhooks": return sendWebhooks(env, work.companyId);
+    case "expense_list": return tellOwners(env, work.companyId, work.week);
     case "dream": return startDream(env, { companyId: work.companyId, week: work.week });
     case "report": return reported(env, work.companyId, work.feedbackId);
     case "sandbox": return resetSandbox(env).then(() => {});
@@ -211,9 +214,12 @@ export async function onSchedule(env: Env, cron: string, at: Date): Promise<void
   const shops = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string; member_id: string; close_day: number }>("SELECT company_id, member_id, close_day FROM close_schedule"));
   if (env.SANDBOX_COMPANY) await env.EVENTS.send({ kind: "sandbox" } satisfies Work);
   await env.EVENTS.send({ kind: "founder_brief", week: weekToTell(at) } satisfies Work);
-  if (learning(env) && at.getUTCDay() === 1) {
+  if (at.getUTCDay() === 1) {
+    const week = at.toISOString().slice(0, 10);
     const all = await database(env.DATABASE_URL).tx("", (q) => q<{ company_id: string }>("SELECT company_id FROM company_ids"));
-    for (const c of all) await env.EVENTS.send({ kind: "dream", companyId: c.company_id, week: at.toISOString().slice(0, 10) } satisfies Work);
+    for (const kind of learning(env) ? (["expense_list", "dream"] as const) : (["expense_list"] as const)) {
+      for (let from = 0; from < all.length; from += 100) await env.EVENTS.sendBatch(all.slice(from, from + 100).map((c) => ({ body: { kind, companyId: c.company_id, week } satisfies Work })));
+    }
   }
   const last = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
   // "Has come", not "is today": a day we missed is caught up. Starting twice starts it once.

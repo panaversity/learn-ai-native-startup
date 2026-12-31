@@ -27,7 +27,9 @@ On 2026-12-31 the founder chose the first attack, before the AI said anything ab
 - **Where the founder sees it is weak:** small cash expenses with no bill, and a worker who sends bills from the owner's own WhatsApp.
 - **What we had:** no expense without a photo, a limit above which the accountant must agree, a warning for the same bill twice, and an audit log.
 - **What the review had missed (F16):** the accountant saw the expense and could never open its photo. Now they can. The test was written first and failed.
-- **Still open:** the owner isn't told when an expense is recorded in their name.
+- **The owner wasn't told** when an expense was recorded in their name. The founder chose one list a week, over an email for each. It goes out on Mondays by email and never to the phone, only if there was an expense, with the cash total and how to cut off a phone. Tests: `test/security/expense-list.test.ts`.
+
+**The accepted risks,** the same day. **Yes** to A3 (an owner may invite their own second address: only the pilot terms forbid it) and A5 (the model provider sees receipts and bank text, as long as only what is needed goes). **No** to A9 (a lost phone) and A4 (deletion by hand). A1 is gone, because no app signs any more.
 
 ## Tests
 
@@ -53,11 +55,12 @@ On 2026-12-31 the founder chose the first attack, before the AI said anything ab
 | --- | --- | --- |
 | Correctness | 8 | Failing tests first, fifteen deliberate breaks, one real run |
 | Completeness | 5 | No red-team run, no human review, two lessons unread |
-| Founder's judgment | 4 | The founder's own attack found F16, which the AI's review had missed. The accepted risks are still the AI's |
+| Founder's judgment | 4 | The founder's own attack found F16, which the AI's review had missed. The founder refused two of the four risks put to them |
 
 ## Open, and only the founder can do it
 
-- [ ] Say yes or no to each accepted risk, A1 to A10
+- [x] Say yes or no to the accepted risks: A3, A5 yes; A4, A9 no
+- [ ] A2 and A10, and how long each kind of data is kept (A4)
 - [ ] Read the code listed in section 4 of the review, and add what you find
 - [ ] Ask a person who knows security to review it. Write their role, never their name
 - [ ] Go through lessons 33.8 and 35.8

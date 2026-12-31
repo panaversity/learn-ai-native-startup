@@ -96,19 +96,19 @@ We removed fifteen of these protections one at a time. Thirteen removals were no
 
 ## 3. Accepted for now
 
-The AI proposes these. **They count only when the founder has confirmed them.**
+The AI proposes these. **They count only when the founder has confirmed them.** On 2026-12-31 the founder confirmed A3 and A5, and refused A4 and A9 as they stood.
 
 | ID | Risk | Why we accept it | Look again |
 | --- | --- | --- | --- |
 | A1 | ~~Even an allowed app may sign without really asking~~ | **Gone on 2026-12-31:** the founder decided that months are signed only on our page, so no app may sign | If `SIGN_IN_CHAT` is ever turned on |
 | A2 | Any AI app may register itself | Claude and ChatGPT need it. It gives nothing until a person signs in and agrees. Looked at in step 34: still so, and new ones are limited | Step 40 |
 | A3 | An owner can invite their own second address as the accountant | We can't know who is behind an address. The pilot terms forbid it, and we name the accountant with each pilot shop | Before the first pilot |
-| A4 | Timed deletion is built and waits for the founder's periods | Until then we delete by hand | Before the first real shop |
+| A4 | Timed deletion is built and waits for the founder's periods | **Not accepted by the founder on 2026-12-31:** deletion must run by itself after a set time, and leave a proof. The machine does that. It waits for the periods | Before the first real shop |
 | A5 | The model provider sees receipts and bank text | The product can't work without it. The privacy notice says so | Step 31 |
 | A6 | ~~A wrong expense can't be corrected in the product~~ | **Fixed in step 26:** the owner takes it back under "Records", the accountant agrees, and an opposite entry is posted. Nothing is removed | Done |
 | A7 | ~~GitHub Actions are named by version tag, not by exact commit~~ **Fixed in step 28** | | |
 | A8 | Closed in step 35. The link key can be changed without breaking open links: `LINK_SECRET` may hold two | | |
-| A9 | Whoever holds a linked phone can read the books and record small expenses until it is unlinked | It can't sign, the owner can cut it off, and the accountant sees each expense | After the first pilot |
+| A9 | Whoever holds a linked phone can read the books and record small expenses until it is unlinked | **Not accepted by the founder on 2026-12-31:** a lost phone must be cut off at once, and sign-in checked again. Unlinking on the home page does that, and linking again needs a sign-in and a code. New: the owner reads the week's expenses by email each Monday, with how to unlink. What is left is the time until the owner notices | After the first pilot |
 | A10 | No webhook for events, so ChatGPT misses them | Our server would call any address a stranger names. Looked at in step 34: they hear by email instead | When a customer misses it |
 
 **Changed in step 26, so read it too:** the Worker's login may now add accounts, statements, invoices and bills, which only the tables' owner could do before. It uses that in one place, `importRecords`, after the accountant agreed. It can't change or remove them.
