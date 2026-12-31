@@ -209,6 +209,9 @@ def cmd_secrets(a):
     finish(rep, a.save)
 
 def run_cmd(cmd, cwd, timeout=900):
+    if os.name == "nt" and isinstance(cmd, list) and cmd:
+        exe = shutil.which(cmd[0])
+        if exe: cmd = [exe, *cmd[1:]]
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, shell=isinstance(cmd, str))
         return r.returncode, (r.stdout + r.stderr)
@@ -593,7 +596,9 @@ def stepcheck_report(step, run, live=False, url=None):
     rows = []
     for f, optional in required_files(step, n):
         where = find_file(step, f)
-        rows.append((True if where else (None if optional else False), f"`{f}`" + (f" (found at `{where}`)" if where and where.rstrip('/') != f.rstrip('/') and where != os.path.join(step, f) else ""),
+        shown = where.replace(os.sep, "/") if where else where
+        step_path = os.path.join(step, f).replace(os.sep, "/")
+        rows.append((True if where else (None if optional else False), f"`{f}`" + (f" (found at `{shown}`)" if where and shown.rstrip("/") != f.rstrip("/") and shown != step_path else ""),
                      "missing: fine only if the checklist's other way applies to you (see its line)" if optional else f"`{f}` is missing (looked from the fork root, in the step folder and in venture/)"))
     if rows: sections.append(("Files the checklist names", rows))
     sections.append(("NOTES.md", notes_findings(step, n)))
@@ -604,7 +609,7 @@ def stepcheck_report(step, run, live=False, url=None):
     local = [h for h in hits if local_only(h[0])]
     hits = [h for h in hits if not local_only(h[0])]
     sections.append(("Secrets", ([(True, "No key, token, password or connection string in the step folder or venture/", "")] if not hits else []) + [(False, f"`{p}` line {k}", f"looks like {what}: if it is real and was ever committed, rotate it, then remove it") for p, k, what in hits]
-                     + [(True, f"`{f}` holds a key, git-ignored and never committed, so it stays on your computer: the right place for it", "") for f in sorted({p for p, _, _ in local})]))
+                     + [(True, f"`{f.replace(os.sep, '/')}` holds a key, git-ignored and never committed, so it stays on your computer: the right place for it", "") for f in sorted({p for p, _, _ in local})]))
     ppl = find_people(step) + (find_people(VENTURE) if os.path.isdir(VENTURE) else [])
     sections.append(("Real people's details", ([(True, "No email address or phone number in the step folder or venture/", "")] if not ppl else []) + [(False, f"`{p}` line {k}", f"has {what}: if it belongs to a real person, replace it with their role (docs/privacy-and-evidence.md)") for p, k, what, _ in ppl[:12]]))
     if n >= PRODUCT_FROM and n in BUILD_STEPS:

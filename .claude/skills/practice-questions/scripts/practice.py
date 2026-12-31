@@ -151,8 +151,8 @@ def sitting_finished(source):
     return os.path.exists(path) and re.search(r"^Finished: ", open(path, encoding="utf-8").read(), re.M) is not None
 
 def answers_file(source):
-    source = source.rstrip("/")
-    if "/work/" in source + "/" and source.split("/").count("work"): return os.path.join(source, "my-answers.md")
+    source = source.rstrip("/\\").replace("\\", "/")
+    if "/work/" in source + "/" and "work" in source.split("/"): return os.path.join(source, "my-answers.md")
     # Step 54 keeps the learner's own files in work/: Mock A's answers in work/mock-a/my-answers.md, never in the mock's folder.
     step, name = os.path.split(source)
     return os.path.join(step, "work", name, "my-answers.md")
