@@ -2,6 +2,7 @@
 //   npm run demo                a free public link from Cloudflare, new each time, for as long as this runs
 //   npm run demo -- --local     only on this computer
 //   npm run demo -- --ready     fills a made-up shop first: records in, checked, and its November close started
+//   npm run demo -- --fresh --ready --pk     the same with a made-up phone shop in Pakistan, in rupees
 //   npm run demo -- --ready --try-signing     leaves the close to you, and lets the accountant allow signing in the chat, which the product doesn't
 //   npm run demo -- --ready --meaning     also brings an embedder, about 590 MB the first time, and three papers to search
 //   npm run demo -- --local --ready --drill     looks every minute for trouble, as the real one does every ten, for docs/incident-drill.md
@@ -14,9 +15,9 @@ import { createServer, request as call } from "node:http";
 import { parseArgs } from "node:util";
 import EmbeddedPostgres from "embedded-postgres";
 import { Client } from "pg";
-import { fillShop, OLIVE } from "./demo-shop.ts";
+import { fillShop, OLIVE, SHOPS } from "./demo-shop.ts";
 
-const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, ready: { type: "boolean", default: false }, meaning: { type: "boolean", default: false }, drill: { type: "boolean", default: false }, "try-signing": { type: "boolean", default: false }, url: { type: "string" } } });
+const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, ready: { type: "boolean", default: false }, meaning: { type: "boolean", default: false }, drill: { type: "boolean", default: false }, pk: { type: "boolean", default: false }, "try-signing": { type: "boolean", default: false }, url: { type: "string" } } });
 const [DOOR, WORKER, POSTGRES, EMBEDDER] = [8790, 8791, 25490, 8792];
 const DIR = ".demo"; // Git ignores it
 if (values.fresh) rmSync(DIR, { recursive: true, force: true });
@@ -214,10 +215,11 @@ try {
   await hearing(["dev", "--local", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 300, letters); // a slow computer needs minutes the first time
 
   if (values.ready) {
+    const shop = values.pk ? SHOPS.mobile : SHOPS.olive;
     console.log("Filling the made-up shop. This takes a minute or two.");
-    await fillShop(`http://127.0.0.1:${DOOR}`, nextLetter, !values["try-signing"], values.meaning);
+    await fillShop(`http://127.0.0.1:${DOOR}`, nextLetter, !values["try-signing"], values.meaning, shop);
     filling = false;
-    console.log(`Olive Shop is ready${values["try-signing"] ? "" : ", and the close of November 2026 has started"}. Sign in as ${OLIVE}.`);
+    console.log(`${shop.name} is ready${values["try-signing"] ? "" : ", and the close of November 2026 has started"}. Sign in as ${OLIVE}.`);
   }
   // Nothing keeps the clock on this computer, so we do. Without it /health says that the schedule stopped, and no alarm can ring.
   const look = () => fetch(`http://127.0.0.1:${WORKER}/cdn-cgi/handler/scheduled?cron=${encodeURIComponent("*/10 * * * *")}`).then((r) => note(`look: ${r.status}\n`), note);

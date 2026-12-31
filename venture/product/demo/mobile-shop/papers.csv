@@ -1,0 +1,15 @@
+number,kind,amount,expected date,account
+SALES-01,invoice,45000.00,2026-11-02,sales
+SALES-02,invoice,22000.00,2026-11-10,sales
+SALES-03,invoice,38000.00,2026-11-17,sales
+SALES-04,invoice,50000.00,2026-11-21,sales
+SALES-05,invoice,18000.00,2026-11-25,sales
+SALES-06,invoice,42000.00,2026-11-28,sales
+MH-2101,bill,120000.00,2026-11-03,stock
+RENT-11,bill,35000.00,2026-11-05,rent
+PAY-11,bill,60000.00,2026-11-07,wages
+CP-508,bill,8500.00,2026-11-08,power
+REP-33,bill,4000.00,2026-11-12,repairs
+RAD-17,bill,3000.00,2026-11-13,adverts
+TS-11,bill,1500.00,2026-11-14,software
+SUP-88,bill,60000.00,2026-11-18,stock

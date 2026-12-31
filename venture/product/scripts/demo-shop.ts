@@ -4,7 +4,11 @@ import { readFileSync } from "node:fs";
 
 export const OLIVE = "olive@example.com";
 const RAE = "rae@example.com";
-const SHOP = "Olive Shop";
+/** The made-up shops. The founder made up the one in Pakistan, on 31 December 2026: a phone shop with three bills missing. */
+export const SHOPS = {
+  olive: { name: "Olive Shop", currency: "USD", files: "demo", opening: "2000.00", closing: "5322.20" },
+  mobile: { name: "Made-up Mobile Shop A", currency: "PKR", files: "demo/mobile-shop", opening: "300000.00", closing: "174250.00" },
+};
 const MONTH = "2026-11";
 
 /** Gives the next email to someone that this script hasn't read yet. */
@@ -39,13 +43,14 @@ async function signIn(go: Go, email: string, letter: NextLetter) {
   must(`${email} signs in`, (await go("/sign-in", { email, code })).text.includes(`Signed in as ${email}`));
 }
 
-export async function fillShop(base: string, letter: NextLetter, start = true, papers = false): Promise<void> {
+export async function fillShop(base: string, letter: NextLetter, start = true, papers = false, shop = SHOPS.olive): Promise<void> {
+  const SHOP = shop.name;
   const [olive, rae] = [browser(base), browser(base)];
   await signIn(olive, OLIVE, letter);
   let home = (await olive("/")).text;
   if (!home.includes(`<h1>${SHOP}</h1>`)) {
     must("the shop", !home.includes(`Open ${SHOP}`)); // it exists, and another one is open
-    home = (await olive("/company", { name: SHOP, currency: "USD" })).text;
+    home = (await olive("/company", { name: SHOP, currency: shop.currency })).text;
     must("the shop", home.includes(SHOP));
   }
   if (papers) for (const name of ["expense-policy", "supplier-notes", "accountant-letter"]) {
@@ -61,8 +66,8 @@ export async function fillShop(base: string, letter: NextLetter, start = true, p
   must("Rae joins", (await rae(invitation, {})).text.includes(SHOP));
 
   const records = new FormData();
-  for (const [name, value] of Object.entries({ banks: "1", period: MONTH, opening: "2000.00", closing: "5322.20" })) records.set(name, value);
-  for (const [name, file] of Object.entries({ bank: "bank-lines", accounts: "accounts", documents: "papers" })) records.set(name, new Blob([readFileSync(`demo/${file}.csv`)], { type: "text/csv" }), `${file}.csv`);
+  for (const [name, value] of Object.entries({ banks: "1", period: MONTH, opening: shop.opening, closing: shop.closing })) records.set(name, value);
+  for (const [name, file] of Object.entries({ bank: "bank-lines", accounts: "accounts", documents: "papers" })) records.set(name, new Blob([readFileSync(`${shop.files}/${file}.csv`)], { type: "text/csv" }), `${file}.csv`);
   must("the records", (await olive("/records", records)).text.includes("Sent to your accountant"));
   const approval = /\/approve\/[\w.-]+/.exec(await letter(RAE, /\/approve\//))![0];
   const payloadHash = /name="payloadHash"[^>]*value="([^"]+)"/.exec((await rae(approval)).text)?.[1] ?? "";
