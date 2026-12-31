@@ -48,7 +48,7 @@
 - [ ] Later, with staging: the load test, one restore on Neon, `ALERT_EMAIL`, and a watcher from outside
 - [ ] A second AI reviews the code: it is a milestone step
 - [ ] **Defence 5,** up to five minutes: the load test running, one job in `npm run trace`, one wall and its test, and one change you made to what the AI wrote
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection

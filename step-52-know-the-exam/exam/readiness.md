@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **32 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **33 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,7 +9,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **32 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 26 of 26 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 160 of 160 | 100% |
+| 4. Building Universal AI Applications | 170 of 170 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 34 of 34 | 100% |
 | 6. Product-Market Fit | 17 of 17 | 100% |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
@@ -42,7 +42,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **32 of 51 steps
 | 4.11 Search with pgvector, Skills over MCP and Distribution | 7 of 7 | 100% |
 | 4.12 Running Workers as a Platform with AI Gateway | 11 of 11 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
-| 4.14 Production Readiness and Release Gates | 20 of 20 | 100% |
+| 4.14 Production Readiness and Release Gates | 30 of 30 | 100% |
 | 5.1 Security Review and Threats | 13 of 13 | 100% |
 | 5.2 Compliance and Enterprise Readiness | 11 of 11 | 100% |
 | 5.3 Real People, Privacy and Honest Evidence | 10 of 10 | 100% |
@@ -92,7 +92,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **32 of 51 steps
 | 32 | 10 of 10 | 100% |  |  |
 | 33 | 10 of 10 | 100% |  |  |
 | 34 | 10 of 10 | 100% |  |  |
-| 35 | missing | | | |
+| 35 | 10 of 10 | 100% |  |  |
 | 36 | missing | | | |
 | 37 | missing | | | |
 | 38 | missing | | | |
