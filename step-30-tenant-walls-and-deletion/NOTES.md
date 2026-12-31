@@ -63,10 +63,12 @@ Printed by `npm run delete:company` against a local server and Postgres on 2026-
 - [x] Answer the security reviewer's questions of instruction 6 yourself: 2026-12-31, above
 - [ ] Run a deletion on a Neon branch from staging, once there is one
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
-- [ ] What you would do differently
+- [x] What I would do differently: show the retention periods and the deletion script to a lawyer before writing them. Let the deletion after 90 days run by itself on a schedule, since the books don't go by themselves. And try a deletion on a Neon branch first, not only on this computer
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*The founder's words, sent in Roman Urdu on 2026-12-31 and translated by the AI.*
+
+- What I learned: the walls must be tested wherever data goes, and not only in the database: Durable Objects, R2, logs, caches and AI Gateway. Each store has its own key and can leak in its own place. And a deletion isn't a script but a lineage: first find where the data went, then delete it in each place, then write down what can't be deleted.
+- What was hard and how I got past it: two things. How long to keep the books when an owner asks us to delete, since the notice said 30 days and the law 6 to 10 years (*not checked yet*). I split it in two: chats, feedback and the access log within 30 days, and books, bills and approvals for 90 days, only as evidence for a dispute. And to accept that the biggest gap is backups: after a restore the deleted rows come back. We can't remove that, only write that the deletion must be run again.
+- What I will learn next on my own: to confirm with a lawyer and an accountant whose duty it is to keep books for years, the shop's or ours too, and whether 30 and 90 days fit their law. And how the walls are tested on a Neon branch and on real Cloudflare.
