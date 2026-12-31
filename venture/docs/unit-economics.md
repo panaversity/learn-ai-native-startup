@@ -18,6 +18,21 @@ Contribution II takes off keeping the workers in order and the platform: $25 a m
 
 Not in it, and it should be: the payment company's fee, support, and our own hours.
 
+## The same at the pilot's price, PKR 5,000
+
+The offer of step 26, at PKR 276.15 to the dollar. Model and runtime: PKR 740, the guesses above. **PKR 2,000 an hour for the accountant is the AI's guess too: nobody was asked.** Payment fees, shared bills and our own hours aren't in it.
+
+| Checking takes | Accountant, PKR | Contribution I, PKR | Of the price |
+| --- | --- | --- | --- |
+| 30 minutes | 1,000 | 3,260 | 65% |
+| 39 minutes | 1,300 | 2,960 | 59% |
+| 60 minutes | 2,000 | 2,260 | 45% |
+| 90 minutes | 3,000 | 1,260 | 25% |
+| 120 minutes | 4,000 | 260 | 5% |
+| 180 minutes | 6,000 | -1,740 | -35% |
+
+Nothing is left at about 128 minutes. Half the price is left at 53 minutes, and 70% at 23.
+
 ## The biggest line
 
 **The accountant's checking: 94% of the direct cost.** The model is less than 2%. So:
