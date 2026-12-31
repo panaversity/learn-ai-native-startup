@@ -71,7 +71,9 @@ On 2026-12-31 the founder connected both to the demo, as the made-up owner.
 - **Claude started the close** ([claude.png](claude.png)). It had an answer at once, "starting", and told the owner that it runs for days and that an accountant must sign.
 - **ChatGPT told where it stands** ([chatgpt.png](chatgpt.png)): `waiting_owner`, four questions for the owner, seven lines not booked. It said that the month isn't closed.
 - So work started in one app can be followed in the other.
-- **Not seen yet:** the question before signing, in either app.
+- **Claude asked before signing** ([claude-confirm.png](claude-confirm.png)), with the made-up accountant connected and `--try-signing` on. After "Approve November 2026" it showed our question in a box of its own, with the shop, 3 entries, 4 lines left open and "nobody can change it afterwards". So it needs no code by email.
+- It also warned her, before that, that two card sales weren't among the entries.
+- **Not seen yet:** the question before signing in ChatGPT.
 
 ## Which fallback each app needs
 
@@ -104,7 +106,7 @@ From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/c
 - [ ] Read `docs/long-work.md`. Is there a moment a customer must hear about that isn't there? An action that must ask first?
 - [x] Decide: is a code by email good enough for signing, or only our page? **Only our page**, on 2026-12-31. The chat only starts the process
 - [x] `claude.png` and `chatgpt.png`, with the free demo: a close started in one, and followed in the other
-- [ ] A confirmation asked before signing, in Claude and in ChatGPT
+- [ ] A confirmation asked before signing: seen in Claude, not yet in ChatGPT
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What you would do differently: next time I would start long work, such as a close of 20 minutes, as a task and return the handle at once, instead of keeping a tool call open. Signing would be on our page and not in the chat
 
