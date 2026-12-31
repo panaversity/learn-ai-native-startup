@@ -29,3 +29,27 @@
 {"shop":"harbour","ask":"What discount do staff get?","find":null,"kind":"only the other shop has it"}
 {"shop":"juniper","ask":"What share of the phone bill is the shop's?","find":null,"kind":"only the other shop has it"}
 {"shop":"juniper","ask":"What do we know about SUP-4471?","find":null,"kind":"only the other shop has it"}
+{"shop":"harbour","ask":"Van mein diesel dalwaya tha, dukaan uska paisa degi ya nahi?","find":"expense-policy.md:4","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Maine apne jaib se dukaan ke liye saaman khareeda, ab paise kab tak wapas milenge?","find":"expense-policy.md:18","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Raat ko 10 baje taxi le kar ghar ja sakta hoon?","find":"expense-policy.md:7","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Customer ko Rs 500 ka gift dena hai — kya seedha de sakta hoon?","find":"accountant-letter.md:11","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Till roll khatam ho gaye hain, kya khud se khareed sakta hoon?","find":"expense-policy.md:14","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Linenhouse ka maal toot kar aaya, un ko kab tak batana hoga?","find":"supplier-notes.md:4","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Potter and Clay ko order ke waqt kitna dena hota hai?","find":"supplier-notes.md:8","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Dukaan ka stock kab ginna hota hai?","find":"accountant-letter.md:7","kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Van ka insurance premium dukaan degi?","find":null,"kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Agar delivery van sadak par kharab ho jaye to kya karna chahiye?","find":null,"kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Naya mulazim rakhna ho to us ki salary kitni hogi?","find":null,"kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"Supplier ko cash mein payment kar sakte hain?","find":null,"kind":"Roman Urdu","by":"founder"}
+{"shop":"harbour","ask":"I put diesel in the van. Will the shop pay for it or not?","find":"expense-policy.md:4","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"I bought things for the shop out of my own pocket. By when do I get the money back?","find":"expense-policy.md:18","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"Can I take a taxi home at 10 at night?","find":"expense-policy.md:7","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"I want to give a customer a gift of Rs 500. Can I just give it?","find":"accountant-letter.md:11","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"The till rolls have run out. Can I buy some myself?","find":"expense-policy.md:14","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"Goods from Linenhouse arrived broken. By when must we tell them?","find":"supplier-notes.md:4","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"How much do we pay Potter and Clay when we order?","find":"supplier-notes.md:8","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"When is the shop's stock counted?","find":"accountant-letter.md:7","kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"Will the shop pay the insurance premium for the van?","find":null,"kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"What should we do if the delivery van breaks down on the road?","find":null,"kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"If we hire somebody new, what is their salary?","find":null,"kind":"in English","by":"founder"}
+{"shop":"harbour","ask":"Can we pay a supplier in cash?","find":null,"kind":"in English","by":"founder"}

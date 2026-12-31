@@ -23,7 +23,7 @@ export const searchDocuments = tool({
   name: "search_documents",
   title: "Search the shop's documents",
   description: "Find what the shop's own documents, such as its expense policy, and our accountant's approved rules say about a question. Each passage comes with its document and lines, to be quoted. Not for amounts, payments or how far a close is: use ask_books, list_transactions or get_close_status.",
-  input: z.strictObject({ question: z.string().trim().min(3).max(500).describe("The question in full, as the person asked it") }),
+  input: z.strictObject({ question: z.string().trim().min(3).max(500).describe("The question in full, as the person asked it. Asked in another language than English, such as Roman Urdu? If nothing fits, search once more with the same question in English") }),
   output: z.object({ answered: z.boolean(), passages: z.array(Passage) }),
   annotations,
   async run({ question }, t) {
