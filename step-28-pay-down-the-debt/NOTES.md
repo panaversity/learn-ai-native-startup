@@ -22,6 +22,7 @@
 - **"From recorded answers" has no answers yet.** No model has been asked, for want of a key. CI says so in its output, and doesn't claim a score.
 - **No Neon branch:** the migration was only tested on a local Postgres.
 - **The lessons weren't read:** 33.8, 34.8, 35.8, 15.7, 24.3, 19.6 and 27.6. The site can't be opened from the AI's computer.
+- **CI was off from 2026-12-27 to 2026-12-31.** GitHub had stopped Actions on this fork, "due to the scale of GitHub Actions usage", so pushes in those days were tested only on the AI's computer. One test had been broken since step 24 and wasn't noticed until step 28. The founder turned Actions on again. We push less often now, with more in each push.
 - **An AI audited its own code.** It finds what it can imagine.
 
 ## Grades, by the AI, for its own work
