@@ -60,9 +60,9 @@ Printed by `npm run delete:company` against a local server and Postgres on 2026-
 - [x] **Decide how long each kind of record is kept:** 2026-12-31, the table in `deletion.md`
 - [ ] Ask a lawyer and the accountant about these periods: whose duty is it to keep books for years, and may we keep them for 90 days when the owner says no?
 - [x] Say how soon a deletion is done after somebody asks: 30 days for chats, feedback and the access log, 90 for the books, 2026-12-31. `npm run leave:company`
-- [ ] Answer the security reviewer's questions of instruction 6 yourself
+- [x] Answer the security reviewer's questions of instruction 6 yourself: 2026-12-31, above
 - [ ] Run a deletion on a Neon branch from staging, once there is one
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection
