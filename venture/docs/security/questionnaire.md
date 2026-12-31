@@ -18,7 +18,7 @@
 | 12 | Where is the data? | **Gap.** No region is chosen | |
 | 13 | Who else gets it? | Five companies at most | `subprocessors.md` |
 | 14 | Is our data used to train AI? | Not by us. Anthropic's page says not by them for business customers, unless one opts in. **The founder must read the agreement** | [Anthropic](https://privacy.claude.com/en/articles/7996866-is-my-data-used-for-model-training) |
-| 15 | What does the AI get to see? | Built. What a task needs, with personal details hidden as far as a filter finds them: 80% in our test. Not photos | `docs/personal-data-flows.md`, `docs/privacy-filter-eval.md` |
+| 15 | What does the AI get to see? | Built. What a task needs, with personal details hidden as far as a filter finds them: 86% in our test. Never photos | `docs/personal-data-flows.md`, `docs/privacy-filter-eval.md` |
 | 16 | Can the AI act alone? | Built. It records an owner's small expense, only within a rule the accountant approved. A month is always signed by a person | `src/dsor/door.ts:97`, `test/door.test.ts` |
 | 17 | What if a document gives the AI orders? | Built. Documents are data, and the checks are in code. Tested with a scripted model that obeys everything. **Gap:** not with a real one | `test/security/hidden-instructions.test.ts` |
 | 18 | How long do you keep data? | **Gap.** The machine is built, and no period is decided | `docs/deletion.md` |

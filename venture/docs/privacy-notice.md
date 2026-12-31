@@ -16,16 +16,16 @@ CloseBook helps a shop close its books each month. An AI does the preparation, a
 | Names, emails and WhatsApp numbers of your team | To sign in, and to send messages | Our database | While they are in your team. We remove them when you ask |
 | Messages with CloseBook | To do what you asked, and to find mistakes | Cloudflare | 90 days after its last use |
 | How much work each job took: its kind, the AI's use and cost, the minutes your accountant tells us, and whether they accepted it | To set a fair price, and to find mistakes. It holds no text of yours | Our database | With the books |
-| What you tell us under "Tell us" | To improve CloseBook. We keep your role and not your name, and take out emails, numbers and links | Our database | 90 days |
+| What you tell us under "Tell us" | To improve CloseBook, and to know whom to ask. We keep your role, and names you write there are seen by our team only. The AI that sorts these messages gets them without the names our filter finds. We take out emails, numbers and links | Our database | 90 days |
 | Who approved what, and when | To show who decided | Our database | With the books |
 
 Please don't send bank passwords, card numbers, or anything about staff pay or health. If it arrives, we delete it and tell you.
 
 ## Who else sees it
 
-- **An AI provider:** [Anthropic], for the text and photos a task needs. Its terms: [link, and whether it trains on this data, checked on date].
+- **An AI provider:** [Anthropic], for the text a task needs. **Never your photos:** they stay in our own store as evidence, and you type the amount, the date and the supplier. Its terms: [link, and whether it trains on this data, checked on date].
 - **Cloudflare and Neon** store it and run our software. A small model at Cloudflare also reads the documents you give us, such as an expense policy, and your questions about them, so that they can be found by meaning. Names are masked first where our filter finds them.
-- **We hide names, phone numbers and account numbers before the text of your messages goes to Anthropic, but our filter misses some.** In our own test with made-up texts it found about 3 names in 4. You can write down the names that must always be hidden, under "Names to hide" on your home page. We keep that list only to hide them. A name on a photo isn't hidden at all. So don't write what the books don't need.
+- **We hide names, phone numbers and account numbers before the text of your messages goes to Anthropic, but our filter misses some.** In our own test with made-up texts it found about 3 names in 4. You can write down the names that must always be hidden, under "Names to hide" on your home page. We keep that list only to hide them. So don't write what the books don't need.
 - **The company behind the way you use us.** You choose it, and we name it before you connect:
 
 | You use CloseBook | Who gets what is asked and answered there, besides us, Cloudflare and Neon |

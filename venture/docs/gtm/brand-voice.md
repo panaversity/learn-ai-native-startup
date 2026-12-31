@@ -24,6 +24,6 @@
 | "Trusted by retailers everywhere." | *nothing* | There are none |
 | "We leverage LLMs to streamline reconciliation." | "It matches bank lines with your bills." | An owner's words |
 | "Don't risk a tax fine!" | "What was the last thing your accountant had to ask you?" | A question, not a threat |
-| "The filter protects all personal data." | "The filter found 80 of 100 personal details in our test." | A count, with its limit |
+| "The filter protects all personal data." | "The filter found 86 of 100 personal details in our test." | A count, with its limit |
 
 The skill for Claude and Codex: `../../skills/brand-voice/SKILL.md`. Change both together.

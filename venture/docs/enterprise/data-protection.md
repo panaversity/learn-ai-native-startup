@@ -8,16 +8,16 @@
 
 | | Found |
 | --- | --- |
-| Personal details of all kinds | 80 of 100 |
-| Names | 74 of 100 |
+| Personal details of all kinds | 86 of 100 |
+| Names | 77 of 100 |
 
-**So it misses about one in five, and one name in four.** It is weaker with names in capital letters, as bank lines have them, and in some languages. Your texts will differ from ours.
+**So it misses about one in seven, and nearly one name in four.** It is weaker with names in capital letters, as bank lines have them, and in some languages. Your texts will differ from ours.
 
 **What it isn't.** It doesn't make data anonymous, and it doesn't take away anybody's duties under the law. It is one layer. The others: a shop sees only its own records, the AI gets only what the task needs, and the provider's terms.
 
 **What it doesn't cover**
 
-- Photos of receipts go to the model as they are.
+- Photos of receipts never go to the model. They stay in our own store as evidence.
 - Amounts, dates and suppliers stay, because the work needs them. Together they can point to a person.
 - What your people's own AI app reads through our connector goes to that app, under your contract with its maker.
 

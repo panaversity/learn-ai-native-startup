@@ -12,7 +12,7 @@
 
 **Our own staff.** We look at a shop's records only to help it or to repair a fault. *We can't show you yet each time we read something: only exports, deletions and emergency stops are written down.*
 
-**What the AI sees.** What it needs for the task. Before a text goes to the AI, a filter replaces names, addresses and numbers. **It isn't perfect, and it doesn't make anything anonymous.** In our test with 119 made-up texts it found 80 of 100 personal details, and 74 of 100 names. It is weaker with names in capital letters and in some languages. Photos aren't filtered. If the filter is down, the AI gets nothing.
+**What the AI sees.** What it needs for the task. Before a text goes to the AI, a filter replaces names, addresses and numbers. **It isn't perfect, and it doesn't make anything anonymous.** In our test with 119 made-up texts it found 86 of 100 personal details, and 77 of 100 names. An owner can also list the names that must always be hidden. It is weaker with names in capital letters and in some languages. The AI never gets photos. If the filter is down, the AI gets nothing.
 
 **On the way and stored.** Connections are encrypted. The companies that keep the data for us encrypt it on their disks. We store only a fingerprint of the keys you make, and we encrypt the secret of your bank feed once more.
 

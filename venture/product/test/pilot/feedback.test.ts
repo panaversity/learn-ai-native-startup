@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { startClose } from "../../src/closing/start.ts";
 import { env } from "cloudflare:workers";
+import { database } from "../../src/db.ts";
 import { withoutContacts } from "../../src/feedback.ts";
 import { as, browser } from "../people.ts";
 import { demoShop, rows, seed } from "../seed.ts";
@@ -17,7 +18,7 @@ describe("feedback", () => {
     expect(page).toContain(correlationId);
     expect((await rae.form("/feedback", { kind: "confusion", job: correlationId!, text: "What does in transit mean?" })).status).toBe(200);
     expect(await items(companyId)).toEqual([{ kind: "confusion", role: "reviewer", correlation_id: correlationId, body: "What does in transit mean?" }]);
-    expect(JSON.stringify(await rows(companyId, "SELECT * FROM feedback"))).not.toContain("rae");
+    expect(JSON.stringify(await database(env.OWNER_URL).tx(companyId, (q) => q("SELECT * FROM feedback")))).not.toContain("rae");
   });
 
   it("takes out ways to reach a person, and leaves dates and amounts", () => {

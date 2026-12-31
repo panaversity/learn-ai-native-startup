@@ -32,7 +32,7 @@
 | Events | A leak in a notice | A month, a job ID and our own words, and never a record |
 | Confirmations | An app that answers for the person | **F1.** The same permission, and an email after each signature |
 | Bank feed | False lines | A signature for this shop and this body, made in the last few minutes |
-| Model provider | It sees receipts and bank text | Only what a task needs. In the privacy notice |
+| Model provider | It sees bank text and messages, and since 2026-12-31 no photos | Only what a task needs. In the privacy notice |
 | **WhatsApp: a forged or repeated webhook** | Orders in an owner's name | Meta's signature on the raw body, each message taken once, and **F4** |
 | **WhatsApp: a lost phone or stolen number** | Someone reads the books and records small expenses | **F3** and **F15.** It can never sign. The rest is accepted, as A9 |
 | **WhatsApp: a false receipt** | A false expense, or hidden orders | Small ones are recorded, and the accountant now sees each one: **F2** |
@@ -107,7 +107,7 @@ The AI proposes these. **They count only when the founder has confirmed them.** 
 | A2 | Any AI app may register itself | Claude and ChatGPT need it. It gives nothing until a person signs in and agrees. Looked at in step 34: still so, and new ones are limited | Step 40 |
 | A3 | An owner can invite their own second address as the accountant | We can't know who is behind an address. The pilot terms forbid it, and we name the accountant with each pilot shop | Before the first pilot |
 | A4 | Timed deletion is built and waits for the founder's periods | **Not accepted by the founder on 2026-12-31:** deletion must run by itself after a set time, and leave a proof. The founder set the periods the same day: chats, messages and feedback 90 days, the access log 1 year, ended sign-ins 30 days. Each deletion leaves a line for the owners. **Left:** old chats still need a person to run a script, until there is a server that may do it | Before the first real shop |
-| A5 | The model provider sees receipts and bank text | The product can't work without it. The privacy notice says so | Step 31 |
+| A5 | The model provider sees bank text and messages. Until 2026-12-31 it saw receipts too | The product can't work without it. The privacy notice says so | Step 31 |
 | A6 | ~~A wrong expense can't be corrected in the product~~ | **Fixed in step 26:** the owner takes it back under "Records", the accountant agrees, and an opposite entry is posted. Nothing is removed | Done |
 | A7 | ~~GitHub Actions are named by version tag, not by exact commit~~ **Fixed in step 28** | | |
 | A8 | Closed in step 35. The link key can be changed without breaking open links: `LINK_SECRET` may hold two | | |

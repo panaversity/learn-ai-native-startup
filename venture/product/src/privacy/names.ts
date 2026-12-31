@@ -36,7 +36,7 @@ export async function namesPage(request: Request, env: Env): Promise<Response> {
   if (request.method === "GET") {
     const names = await db.tx(companyId, read);
     return page(200, "Names to hide", `<p>Write the names of people who come up in your books, such as staff and family. The AI then sees [PERSON_1] in their place, and your books keep the real name. We also look for names ourselves, but we miss some.</p>
-<p>Write a name as it stands in your messages and on your bank statement. If you write it in two ways, add both. Capitals don't matter. <strong>Leave out names that are also a word you use,</strong> because that word would be hidden too. A name on a photo isn't hidden.</p>
+<p>Write a name as it stands in your messages and on your bank statement. If you write it in two ways, add both. Capitals don't matter. <strong>Leave out names that are also a word you use,</strong> because that word would be hidden too. The AI never sees your photos.</p>
 <form method="post"><label>One name on each line <textarea name="names" rows="6" maxlength="6000" required></textarea></label><button>Add</button></form>
 ${names.length ? `<table>${names.map((n) => `<tr><td>${escape(n)}<td><form method="post"><input type="hidden" name="remove" value="${escape(n)}"><button>Take out</button></form>`).join("")}</table>` : "<p>None yet.</p>"}<p><a href="/">Home</a></p>`);
   }

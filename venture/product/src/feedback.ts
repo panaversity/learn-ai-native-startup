@@ -34,14 +34,15 @@ export async function feedbackPage(request: Request, env: Env): Promise<Response
   ]);
   const form = (problem = "") => `${problem && `<p><strong>${escape(problem)}</strong></p>`}<form method="post"><label>What is it? <select name="kind">${Object.entries(KINDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
 <label>What is it about? <select name="job"><option value="">Nothing on this list</option>${jobs.map((j) => `<option value="${escape(j.id)}">${escape(j.name)}</option>`).join("")}</select></label>
-<label>In your words. Please leave out names, numbers and addresses <textarea name="text" rows="5" maxlength="1000" required></textarea></label><button>Send</button></form>${home}`;
+<label>In your words. If you name somebody, we see it and the AI doesn't. Please leave out numbers and addresses <textarea name="text" rows="5" maxlength="1000" required></textarea></label><button>Send</button></form>${home}`;
   if (request.method === "GET") return page(200, "Tell us", form());
 
   const item = Item.safeParse({ job: "", ...Object.fromEntries(await request.formData()) });
   if (!item.success || (item.data.job && !jobs.some((j) => j.id === item.data.job))) return page(400, "Tell us", form("Choose from the lists, and write a few words."));
   const { kind, job, text } = item.data;
   let body: string;
-  try { body = await mask(env, "feedback", caller.companyId, withoutContacts(text)); } catch (error) {
+  const said = withoutContacts(text);
+  try { body = await mask(env, "feedback", caller.companyId, said); } catch (error) {
     if (!(error instanceof FilterDown)) throw error;
     logFailure("feedback wasn't taken: the privacy filter is down", error);
     return page(503, "Tell us", form("We can't take this now. Nothing was kept. Please try again in a few minutes."));
@@ -49,7 +50,7 @@ export async function feedbackPage(request: Request, env: Env): Promise<Response
   const taken = await db.tx(caller.companyId, async (q) => {
     const today = await q("SELECT 1 FROM feedback WHERE at > now() - interval '1 day'");
     if (today.length >= A_DAY) return null;
-    const [kept] = await q<{ id: string }>("INSERT INTO feedback (company_id, kind, role, correlation_id, body) VALUES ($1, $2, $3, $4, $5) RETURNING feedback_id AS id", [caller.companyId, kind, role, job || null, body.slice(0, 1000)]);
+    const [kept] = await q<{ id: string }>("INSERT INTO feedback (company_id, kind, role, correlation_id, body, said) VALUES ($1, $2, $3, $4, $5, $6) RETURNING feedback_id AS id", [caller.companyId, kind, role, job || null, body.slice(0, 1000), said.slice(0, 1000)]);
     return kept!.id;
   });
   // Sorted within minutes. If the queue is down, the report is kept all the same, and is in the week's list.

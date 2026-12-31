@@ -16,7 +16,7 @@ Found means that every letter was marked. A half-hidden name isn't hidden.
 | model 0.9 | 73% | 43% | 100% | 91% | 55% | 50% | 71% | 85% | 6 of 38 |
 | both 0.9 | 73% | 43% | 100% | 100% | 100% | 50% | 78% | 86% | 7 of 38 |
 
-**In plain words:** at 0.5 it hides 80 of 100 personal parts, and 74 of 100 names. One in four names reaches the model. So this is a layer that makes less personal data travel. It doesn't make anything anonymous.
+**In plain words:** at 0.05, where it is set now, it hides 86 of 100 personal parts and 77 of 100 names. At 0.5 it hides 80 of 100 personal parts, and 74 of 100 names. One in four names reaches the model. So this is a layer that makes less personal data travel. It doesn't make anything anonymous.
 
 ## The pattern in the misses
 
@@ -75,10 +75,10 @@ Marked, and not personal, both 0.5:
 | Flow | Threshold now | Who set it | Finds / marks wrongly |
 | --- | --- | --- | --- |
 | `converse` | 0.05, and the shop's list of names | the founder, 2026-12-31 | 86% / 14 of 38 clean texts touched, before the list |
-| `feedback` | 0.3 | the AI | 82% / 12 of 38 |
-| `search` | 0.5 | the AI | 80% / 10 of 38 |
+| `feedback`, `learn` | 0.05 | the founder, 2026-12-31 | 86% / 14 of 38 |
+| `search` | 0.05 | the founder, 2026-12-31 | 86% / 14 of 38 |
 
-Going down to 0.05 finds 86% of all parts, and 77% of names instead of 74%. It touches 14 of 38 clean texts. In `converse` code puts a wrong mark back. **For the other flows the founder hasn't decided yet which mistake costs more.**
+Going down to 0.05 finds 86% of all parts, and 77% of names instead of 74%. It touches 14 of 38 clean texts. In `converse` code puts a wrong mark back. **In every flow the founder finds a missed name the dearer mistake:** a person's name at the provider is a leak, and a shop's name hidden by mistake is a nuisance.
 
 **The list of names** (`/names`, `src/privacy/names.ts`): an owner writes down the people who come up in their books, and code hides each of them wherever it stands as a whole word, in capitals or not. It finds every name that is on it and spelled that way. How many names in a real shop's books are on its list, nobody has measured.
 

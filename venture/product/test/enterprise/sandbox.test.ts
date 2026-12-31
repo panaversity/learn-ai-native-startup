@@ -13,7 +13,7 @@ import { appDb, demoShop, rows, seed } from "../seed.ts";
 
 const BOX = env.SANDBOX_COMPANY;
 const owner = (id: string, sql: string) => database(env.OWNER_URL).tx(id, (q) => q(sql));
-const snapshot = async (id: string) => JSON.stringify(await Promise.all(TABLES.map((t) => rows(id, `SELECT x::text FROM ${t} x WHERE company_id = '${id}' ORDER BY 1`))));
+const snapshot = async (id: string) => JSON.stringify(await Promise.all(TABLES.map((t) => owner(id, `SELECT x::text FROM ${t} x WHERE company_id = '${id}' ORDER BY 1`))));
 afterEach(() => vi.restoreAllMocks());
 
 describe("the sandbox", () => {

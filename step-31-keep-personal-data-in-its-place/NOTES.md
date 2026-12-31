@@ -2,7 +2,7 @@
 
 **Done when:** a made-up name, phone number, email and account planted in a customer's words are found in nothing that goes to a model, a log or our own feedback list, and nothing goes unchecked while the filter is down.
 
-**Status on 2026-12-25:** built, and measured on this computer with the real model. Not on Cloudflare: a container needs the paid plan, and there is no account. **The actions and thresholds are the AI's proposal: the step asks the founder to choose them.**
+**Status on 2026-12-25:** built, and measured on this computer with the real model. Not on Cloudflare: a container needs the paid plan, and there is no account. The founder chose the actions and the thresholds on 2026-12-31.
 
 ## What was done
 
@@ -27,11 +27,19 @@ Written by the AI from the model's page, before measuring: names in capital lett
 
 ## Known gaps
 
-- **Photos aren't filtered.** A name on a receipt reaches the model.
+- **Nothing filters a picture.** So the model gets no photos, the founder's choice of 2026-12-31. The owner types the supplier, the date and the amount.
 - **In the cloud it isn't connected.** Without it the worker takes no message there, and `npm run check:deploy` stops the deploy.
 - The free demo uses only the rules, unless the filter is started too.
 - The worker's accuracy with and without masking isn't measured: that needs a key.
 - The lessons and the model card weren't read: those sites can't be opened from the AI's computer. The model's own page was.
+
+## The privacy reviewer's questions (instruction 7)
+
+*The founder's answers, sent in Roman Urdu on 2026-12-31, in the AI's short translation.*
+
+1. **You hide names in the chat and show them on the photo. What is the use?** In the pilot no photo goes to the AI. The owner types the amount, so the provider gets no name or card number from it. The photo is only evidence in our store, under the shop's key, and the notice says so. *Reviewer: accepted. It became true with this step's change, and a canary test checks it.*
+2. **Hiding names will make the AI worse.** The evaluation says plainly under "Not measured" that the worker's accuracy with masking isn't measured, so we don't claim that it makes no difference. What is measured is written down, with the gap for Arabic letters. Names come back from our database by code, and not from the model. *Reviewer: accepted. The open measurement stays a gap.*
+3. **Is the data anonymous?** No. It is masked, or pseudonymized. The filter's own page says that it isn't a tool for anonymizing. We can show canary tests and the measured recall. *Reviewer: accepted.*
 
 ## Grades, by the AI, for its own work
 
@@ -44,15 +52,17 @@ Written by the AI from the model's page, before measuring: names in capital lett
 
 ## Open, and only the founder can do it
 
-- [ ] **Go through the flows table and choose each action, with your reason.** Then the two hardest in the decision log
-- [ ] **Which mistake costs more in each flow:** a missed name, or a shop's name hidden? Then the threshold
-- [ ] How long can a placeholder be turned back? 30 days is a guess
-- [ ] Defend one "pass" and one "mask" against a privacy reviewer: instruction 7
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] **Go through the flows table and choose each action, with your reason.** Then the two hardest in the decision log
+- [x] **Which mistake costs more in each flow:** a missed name, or a shop's name hidden? Then the threshold
+- [x] How long can a placeholder be turned back? 30 days, 2026-12-31
+- [x] Defend one "pass" and one "mask" against a privacy reviewer: instruction 7
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
+- [x] What I would do differently: first write the list of all flows with their actions, then measure the filter, then plant the canaries. For photos of bills, the rule "not to the AI" from the start, and a separate plan for filtering pictures
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*The founder's words, sent in Roman Urdu on 2026-12-31 and translated by the AI.*
+
+- What I learned: personal data must be kept away from every place that doesn't need it: the model's provider, logs, eval sets. And "masked" doesn't mean anonymous. It is pseudonymous.
+- What was hard and how I got past it: the photo of a bill. It holds a name, but sending it is easy for the owner. For the pilot I chose that the owner types the amount, and the photo is kept only as evidence in R2.
+- What I will learn next on my own: to fill in the "Not measured" part of `privacy-filter-eval.md`: how well the worker does with masking, and how many names in Arabic letters and in capitals are found.

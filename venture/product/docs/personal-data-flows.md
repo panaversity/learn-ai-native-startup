@@ -2,7 +2,7 @@
 
 Every way in which a customer's words leave us, or are kept longer than the job needs. Checked in the code on 2026-12-25.
 
-**The founder decided `converse` on 2026-12-31. The other actions are still the AI's proposal, built and tested**, and each can be changed in one line of `src/privacy/privacy.ts`.
+**The founder decided on 2026-12-31** what happens to conversations, feedback and photos, how careful the filter is, and how long a name can be put back. The rows "not affected" below that carry no choice of theirs are the AI's proposal, and each can be changed in one line of `src/privacy/privacy.ts`.
 
 - **pass:** it goes as it is
 - **mask:** `[PRIVATE_PERSON]` stands in its place, and nobody can turn it back
@@ -13,8 +13,8 @@ Every way in which a customer's words leave us, or are kept longer than the job 
 | Flow | What goes | Personal data in it | Does the other side need it? | Action | If the filter is down |
 | --- | --- | --- | --- | --- | --- |
 | `converse` | To the model: the owner's words, our tools' answers, the reviewer's note | names, phone numbers, accounts | It must see that a payment was wages, not whose | mask and restore | A message isn't taken, and the owner is asked to try again. A tool's answer is held back. A decision goes on without the reviewer's words |
-| `feedback` | To us: what people tell us about the product, read once a week. The masked text goes to a model too, which only sorts it by urgency (`internal-workers.md`) | whatever they type | No | mask | Not kept, and the person is told |
-| Photos of receipts | To the model, as pictures | names, card endings, addresses | Yes, to read them | pass, and route: a model is used only if `src/platform/models.ts` lists it for receipts | not affected |
+| `feedback` | To a model, which only sorts it by urgency (`internal-workers.md`). We ourselves read it once a week, with the names, from a column that the Worker can write and can't read | whatever they type | The model: no. We: yes, to know whom to ask | mask | Not kept, and the person is told |
+| Photos of receipts and bills | Nowhere. They stay in our own store, under the shop's key, as evidence. The owner types the supplier, the date and the amount | names, card endings, addresses | No: those three are enough | refuse | not affected |
 | Our logs and traces | IDs, counts and codes | none: no words are logged (`src/log.ts`) | No | refuse | not affected |
 | AI Gateway's log | Counts. The words are switched off for each call | none | No | refuse | not affected |
 | The person's own AI app, through the connector | What its owner may see in the books | names in bank lines | It is their own data, in an app they chose | pass | not affected |
@@ -31,12 +31,12 @@ Dates and links aren't hidden from the model: it can't match a payment without i
 
 **The founder's reason for `converse`:** a name is hidden before it goes to the model, so that it doesn't reach Anthropic, and the real one comes back in the books, or the accountant wouldn't know who was paid. **On one condition, before the pilot:** the filter finds only 74 of 100 names, so it must find more, or a person must be asked about what it isn't sure of. And the privacy notice says plainly that it misses some. **What we did about it, also the founder's choice:** first a list of names that each owner keeps on `/names`, and the filter behind it, set to hide at less doubt (0.05).
 
-**How long we can turn a placeholder back:** 30 days after it was last used (`KEEP_DAYS`), a guess by the AI. After that an old chat shows `[PERSON_1]`. The entry in the books keeps the name.
+**How long we can turn a placeholder back:** 30 days after it was last used (`KEEP_DAYS`), the founder's choice of 2026-12-31: the list behind it is personal data itself. After that an old chat shows `[PERSON_1]`. The entry in the books keeps the name.
 
 ## What this doesn't promise
 
 - It is **one layer, and it misses things**. The data isn't anonymous, and we never say so. What it misses: `privacy-filter-eval.md`.
-- **Photos aren't filtered.** A name on a receipt reaches the model.
+- **A photo that a person gives to their own ChatGPT or Claude** is seen there. We don't get it that way, and can't stop it.
 - Someone who knows the shop can still guess who `[PERSON_1]` is from the date and the amount.
 - On the founder's own computer, with made-up shops, it runs with only the rules unless `PRIVACY_FILTER_URL` is set.
 

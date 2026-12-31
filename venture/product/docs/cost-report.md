@@ -18,7 +18,7 @@ Calls and characters are per job, added up over its calls.
 ## How it is worked out
 
 - Four characters are taken as one token. Real text can differ by a third either way.
-- A receipt photo is taken as 1,533 tokens, and is read again in every call of that conversation.
+- *Since 2026-12-31 no photo goes to the model, so real costs should be lower than below. Not measured again.* A receipt photo is taken as 1,533 tokens, and is read again in every call of that conversation.
 - Price: `claude-sonnet-5-5`, $2 in and $10 out per million tokens.
 - **Left out:** the model's thinking, which is billed as writing, retries, and Cloudflare and Neon charges.
 

@@ -10,17 +10,18 @@ export { FilterDown };
 const REACHES_A_PERSON = ["private_person", "private_address", "private_email", "private_phone", "account_number", "secret"] as const;
 type Flow = { action: "mask" | "mask and restore"; labels: readonly Span["label"][]; /** How sure the filter must be. Lower finds more, and marks more that isn't personal. */ threshold: number };
 export const FLOWS = {
+  // 0.05 everywhere, the founder, 2026-12-31: a name that gets through is a leak, and a shop's name hidden by mistake is only a nuisance.
   /** An owner's words and our tools' answers, on their way to the model. Dates and links stay: the work needs them. */
-  converse: { action: "mask and restore", labels: REACHES_A_PERSON, threshold: 0.05 }, // the founder, 2026-12-31: a wrong mark is put back, a missed name isn't
-  /** What people tell us about the product. We read it, and nobody needs a name in it. */
-  feedback: { action: "mask", labels: [...REACHES_A_PERSON, "private_url"], threshold: 0.3 },
+  converse: { action: "mask and restore", labels: REACHES_A_PERSON, threshold: 0.05 },
+  /** What people tell us about the product, on its way to the model that sorts it. We ourselves read it with the names: feedback.ts */
+  feedback: { action: "mask", labels: [...REACHES_A_PERSON, "private_url"], threshold: 0.05 },
   /** Documents and questions about them, on their way to be turned into numbers. The meaning doesn't need a name. */
-  search: { action: "mask", labels: REACHES_A_PERSON, threshold: 0.5 },
+  search: { action: "mask", labels: REACHES_A_PERSON, threshold: 0.05 },
   /** What happened in a job, kept to learn from. A lesson never needs a name, and it is kept long. */
-  learn: { action: "mask", labels: [...REACHES_A_PERSON, "private_url"], threshold: 0.3 },
+  learn: { action: "mask", labels: [...REACHES_A_PERSON, "private_url"], threshold: 0.05 },
 } as const satisfies Record<string, Flow>;
 
-/** How long a placeholder can still be turned back after it was last used. */
+/** How long a placeholder can still be turned back after it was last used. The founder, 2026-12-31. */
 export const KEEP_DAYS = 30;
 
 const SHORT: Record<Span["label"], string> = { private_person: "PERSON", private_address: "ADDRESS", private_email: "EMAIL", private_phone: "PHONE", private_url: "LINK", private_date: "DATE", account_number: "ACCOUNT", secret: "SECRET" };

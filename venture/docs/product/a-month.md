@@ -16,7 +16,7 @@
 
 ## An expense
 
-Tell the worker, and add a photo of the receipt. It reads the photo, shows you what it understood, and records it or asks your accountant. Took it wrong? Under "Records" you can ask to take it back.
+Tell the worker whom you paid, how much and when, and add a photo of the receipt. The AI doesn't see the photo: it is kept as proof. It shows you what it understood, and records it or asks your accountant. Took it wrong? Under "Records" you can ask to take it back.
 
 ## Questions about money
 

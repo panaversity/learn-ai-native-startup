@@ -48,7 +48,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 
 | Store | What it holds | Its key | Goes with |
 | --- | --- | --- | --- |
-| `CloseBookWorker`, a Durable Object | One conversation: messages, photos in them, the model's steps | `company:<id>:conversation:<id>`, made by our code. It also remembers its one member | chat |
+| `CloseBookWorker`, a Durable Object | One conversation: messages, the model's steps | `company:<id>:conversation:<id>`, made by our code. It also remembers its one member | chat |
 | `ReviewDrafts`, a Durable Object | One person's unsent answers to a month | `org:<id>:user:<id>` | shop, or 30 days |
 | `Coordinator`, a Durable Object | One for everybody: stop switch, locks, counts. No records | each entry's name has the shop's ID | shop |
 | `ReadDocument`, a Workflow | The reading of one paper: two IDs and counts, no words | its ID has the shop's, and a random part | by itself, after 1 day (7 if it failed) |
@@ -66,7 +66,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 
 | Who | What passes through | Its key | Deletion |
 | --- | --- | --- | --- |
-| Anthropic, through AI Gateway | What the worker reads in a conversation, with names and numbers masked as far as the filter finds them, and photos as they are | none that we send | by their terms: `deletion.md` |
+| Anthropic, through AI Gateway | What the worker reads in a conversation, with names and numbers masked as far as the filter finds them. Never photos | none that we send | by their terms: `deletion.md` |
 | Meta (WhatsApp) | Messages both ways, and photos | the phone number | in the person's own chat, and by Meta's terms |
 | Email | Codes, and messages with links | the address | in the person's own mailbox |
 | Stripe (payments) | The owner's card and invoices, on Stripe's own pages, and our ID of the shop. Which months were signed, and no record | their customer ID, in `subscriptions` | by hand at Stripe. Invoices stay as long as the law asks |

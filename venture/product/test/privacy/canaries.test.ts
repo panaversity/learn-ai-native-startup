@@ -72,6 +72,18 @@ describe("a conversation", () => {
     expect(planted(kept)).toEqual([]);
   });
 
+  it("a photo stays with us: the model gets its ID, and not one byte of the picture", async () => {
+    const { companyId, chat } = await shop();
+    resetPlan([{ text: "Whom did you pay, when and how much?" }]);
+    const seen = watch();
+    await chat().receive("olive", { id: "m1", text: "Here is a bill", receipt: image });
+    await chat().result("m1");
+    expect(seen.join("")).toContain("You can't see it.");
+    expect(seen.join("")).not.toMatch(/image\/png|"type":"image"/);
+    expect(seen.join("")).not.toContain(Buffer.from(image.bytes).toString("base64"));
+    expect((await env.RECEIPTS.list({ prefix: `company/${companyId}/` })).objects).toHaveLength(1);
+  });
+
   it("a name in the bank's lines is hidden from the model too", async () => {
     const { companyId, chat } = await shop();
     await database(env.OWNER_URL).tx(companyId, (q) => q("UPDATE bank_lines SET reference = $1 WHERE company_id = $2 AND bank_id = (SELECT min(bank_id) FROM bank_lines WHERE company_id = $2)", [`TRANSFER ${PERSON} ${ACCOUNT}`, companyId]));
@@ -150,6 +162,10 @@ describe("feedback", () => {
     const olive = await as(companyId, "olive");
     expect((await olive.form("/feedback", { kind: "bug", job: "", text: `${PERSON} saw a wrong total. ${EMAIL}, ${ACCOUNT}` })).status).toBe(200);
     expect(await rows(companyId, "SELECT body FROM feedback")).toEqual([{ body: "[PRIVATE_PERSON] saw a wrong total. [email], [ACCOUNT_NUMBER]" }]);
+    // We ourselves can read whom it is about. The Worker, which talks to the model, can't.
+    const [kept] = await database(env.OWNER_URL).tx(companyId, (q) => q<{ said: string }>("SELECT said FROM feedback WHERE company_id = $1", [companyId]));
+    expect(kept!.said).toBe(`${PERSON} saw a wrong total. [email], ${ACCOUNT}`);
+    await expect(rows(companyId, "SELECT said FROM feedback")).rejects.toThrow(/permission denied/);
     expect(planted(lines.join("\n"))).toEqual([]);
   });
 });
