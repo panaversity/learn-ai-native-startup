@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **21 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **22 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,7 +9,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **21 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 25 of 25 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 93 of 93 | 100% |
+| 4. Building Universal AI Applications | 103 of 103 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 9 of 9 | 100% |
 | 6. Product-Market Fit | missing |  |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
@@ -38,7 +38,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **21 of 51 steps
 | 4.7 Multi-Tenant Data on Neon and Better Auth | 18 of 18 | 100% |
 | 4.8 The Product as an MCP Connector | 7 of 7 | 100% |
 | 4.9 MCP Apps and Generative UI | 9 of 9 | 100% |
-| 4.10 Long Work and Confirmations in the Chat | missing |  |
+| 4.10 Long Work and Confirmations in the Chat | 10 of 10 | 100% |
 | 4.11 Search with pgvector, Skills over MCP and Distribution | missing |  |
 | 4.12 Running Workers as a Platform with AI Gateway | 1 of 1 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
@@ -80,7 +80,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **21 of 51 steps
 | 20 | 10 of 10 | 100% |  |  |
 | 21 | 10 of 10 | 100% |  |  |
 | 22 | 10 of 10 | 100% |  |  |
-| 23 | missing | | | |
+| 23 | 10 of 10 | 100% |  |  |
 | 24 | missing | | | |
 | 25 | missing | | | |
 | 26 | missing | | | |

@@ -28,7 +28,7 @@
 | Descriptions don't push our tools forward | **look again** | some say "always use it first", about our own tools |
 | Asks only for what it needs, never for the whole chat | meet it | `product/docs/mcp-tools.md` |
 | No card numbers, health data, state ID numbers, passwords | **look again** | we ask for none. A photo of a receipt could show one |
-| **One-time codes count as secrets that an app may not collect** | **may break it** | where the app can't confirm by itself, the accountant types our code into the chat to sign. Turn that way off for ChatGPT, and let them sign on our page |
+| **One-time codes count as secrets that an app may not collect** | **meets it since 2026-12-31:** months are signed on our page only, so no code is asked for in the chat. What follows applied before | where the app can't confirm by itself, the accountant types our code into the chat to sign. Turn that way off for ChatGPT, and let them sign on our page |
 | Fit for ages 13 to 17 | meet it | bookkeeping |
 
 ## What reading the rules changed

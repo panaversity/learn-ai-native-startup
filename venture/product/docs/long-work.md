@@ -45,7 +45,13 @@ The same moments also go by email or WhatsApp, as before. An app without Events 
 | `start_close` | Nothing is booked until the accountant signs |
 | Sending a month back | It can be started again |
 
-## How a confirmation works
+## Signing is only on our page
+
+**The founder decided this on 2026-12-31:** the chat starts the close and says how far it is, and the accountant signs on our page, after signing in. So `SIGN_IN_CHAT` in `wrangler.jsonc` is empty. No AI app can be allowed to sign, and a permission given earlier counts for nothing. `approve_close` answers with the link to our page.
+
+The confirmation below stays built and tested, because the step asks for it. It runs only where `SIGN_IN_CHAT` is `on`: in our tests, and in `npm run demo -- --fresh --ready --try-signing`.
+
+## How a confirmation works, where signing in the chat is on
 
 1. The accountant looks at the month with `review_close`. It gives a proposal ID.
 2. `approve_close` with that ID signs nothing. It answers with a question.

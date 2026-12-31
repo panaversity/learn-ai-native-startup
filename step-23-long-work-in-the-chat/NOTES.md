@@ -2,7 +2,7 @@
 
 **Done when:** a person starts a close from their AI app and gets a handle at once, hears when they must do something, and a month is signed only after they confirm it, while nobody outside the shop can see or steer any of it.
 
-**Status on 2026-12-23:** built and tested on this computer, with a made-up shop and test clients. **Not yet:** Claude, ChatGPT and the tag. Those need a deployed copy and the founder's accounts.
+**Status on 2026-12-31:** built and tested on this computer, with a made-up shop and test clients. The founder decided that months are signed only on our page. **Not yet:** Claude, ChatGPT and the tag.
 
 ## What was built, in `venture/product/`
 
@@ -17,6 +17,10 @@
 `approve_close` used to show the month. That is now `review_close`, which changes nothing.
 
 The AI made the design and wrote the code, under the founder's general go-ahead.
+
+## The founder's decision: sign only on our page
+
+On 2026-12-31 the founder chose our page over a code by email. So signing in the chat is off (`SIGN_IN_CHAT` in `wrangler.jsonc`), also for an app that was allowed before. The question, the seal and the code stay built and tested, because the step asks for them, and `npm run demo -- --fresh --ready --try-signing` shows them. The test for "no app may sign" was written first and failed.
 
 ## Tests
 
@@ -84,18 +88,20 @@ From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/c
 | --- | --- | --- |
 | Correctness | 9 | Two real runs, eleven deliberate breaks, one of which led to a better test |
 | Completeness | 6 | No Claude, no ChatGPT, no webhook |
-| Founder's judgment | 1 | The lists and the design are the AI's |
+| Founder's judgment | 5 | The founder decided where a month is signed, and it changed the product. The lists are still the AI's |
 
 ## Open, and only the founder can do it
 
 - [ ] Read `docs/long-work.md`. Is there a moment a customer must hear about that isn't there? An action that must ask first?
-- [ ] Decide: is a code by email good enough for signing, or only our page?
-- [ ] Approve a staging deploy, then `claude.png` and `chatgpt.png`
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] Decide: is a code by email good enough for signing, or only our page? **Only our page**, on 2026-12-31. The chat only starts the process
+- [ ] `claude.png` and `chatgpt.png`, with the free demo: a close started, and a confirmation asked
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
+- [x] What you would do differently: next time I would start long work, such as a close of 20 minutes, as a task and return the handle at once, instead of keeping a tool call open. Signing would be on our page and not in the chat
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+- What I learned: the task's handle is the workflow's run ID. The stateless connector only starts the work and tells its status, and the workflow does it. The role is checked again at the moment of approval: a reviewer removed on Wednesday can't approve on Thursday.
+- What was hard and how I got past it: elicitation and sealed state. A confirmation is tied to the person, the arguments and an expiry, and text-only apps need a fallback of two calls.
+- What I will learn next on my own: testing both events and the polling fallback, and telling a customer clearly, while a month waits for review, what we now need from them.
+
+The founder wrote these in Roman Urdu. The AI translated them.

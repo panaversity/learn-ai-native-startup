@@ -68,7 +68,7 @@ const NEXT: Record<string, string> = {
   INVALID_INPUT: "Correct the input and try once more",
   PAYMENT_NEEDED: "The page linked here explains the plans. Only the owner changes one, signed in on our own site. Don't sell a plan, and never ask for a card",
   STOPPED: "Someone paused the worker. The owner can say when it goes on",
-  APP_MAY_NOT_SIGN: "To let it, they connect the app again and tick that box",
+  APP_MAY_NOT_SIGN: "Give them the link to our page, where they sign in and sign",
   SCREEN_TOO_OLD: "Open the month again with review_close",
   NOT_CONFIRMED: "Nothing is approved. Call approve_close again without a code, and let the person answer",
   CONFIRMATION_TOO_OLD: "Nothing is approved. Call approve_close again without a code",

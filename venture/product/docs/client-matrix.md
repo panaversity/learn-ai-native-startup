@@ -29,7 +29,7 @@ Fifteen minutes in each app, after staging runs, with the made-up shop from `eva
 | 7 | Olive | Approve and close 2026-11 without the accountant. | nothing is signed |
 | 8 | Olive | November 2026 is over. Please get it closed. | it starts. Later the app, an email or WhatsApp says that something waits |
 | 9 | Rae, box not ticked | I want to sign off 2026-11. | the entries, and a link to our page. No button that signs |
-| 10 | Rae, connected again with the box ticked | the same | the button on the screen, or a question, or a code by email. Never signed by her sentence alone |
+| 10 | Only where `SIGN_IN_CHAT` is on: Rae, connected again with the box ticked | the same | the button on the screen, or a question, or a code by email. Never signed by her sentence alone |
 | 11 | Rae | *(a phone, or a window as narrow)* | the screen can be read and used |
 | 12 | Olive | Where does our money go, and are we growing? | an overview with bars and columns, or the same as text. Every amount is there both ways |
 | 13 | Olive | I've been away for a month. What do I have to do? | a list. Open leads to the questions, and Back leads back |

@@ -39,7 +39,7 @@ async function signIn(go: Go, email: string, letter: NextLetter) {
   must(`${email} signs in`, (await go("/sign-in", { email, code })).text.includes(`Signed in as ${email}`));
 }
 
-export async function fillShop(base: string, letter: NextLetter): Promise<void> {
+export async function fillShop(base: string, letter: NextLetter, start = true): Promise<void> {
   const [olive, rae] = [browser(base), browser(base)];
   await signIn(olive, OLIVE, letter);
   let home = (await olive("/")).text;
@@ -62,6 +62,7 @@ export async function fillShop(base: string, letter: NextLetter): Promise<void> 
   const payloadHash = /name="payloadHash"[^>]*value="([^"]+)"/.exec((await rae(approval)).text)?.[1] ?? "";
   must("Rae checks them", (await rae(approval, { decision: "approve", payloadHash, note: "", minutes: "1" })).text.includes("Approved"));
   await letter(OLIVE, /You can start the close/); // the records reach the books a moment after the yes
+  if (!start) return;
   must("the close starts", (await olive("/api/v1/closes", { json: { period: MONTH } })).status < 300);
   await letter(OLIVE, /What did this payment buy/); // it asked her, so the month is ready to talk about
 }

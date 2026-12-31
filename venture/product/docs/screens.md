@@ -44,6 +44,8 @@ Hiding a tool protects nothing. Every call is checked on the server, like any ot
 
 ## Who can sign from a screen
 
+**Nobody now.** The founder decided on 2026-12-31 that months are signed on our page only, so the screen shows the month and leads there. What follows applies only where `SIGN_IN_CHAT` is `on`: see `long-work.md`.
+
 `decide_close` needs a ticket. It names one person, one month and exactly the entries shown, and lasts 30 minutes. It goes to the screen in `_meta`, the part of an answer that isn't meant for the model. **We rely on the AI app for that, and can't check it.** So a ticket goes only to an app that this accountant let sign when they connected it. In any other app the screen shows the month and leads to our page. After each signature by an app, the accountant gets an email. The audit log says `screen` for these approvals and `direct` for the ones on our page.
 
 ## The text answer

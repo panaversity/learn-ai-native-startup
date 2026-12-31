@@ -32,6 +32,28 @@ async function toSign() {
   return { companyId, proposalId: "proposalId" in out ? out.proposalId : "" };
 }
 
+describe("signing only on our page, as the founder decided", () => {
+  it("no app may sign, not even one she let sign before, and the way to our page is shown", async () => {
+    const { companyId, proposalId } = await toSign();
+    const { access } = await authorize(companyId, "rae", { signs: true });
+    const now = env as { SIGN_IN_CHAT: string };
+    now.SIGN_IN_CHAT = "";
+    try {
+      const seen = await callTool(access, "review_close", { period: NOV });
+      expect(seen.result._meta?.["closebook/screen"]).toBeUndefined(); // so the screen has no button to sign
+      for (const abilities of [FORMS, {}]) expect((await callTool(access, "approve_close", { period: NOV, proposalId }, abilities)).result.content[0].text).toMatch(/APP_MAY_NOT_SIGN.*\/approve\//s);
+      const rae = await as(companyId, "rae");
+      const { html } = await decide(rae, (await askAccess(rae)).page, "allow", { signs: "yes" });
+      expect(html).toContain("It can't sign a month");
+      expect(html).not.toMatch(/name="signs"/);
+      expect(await rows(companyId, "SELECT 1 FROM app_rights")).toHaveLength(1); // only the old one, and nothing new
+      expect(await statusOf(companyId)).toBe("PENDING");
+    } finally {
+      now.SIGN_IN_CHAT = "on";
+    }
+  });
+});
+
 describe("F1: an AI app that signs a month alone", () => {
   const ticketOf = (r: { result?: any }) => r.result._meta?.["closebook/screen"]?.ticket;
   const yes = (requestState: string) => ({ requestState, inputResponses: { approve: { action: "accept", content: { decision: "approve" } } } });
