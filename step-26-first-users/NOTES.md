@@ -75,6 +75,7 @@ The AI wrote all of this, and made the design choices, under the founder's gener
 - [ ] The accountant: approve the first rules, sign the review contract
 - [ ] Run `npm run demo` on your own computer, go through it with Claude or ChatGPT, and take screenshots
 - [ ] When a shop says yes: the seven steps and three commands in `venture/product/docs/deploy.md` for staging, and later for production
+- [ ] Talk to five shops by 10 January 2027. The plan and the prediction are in `venture/docs/pilot-offer.md`
 - [ ] Find two shops and a sponsor in each, and agree on the contract of success. Commit redacted copies
 - [ ] Sit next to both while they start
 - [ ] Each week, `week-NN.md`: your reading first, then the AI's

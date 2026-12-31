@@ -16,7 +16,7 @@ What the shop gets, and no more than the [scope](scope.md) says:
 
 ## Which shops
 
-- One or two branches, an outside accountant, and an amount that was missing or didn't agree. That is who the interviews were about.
+- One to three branches, an outside accountant, and an amount that was missing or didn't agree. That is who the interviews were about.
 - Not friends or family. They may pay out of politeness, so they don't count.
 - The person we ask can say yes to paying: the owner.
 
@@ -47,6 +47,14 @@ An agreement may be signed now. **We take no statement, no bill and no money bef
 - [ ] It is settled who does the weekly work, and when
 
 So the date in the agreement is "when both sides are ready, and by [date]", and we tell the shop why.
+
+## The founder's plan, written on 2026-12-31 before the first talk
+
+- **Five shops,** none of close friends or family, with one to three branches and an outside person for the books. The first two or three talks by 3 January 2027, the rest by 10 January.
+- **One or two bookkeepers as well,** who may open the way to shops. They aren't the buyer, so they are listed apart and not counted among the five.
+- **My prediction:** 2 of 5 say yes to PKR 5,000 a month.
+- **If there aren't two signed agreements by 10 January,** I write down where it got stuck, and why.
+- Only a yes and an agreement for now: no statement, bill or money.
 
 ## What each shop said
 
