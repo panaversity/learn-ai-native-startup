@@ -16,7 +16,7 @@
 
 **On the way and stored.** Connections are encrypted. The companies that keep the data for us encrypt it on their disks. We store only a fingerprint of the keys you make, and we encrypt the secret of your bank feed once more.
 
-**How long we keep it, and deletion.** *The periods aren't decided.* Ask, and we delete a conversation or your whole shop, look in every place again, and give you a list of what was deleted and what stayed. Our hosts' backups hold it for a while longer.
+**How long we keep it, and deletion.** Chats and feedback: 90 days. Who got in: a year. Your books stay as long as you are with us, and 90 days after you leave. *A lawyer hasn't checked these periods.* Ask, and we delete a conversation or your whole shop, look in every place again, and give you a list of what was deleted and what stayed. Our hosts' backups hold it for a while longer.
 
 **If something breaks.** We look every ten minutes for what you would notice, such as a late message or a stuck close. We have a plan for the most likely troubles, and we tried bringing back a backup with made-up data. *Not yet with real people, or at our real host.* What is happening now is on our status page: *[address]*.
 

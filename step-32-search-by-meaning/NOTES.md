@@ -71,7 +71,8 @@ The founder wrote twelve in Roman Urdu: eight that the papers answer and four th
 - [x] Keep the two targets: 90% and 80%, 2026-12-31
 - [x] Set the closeness: 0.50, 2026-12-31. I first chose 0.55, for more silence. The AI had told me a smaller loss than there is, so I chose again with the table above
 - [ ] Measure whether the model says "the documents don't answer this" when it gets a near passage. Needs a key
-- [ ] With the demo and `--meaning`, instead of staging: three questions in Claude and ChatGPT, and `claude.png` and `chatgpt.png` in this folder
+- [x] With the demo and `--meaning`, instead of staging, three questions in ChatGPT, 2026-12-31: `chatgpt.png`. Two right answers with document and lines, one of them in other words, and "Not found" for the wifi password
+- [ ] The same in Claude: `claude.png`
 - [ ] Record the numbers again with Workers AI
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What I would do differently: first the question set, then the embedder and the splitting, and only then the threshold

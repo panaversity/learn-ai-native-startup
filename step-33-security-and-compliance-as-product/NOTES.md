@@ -6,10 +6,10 @@
 
 ## What was done
 
-- **Four papers** in `venture/docs/security/`: the review against SOC 2's criteria, the page for customers, the companies that would see data, and 27 questionnaire answers. Fifteen of the 27 name a gap.
+- **Four papers** in `venture/docs/security/`: the review against SOC 2's criteria, the page for customers, the companies that would see data, and 27 questionnaire answers. Most name a gap.
 - **The access log:** sign-ins, roles, apps, phones, keys, feeds, documents, exports, deletions and our own emergency stops. The database writes most of it by itself, so a change made past our pages shows too, with "not known here" as the person. What happens to the books stays in the door's audit, and the owner's page shows both, side by side.
 - **The monthly review:** owners get a message with counts, and confirm the list on `/access`. If it changed while they looked, they must look again.
-- **Retention:** a class, a number and a job. **No number is set,** so nothing is deleted yet: that is the founder's decision.
+- **Retention:** a class, a number and a job. The founder set the periods on 2026-12-31.
 - **The deploy list** has a line that keeps the papers true.
 
 **What surprised us:**
@@ -25,6 +25,14 @@
 - Failed sign-ins aren't in it: they belong to no shop. Only their number is limited.
 - The official SOC 2 text and the suppliers' agreements weren't read, only summaries and their public pages through a search. The lessons couldn't be opened either.
 
+## The buyer's three questions (instruction 6)
+
+*The AI played an accountant with 20 shops. The founder's answers, sent in Roman Urdu on 2026-12-31, in the AI's short translation.*
+
+1. **Who in your team can see my clients' books, and how would I know?** Access goes by role: the assigned reviewer and the founder. There is no full record of reads yet. It is our first gap, and we add it before the pilot. Then we can show who saw what, and when. *Buyer: this would lose the deal today. The honest gap keeps the talk going. To correct: the shop's owner and those they invite see the books too, and changes are logged already. Only our own reads aren't.*
+2. **If the server dies tomorrow, how much is lost, and when are you back?** Books are in Neon, photos in R2. There are backups, but no restore was tried on a real server. The aim is 24 to 48 hours, without a guarantee until it was tested. *Buyer: half an answer. "How much is lost" wasn't said. To correct: nothing runs at Neon yet, so there are no backups of ours today, and photos in R2 aren't in the database's history.*
+3. **You aren't certified, so why trust you?** We use SOC 2's criteria as our own checklist and have no certificate. Look at the controls: 61 tests between shops, roles, a proof of deletion, and answers with evidence. *Buyer: the best of the three. Left out here: "certification is planned". It isn't, by the founder's own decision of the same day, so we don't tell a buyer so.*
+
 ## Grades, by the AI, for its own work
 
 | Area | Grade | Evidence |
@@ -36,16 +44,20 @@
 
 ## Open, and only the founder can do it
 
-- [ ] **Which framework would your buyers ask about?** Decide it from the interviews. SOC 2 is the AI's stand-in
-- [ ] **The periods**, with a lawyer: `product/docs/deletion.md`
-- [ ] Practise with the AI as a procurement officer, and rank the gaps: instruction 6
+- [x] Which framework? SOC 2, as an inner checklist and without a claim, 2026-12-31. The interviews had nothing on security
+- [x] The periods: `product/docs/deletion.md`
+- [ ] A lawyer looks at the periods
+- [ ] **Before the pilot:** a record of what our own team reads, and a timed restore on Neon
+- [x] Practise with the AI as a procurement officer, and rank the gaps, 2026-12-31
 - [ ] Read the agreements of Cloudflare, Neon and Anthropic before accepting them, and choose the regions
 - [ ] A qualified person reads the four papers before a customer does
-- [ ] The ten practice questions, without AI: score and missed domains
-- [ ] What you would do differently
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
+- [x] What I would do differently: first the framework's map, then the gaps in their order (reads, restore, outside review, lawyer, second person), and I would update the security page with every release, like code
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*The founder's words, sent in Roman Urdu on 2026-12-31 and translated by the AI.*
+
+- What I learned: compliance is product work. The controls are in the code, and the security page and the questionnaire change with each release. An AI saying "compliant" isn't a claim: a qualified person reviews it.
+- What was hard and how I got past it: choosing the framework between SOC 2, ISO 27001 and Pakistan's draft law. The law hasn't passed, so it can't be one. I kept SOC 2 as an inner checklist and claimed nothing.
+- What I will learn next on my own: a log of who reads what, a real test of restoring a backup, and a lawyer's review of the privacy notice and the terms.

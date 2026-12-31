@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **30 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **31 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -10,7 +10,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **30 of 51 steps
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
 | 4. Building Universal AI Applications | 150 of 150 | 100% |
-| 5. Trust: Security, Compliance and Honest Evidence | 24 of 24 | 100% |
+| 5. Trust: Security, Compliance and Honest Evidence | 34 of 34 | 100% |
 | 6. Product-Market Fit | 17 of 17 | 100% |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
 | 8. Scaling a Company That Runs Without Its Founder | missing |  |
@@ -44,7 +44,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **30 of 51 steps
 | 4.13 Improving the Worker Safely | missing |  |
 | 4.14 Production Readiness and Release Gates | 11 of 11 | 100% |
 | 5.1 Security Review and Threats | 13 of 13 | 100% |
-| 5.2 Compliance and Enterprise Readiness | 1 of 1 | 100% |
+| 5.2 Compliance and Enterprise Readiness | 11 of 11 | 100% |
 | 5.3 Real People, Privacy and Honest Evidence | 10 of 10 | 100% |
 | 6.1 Measures Before Launch | 10 of 10 | 100% |
 | 6.2 Pilots and the Product-Market Fit Verdict | 7 of 7 | 100% |
@@ -90,7 +90,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **30 of 51 steps
 | 30 | 10 of 10 | 100% |  |  |
 | 31 | 10 of 10 | 100% |  |  |
 | 32 | 10 of 10 | 100% |  |  |
-| 33 | missing | | | |
+| 33 | 10 of 10 | 100% |  |  |
 | 34 | missing | | | |
 | 35 | missing | | | |
 | 36 | missing | | | |

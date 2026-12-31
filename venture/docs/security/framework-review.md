@@ -2,15 +2,17 @@
 
 **Version 1, 2026-12-25. This is preparation by an AI. It isn't a certification, an audit or a legal opinion, and CloseBook has none of these.** The criteria are in our own words, from summaries: the official text, from the [AICPA](https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2), wasn't read. A qualified person must check each line before anybody relies on it.
 
-## Why SOC 2, for now
+## Why SOC 2
 
-**We have no evidence.** Five shop owners have been interviewed, but not about security, and no buyer has asked us anything. This is the AI's choice, for the founder to change:
+**The founder decided on 2026-12-31: SOC 2's criteria are our own checklist, and we claim nothing.** Five shop owners have been interviewed, but not about security, and no buyer has asked us anything. So paying for a certificate now would be too early.
 
-- **It doesn't depend on a country,** and we haven't chosen one.
-- It asks about access, change and recovery. Those are what an accountant who signs would want to know.
-- A shop with one to three branches will probably never ask for a report. **Its outside bookkeeper or accountant may.** So we map to it, and buy no audit.
+- **SOC 2's criteria** ask about access, logging, change and recovery, and don't depend on a country. The map below was there already.
+- **ISO 27001** is known everywhere, but it needs a formal management system and an audit. Too heavy for a pilot.
+- **Pakistan's data-protection law** can't be the framework yet. The bill hasn't passed Parliament, by [web sources read through a search on 2026-12-31](https://practiceguides.chambers.com/practice-guides/data-protection-privacy-2026/pakistan). The records of Parliament weren't checked, and other laws there may apply already: a question for the lawyer.
 
-**The data-protection law of the shop's country applies whether anybody asks or not.** It isn't a choice between frameworks. In the EU that is the [GDPR](https://commission.europa.eu/law/law-topic/data-protection_en). A lawyer does that review once the country is known.
+We look again when a buyer asks for ISO 27001, or when that law passes.
+
+**Where a shop's country has a data-protection law, it applies whether anybody asks or not.** It isn't a choice between frameworks. In the EU that is the [GDPR](https://commission.europa.eu/law/law-topic/data-protection_en). A lawyer does that review for Pakistan, our first market.
 
 ## The map
 
@@ -39,14 +41,15 @@
 
 ## What to fix, in this order
 
-The order is the AI's guess of what would lose a customer first.
+The founder ranked the first five on 2026-12-31, by how many customers each would cost. **Rank isn't the date:** all of 1 to 4 come before any real data.
 
-| # | Gap | Who | Until |
-| --- | --- | --- | --- |
-| 1 | A person who isn't the author reviews the code | the founder finds them | before any real data |
-| 2 | Periods for each kind of data, the privacy notice, and the law of the shop's country | the founder, with a lawyer | before any real data |
-| 3 | Alerts, a restore that was really tried, and a practised plan for bad days | the AI builds, the founder practises | step 35 |
-| 4 | Two-step sign-in on Cloudflare, Neon, GitHub, Anthropic and the mailbox, and a look at who has access every three months | the founder | when the accounts exist |
-| 5 | The accountant's contract, signed | the founder | before the first signed month |
-| 6 | A second person who approves a deploy to production | the founder | when there is one |
-| 7 | An audit | nobody | when a customer we want asks for one, and pays enough |
+| # | Gap | The founder's reason | Who | Until |
+| --- | --- | --- | --- | --- |
+| 1 | No record of what our own team reads in the database | An accountant's first question is who looks at their clients' books | the AI builds, the founder checks what Neon offers | before the pilot |
+| 2 | A restore was never tried at the real host | Losing the data would end us | the founder, on Neon: `product/docs/restore-drill.md` | before the pilot |
+| 3 | No outside person has reviewed the security | A gap in trust that answers and controls can soften | the founder finds them: step 24 | before any real data |
+| 4 | No lawyer has read the notice and the terms | A legal risk. The founder thinks a pilot could run with a draft and a warning. **Our own rule in `../pilot-offer.md` says no real data before a lawyer has read them, and that rule stands** | the founder, with a lawyer | before any real data |
+| 5 | The founder alone approves each deploy | An inner control that a buyer doesn't see | the founder | when there is a second person |
+| 6 | Two-step sign-in at our suppliers, and a look at who has access every three months | *(the AI's)* | the founder | when the accounts are used for real data |
+| 7 | The accountant's contract, signed | *(the AI's)* | the founder | before the first signed month |
+| 8 | An audit | *(the AI's)* | nobody | when a customer we want asks for one, and pays enough |
