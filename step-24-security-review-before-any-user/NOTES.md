@@ -67,7 +67,8 @@ On 2026-12-31 the founder chose the first attack, before the AI said anything ab
 - [ ] Go through lessons 33.8 and 35.8
 - [ ] Approve a staging deploy, then run the red team, about $6
 - [ ] A lawyer reads the privacy notice and the pilot terms
-- [ ] A second AI's review of the code
+- [x] A second AI's review of the code: ChatGPT, 14 findings on 2026-12-31. One led to two fixes (F17, F18), one is for me to decide, the rest needed no change. Each is in section 4 of the review
+- [ ] Decide: does signing a month need a fresh code?
 - [ ] Defence 3
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What you would do differently: next time I would write the threat model first (API, connector, uploads, WhatsApp), and fix each finding with a test or accept it in writing

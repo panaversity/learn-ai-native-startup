@@ -20,7 +20,7 @@ export const TABLES = ["tickets", "outside_claims", "releases", "memory", "candi
   "whatsapp_links", "receipts", "entries", "postings", "open_documents", "bank_lines", "statements", "accounts", "audit", "proposals", "outbox", "questions", "steps", "assignments", "close_schedule", "company_ids", "members", "access_reviews", "access_log", "companies"] as const;
 
 const KEPT_OF_A_CHAT = [
-  "Entries in the books, their receipts and the approval behind each: they are the shop's accounts",
+  "Entries in the books, their receipts, the bills people sent for a payment and the approval behind each: they are the shop's accounts",
   "That something was proposed, decided or refused, by which ID and when, without its content",
   "Usage counts and costs, which hold no words",
   "A lesson that a person approved from several jobs, without names. An owner can ask us to retire it",
@@ -46,9 +46,10 @@ async function begin(db: Db, companyId: string, conversationId: string | null, a
       conversations: await ids(`SELECT DISTINCT conversation_id AS id FROM assignments ${where}`),
       members: conversationId ? [] : await ids("SELECT member_id AS id FROM members WHERE company_id = $1", [companyId]),
       jobs: conversationId ? (process ? [process] : []) : await ids("SELECT job_id AS id FROM jobs WHERE company_id = $1", [companyId]),
-      // A photo stays while an entry in the books rests on it, or another conversation has it too.
+      // A photo stays while an entry in the books rests on it, it is the bill of a payment, or another conversation has it too.
       files: conversationId ? await ids(`SELECT file AS id FROM files f ${where} AND NOT EXISTS (SELECT 1 FROM files o WHERE o.company_id = $1 AND o.file = f.file AND o.conversation_id <> $2)
-        AND NOT EXISTS (SELECT 1 FROM receipts r WHERE r.company_id = $1 AND f.file = 'receipts/' || r.sha256)`) : [],
+        AND NOT EXISTS (SELECT 1 FROM receipts r WHERE r.company_id = $1 AND f.file = 'receipts/' || r.sha256)
+        AND NOT EXISTS (SELECT 1 FROM questions b WHERE b.company_id = $1 AND f.file = 'receipts/' || b.bill)`) : [],
     };
     if (conversationId && !process && !plan.conversations.length && !(await count(q, `proposals ${where}`, both))) throw new NotNow("There is no such conversation");
     const erasureId = `er-${crypto.randomUUID()}`;

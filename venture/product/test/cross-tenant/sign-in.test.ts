@@ -47,7 +47,11 @@ describe("signing in", () => {
     const code = /\b\d{6}\b/.exec(last(email).text)![0];
     expect((await b.form("/sign-in", { email, code: code === "000000" ? "111111" : "000000" })).status).toBe(400);
     expect((await b.form("/sign-in", { email, code }, { origin: "https://evil.example" })).status).toBe(403);
-    expect((await b.form("/sign-in", { email, code })).status).toBe(303);
+    const inside = await b.form("/sign-in", { email, code });
+    expect(inside.status).toBe(303);
+    // No script can read the cookie of a sign-in, it never travels without HTTPS, and another site can't send it with a form.
+    const cookie = inside.headers.getSetCookie().find((c) => c.includes("session_token="))!;
+    for (const flag of [/^__Secure-/, /; *httponly/i, /; *secure/i, /; *samesite=(lax|strict)/i]) expect(cookie).toMatch(flag);
     expect((await browser().form("/sign-in", { email, code })).status).toBe(400);
   });
 

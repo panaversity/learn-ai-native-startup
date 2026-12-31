@@ -1,4 +1,5 @@
 // Why: receipts are evidence, so each is kept as it came, under its own company's key.
+import { logFailure } from "./log.ts";
 import { database } from "./db.ts";
 
 export type ReceiptFile = { mimeType: string; bytes: Uint8Array };
@@ -26,12 +27,17 @@ export async function keepReceipt(env: Env, companyId: string, conversationId: s
   return sha256;
 }
 
-/** The photo as it came, for a person of this shop. Nothing in it can run. */
+/** The photo as it came, for a person of this shop. Nothing in it can run. If its bytes no longer fit its fingerprint, it isn't the proof that somebody signed for, and nobody sees it. */
 export async function readReceipt(env: Env, companyId: string, sha256: string): Promise<Response | null> {
   const file = await env.RECEIPTS.get(keyFor(companyId, sha256));
   const type = file?.httpMetadata?.contentType ?? "";
   if (!file || !STARTS[type]) return null;
-  return new Response(file.body, { headers: { "content-type": type, "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "no-store", "referrer-policy": "same-origin" } });
+  const bytes = await file.arrayBuffer();
+  if (Buffer.from(await crypto.subtle.digest("SHA-256", bytes)).toString("hex") !== sha256) {
+    logFailure("a stored photo no longer fits its fingerprint", new Error());
+    return null;
+  }
+  return new Response(bytes, { headers: { "content-type": type, "content-security-policy": "default-src 'none'; sandbox", "x-content-type-options": "nosniff", "cache-control": "no-store", "referrer-policy": "same-origin" } });
 }
 
 export async function hasReceipt(bucket: R2Bucket, companyId: string, sha256: string): Promise<boolean> {

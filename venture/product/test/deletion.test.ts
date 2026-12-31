@@ -8,6 +8,7 @@ import { database } from "../src/db.ts";
 import { erase, NotNow, type Remote, TABLES } from "../src/deletion/records.ts";
 import { eraseStores } from "../src/deletion/stores.ts";
 import { signLink } from "../src/links.ts";
+import { keepReceipt, readReceipt } from "../src/receipts.ts";
 import { hide } from "../src/privacy/privacy.ts";
 import { signOps } from "../src/ops.ts";
 import { draftsOf } from "../src/screens/drafts.ts";
@@ -161,6 +162,15 @@ describe("deleting one conversation", () => {
     expect(await dump(companyId, "other")).toContain("Keep me");
   });
 
+  it("a photo that is the bill of a payment stays, though it came in this chat. Another one goes", async () => {
+    const { companyId } = await busy();
+    const [bill, loose] = [await keepReceipt(env, companyId, "chat", photo(8)), await keepReceipt(env, companyId, "chat", photo(9))];
+    await owner().tx(companyId, (q) => q("INSERT INTO questions (company_id, question_id, conversation_id, subject, question, status, answer, bill) VALUES ($1, 'q-bill', 'process:x', 'l1', 'What did this payment buy?', 'answered', 'I sent the bill', $2)", [companyId, bill]));
+    await erase(owner(), remote, companyId, "chat", "member");
+    expect(await files(companyId)).toContain(`company/${companyId}/receipts/${bill}`);
+    expect(await files(companyId)).not.toContain(`company/${companyId}/receipts/${loose}`);
+  });
+
   it("isn't done while something in it waits for a decision", async () => {
     const { companyId } = await busy();
     await owner().tx(companyId, (q) => q("UPDATE proposals SET status = 'PENDING' WHERE company_id = $1", [companyId]));
@@ -209,5 +219,15 @@ describe("who can delete", () => {
     expect((await call({ companyId: b.companyId, erasureId: "er-a", step: "erase" })).status).toBe(404);
     expect((await call({ companyId: a.companyId, erasureId: "er-a", step: "erase" })).status).toBe(200);
     expect(await files(b.companyId)).toHaveLength(1);
+  });
+});
+
+describe("a photo is evidence", () => {
+  it("one whose bytes no longer fit its fingerprint isn't shown", async () => {
+    const { companyId } = await seed(demoShop());
+    const id = await keepReceipt(env, companyId, "chat", photo(1));
+    expect((await readReceipt(env, companyId, id))?.status).toBe(200);
+    await env.RECEIPTS.put(`company/${companyId}/receipts/${id}`, photo(2).bytes, { httpMetadata: { contentType: "image/png" } });
+    expect(await readReceipt(env, companyId, id)).toBeNull();
   });
 });

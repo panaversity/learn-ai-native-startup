@@ -17,7 +17,7 @@ There is no button for it yet. A person here runs a script, so a stolen session 
 | Command | `npm run delete:conversation -- --company <ID> --conversation <ID> --asked-by member` | `npm run delete:company -- --company <ID> --asked-by owner --handed-over` |
 | Before | nothing in it may wait for a decision | the shop has its copy: `npm run export:company -- --company <ID> --to <folder>` |
 | Goes | messages, answers, tool results, notes, photos no entry rests on, the worker's memory of it, expenses that were never booked | everything, sign-ins too, except for people who are in another shop |
-| Stays | entries in the books, their receipts and approvals, and that something was decided, without its words | the record of the deletion |
+| Stays | entries in the books, their receipts, the bills sent for a payment, the approvals, and that something was decided, without its words | the record of the deletion |
 
 1. The plan is written in `erasures`: which conversations, processes and files. Only the tables' owner can write one, and the Worker deletes nothing without one. So neither the ops key nor the Worker's login is enough.
 2. New work for the shop stops.

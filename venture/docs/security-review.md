@@ -68,6 +68,8 @@ Line numbers are those of commit `1f7300b`, before the fixes. "How we know" name
 | F4 | Medium | `src/channels/whatsapp.ts:15` | A number moves to a new owner. An old signed message, sent again, is obeyed as theirs, or its STOP cuts them off | Messages written before the number was linked are ignored | `F4` |
 | F5 | Medium | `src/channels/send.ts:63`, `src/auth.ts:68` | Pay a shop one cent with a link as the reference, or name a shop "Your account is locked, see evil.example". The victim gets that link from us | Every link but our own is made impossible to tap. Twenty open invitations at most | `F5`, two tests. The limit on invitations has none |
 | F6 | Medium | `src/channels/whatsapp.ts`, `src/events.ts` | Strangers send huge bodies, which we held in memory before checking who they are | At most 3 MB, or 10 MB for a receipt photo, counted while reading | `F6` |
+| F17 | Medium | `src/deletion/records.ts` | Found on 2026-12-31, while checking the second AI's review. A chat was erased, and with it the photo of a bill sent from that chat. The accountant had relied on it, and the proof was gone | A photo that is the bill of a payment stays, as the photo of an expense did already | `test/deletion.test.ts` |
+| F18 | Low | `src/receipts.ts` | From the second AI's review (H1). If a stored photo were ever changed behind our back, we would show the new one as the proof | The bytes are checked against their fingerprint before anybody sees them. If they don't fit, nobody sees them, and it is logged | `test/deletion.test.ts` |
 | F12 | Low | `src/receipts.ts:4` | A web page called `receipt.png` is kept as a photo | We look at how the file begins | `F12` |
 | F14 | Low | `src/tools/closing.ts:47`, `src/tools/reading.ts:60` | Two tools gave a model outside words without saying that they are data | They are marked like the others | `hidden-instructions.test.ts` |
 
@@ -120,6 +122,29 @@ The AI proposes these. **They count only when the founder has confirmed them.** 
 | *Nobody yet* | | | |
 
 **To read, in this order:** `src/tenant.ts`, `src/auth.ts`, `src/links.ts` and `src/crypto.ts`, `src/app-rights.ts` with `src/confirm.ts` and `src/screens/ticket.ts`, `src/channels/whatsapp.ts` with `link.ts`, `src/receipts.ts` with `src/upload-page.ts`, `src/records-page.ts` with `src/import/records.ts`, `migrations/`.
+
+### The second AI's review
+
+On 2026-12-31 the founder gave ten files to ChatGPT (`tenant`, `auth`, `links`, `crypto`, `db`, `receipts`, `upload-page`, `bills`, `channels/whatsapp`, `dsor/door`) without our own findings or grades. It wrote 14 findings: 2 high, 5 medium and 7 low. Claude checked each against the code.
+
+| Its finding | What the code says | Result |
+| --- | --- | --- |
+| H1 A stored photo isn't checked when it is read | True. Nothing of ours changes a photo, so low and not high | Fixed: **F18.** Looking at it led to **F17** |
+| H2 A stolen sign-in of the accountant can sign | True, and it says itself that no app or key can approve. A sign-in lasts 7 days. The cookie can't be read by a script, needs HTTPS and isn't sent with another site's form, which now has a test | **Open:** the founder decides whether signing needs a fresh code |
+| M1 The upload link travels to other sites | No. Every page of ours sends `same-origin`. The link also needs that person's own sign-in | No change |
+| M2 Anybody who may see bills sees every bill's photo of the shop | True, and meant: the page lists them all to the same people. The walls keep other shops out | No change |
+| M3 The same WhatsApp message, twice at once | Both may start. The worker takes a message ID once, an answer is taken only while the question waits, and an expense has its own key | No change; `closebook.test.ts` tests the first |
+| M4 The upload is allowed through a function called `read` | The check is the right one, and `answerQuestion` checks again | No change |
+| M5 The lookup by phone number runs without a shop | The rule shows only the one row whose number Meta signed (`migrations/003`) | No change |
+| L1 Apps may register without a limit of their own | True. Rows can pile up, and each is worth nothing. A limit by address would shut out Claude and ChatGPT, whose servers register for many people | Stays A2. Old, unused ones should be cleaned up one day |
+| L2 The answer to a disconnected app | It is the library's own "sign in" answer, which an app needs to connect again. A plain 403 would break that | No change |
+| L3 The rule about the key's length may be logged | Our log, and no secret in it | No change |
+| L4 The photo's type is what the sender said | It must fit how the file begins, and nothing in it can run | No change |
+| L5 `receiveLines` trusts its caller | Its only caller is the bank feed, after the signature is checked (`src/events.ts`) | No change |
+| L6 The month in a title | `page` escapes titles, and the month must look like one | No change |
+| L7 The length of the verify token | Somebody could learn how long it is, and not what it says | No change |
+
+It couldn't see the walls in the database, the closing process or the worker, and said so. This doesn't replace a person who knows security.
 
 ## 5. Red team
 
