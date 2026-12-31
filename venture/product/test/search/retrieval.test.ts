@@ -1,6 +1,6 @@
 // Why: the question set, on every push, with the recorded numbers of a real embedder. Fewer right passages, or more
 // answers where the documents say nothing, fail the build. The founder kept both targets on 2026-12-31.
-// The founder's own questions are measured and printed, and don't fail the build yet: see "Open" in step 32's notes.
+// The founder's own questions are measured and printed, and don't fail the build: they miss the targets, a known gap in step 32's notes.
 import { env } from "cloudflare:workers";
 import { afterAll, beforeAll, expect, it } from "vitest";
 import { seam } from "../../src/search/embed.ts";

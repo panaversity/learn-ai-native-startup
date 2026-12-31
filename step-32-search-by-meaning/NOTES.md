@@ -43,7 +43,7 @@ The founder wrote twelve in Roman Urdu: eight that the papers answer and four th
 - **Roman Urdu is the weak spot.** The same question in English finds its passage every time. So the tool now asks the model to search in English too.
 - **No closeness reaches both targets.** "Will the shop pay the insurance premium for the van?" stands at 0.61 beside the rule on the van's fuel. It is near, and no answer. Only a reader can tell, so the model that reads the passage is the second check. That isn't measured: it needs a key.
 - **A second model that sorts the passages was tried** (bge-reranker-base, on this computer, not kept). It lost most right answers: 7 of 19 found at its lowest setting.
-- These twelve are printed by the test and don't fail the build until the closeness is decided. The build still checks the AI's 31.
+- These twelve are printed by the test and don't fail the build: at 0.50 they miss both targets, and the AI's 31 reach them. So the build guards only the AI's 31, and the founder's twelve are a known gap.
 
 **What surprised us:** an index over the vectors would make the search wrong, not only faster. It looks at all shops' passages first, and the wall takes them away after, so ours could be missed. One shop has a few hundred passages, so all are compared.
 
@@ -52,7 +52,7 @@ The founder wrote twelve in Roman Urdu: eight that the papers answer and four th
 ## Known gaps
 
 - **Only plain text.** No PDF, Word or photo.
-- The free demo has no embedder, and searches by words.
+- The free demo searches by words. Since 2026-12-31 `npm run demo -- --meaning` brings the embedder's smaller copy, with a stand-in for pgvector. So the screenshots show our search, and neither Workers AI nor Neon.
 - The two search faces weren't tried by a real model: the tool's own eval needs a key.
 - The lessons and Neon's page weren't read: those sites can't be opened from the AI's computer.
 
@@ -69,8 +69,9 @@ The founder wrote twelve in Roman Urdu: eight that the papers answer and four th
 
 - [x] **Write questions of my own:** twelve, on 2026-12-31. The AI recorded their numbers
 - [x] Keep the two targets: 90% and 80%, 2026-12-31
-- [ ] **Set the closeness.** I chose more silence, 0.55, on 2026-12-31. The AI hasn't set it: with my own questions it misses both targets, and the AI had told me a smaller loss than there is. I choose again with the table above
-- [ ] After staging: three questions in Claude and ChatGPT, and `claude.png` and `chatgpt.png` in this folder
+- [x] Set the closeness: 0.50, 2026-12-31. I first chose 0.55, for more silence. The AI had told me a smaller loss than there is, so I chose again with the table above
+- [ ] Measure whether the model says "the documents don't answer this" when it gets a near passage. Needs a key
+- [ ] With the demo and `--meaning`, instead of staging: three questions in Claude and ChatGPT, and `claude.png` and `chatgpt.png` in this folder
 - [ ] Record the numbers again with Workers AI
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What I would do differently: first the question set, then the embedder and the splitting, and only then the threshold

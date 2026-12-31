@@ -39,7 +39,7 @@ async function signIn(go: Go, email: string, letter: NextLetter) {
   must(`${email} signs in`, (await go("/sign-in", { email, code })).text.includes(`Signed in as ${email}`));
 }
 
-export async function fillShop(base: string, letter: NextLetter, start = true): Promise<void> {
+export async function fillShop(base: string, letter: NextLetter, start = true, papers = false): Promise<void> {
   const [olive, rae] = [browser(base), browser(base)];
   await signIn(olive, OLIVE, letter);
   let home = (await olive("/")).text;
@@ -47,6 +47,12 @@ export async function fillShop(base: string, letter: NextLetter, start = true): 
     must("the shop", !home.includes(`Open ${SHOP}`)); // it exists, and another one is open
     home = (await olive("/company", { name: SHOP, currency: "USD" })).text;
     must("the shop", home.includes(SHOP));
+  }
+  if (papers) for (const name of ["expense-policy", "supplier-notes", "accountant-letter"]) {
+    const paper = new FormData();
+    paper.set("name", name);
+    paper.set("text", readFileSync(`evals/retrieval/harbour/${name}.md`, "utf8"));
+    must(`the paper ${name}`, (await olive("/documents", paper)).status === 200);
   }
   if (home.includes(RAE)) return; // filled the last time
   must("the invitation", (await olive("/invite", { email: RAE, role: "reviewer" })).status === 200);

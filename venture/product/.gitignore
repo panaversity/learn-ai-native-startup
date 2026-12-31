@@ -10,3 +10,4 @@ evals/connector/results.json
 evals/lessons/.gate.json
 evals/lessons/results.json
 evals/lessons/.cases/
+.models/
