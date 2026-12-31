@@ -2,7 +2,7 @@
 
 **Done when:** a person starts a close from their AI app and gets a handle at once, hears when they must do something, and a month is signed only after they confirm it, while nobody outside the shop can see or steer any of it.
 
-**Status on 2026-12-31:** built and tested on this computer, with a made-up shop and test clients. The founder decided that months are signed only on our page. The founder ran it in Claude and ChatGPT the same day. **Not yet:** the tag.
+**Status on 2026-12-31:** built and tested on this computer, with a made-up shop and test clients. The founder decided that months are signed only on our page. The founder ran it in Claude and ChatGPT the same day. The step's list is done.
 
 ## What was built, in `venture/product/`
 
@@ -75,7 +75,7 @@ On 2026-12-31 the founder connected both to the demo, as the made-up owner.
 - It also warned her, before that, that two card sales weren't among the entries.
 - **The owner can't sign, seen by accident** ([chatgpt-owner-refused.png](chatgpt-owner-refused.png)). ChatGPT was still connected as the owner when it was told to approve. It was refused, and said that only the accountant can.
 - **ChatGPT needed the code** ([chatgpt-code.png](chatgpt-code.png)), as the table below expected. We sent it by email, and nothing was signed until then.
-- **With the code, ChatGPT still didn't sign** ([chatgpt-not-signed.png](chatgpt-not-signed.png), the code blacked out). It said that "a security check" blocked the request. Whether that was ChatGPT's own check or our refusal isn't known yet. It told the accountant truthfully that the month isn't signed.
+- **With the code, ChatGPT still didn't sign** ([chatgpt-not-signed.png](chatgpt-not-signed.png), the code blacked out). It said that "a security check" blocked the request. **The block was on ChatGPT's side:** our log shows one `approve_close` call from ChatGPT, the one that asked for the code, and no second one with it. Claude's two calls, the question and the answer, are both there. ChatGPT doesn't say why. A likely reason is its rule against apps that collect one-time codes. It told the accountant truthfully that the month isn't signed.
 - **The accountant then signed on our page** ([our-page-signed.png](our-page-signed.png)), which is the only way in the product.
 
 ## Which fallback each app needs
@@ -101,17 +101,17 @@ From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/c
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 9 | Two real runs, eleven deliberate breaks, one of which led to a better test |
-| Completeness | 8 | Run by the founder in Claude and ChatGPT. No webhook, and the code didn't work in ChatGPT |
-| Founder's judgment | 5 | The founder decided where a month is signed, and it changed the product. The lists are still the AI's |
+| Completeness | 8 | Run by the founder in Claude and ChatGPT. No webhook, and ChatGPT doesn't pass a code on |
+| Founder's judgment | 5 | The founder decided where a month is signed, and it changed the product. The AI drafted the lists, and the founder kept the moments |
 
 ## Open, and only the founder can do it
 
-- [ ] Read `docs/long-work.md`. Is there a moment a customer must hear about that isn't there? An action that must ask first?
+- [x] Which moments a person hears about: the founder kept the three, on 2026-12-31. A message goes out only when somebody has to do something
 - [x] Decide: is a code by email good enough for signing, or only our page? **Only our page**, on 2026-12-31. The chat only starts the process
 - [x] `claude.png` and `chatgpt.png`, with the free demo: a close started in one, and followed in the other
 - [x] A confirmation asked before signing: a question in Claude, a code by email in ChatGPT
 - [x] Sign the month on our page
-- [ ] Find out who refused the code in ChatGPT
+- [x] Find out who refused the code in ChatGPT: the call never reached us
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What you would do differently: next time I would start long work, such as a close of 20 minutes, as a task and return the handle at once, instead of keeping a tool call open. Signing would be on our page and not in the chat
 

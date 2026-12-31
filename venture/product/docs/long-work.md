@@ -2,7 +2,7 @@
 
 What a person can start from their AI app, what they hear while it runs, and what needs their yes.
 
-**Drafted by the AI on 2026-12-23.** The step asks the founder to write these lists. Change what you disagree with.
+**Drafted by the AI on 2026-12-23.** On 2026-12-31 the founder kept the list of moments, and decided that months are signed only on our page.
 
 ## Which tools start long work
 
@@ -60,7 +60,7 @@ The confirmation below stays built and tested, because the step asks for it. It 
 
 **The seal** (`requestState`) is signed by us. It names the company, the person, the tool, the exact arguments, the exact entries and a time: at most 20 minutes. Changing any of them makes it worthless. It isn't secret, and holds nothing private.
 
-**Without elicitation**, `approve_close` sends the person a code by email, and gives the app the seal. The person types the code in the chat, and the app calls again with both. The code isn't in our answer, so a model can't confirm by itself.
+**Without elicitation**, `approve_close` sends the person a code by email, and gives the app the seal. The person types the code in the chat, and the app calls again with both. The code isn't in our answer, so a model can't confirm by itself. **ChatGPT doesn't pass the code on:** on 2026-12-31 it asked for it, got it, and never sent it to us. So there an accountant can only sign on our page or on the screen.
 
 A month too long to show whole can only be signed on our page. So can any month, in an app that the accountant didn't let sign: `approve_close` then answers with the link.
 
