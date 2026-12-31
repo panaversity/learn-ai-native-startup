@@ -34,7 +34,7 @@ Printed by `npm run delete:company` against a local server and Postgres on 2026-
 
 - **Backups:** a restored database brings deleted rows back. The deletions must be run again, from the records kept outside.
 - **The shop's copy has no photos.**
-- **A shop that has left isn't deleted by itself after 90 days.** A person must run the script, and nothing reminds them.
+- **The books of a shop that has left aren't deleted by themselves after 90 days.** `npm run leave:company -- --overdue` names the shop, and nothing reminds a person to run it.
 - **AI Gateway's counts** must be deleted by hand.
 - **The lessons weren't read:** the site can't be opened from the AI's computer.
 
@@ -50,8 +50,8 @@ Printed by `npm run delete:company` against a local server and Postgres on 2026-
 ## Open, and only the founder can do it
 
 - [x] **Decide how long each kind of record is kept:** 2026-12-31, the table in `deletion.md`
-- [ ] Ask a lawyer and the accountant about these periods
-- [ ] Say how soon a deletion is done after somebody asks
+- [ ] Ask a lawyer and the accountant about these periods: whose duty is it to keep books for years, and may we keep them for 90 days when the owner says no?
+- [x] Say how soon a deletion is done after somebody asks: 30 days for chats, feedback and the access log, 90 for the books, 2026-12-31. `npm run leave:company`
 - [ ] Answer the security reviewer's questions of instruction 6 yourself
 - [ ] Run a deletion on a Neon branch from staging, once there is one
 - [ ] The ten practice questions, without AI: score and missed domains

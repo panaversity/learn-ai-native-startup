@@ -49,7 +49,7 @@ describe("the sandbox", () => {
   it("each table is emptied by the reset, or kept on purpose", async () => {
     const [f] = await owner("", "SELECT prosrc FROM pg_proc WHERE proname = 'reset_sandbox'");
     const left = TABLES.filter((t) => !new RegExp(`'${t}'`).test(String(f!.prosrc)));
-    expect(left.toSorted()).toEqual(["access_log", "access_reviews", "api_keys", "app_rights", "charges", "close_schedule", "companies", "company_ids", "company_skills", "connect_rules", "connections", "members", "subscriptions", "tickets", "webhooks", "whatsapp_links", "workers"]);
+    expect(left.toSorted()).toEqual(["access_log", "access_reviews", "api_keys", "app_rights", "charges", "close_schedule", "companies", "company_ids", "company_skills", "connect_rules", "connections", "left_shops", "members", "subscriptions", "tickets", "webhooks", "whatsapp_links", "workers"]);
   });
 
   it("the made-up month adds up", () => {

@@ -42,7 +42,7 @@ We don't sell your data. We don't use one shop's records for another.
 ## Your choices
 
 - See and correct what we have, or ask for a copy.
-- Ask for deletion: write to [address]. Today we do this by hand, within [30] days. What the law makes us keep stays, and we say what that is.
+- Ask for deletion: write to [address]. Today we do this by hand. Your chats, feedback and access log are deleted within 30 days, also if you stop using CloseBook. **Your books, bills and approvals are kept apart for 90 days after you leave, as evidence if there is a dispute, even if you ask us to delete them. Then we delete them too.** [A lawyer checks whether we may keep them against your wish, and whether the law makes us keep them for longer.] Take your copy before you leave: the law may ask you to keep your own records for years.
 - Unlink a number, disconnect an AI app, or sign out everywhere, on your home page.
 - Complain to [the data protection authority].
 

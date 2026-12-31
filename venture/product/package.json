@@ -17,6 +17,7 @@
     "routing": "node --env-file-if-exists=.dev.vars scripts/routing-report.ts",
     "delete:conversation": "node --env-file-if-exists=.dev.vars scripts/delete-conversation.ts",
     "delete:company": "node --env-file-if-exists=.dev.vars scripts/delete-company.ts",
+    "leave:company": "node --env-file-if-exists=.dev.vars scripts/leave-company.ts",
     "export:company": "node --env-file-if-exists=.dev.vars scripts/export-company.ts",
     "retention": "node scripts/retention.ts",
     "expire:conversations": "node --env-file-if-exists=.dev.vars scripts/expire-conversations.ts",

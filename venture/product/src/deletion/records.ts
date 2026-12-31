@@ -16,7 +16,7 @@ export const ERASED = "[erased]";
 const LIVE = "('PENDING', 'APPROVED', 'EXECUTING', 'OUTCOME_UNKNOWN')";
 
 /** Every table with a shop's rows, in the order they can go. A test compares it with the database. */
-export const TABLES = ["tickets", "outside_claims", "releases", "memory", "candidates", "dreams", "experience", "company_skills", "connect_rules", "charges", "subscriptions", "webhook_messages", "webhooks", "api_keys", "workers", "connections", "files", "placeholders", "passages", "documents", "feedback", "usage", "app_rights", "member_events", "case_records", "jobs", "matters", "events_out", "events_in",
+export const TABLES = ["left_shops", "tickets", "outside_claims", "releases", "memory", "candidates", "dreams", "experience", "company_skills", "connect_rules", "charges", "subscriptions", "webhook_messages", "webhooks", "api_keys", "workers", "connections", "files", "placeholders", "passages", "documents", "feedback", "usage", "app_rights", "member_events", "case_records", "jobs", "matters", "events_out", "events_in",
   "whatsapp_links", "receipts", "entries", "postings", "open_documents", "bank_lines", "statements", "accounts", "audit", "proposals", "outbox", "questions", "steps", "assignments", "close_schedule", "company_ids", "members", "access_reviews", "access_log", "companies"] as const;
 
 const KEPT_OF_A_CHAT = [
@@ -96,17 +96,21 @@ async function eraseWords(q: Query, companyId: string, conversationId: string, e
   return lines;
 }
 
-async function eraseShop(q: Query, companyId: string): Promise<Line[]> {
-  const lines: Line[] = [];
+/** Nobody can sign in to the shop after this. Says how many people were in no other shop. */
+export async function erasePeople(q: Query, companyId: string): Promise<number> {
   // Somebody who is in no other shop goes too, with their sign-ins and their apps' tokens. An accountant of two shops stays.
   const only = `auth."user" u WHERE EXISTS (SELECT 1 FROM auth."member" m WHERE m."userId" = u.id AND m."organizationId" = $1) AND NOT EXISTS (SELECT 1 FROM auth."member" m WHERE m."userId" = u.id AND m."organizationId" <> $1)`;
   const people = (await q<{ id: string; email: string }>(`SELECT id, email FROM ${only}`, [companyId]));
-  lines.push({ store: "Sign-in: people in no other shop", found: people.length, left: 0 });
   await q(`DELETE FROM auth."verification" WHERE EXISTS (SELECT 1 FROM unnest($1::text[]) e WHERE position(lower(e) IN lower(identifier)) > 0)`, [people.map((p) => p.email)]);
   for (const t of ["oauthAccessToken", "oauthRefreshToken", "oauthConsent"]) await q(`DELETE FROM auth."${t}" WHERE "referenceId" = $1`, [companyId]);
   await q(`UPDATE auth."session" SET "activeOrganizationId" = NULL WHERE "activeOrganizationId" = $1`, [companyId]);
   await q(`DELETE FROM auth."organization" WHERE id = $1`, [companyId]);
   await q(`DELETE FROM auth."user" WHERE id = ANY($1)`, [people.map((p) => p.id)]);
+  return people.length;
+}
+
+async function eraseShop(q: Query, companyId: string): Promise<Line[]> {
+  const lines: Line[] = [{ store: "Sign-in: people in no other shop", found: await erasePeople(q, companyId), left: 0 }];
   for (const t of TABLES) {
     lines.push({ store: `Postgres: ${t}`, found: await count(q, `${t} WHERE company_id = $1`, [companyId]), left: 0 });
     await q(`DELETE FROM ${t} WHERE company_id = $1`, [companyId]);

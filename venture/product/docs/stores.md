@@ -39,6 +39,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `access_log` | Who got in, who changed what somebody may do, and what we did: IDs, times, and no name. The rows of `all` are ours, for every shop | shop, or when the period the founder set is over |
 | `access_reviews` | Which list of people and roles an owner confirmed, for which month | shop |
 | `retention` | How long each kind of data is kept. The same for every shop, and no shop's data | not at all: written only by the tables' owner |
+| `left_shops` | That a shop left, when, and until when its books are kept | with the books |
 | `erasures` | What was deleted, where, when and at whose request. No words | stays |
 | schema `auth`: users, sessions, shops, invitations, apps and their tokens, a company's own identity provider | Sign-in. Another login than the Worker's own, and neither can read the other's | shop. A person who is in another shop too stays |
 

@@ -36,7 +36,7 @@ As in the [privacy notice](privacy-notice.md). It covers only the month you agre
 
 ## Stopping
 
-Either of us may stop at any time, by email. You get a copy of your books, and we delete the rest within [30] days, except what the law makes us keep. We may also pause CloseBook at once if we see a fault or a risk to your data, and we tell you why.
+Either of us may stop at any time, by email. You get a copy of your books. We delete your chats, feedback and access log within 30 days, and your books, bills and approvals 90 days after you leave, as in the privacy notice. We may also pause CloseBook at once if we see a fault or a risk to your data, and we tell you why.
 
 ## If something goes wrong
 

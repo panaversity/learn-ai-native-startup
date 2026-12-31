@@ -8,6 +8,13 @@ What we can delete, how we show it, and what we can't. Every place the data is: 
 - **The whole shop:** an owner, signed in to the address we know. With two owners, both must agree.
 - **What we promise about time:** *(open: the founder and a lawyer. The draft privacy notice may not promise less than the law does where the shop is)*
 
+**When a shop leaves, two things happen (the founder, 2026-12-31):**
+
+1. Within 30 days of asking: `npm run leave:company -- --company <ID> --asked-by owner --handed-over`. Its chats, feedback, access log, sign-ins, apps, numbers and keys go. Nobody can open it any more. The words people wrote in a chat go from the proposals too.
+2. Its books, bills, approvals and closes stay apart for 90 days, as evidence if there is a dispute, **also when the owner asks us to delete them.** Then `npm run leave:company -- --overdue` names the shop, and with `--delete` the rest goes. A person must run it, and nothing reminds them yet. An accountant's unfinished draft of a review goes then as well.
+
+`delete:company` deletes everything at once. It is for made-up shops, and for a lawyer's or a court's order.
+
 There is no button for it yet. A person here runs a script, so a stolen session can't delete a shop.
 
 ## What we do
@@ -44,7 +51,7 @@ What goes by itself leaves a line in the shop's access log: which kind, how many
 | `feedback` | What people told us | by itself | **90 days** |
 | `access_log` | Who got in, and what changed | by itself | **1 year** |
 | `sign_ins` | Ended sessions with their internet addresses, and unused codes | by itself, once a day | **30 days** |
-| Books, receipts, approvals, the audit, case files | **Never by date** | with the shop | The law says who keeps them, and for how long. After a shop leaves: **90 days** from the day it has its copy (the founder, 2026-12-31), until a lawyer and the accountant say what the law asks. Nothing counts these days yet: a person must run `delete:company` |
+| Books, receipts, approvals, the audit, case files | **Never by date** | with the shop | The law says who keeps them, and for how long. After a shop leaves: **90 days** from the day it has its copy (the founder, 2026-12-31), until a lawyer and the accountant say what the law asks. `leave:company` counts the days |
 | Usage | Never by date | with the shop | until an invoice can't be questioned any more |
 
 Change one with `npm run retention -- --class feedback --days 365`. At least 30 days, and `--days never` stops it. It needs the tables' owner's login, and the decision shows in every owner's access log. **What has gone can't come back.**

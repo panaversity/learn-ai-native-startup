@@ -6,6 +6,7 @@ import { conversationName } from "../src/conversations.ts";
 import { coordinator } from "../src/coordinator.ts";
 import { database } from "../src/db.ts";
 import { erase, NotNow, type Remote, TABLES } from "../src/deletion/records.ts";
+import { KEPT, leave, overdue } from "../src/deletion/leaving.ts";
 import { eraseStores } from "../src/deletion/stores.ts";
 import { signLink } from "../src/links.ts";
 import { keepReceipt, readReceipt } from "../src/receipts.ts";
@@ -134,6 +135,43 @@ describe("deleting a shop", () => {
     await owner().tx(companyId, (q) => q("UPDATE proposals SET status = 'OUTCOME_UNKNOWN' WHERE company_id = $1", [companyId]));
     await expect(erase(owner(), remote, companyId, null, "owner")).rejects.toThrow(NotNow);
     expect(await rows(companyId, "SELECT 1 FROM erasures")).toEqual([]);
+  });
+});
+
+describe("a shop that leaves", () => {
+  it("loses its chats and every way in now, keeps its books for 90 days, and then goes too", async () => {
+    const [gone, stays] = [await busy(), await busy()];
+    const books = () => rows(gone.companyId, "SELECT * FROM entries JOIN receipts USING (company_id, idempotency_key)");
+    const [before, neighbour] = [await books(), await everything(stays.companyId)];
+    expect(before).toHaveLength(1);
+    const out = await leave(owner(), remote, gone.companyId, "owner");
+    expect(out).toMatchObject({ conversations: 1, left: [] });
+    expect(Math.round((out.booksUntil.getTime() - Date.now()) / 86_400_000)).toBe(90);
+
+    expect(await dump(gone.companyId, "chat")).not.toContain(CANARY);
+    const now = await everything(gone.companyId);
+    expect(Object.entries(now).filter(([t, text]) => text !== "[]" && !(KEPT as readonly string[]).includes(t))).toEqual([]);
+    expect(await books()).toEqual(before);
+    expect(await files(gone.companyId)).toHaveLength(1); // the bill of that entry
+    expect((await gone.olive.get("/api/v1/me")).status).not.toBe(200);
+    expect(await everything(stays.companyId)).toEqual(neighbour);
+
+    // Asked twice, the days still count from the first time.
+    expect((await leave(owner(), remote, gone.companyId, "owner")).booksUntil).toEqual(out.booksUntil);
+    expect(await overdue(owner())).not.toContain(gone.companyId);
+    await owner().tx(gone.companyId, (q) => q("UPDATE left_shops SET books_until = now() - interval '1 minute' WHERE company_id = $1", [gone.companyId]));
+    expect(await overdue(owner())).toContain(gone.companyId);
+    expect((await erase(owner(), remote, gone.companyId, null, "us")).done).toBe(true);
+    expect(Object.values(await everything(gone.companyId)).every((t) => t === "[]")).toBe(true);
+    expect(await files(gone.companyId)).toEqual([]);
+  });
+
+  it("waits while something is undecided, and touches nothing", async () => {
+    const { companyId } = await busy();
+    await owner().tx(companyId, (q) => q("UPDATE proposals SET status = 'PENDING' WHERE company_id = $1", [companyId]));
+    const before = await everything(companyId);
+    await expect(leave(owner(), remote, companyId, "owner")).rejects.toThrow(/Settle it first/);
+    expect(await everything(companyId)).toEqual(before);
   });
 });
 
