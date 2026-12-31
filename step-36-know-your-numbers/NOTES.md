@@ -40,10 +40,12 @@ It reads one shop at a time with the Worker's own login, under row-level securit
 - [ ] CAC from your own hours of outreach. A guess is in: 5 hours at PKR 3,000
 - [x] The number the founder trusts least: the accountant's minutes, and then the fee an hour. Both were guesses, and now come from the accountant
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports, without looking at the answers first. Domains of misses: none
-- [ ] What you would do differently
+- [x] What the founder would do differently: "First get the accountant's fee, and time the checking with a clock. Then build the contribution statement."
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*As the founder sent it in Roman Urdu on 2026-12-31. Translated by the AI.*
+
+- What I learned: sitting with the accountant, that they take PKR 1,500 an hour and the checking takes about 40 minutes. That leaves 65% of PKR 5,000. At 1.5 hours I have to raise the price, and at 2 hours I have to stop.
+- What was hard and how I got past it: the difference between Contribution I and II, and that checking is the biggest cost. When I made the table for 40 minutes, 1.5 hours and 2 hours, I saw where the margin falls.
+- What I will learn next on my own: to time the first real review with a clock, and to reconcile with the real bills (Cloudflare, Neon, AI), and explain a difference over 5%.
