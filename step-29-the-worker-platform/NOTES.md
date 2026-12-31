@@ -48,6 +48,7 @@ Four weeks from 2026-10-05, on the fifty made-up jobs of `scripts/made-up-jobs.t
 - [x] Which model may see which data: the founder's rule is in the policy, 2026-12-31
 - [x] What may be done from ChatGPT and WhatsApp: send as well as look, 2026-12-31
 - [ ] Read the terms of Anthropic, OpenAI and Meta: training, and how long data is kept
+- [x] Who may open a shop in the pilot: only people we invited, 2026-12-31
 - [ ] Choose the open-weight candidate, set the bar, run the trial, decide
 - [ ] Accept or overrule the refused routing change
 - [x] Set the two budgets: $5 for a shop and $25 for all, 2026-12-31. Rupees at the rate in `venture/docs/first-price.md`

@@ -11,6 +11,7 @@ import type { Pool } from "pg";
 import { PatientPool } from "./db.ts";
 import { mail } from "./email.ts";
 import { withoutLinks } from "./no-links.ts";
+import { mayOpenShops } from "./openers.ts";
 
 const ac = createAccessControl({ organization: ["update"], member: ["create", "update", "delete"], invitation: ["create", "cancel"] } as const);
 const roles = {
@@ -69,6 +70,7 @@ export function authOptions(env: Env, pool: Pool) {
       }),
       organization({
         ac, roles, creatorRole: "owner",
+        allowUserToCreateOrganization: (user) => mayOpenShops(env, user), // here, so that no way in goes around it
         organizationLimit: 5, invitationLimit: 20,
         disableOrganizationDeletion: true, // step 30 builds deletion, across every store
         requireEmailVerificationOnInvitation: true,

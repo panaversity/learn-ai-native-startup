@@ -31,7 +31,7 @@ async function open(email: string, shop: string) {
   process.stdout.write(`Code sent to ${email}: `);
   const code = String((await typed.next()).value ?? "").trim();
   if ((await go("/sign-in", { email, code })).status !== 303) throw new Error("That code didn't work");
-  if ((await go("/company", { name: shop, currency: "USD" })).status !== 303) throw new Error("The test shop couldn't be made");
+  if ((await go("/company", { name: shop, currency: "USD" })).status !== 303) throw new Error("The test shop couldn't be made. Is this address in SHOP_OPENERS?");
   const { memberId } = JSON.parse((await go("/api/v1/me")).text) as { memberId: string };
   // Its short name shows only to its own people, once another shop of theirs is open.
   await go("/company", { name: `${shop} spare`, currency: "USD" });

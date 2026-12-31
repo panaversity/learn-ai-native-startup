@@ -153,7 +153,7 @@ async function createCompany(request: Request, env: Env, fields: Record<string, 
   const input = z.strictObject({ name: z.string().trim().min(1).max(100), currency: z.string().regex(/^[A-Z]{3}$/) }).safeParse(fields);
   if (!input.success) return sorry(400, "Give a name, and a currency of three capital letters.");
   const out = await callAuth(env, request, "/organization/create", { ...input.data, slug: crypto.randomUUID() });
-  return out.ok ? goTo("/", out.headers.getSetCookie()) : sorry(400, "The shop couldn't be created.");
+  return out.ok ? goTo("/", out.headers.getSetCookie()) : out.status === 403 ? sorry(403, "For now, only people we have invited can open a shop. If your accountant or a colleague asked you to join theirs, use the link in that email.") : sorry(400, "The shop couldn't be created.");
 }
 
 /** The one place a company is chosen: from the person's own list, by a name that isn't its ID. */
