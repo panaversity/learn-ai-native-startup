@@ -39,7 +39,7 @@ Nothing is left at about 128 minutes. Half the price is left at 53 minutes, and 
 
 - A cheaper model saves cents. Ten minutes less checking saves $6.67.
 - What makes checking shorter: fewer lines without an answer, evidence beside each entry, and rules the expert approved. That is the work to do.
-- **Who pays the accountant?** If the shop's own accountant checks, and the shop pays them already, this line isn't ours and Contribution I is about $147. If we bring the accountant, it is. *Open: the founder decides, shop by shop.*
+- **Who pays the accountant?** If the shop's own accountant checks, and the shop pays them already, this line isn't ours and Contribution I is about $147. If we bring the accountant, it is. *The founder decided on 2026-12-31: for the first five shops we pay, and measure.*
 
 ## If one number is wrong
 
@@ -70,7 +70,19 @@ If checking takes three hours, 70% needs $408.95. Then the product isn't ready t
 
 ## CAC, LTV and payback
 
-There are no outreach records and no pilots, so **there is no CAC, LTV or payback yet.** This is how each will be worked out, with an example that is made up:
+There are no outreach records and no pilots, so **there is no measured CAC, LTV or payback yet.**
+
+**The founder's guess, 2026-12-31:** 5 hours to win one shop, at PKR 3,000 an hour, so a CAC of **PKR 15,000**: three months of the whole price.
+
+| At PKR 5,000 a month | Contribution I, PKR | Payback |
+| --- | --- | --- |
+| Checking takes 30 minutes | 3,260 | 4.6 months |
+| Checking takes an hour | 2,260 | 6.6 months |
+| An hour, and Contribution I is 30% worse | 1,582 | 9.5 months |
+
+It counts only the hours for shops that say yes. In the plan for the pilot 2 of 5 do, so if each talk takes 5 hours, a shop costs 12.5 hours or PKR 37,500. Then payback at an hour of checking is 16.6 months. LTV stays open: nobody knows how long a shop stays.
+
+This is how each will be worked out from records, with an example that is made up:
 
 | Number | Sum | Made-up example |
 | --- | --- | --- |
