@@ -20,18 +20,21 @@ Not in it, and it should be: the payment company's fee, support, and our own hou
 
 ## The same at the pilot's price, PKR 5,000
 
-The offer of step 26, at PKR 276.15 to the dollar. Model and runtime: PKR 740, the guesses above. **PKR 2,000 an hour for the accountant is the AI's guess too: nobody was asked.** Payment fees, shared bills and our own hours aren't in it.
+The offer of step 26, at PKR 276.15 to the dollar. Model and runtime: PKR 740, the guesses above. **PKR 1,500 an hour and 40 minutes a month are what the founder's accountant said on 2026-12-31.** Said, and not timed on a month of ours. Payment fees, shared bills and our own hours aren't in it.
 
 | Checking takes | Accountant, PKR | Contribution I, PKR | Of the price |
 | --- | --- | --- | --- |
-| 30 minutes | 1,000 | 3,260 | 65% |
-| 39 minutes | 1,300 | 2,960 | 59% |
-| 60 minutes | 2,000 | 2,260 | 45% |
-| 90 minutes | 3,000 | 1,260 | 25% |
-| 120 minutes | 4,000 | 260 | 5% |
-| 180 minutes | 6,000 | -1,740 | -35% |
+| 30 minutes | 750 | 3,510 | 70% |
+| **40 minutes, as the accountant said** | 1,000 | 3,260 | 65% |
+| 52 minutes, 30% more | 1,300 | 2,960 | 59% |
+| 60 minutes | 1,500 | 2,760 | 55% |
+| 90 minutes: the price goes up | 2,250 | 2,010 | 40% |
+| 120 minutes: we stop | 3,000 | 1,260 | 25% |
+| 180 minutes | 4,500 | -240 | -5% |
 
-Nothing is left at about 128 minutes. Half the price is left at 53 minutes, and 70% at 23.
+Nothing is left at about 170 minutes. Half the price is left at 70 minutes, and 70% at 30. **At 40 minutes the lowest price is PKR 3,480 for 50%, and PKR 5,800 for 70%:** the offer is below the second.
+
+The dollar tables below still hold the older guesses, $150 a month and $40 an hour.
 
 ## The biggest line
 
@@ -55,7 +58,7 @@ Nothing is left at about 128 minutes. Half the price is left at 53 minutes, and 
 | Four times the context in every call | 43.62 | 106.38 | 71% |
 | Runtime costs five times as much | 50.68 | 99.32 | 66% |
 
-**The number to trust least:** 60 minutes. Nobody has timed an accountant on one of our months.
+**The number to trust least:** the minutes. An accountant said 40, and nobody has timed an accountant on one of our months.
 
 ## The price floor
 
@@ -76,11 +79,11 @@ There are no outreach records and no pilots, so **there is no measured CAC, LTV 
 
 | At PKR 5,000 a month | Contribution I, PKR | Payback |
 | --- | --- | --- |
-| Checking takes 30 minutes | 3,260 | 4.6 months |
-| Checking takes an hour | 2,260 | 6.6 months |
-| An hour, and Contribution I is 30% worse | 1,582 | 9.5 months |
+| Checking takes 40 minutes | 3,260 | 4.6 months |
+| Checking takes an hour | 2,760 | 5.4 months |
+| An hour, and Contribution I is 30% worse | 1,932 | 7.8 months |
 
-It counts only the hours for shops that say yes. In the plan for the pilot 2 of 5 do, so if each talk takes 5 hours, a shop costs 12.5 hours or PKR 37,500. Then payback at an hour of checking is 16.6 months. LTV stays open: nobody knows how long a shop stays.
+It counts only the hours for shops that say yes. In the plan for the pilot 2 of 5 do, so if each talk takes 5 hours, a shop costs 12.5 hours or PKR 37,500. Then payback at 40 minutes of checking is 11.5 months. LTV stays open: nobody knows how long a shop stays.
 
 This is how each will be worked out from records, with an example that is made up:
 
