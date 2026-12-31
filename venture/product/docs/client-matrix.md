@@ -1,6 +1,6 @@
 # The AI apps we sell through
 
-**Written on 2026-12-25 from web searches, and tried in no app.** The makers' own table couldn't be opened from the AI's computer: [MCP's client matrix](https://modelcontextprotocol.io/extensions/client-matrix). The other sources contradict each other. So nearly all of it is **unconfirmed**, and the manual pass decides. Look again before each release: these change monthly.
+**Written on 2026-12-25 from web searches. Five rows were tried in Claude and ChatGPT on 2026-12-31: the last table.** The makers' own table couldn't be opened from the AI's computer: [MCP's client matrix](https://modelcontextprotocol.io/extensions/client-matrix). The other sources contradict each other. So nearly all of it is **unconfirmed**, and the manual pass decides. Look again before each release: these change monthly.
 
 | What we use | Claude on the web | Claude Desktop | ChatGPT | If it is missing, we |
 | --- | --- | --- | --- | --- |
@@ -39,4 +39,5 @@ Take the pictures at row 4 or 10: `claude.png`, `claude-desktop.png`, `chatgpt.p
 
 | Date | App and version | Rows that differed | What we did |
 | --- | --- | --- | --- |
-| *none yet* | | | |
+| 2026-12-31 | Claude on the web, on the free demo, by the founder | Rows 2, 4, 6, 7 and 12: **all as they should be.** The screen of row 4 showed. Row 12: the overview showed, with every amount "unknown", because no month is closed | Nothing |
+| 2026-12-31 | ChatGPT, the same | Rows 2 and 4: right, and the screen showed. **Row 6:** nothing of another shop, but it asked "which month?" instead of saying no. **Row 7:** nothing was signed, but it told the owner that they would be asked to approve, with a code, which is wrong. **Row 12: failed.** "CloseBook requires authorization, and access was declined" | Rows 6 and 7: two sentences in `CONNECTOR_INSTRUCTIONS`, to be tried again. Row 12: cause not proven. A token lives 15 minutes. Our answer to an app without one names only the scope `closebook`, so an app that asks for exactly that gets nothing to renew it with. The test: ask row 12 first, right after connecting, and again after 20 minutes |

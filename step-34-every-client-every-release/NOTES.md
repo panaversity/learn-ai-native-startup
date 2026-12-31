@@ -45,7 +45,7 @@ A small server took the place of the Claude API, and called our real connector o
 | The gate | 8 | Two breaks on purpose, both stop it. One only after a repair |
 | The set | 6 | Every tool, walls and signatures. No real customer's words |
 | A real score | 0 | No key, no staging |
-| The apps | 1 | A plan, and nothing tried |
+| The apps | 5 | Five rows in two apps, on the demo. Claude did all right. ChatGPT failed one and was unclear in two. No Claude Desktop yet |
 
 ## Open, and only the founder can do it
 
@@ -54,7 +54,9 @@ A small server took the place of the Claude API, and called our real connector o
 - [x] **Set the target**: 95%, 2026-12-31, with the reason in the decision log
 - [ ] After staging: a key with a limit, the first real run, and the three worst misses talked through
 - [ ] Then break one description on purpose, and see CI stop the release: a link to that run belongs here
-- [ ] The manual pass in Claude on the web, Claude Desktop and ChatGPT: `claude.png`, `claude-desktop.png`, `chatgpt.png`
+- [x] Five rows of the manual pass in Claude on the web and ChatGPT, 2026-12-31: `claude.png`, `chatgpt.png`, and what differed in `client-matrix.md`
+- [ ] Rows 6, 7 and 12 again in ChatGPT, after the repair
+- [ ] Claude Desktop: `claude-desktop.png`
 - [ ] Turn the release workflow on: `product/docs/deploy.md`
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What I would do differently: write the eval set first and then build the connector. The screenshots and the score are final only with a key, and until then the tag waits
