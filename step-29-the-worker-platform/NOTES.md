@@ -55,10 +55,12 @@ Four weeks from 2026-10-05, on the fifty made-up jobs of `scripts/made-up-jobs.t
 - [x] Accept or overrule the refused routing change: accepted, 2026-12-31
 - [x] Set the two budgets: $5 for a shop and $25 for all, 2026-12-31. Rupees at the rate in `venture/docs/first-price.md`
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
-- [ ] What you would do differently
+- [x] What I would do differently: write down the limit, the pass mark and "what would change this decision" first, and look at the result after. And for Pakistan, keep the limit in dollars and show it in rupees, so that it isn't wrong when the rate changes
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
+*The founder's words, sent in Roman Urdu on 2026-12-31 and translated by the AI.*
+
+- What I learned: the promise "only Claude" holds for our own worker only. If an owner asks from ChatGPT or WhatsApp, that company sees the data too, so saying it plainly is the real trust. And limits on cost and price must be settled before seeing the result, or else you want to move them afterwards.
+- What was hard and how I got past it: "only look" or "also send". Sending risks a wrong entry, but the daily message comes through WhatsApp. I decided to allow sending, with everything starting as `reported`, signing on our page, and the AI's limits at $5 and $25.
+- What I will learn next on my own: to run GLM-4.7-Flash for real on the 20 made-up lines once there is API credit, and see whether it passes the bar. And to read the terms of Anthropic, OpenAI and Meta myself: for how many days do they keep data?
