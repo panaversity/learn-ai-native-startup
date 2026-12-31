@@ -99,7 +99,7 @@ We removed fifteen of these protections one at a time. Thirteen removals were no
 
 ## 3. Accepted for now
 
-The AI proposes these. **They count only when the founder has confirmed them.** On 2026-12-31 the founder confirmed A3 and A5, and refused A4 and A9 as they stood.
+The AI proposes these. **They count only when the founder has confirmed them.** On 2026-12-31 the founder confirmed A2, A3, A5 and A10, and refused A4 and A9 as they stood.
 
 | ID | Risk | Why we accept it | Look again |
 | --- | --- | --- | --- |

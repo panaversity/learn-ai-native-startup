@@ -59,9 +59,8 @@ On 2026-12-31 the founder chose the first attack, before the AI said anything ab
 
 ## Open, and only the founder can do it
 
-- [x] Say yes or no to the accepted risks: A3, A5 yes; A4, A9 no
+- [x] Say yes or no to the accepted risks: A2, A3, A5, A10 yes; A4, A9 no
 - [x] How long each kind of data is kept (A4): chats, messages and feedback 90 days, the access log 1 year, ended sign-ins 30 days
-- [ ] A2 and A10
 - [ ] Read the code listed in section 4 of the review, and add what you find
 - [ ] Ask a person who knows security to review it. Write their role, never their name
 - [ ] Go through lessons 33.8 and 35.8
