@@ -1,15 +1,15 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **25 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **26 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
 | Domain | Right | |
 | --- | --- | --- |
-| 1. The AI-Native Founder's Toolkit | 25 of 25 | 100% |
+| 1. The AI-Native Founder's Toolkit | 26 of 26 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 105 of 105 | 100% |
+| 4. Building Universal AI Applications | 114 of 114 | 100% |
 | 5. Trust: Security, Compliance and Honest Evidence | 20 of 20 | 100% |
 | 6. Product-Market Fit | 17 of 17 | 100% |
 | 7. Unit Economics, Pricing and Growth | 11 of 11 | 100% |
@@ -20,7 +20,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **25 of 51 steps
 | Objective | Right | |
 | --- | --- | --- |
 | 1.1 Working with an AI Teammate Under Human Control | 2 of 2 | 100% |
-| 1.2 Directing Code You Did Not Write | 11 of 11 | 100% |
+| 1.2 Directing Code You Did Not Write | 12 of 12 | 100% |
 | 1.3 Measuring and Costing an AI Worker | 12 of 12 | 100% |
 | 2.1 Vertical, Beachhead and Business Model | 6 of 6 | 100% |
 | 2.2 The Founding Pair and the Expert's Judgment | 6 of 6 | 100% |
@@ -42,7 +42,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **25 of 51 steps
 | 4.11 Search with pgvector, Skills over MCP and Distribution | missing |  |
 | 4.12 Running Workers as a Platform with AI Gateway | 1 of 1 | 100% |
 | 4.13 Improving the Worker Safely | missing |  |
-| 4.14 Production Readiness and Release Gates | 1 of 1 | 100% |
+| 4.14 Production Readiness and Release Gates | 10 of 10 | 100% |
 | 5.1 Security Review and Threats | 12 of 12 | 100% |
 | 5.2 Compliance and Enterprise Readiness | missing |  |
 | 5.3 Real People, Privacy and Honest Evidence | 8 of 8 | 100% |
@@ -85,7 +85,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **25 of 51 steps
 | 25 | 10 of 10 | 100% |  |  |
 | 26 | 10 of 10 | 100% |  |  |
 | 27 | missing | | | |
-| 28 | missing | | | |
+| 28 | 10 of 10 | 100% |  |  |
 | 29 | missing | | | |
 | 30 | missing | | | |
 | 31 | missing | | | |
