@@ -74,7 +74,8 @@ On 2026-12-31 the founder connected both to the demo, as the made-up owner.
 - **Claude asked before signing** ([claude-confirm.png](claude-confirm.png)), with the made-up accountant connected and `--try-signing` on. After "Approve November 2026" it showed our question in a box of its own, with the shop, 3 entries, 4 lines left open and "nobody can change it afterwards". So it needs no code by email.
 - It also warned her, before that, that two card sales weren't among the entries.
 - **The owner can't sign, seen by accident** ([chatgpt-owner-refused.png](chatgpt-owner-refused.png)). ChatGPT was still connected as the owner when it was told to approve. It was refused, and said that only the accountant can.
-- **Not seen yet:** the question before signing in ChatGPT.
+- **ChatGPT needed the code** ([chatgpt-code.png](chatgpt-code.png)), as the table below expected. We sent it by email, and nothing was signed until then.
+- **With the code, ChatGPT still didn't sign** ([chatgpt-not-signed.png](chatgpt-not-signed.png), the code blacked out). It said that "a security check" blocked the request. Whether that was ChatGPT's own check or our refusal isn't known yet. It told the accountant truthfully that the month isn't signed.
 
 ## Which fallback each app needs
 
@@ -107,7 +108,8 @@ From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/c
 - [ ] Read `docs/long-work.md`. Is there a moment a customer must hear about that isn't there? An action that must ask first?
 - [x] Decide: is a code by email good enough for signing, or only our page? **Only our page**, on 2026-12-31. The chat only starts the process
 - [x] `claude.png` and `chatgpt.png`, with the free demo: a close started in one, and followed in the other
-- [ ] A confirmation asked before signing: seen in Claude, not yet in ChatGPT
+- [x] A confirmation asked before signing: a question in Claude, a code by email in ChatGPT
+- [ ] Find out who refused the code in ChatGPT, and sign the month on our page
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What you would do differently: next time I would start long work, such as a close of 20 minutes, as a task and return the handle at once, instead of keeping a tool call open. Signing would be on our page and not in the chat
 
