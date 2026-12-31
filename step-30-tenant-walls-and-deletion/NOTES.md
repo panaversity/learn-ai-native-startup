@@ -16,6 +16,14 @@
 
 **What surprised us:** two tables had walls that let nobody delete, not even the tables' owner. The first deletion stopped there. And a reviewer's note sat in three places we hadn't listed: the reason of a job, a status in the case file, and a message to the owner. A search for the words found them, and not the list we had written.
 
+## The security reviewer's questions (instruction 6)
+
+*The AI plays the reviewer. The founder answered in Roman Urdu on 2026-12-31; this is the AI's short translation.*
+
+1. **How do you know that shop A can never see shop B's books?** The founder: 61 tests in `test/cross-tenant/` on every push, over every table and store, with a test that fails if a table isn't listed; the injected invoice; a secret of its own for each bank feed. And honestly: not yet on real Cloudflare or Neon, so "never" can't be claimed. *Reviewer: accepted, with two corrections. The tests do run on GitHub too, against a real Postgres. And they can't be run on staging, since they write rows of their own: `npm run check:walls` is for that, from outside, and it hasn't run on a real server.*
+2. **How do you know that a lesson from shop A isn't used for shop B?** The founder: the test "one shop's lesson never comes up in another" finds nothing for B, by meaning or by words, even when B is told of A's lessons. It doesn't test two shops that learned the same lesson. *Reviewer: accepted, with one correction: it is B's question that was made the same as A's lesson, and not the two lessons. The gap was real, and there is a test for it now, in `test/learning/learning.test.ts`.*
+3. **How would you prove a deletion?** *(open)*
+
 ## A deletion, on a made-up shop
 
 Printed by `npm run delete:company` against a local server and Postgres on 2026-12-25. Stores where nothing was found are left out here:

@@ -189,6 +189,19 @@ describe("memory", () => {
     } finally { seam.embed = real; }
   });
 
+  // The founder found that this was missing, on 2026-12-31.
+  it("two shops that learned the very same lesson each have their own: one can retire it, and the other keeps it", async () => {
+    const [a, b] = [await shop(), await shop()];
+    const real = seam.embed;
+    try {
+      seam.embed = noNumbers;
+      for (const c of [a, b]) await learned(c, "Quillwort paper is supplies", null);
+      await owner(a, (q) => retire(q, a, "Quillwort paper is supplies"));
+      expect(await recall(env, a, "quillwort?", await all(a))).toEqual([]);
+      expect((await recall(env, b, "quillwort?", await all(b))).map((l) => l.body)).toEqual(["Quillwort paper is supplies"]);
+    } finally { seam.embed = real; }
+  });
+
   it("the worker reads a lesson that fits as a hint, and no longer once it is retired", async () => {
     const companyId = await shop();
     await learned(companyId, WRAP, null);
