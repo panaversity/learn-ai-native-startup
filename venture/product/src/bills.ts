@@ -2,7 +2,7 @@
 import { answerQuestion } from "./closing/start.ts";
 import { database } from "./db.ts";
 import { openDoor } from "./doors.ts";
-import { type Caller, PERIOD } from "./dsor/port.ts";
+import { BANK, type Caller, PERIOD } from "./dsor/port.ts";
 import { escape, page, signInFirst } from "./html.ts";
 import { readReceipt } from "./receipts.ts";
 import { visitorOf } from "./tenant.ts";
@@ -53,7 +53,7 @@ export async function billsPage(request: Request, env: Env): Promise<Response> {
   const asked = searchParams.get("month") ?? "";
   const month = PERIOD.test(asked) ? asked : new Date().toISOString().slice(0, 7);
   const rows = await db.tx(caller.companyId, (q) => q<Row>(
-    `SELECT q.question_id, to_char(l.date, 'YYYY-MM-DD') AS date, l.amount::text AS amount, l.currency, l.reference, q.status, q.answer, q.bill
+    `SELECT q.question_id, to_char(l.date, 'YYYY-MM-DD') AS date, l.amount::text AS amount, l.currency, l.reference || CASE WHEN l.account <> '${BANK}' THEN ' (' || l.account || ')' ELSE '' END AS reference, q.status, q.answer, q.bill
      FROM questions q JOIN bank_lines l ON l.bank_id = q.subject WHERE l.period = $1 AND l.direction = 'out' ORDER BY q.bill IS NOT NULL, l.date, q.question_id`, [month]));
   const told = await db.tx(caller.companyId, (q) => q<Told>(
     `SELECT e->>'date' AS date, e->>'description' AS what, e #>> '{money,amount}' AS amount, e #>> '{money,currency}' AS currency, coalesce(a.name, e->>'credit') AS paid_from,

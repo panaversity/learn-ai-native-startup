@@ -34,10 +34,25 @@ The migration, `011_retry_later.sql`, adds two columns with constant values. Tha
 
 | # | Why we keep it | Look again | What makes it urgent sooner |
 | --- | --- | --- | --- |
-| D8 One coordinator | One switch that stops everything is worth more than speed we don't need | 2027-06-30 | 200 shops |
-| D10 No index by month | 2 ms, measured. Each index also costs something at every write | 2027-06-30 | A shop's month takes over 50 ms in the traces of step 35 |
-| D11 One bank account for each shop | A wrong guess about how shops use two would be worse. We ask before the contract | 2027-03-31, or the first interviews | The first shop with two accounts that wants to sign |
-| D14 No large index without a stop | No table is large | 2027-06-30 | A table with a million rows |
+| D8 One coordinator | The founder's reason: it is our own stop switch. If it fails, work waits and nothing is wrong. The way by hand is in `runbook.md`, chapter 7 | 2027-06-30 | 200 shops |
+| D10 No index by month | The founder's reason: it is for far more data than a pilot has. 2 ms, measured | 2027-06-30 | A shop's month takes over 50 ms in the traces of step 35 |
+| D14 No large index without a stop | The founder's reason: the same as D10. No table is large | 2027-06-30 | A table with a million rows |
+
+**The founder's argument, 2026-12-31:** three of the four can wait. D11 couldn't, and is fixed: our shops have one to three branches and often two bank accounts, and the first slice looks for payments without a bill. With one of two accounts, half the payments would be missing and nobody would see it.
+
+## Fixed after the founder's argument
+
+| # | What changed | The test that failed first, in `test/pilot/records.test.ts` |
+| --- | --- | --- |
+| D11 | A shop brings in up to four bank accounts for a month, each with its own lines and balances. We ask how many there are, and refuse if one is missing. Each is checked by itself. The next month needs the same ones | "a shop with two bank accounts" |
+
+**What D11 doesn't do yet:**
+
+- The books still have one bank account, which holds the sum of them. The accountant sees each one's balances and lines when the records come in, and the sum at the close.
+- Money moved between two accounts is pointed out in the question, and never booked by itself. Both lines go to the accountant.
+- An account nobody tells us about in the first month can't be noticed. That is why the page and the first talk ask for the number.
+- Lines that come through the bank feed don't say which account they are from. The feed isn't used in the pilot.
+- Cash isn't in it.
 
 ## How to block a merge to `main`
 

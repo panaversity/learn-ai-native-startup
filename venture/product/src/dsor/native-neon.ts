@@ -1,14 +1,14 @@
 // Why: the books kept in our own Postgres. Row-level security limits every query to the caller's company.
 import type { Db, Query } from "../db.ts";
-import { type Account, type BankLine, type BookedEntry, type Caller, type Entry, type Imported, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
+import { type Account, type BankLine, type BankPart, type BookedEntry, type Caller, type Entry, type Imported, type LedgerPort, type OpenDocument, type Receipt, Refused, type Statement } from "./port.ts";
 
 const constraint = (error: unknown) => (error as { constraint?: string }).constraint ?? "";
 
 /** All lines in one statement, so that a month of them doesn't take a trip to the database each. */
 const insertLines = (q: Query, companyId: string, period: string, lines: BankLine[], onConflict = "") =>
-  q(`INSERT INTO bank_lines (company_id, bank_id, period, date, amount, currency, direction, reference, is_reversal)
-     SELECT $1, "bankId", $3, date, (money->>'amount')::numeric, money->>'currency', direction, reference, "isReversal"
-     FROM jsonb_to_recordset($2) AS t("bankId" text, date date, money jsonb, direction text, reference text, "isReversal" boolean) ${onConflict} RETURNING 1`, [companyId, JSON.stringify(lines), period]);
+  q(`INSERT INTO bank_lines (company_id, bank_id, period, date, amount, currency, direction, reference, is_reversal, account)
+     SELECT $1, "bankId", $3, date, (money->>'amount')::numeric, money->>'currency', direction, reference, "isReversal", account
+     FROM jsonb_to_recordset($2) AS t("bankId" text, date date, money jsonb, direction text, reference text, "isReversal" boolean, account text) ${onConflict} RETURNING 1`, [companyId, JSON.stringify(lines), period]);
 
 export class NativeNeonLedger implements LedgerPort {
   constructor(private readonly db: Db) {}
@@ -24,10 +24,10 @@ export class NativeNeonLedger implements LedgerPort {
 
   async listTransactions(caller: Caller, period: string): Promise<BankLine[]> {
     const rows = await this.tx(caller, (q) =>
-      q<{ bank_id: string; date: string; amount: string; currency: string; direction: "in" | "out"; reference: string; is_reversal: boolean }>(
-        "SELECT bank_id, date::text, amount, currency, direction, reference, is_reversal FROM bank_lines WHERE period = $1 ORDER BY date, bank_id", [period]),
+      q<{ bank_id: string; date: string; amount: string; currency: string; direction: "in" | "out"; reference: string; is_reversal: boolean; account: string | null }>(
+        "SELECT bank_id, date::text, amount, currency, direction, reference, is_reversal, account FROM bank_lines WHERE period = $1 ORDER BY date, bank_id", [period]),
     );
-    return rows.map((r) => ({ bankId: r.bank_id, date: r.date, money: { amount: r.amount, currency: r.currency }, direction: r.direction, reference: r.reference, isReversal: r.is_reversal }));
+    return rows.map((r) => ({ bankId: r.bank_id, date: r.date, money: { amount: r.amount, currency: r.currency }, direction: r.direction, reference: r.reference, isReversal: r.is_reversal, ...(r.account && { account: r.account }) }));
   }
 
   async listOpenDocuments(caller: Caller): Promise<OpenDocument[]> {
@@ -54,8 +54,10 @@ export class NativeNeonLedger implements LedgerPort {
   }
 
   async statement(caller: Caller, period: string): Promise<Statement | null> {
-    const [row] = await this.tx(caller, (q) => q<Statement>("SELECT opening, closing, currency, closed_at IS NOT NULL AS closed FROM statements WHERE period = $1", [period]));
-    return row ?? null;
+    const [row] = await this.tx(caller, (q) => q<Omit<Statement, "parts"> & { parts: BankPart[] | null }>("SELECT opening, closing, currency, closed_at IS NOT NULL AS closed, parts FROM statements WHERE period = $1", [period]));
+    if (!row) return null;
+    const { parts, ...all } = row;
+    return { ...all, ...(parts && { parts }) };
   }
 
   async findReceipt(caller: Caller, r: Receipt) {
@@ -103,7 +105,7 @@ export class NativeNeonLedger implements LedgerPort {
       await this.tx(caller, async (q) => {
         const claimed = await q("INSERT INTO postings (company_id, idempotency_key, period) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING RETURNING 1", [companyId, key, period]);
         if (claimed.length === 0) return;
-        if (r.statement) await q("INSERT INTO statements (company_id, period, opening, closing, currency) VALUES ($1, $2, $3, $4, $5)", [companyId, period, r.statement.opening, r.statement.closing, r.currency]);
+        if (r.statement) await q("INSERT INTO statements (company_id, period, opening, closing, currency, parts) VALUES ($1, $2, $3, $4, $5, $6)", [companyId, period, r.statement.opening, r.statement.closing, r.currency, r.statement.parts ? JSON.stringify(r.statement.parts) : null]);
         // One statement for each table, so that a month of lines doesn't take a trip to the database each.
         await q(`INSERT INTO accounts (company_id, code, name, kind, owner_only) SELECT $1, code, name, kind, coalesce("ownerOnly", false) FROM jsonb_to_recordset($2) AS t(code text, name text, kind text, "ownerOnly" boolean)`, [companyId, JSON.stringify(r.accounts)]);
         await insertLines(q, companyId, period, r.lines);

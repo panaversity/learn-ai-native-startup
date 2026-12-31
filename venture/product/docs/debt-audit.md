@@ -30,7 +30,7 @@ The book lessons 33.8, 34.8 and 35.8 weren't read: the site can't be opened from
 
 | # | Where | Evidence |
 | --- | --- | --- |
-| D11 | All of `test/` | Nothing tests a shop with two bank accounts, because the product has one `bank` account for each shop. If an owner puts two accounts in one file, a transfer between them becomes two questions |
+| D11 | All of `test/` | Nothing tests a shop with two bank accounts, because the product has one `bank` account for each shop. If an owner puts two accounts in one file, a transfer between them becomes two questions. **Fixed on 2026-12-31**, see `debt-plan.md` |
 | D12 | `evals/` | No model has ever run against the twenty requests, so there are no recorded answers. CI can only check that the file is whole |
 | D13 | `src/channels/graph.ts`, `src/email.ts` | Meta's and Cloudflare's side is made up in every test. No real message was ever sent |
 

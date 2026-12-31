@@ -16,8 +16,8 @@ if (!relative(repo, to).startsWith("..")) throw new Error("Choose a folder outsi
 const cell = (v: unknown) => { const s = v === null ? "" : v instanceof Date ? v.toISOString() : String(v); return `"${(/^[=+@\t\r]|^-(?![\d.]+$)/.test(s) ? `'${s}` : s).replaceAll('"', '""')}"`; };
 const QUERIES = {
   "entries.csv": "SELECT p.period, e.date::text, e.debit, e.credit, e.amount, e.currency, e.description, e.bank_id, e.document_id, e.undoes, e.idempotency_key, e.line_no FROM entries e JOIN postings p USING (company_id, idempotency_key) ORDER BY p.period, e.date, e.idempotency_key, e.line_no",
-  "bank-lines.csv": "SELECT period, bank_id, date::text, amount, currency, direction, reference, is_reversal FROM bank_lines ORDER BY period, date, bank_id",
-  "statements.csv": "SELECT period, opening, closing, currency, closed_at FROM statements ORDER BY period",
+  "bank-lines.csv": "SELECT period, bank_id, date::text, amount, currency, direction, reference, is_reversal, account FROM bank_lines ORDER BY period, date, bank_id",
+  "statements.csv": "SELECT period, opening, closing, currency, closed_at, parts FROM statements ORDER BY period",
   "open-documents.csv": "SELECT document_id, number, kind, open_amount, currency, expected_date::text, account FROM open_documents ORDER BY document_id",
   "receipts.csv": "SELECT date::text, supplier, amount, tax, currency, sha256 AS photo FROM receipts ORDER BY date",
   "accounts.csv": "SELECT code, name, kind FROM accounts ORDER BY code",

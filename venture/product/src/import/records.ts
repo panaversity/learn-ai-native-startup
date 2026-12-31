@@ -1,11 +1,13 @@
 // Why: reads the files a shop exports from its bank and its old system. It never guesses: what can be read in two ways
 // is refused, with the line it is on, so that a person corrects the file.
-import type { Records } from "../dsor/operations.ts";
-import { PERIOD } from "../dsor/port.ts";
+import { AccountName, type Records } from "../dsor/operations.ts";
+import { BANK, PERIOD } from "../dsor/port.ts";
 import { fromMinor, toMinor } from "../money.ts";
 
 export type Files = { bank?: string | undefined; accounts?: string | undefined; documents?: string | undefined };
-type Month = { period: string; opening: string; closing: string; currency: string };
+type Month = { period: string; opening: string; closing: string; currency: string; /** What the owner calls the first account. */ name?: string };
+/** Another bank account of the same shop, with its own file. */
+export type Second = { name: string; text: string; opening: string; closing: string };
 type Row = { line: number; cell(name: string): string };
 
 class Problem extends Error {}
@@ -79,7 +81,7 @@ export const TEMPLATES = {
 };
 
 /** `known` holds the codes the shop has already. The fingerprints of the files are added by the caller. */
-export function readRecords(files: Files, month: Month, known: string[] = ["owner", "unsorted"]): { records: Omit<Records, "files"> } | { problems: string[] } {
+export function readRecords(files: Files, month: Month, known: string[] = ["owner", "unsorted"], others: Second[] = []): { records: Omit<Records, "files"> } | { problems: string[] } {
   const problems: string[] = [];
   const attempt = <T>(where: string, work: () => T): T | undefined => {
     try { return work(); } catch (error) {
@@ -116,29 +118,46 @@ export function readRecords(files: Files, month: Month, known: string[] = ["owne
     return { id, ...paper };
   });
 
+  const names = new Set<string>();
   const alike = new Map<string, number>();
-  const lines = each("bank", files.bank, ["date", "description", "money in", "money out"], ["reversal"], (r) => {
-    const date = day(r.cell("date"));
-    if (!date.startsWith(month.period)) throw new Problem(`the date isn't in ${month.period}`);
-    const [into, out] = [r.cell("money in"), r.cell("money out")];
-    if (!into === !out) throw new Problem("write the amount in one of the two: money in, or money out");
-    const direction = into ? "in" as const : "out" as const;
-    const amount = money(into || out);
-    // Banks' files seldom hold an ID. The first and the second of two equal payments get different ones.
-    const same = `${date}-${direction}-${amount}`;
-    const nth = (alike.get(same) ?? 0) + 1;
-    alike.set(same, nth);
-    return { bankId: `file-${same}-${nth}`, date, money: { amount, currency }, direction, reference: words(r.cell("description"), 500, "the description"), isReversal: yes(r.cell("reversal"), "reversal") };
+  const sheets = files.bank === undefined ? [] : [{ name: month.name || BANK, text: files.bank, opening: month.opening, closing: month.closing }, ...others];
+  const read = sheets.map((sheet) => {
+    // With one account, "bank" says enough. With more, each problem says whose it is.
+    const file = sheets.length > 1 ? sheet.name || "an account without a name" : "bank";
+    attempt(file, () => {
+      if (!AccountName.safeParse(sheet.name).success) throw new Problem("give each bank account a short name, such as Main or Shop 2, with letters and numbers only. Leave out the account's number");
+      if (names.has(sheet.name.toLowerCase())) throw new Problem("two bank accounts have this name");
+      names.add(sheet.name.toLowerCase());
+    });
+    const mark = sheet.name.toLowerCase() === BANK.toLowerCase() ? "" : `${sheet.name.toLowerCase().replaceAll(" ", "-")}-`;
+    const lines = each(file, sheet.text, ["date", "description", "money in", "money out"], ["reversal"], (r) => {
+      const date = day(r.cell("date"));
+      if (!date.startsWith(month.period)) throw new Problem(`the date isn't in ${month.period}`);
+      const [into, out] = [r.cell("money in"), r.cell("money out")];
+      if (!into === !out) throw new Problem("write the amount in one of the two: money in, or money out");
+      const direction = into ? "in" as const : "out" as const;
+      const amount = money(into || out);
+      // Banks' files seldom hold an ID. The first and the second of two equal payments get different ones.
+      const same = `${mark}${date}-${direction}-${amount}`;
+      const nth = (alike.get(same) ?? 0) + 1;
+      alike.set(same, nth);
+      return { bankId: `file-${same}-${nth}`, date, money: { amount, currency }, direction, reference: words(r.cell("description"), 500, "the description"), isReversal: yes(r.cell("reversal"), "reversal"), account: sheet.name };
+    });
+
+    const opening = attempt(sheets.length > 1 ? `${file}, opening balance` : "opening balance", () => balance(sheet.opening));
+    const closing = attempt(sheets.length > 1 ? `${file}, closing balance` : "closing balance", () => balance(sheet.closing));
+    return { file, name: sheet.name, opening, closing, lines };
   });
 
+  const lines = read.flatMap((s) => s.lines);
   let statement: Records["statement"] = null;
-  if (files.bank !== undefined) {
-    const opening = attempt("opening balance", () => balance(month.opening));
-    const closing = attempt("closing balance", () => balance(month.closing));
-    if (opening && closing && !problems.length) {
-      statement = { opening, closing };
-      const end = lines.reduce((sum, l) => sum + (l.direction === "in" ? 1n : -1n) * toMinor(l.money.amount), toMinor(opening));
-      if (end !== toMinor(closing)) problems.push(`bank: the lines lead from ${opening} to ${fromMinor(end)}, and not to ${closing}. The difference is ${fromMinor(toMinor(closing) - end)} ${currency}, so a line is missing, twice or wrong`);
+  if (read.length && !problems.length) {
+    const parts = read.map((s) => ({ name: s.name, opening: s.opening!, closing: s.closing! }));
+    const sum = (of: "opening" | "closing") => fromMinor(parts.reduce((all, p) => all + toMinor(p[of]), 0n));
+    statement = { opening: sum("opening"), closing: sum("closing"), parts };
+    for (const { file, opening, closing, lines: own } of read) {
+      const end = own.reduce((all, l) => all + (l.direction === "in" ? 1n : -1n) * toMinor(l.money.amount), toMinor(opening!));
+      if (end !== toMinor(closing!)) problems.push(`${file}: the lines lead from ${opening} to ${fromMinor(end)}, and not to ${closing}. The difference is ${fromMinor(toMinor(closing!) - end)} ${currency}, so a line is missing, twice or wrong`);
     }
   }
   if (problems.length) return { problems: problems.length > SHOWN ? [...problems.slice(0, SHOWN), `and ${problems.length - SHOWN} more`] : problems };

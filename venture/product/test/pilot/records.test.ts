@@ -22,10 +22,10 @@ async function newShop() {
 }
 function sheet(over: Record<string, string | null> = {}) {
   const form = new FormData();
-  const all: Record<string, string | null> = { period: "2026-11", opening: "1000.00", closing: "1069.00", bank: BANK, accounts: ACCOUNTS, documents: PAPERS, ...over };
+  const all: Record<string, string | null> = { banks: "1", period: "2026-11", opening: "1000.00", closing: "1069.00", bank: BANK, accounts: ACCOUNTS, documents: PAPERS, ...over };
   for (const [name, value] of Object.entries(all)) {
     if (value === null) continue;
-    if (["bank", "accounts", "documents"].includes(name)) form.set(name, new File([value], `${name}.csv`, { type: "text/csv" }));
+    if (/^(bank\d?|accounts|documents)$/.test(name)) form.set(name, new File([value], `${name}.csv`, { type: "text/csv" }));
     else form.set(name, value);
   }
   return form;
@@ -75,6 +75,83 @@ describe("reading the files", () => {
   ])("refuses %s, and names the line", (_what, files, says) => expect(problems(files)).toMatch(says));
   it("says how much is missing when the lines don't lead to the closing balance", () => {
     expect(problems({}, { closing: "1070.00" })).toMatch(/1\.00 USD/);
+  });
+});
+
+const HBL = "date,description,money in,money out\n2026-11-10,FROM OWN ACCOUNT,80.50,\n2026-11-09,\"MILL, NORTH\",,80.5\n2026-11-20,PAPER BAGS,,30\n";
+const two = { banks: "2", name: "Main", bank2: HBL, name2: "HBL shop", opening2: "500.00", closing2: "470.00", accounts: null, documents: null };
+const NEXT = "date,description,money in,money out\n2026-12-01,x,,20\n";
+
+describe("a shop with two bank accounts", () => {
+  const come = async (shop: Awaited<ReturnType<typeof newShop>>, over: Record<string, string | null> = {}) => {
+    expect((await shop.owner.upload("/records", sheet({ ...two, ...over }))).status).toBe(200);
+    return decide(shop, "approve");
+  };
+  it("both come in, each checked against its own balances, and the accountant sees which is which", async () => {
+    const shop = await newShop();
+    const { page } = await come(shop);
+    for (const word of ["Main", "HBL shop", "1069.00", "470.00", "PAPER BAGS"]) expect(page).toContain(word);
+    expect((await eventually(() => kept(shop.companyId), (k) => k.lines.length > 0)).lines).toHaveLength(7); // the same payment from each account is two payments
+    expect(await rows(shop.companyId, "SELECT account, count(*)::int AS n FROM bank_lines GROUP BY 1 ORDER BY 1")).toEqual([{ account: "HBL shop", n: 3 }, { account: "Main", n: 4 }]);
+    expect(await rows(shop.companyId, "SELECT opening, closing FROM statements")).toEqual([{ opening: "1500.00", closing: "1539.00" }]);
+
+    // Money moved between the two isn't a purchase. We can't know that, so the question says what we see.
+    await startClose(env, { companyId: shop.companyId, memberId: "olive", via: "agent" }, "2026-11");
+    const asked = await eventually(() => rows<{ question: string }>(shop.companyId, "SELECT question FROM questions WHERE status = 'waiting'"), (q) => q.length === 7);
+    const about = (what: string) => asked.filter((q) => q.question.includes(what)).map((q) => q.question);
+    expect(about("FROM OWN ACCOUNT")[0]).toMatch(/into HBL shop.*own accounts/s);
+    expect(about("MILL, NORTH").filter((q) => /from Main.*own accounts/s.test(q))).toHaveLength(2);
+    expect(about("PAPER BAGS")[0]).toMatch(/from HBL shop/);
+    expect(about("PAPER BAGS")[0]).not.toMatch(/own accounts/);
+  });
+  it("one of them is forgotten: nothing comes in, and we say so", async () => {
+    const shop = await newShop();
+    const one = await shop.owner.upload("/records", sheet({ banks: "2" }));
+    expect([one.status, await one.text()]).toEqual([400, expect.stringMatching(/2 bank accounts.*1/s)]);
+    const unsaid = await shop.owner.upload("/records", sheet({ banks: null }));
+    expect([unsaid.status, await unsaid.text()]).toEqual([400, expect.stringMatching(/how many bank accounts/i)]);
+    expect(await rows(shop.companyId, "SELECT 1 FROM proposals")).toEqual([]);
+  });
+  it("one of them has a line missing: the other one doesn't hide it", async () => {
+    const shop = await newShop();
+    const out = await shop.owner.upload("/records", sheet({ ...two, closing: "1059.00", closing2: "480.00" })); // together they'd be right
+    expect([out.status, await out.text()]).toEqual([400, expect.stringMatching(/Main:.*HBL shop:/s)]);
+  });
+  it("the same file for both is refused, since its payments would be counted twice", async () => {
+    const shop = await newShop();
+    const out = await shop.owner.upload("/records", sheet({ ...two, bank2: BANK, opening2: "1000.00", closing2: "1069.00" }));
+    expect([out.status, await out.text()]).toEqual([400, expect.stringMatching(/same file/)]);
+  });
+  it("two accounts in which nothing happened have the same empty file, and that is fine", async () => {
+    const shop = await newShop();
+    const empty = "date,description,money in,money out\n";
+    expect((await shop.owner.upload("/records", sheet({ ...two, bank: empty, closing: "1000.00", bank2: empty, closing2: "500.00" }))).status).toBe(200);
+  });
+  it("the next month needs the same accounts, and each begins where it ended", async () => {
+    const shop = await newShop();
+    await come(shop);
+    await eventually(() => kept(shop.companyId), (k) => k.lines.length > 0);
+    const december = (over: Record<string, string | null>) => shop.owner.upload("/records", sheet({ ...two, period: "2026-12", bank: NEXT, opening: "1069.00", closing: "1049.00", bank2: NEXT.replace(",x,", ",y,"), opening2: "470.00", closing2: "450.00", ...over }));
+    const forgot = await december({ banks: "1", bank2: null, name2: null, opening2: null, closing2: null });
+    expect([forgot.status, await forgot.text()]).toEqual([409, expect.stringMatching(/HBL shop/)]);
+    const gap = await december({ opening2: "480.00", closing2: "460.00" });
+    expect([gap.status, await gap.text()]).toEqual([409, expect.stringMatching(/HBL shop.*470\.00/s)]);
+    expect((await december({})).status).toBe(200);
+  });
+  it("a name that could be an account number, or is there twice, is refused", async () => {
+    const shop = await newShop();
+    for (const name2 of ["HBL 01234567", "main", ""]) expect((await shop.owner.upload("/records", sheet({ ...two, name2 }))).status).toBe(400);
+  });
+  it("the door checks the accounts again", async () => {
+    const shop = await newShop();
+    await env.RECEIPTS.put(`company/${shop.companyId}/imports/${"a".repeat(64)}`, "x");
+    const parts = [{ name: "A", opening: "0.00", closing: "5.00" }, { name: "B", opening: "1.00", closing: "1.00" }];
+    const good = { period: "2026-11", statement: { opening: "1.00", closing: "6.00", parts }, lines: [{ bankId: "x1", account: "A", date: "2026-11-02", money: { amount: "5.00", currency: "USD" }, direction: "in", reference: "A", isReversal: false }], accounts: [], documents: [], files: [{ name: "bank", sha256: "a".repeat(64) }] };
+    const say = async (over: object) => { const out = await openDoor(env).propose({ companyId: shop.companyId, memberId: "olive", via: "direct" }, "import_records", { ...good, ...over }, crypto.randomUUID(), { conversationId: "t" }); return out.status === "DENIED" ? out.code : out.status; };
+    expect(await say({ lines: [{ ...good.lines[0], account: "B" }] })).toBe("NOT_RECONCILED");
+    expect(await say({ lines: [{ ...good.lines[0], account: "C" }] })).toBe("UNKNOWN_ACCOUNT");
+    expect(await say({ statement: { ...good.statement, opening: "0.00", closing: "5.00" } })).toBe("NOT_RECONCILED");
+    expect(await say({})).toBe("PENDING");
   });
 });
 

@@ -3,7 +3,7 @@ import { SENT } from "../bills.ts";
 import { z } from "zod";
 import { matchBankLine } from "../../../toolkit/match-bank-line/match.ts";
 import type { MatchResult } from "../../../toolkit/match-bank-line/types.ts";
-import { type BankLine, type OpenDocument, Period } from "../dsor/port.ts";
+import { type BankLine, type OpenDocument, Period, type Statement } from "../dsor/port.ts";
 import { Money, toMinor } from "../money.ts";
 import { categoryFor } from "../rules/rules.ts";
 import { answerFromBooks, Answer, inWords, Question } from "../books.ts";
@@ -13,7 +13,8 @@ import { Dashboard, Layout } from "../screens/layout.ts";
 import { MEANING } from "./meaning.ts";
 import { refused, tool, type ToolContext } from "./tool.ts";
 
-const BankLineOut = z.object({ bankId: z.string(), date: z.string(), money: Money, direction: z.enum(["in", "out"]), reference: z.string(), isReversal: z.boolean() });
+const BankLineOut = z.object({ bankId: z.string(), date: z.string(), money: Money, direction: z.enum(["in", "out"]), reference: z.string(), isReversal: z.boolean(), account: z.string().optional().describe("Which of the shop's bank accounts, if it has more than one") });
+const withoutParts = (s: Statement | null) => s && { opening: s.opening, closing: s.closing, currency: s.currency, closed: s.closed };
 const annotations = { readOnlyHint: true, destructiveHint: false };
 
 const Passage = z.object({ source: z.string(), document: z.string(), version: z.string().nullable(), lines: z.string(), heading: z.string(), quote: z.string(), closeness: z.number().nullable() });
@@ -45,7 +46,7 @@ export const listTransactions = tool({
   output: z.object({ period: Period, statement: z.object({ opening: z.string(), closing: z.string(), currency: z.string(), closed: z.boolean() }).nullable(), lines: z.array(BankLineOut) }),
   annotations,
   async run({ period }, t) {
-    const out = await t.door.read(t.caller, "list_transactions", async (books) => ({ lines: await books.listTransactions(t.caller, period), statement: await books.statement(t.caller, period) }));
+    const out = await t.door.read(t.caller, "list_transactions", async (books) => ({ lines: await books.listTransactions(t.caller, period), statement: withoutParts(await books.statement(t.caller, period)) }));
     if (out.status !== "OK") return refused(out.code, out.reason);
     const data = { period, ...out.value };
     if (!data.statement) return { data, text: `There is no bank statement for ${period}. That isn't the same as no payments.` };

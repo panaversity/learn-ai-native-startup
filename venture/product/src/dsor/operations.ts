@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { fromMinor, Money, toMinor } from "../money.ts";
 import { type Applied, categoryFor, expenseLimit, type Rule } from "../rules/rules.ts";
-import { type Caller, Day, Entry, type Imported, type LedgerPort, Period, type Receipt } from "./port.ts";
+import { type BankPart, type Caller, Day, Entry, type Imported, type LedgerPort, partsOf, Period, type Receipt } from "./port.ts";
 
 /** The lines one close can hold. A person checks each, and nobody checks more than this. */
 export const MONTH_HOLDS = 500;
@@ -31,16 +31,19 @@ export const CloseMonth = z.strictObject({
 });
 
 const Balance = z.string().regex(/^-?\d{1,12}\.\d{2}$/);
+/** What the owner calls a bank account. It can't hold the account's number, which we neither need nor want. */
+export const AccountName = z.string().regex(/^[A-Za-z0-9]([A-Za-z0-9 ]{0,28}[A-Za-z0-9])?$/).refine((n) => !/\d{5}|  /.test(n));
+export const MOST_ACCOUNTS = 4;
 const Code = z.string().regex(/^[a-z0-9][a-z0-9-]{0,39}$/);
 /** A month from the bank, and what the old system knew. Read by `src/import/records.ts`, and checked again here. */
 export const Records = z.strictObject({
   period: Period,
-  statement: z.strictObject({ opening: Balance, closing: Balance }).nullable(),
-  lines: z.array(z.strictObject({ bankId: z.string().min(1).max(200), date: Day, money: Positive, direction: z.enum(["in", "out"]), reference: z.string().min(1).max(500), isReversal: z.boolean() })).max(500),
+  statement: z.strictObject({ opening: Balance, closing: Balance, parts: z.array(z.strictObject({ name: AccountName, opening: Balance, closing: Balance })).min(1).max(MOST_ACCOUNTS).optional() }).nullable(),
+  lines: z.array(z.strictObject({ bankId: z.string().min(1).max(200), date: Day, money: Positive, direction: z.enum(["in", "out"]), reference: z.string().min(1).max(500), isReversal: z.boolean(), account: AccountName.optional() })).max(500),
   accounts: z.array(z.strictObject({ code: Code, name: z.string().min(1).max(100), kind: z.enum(["income", "expense", "other"]), ownerOnly: z.boolean() })).max(200),
   documents: z.array(z.strictObject({ id: z.string().min(1).max(200), number: z.string().min(1).max(100), kind: z.enum(["invoice", "bill", "customer_credit", "supplier_credit"]), open: Positive, expectedDate: Day, account: Code })).max(500),
   /** The files as they were sent, by their fingerprints. */
-  files: z.array(z.strictObject({ name: z.enum(["bank", "accounts", "documents"]), sha256: z.string().regex(/^[0-9a-f]{64}$/) })).min(1).max(3),
+  files: z.array(z.strictObject({ name: z.enum(["bank", "accounts", "documents"]), sha256: z.string().regex(/^[0-9a-f]{64}$/) })).min(1).max(2 + MOST_ACCOUNTS),
 }).refine((r) => r.statement !== null || r.lines.length === 0, "bank lines need the balances they lie between");
 export type Records = z.infer<typeof Records>;
 
@@ -147,6 +150,15 @@ async function closeMonth(input: z.infer<typeof CloseMonth>, w: World): Promise<
   return { posting: { period, entries, closes: true, openLines, booked: booked.filter((e) => !e.bankId) }, controls: [], needs: ["a month is closed only with the reviewer's signature"] };
 }
 
+/** Each bank account goes on where it ended. One that still held money and isn't there any more was forgotten: its payments would be missed, and nobody would know. */
+function follows(first: BankPart[], second: BankPart[], gap: (p: BankPart, next: string) => string) {
+  for (const p of first) {
+    const next = second.find((s) => s.name.toLowerCase() === p.name.toLowerCase());
+    if (!next && toMinor(p.closing) !== 0n) throw new Denied("ACCOUNT_MISSING", `The bank account "${p.name}" held ${p.closing} at the end of one month and isn't in the next. Bring in all accounts of a month together, each with the name it had`);
+    if (next && next.opening !== p.closing) throw new Denied("GAP", `${first.length > 1 ? `${p.name}: ` : ""}${gap(p, next.opening)}`);
+  }
+}
+
 async function importRecords(input: Records, w: World): Promise<Prepared> {
   const { period, statement, lines, accounts, documents, files } = input;
   for (const { sha256 } of files) if (!(await w.hasFile(w.caller, sha256))) throw new Denied("NO_FILE", "This shop has sent no such file");
@@ -164,11 +176,20 @@ async function importRecords(input: Records, w: World): Promise<Prepared> {
 
   if (statement) {
     if ((await w.ledger.statement(w.caller, period)) || (await w.ledger.listTransactions(w.caller, period)).length) throw new Denied("ALREADY_THERE", `${period} has its bank records already`);
-    const end = lines.reduce((sum, l) => sum + (l.direction === "in" ? 1n : -1n) * toMinor(l.money.amount), toMinor(statement.opening));
-    if (end !== toMinor(statement.closing)) throw new Denied("NOT_RECONCILED", "The bank lines don't lead from the opening balance to the closing one");
+    const parts = partsOf(statement);
+    if (twice(parts.map((p) => p.name.toLowerCase()))) throw new Denied("ALREADY_THERE", "Two bank accounts have the same name");
+    const nameless = parts.length === 1 ? parts[0]!.name : undefined;
+    if (lines.some((l) => !parts.some((p) => p.name === (l.account ?? nameless)))) throw new Denied("UNKNOWN_ACCOUNT", "A bank line names a bank account that isn't in this statement");
+    // Each account by itself. Two mistakes that cancel each other out would pass if only the sum were looked at.
+    for (const p of parts) {
+      const end = lines.filter((l) => (l.account ?? nameless) === p.name).reduce((sum, l) => sum + (l.direction === "in" ? 1n : -1n) * toMinor(l.money.amount), toMinor(p.opening));
+      if (end !== toMinor(p.closing)) throw new Denied("NOT_RECONCILED", "The bank lines don't lead from the opening balance to the closing one");
+    }
+    const sum = (of: "opening" | "closing") => parts.reduce((all, p) => all + toMinor(p[of]), 0n);
+    if (sum("opening") !== toMinor(statement.opening) || sum("closing") !== toMinor(statement.closing)) throw new Denied("NOT_RECONCILED", "The balances of the bank accounts don't add up to those of the month");
     const [before, after] = [await w.ledger.statement(w.caller, nextTo(period, -1)), await w.ledger.statement(w.caller, nextTo(period, 1))];
-    if (before && before.closing !== statement.opening) throw new Denied("GAP", `The month before ended at ${before.closing} ${w.currency}, and this one starts at ${statement.opening}`);
-    if (after && after.opening !== statement.closing) throw new Denied("GAP", `The month after starts at ${after.opening} ${w.currency}, and this one ends at ${statement.closing}`);
+    if (before) follows(partsOf(before), parts, (p, next) => `The month before ended at ${p.closing} ${w.currency}, and this one starts at ${next}`);
+    if (after) follows(parts, partsOf(after), (p, next) => `The month after starts at ${next} ${w.currency}, and this one ends at ${p.closing}`);
   }
   return {
     posting: { period, entries: [], records: { statement, currency: w.currency, lines, accounts, documents } }, controls: [],

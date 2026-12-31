@@ -31,11 +31,13 @@ Three files in CSV, with commas. "Records" shows an example of each.
 
 You also give the bank's balance at the start and at the end of the month.
 
+**More than one bank account?** Bring in all of them together, up to four, each with its own lines, its balances and a short name. Never its number. If one is left out, its payments without a bill stay hidden, so CloseBook asks how many there are and refuses when one is missing.
+
 **CloseBook refuses, and never guesses:** `03/04/2026` can be two days, so dates are written `2026-04-03`. If the lines don't lead from the first balance to the last, it says how much is missing. Nothing comes in until all of it is right.
 
 **Banks' files differ.** For the first shops, the founder shows the owner how to change the columns, on the owner's own computer. Never ask for the file by email, and never paste it into an AI chat. Write down which bank and what had to change: that tells us what to build.
 
-**What it can't take yet:** a second bank account, a second currency, or more than 500 lines in a month. Ask before the contract, not after.
+**What it can't take yet:** a fifth bank account, a second currency, or more than 500 lines in a month. Ask before the contract, not after.
 
 ## Step 8: an AI app
 

@@ -35,7 +35,8 @@
 ## Open, and only the founder can do it
 
 - [ ] Read the 18 findings, and reject those that are wrong
-- [ ] Argue the four debts we keep: does "not yet" mean "we're busy"?
+- [x] Argue the four debts we keep: done on 2026-12-31. The founder kept D8, D10 and D14, and had D11 (one bank account for each shop) fixed. The reasons are in `venture/product/docs/debt-plan.md`
+- [ ] Rehearse the way by hand once with made-up data (`venture/product/docs/runbook.md`, chapter 7)
 - [ ] Set the rule on `main`
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently

@@ -23,12 +23,17 @@ function inTransit(entries: Entry[]): OpenDocument[] {
   });
 }
 
+/** The same amount, the other way, in another of the shop's own accounts, within three days. It may be money that was moved, or chance. */
+const twinOf = (line: BankLine, all: BankLine[]) => all.find((o) => line.account && o.account && o.account !== line.account && o.direction !== line.direction
+  && o.money.amount === line.money.amount && o.money.currency === line.money.currency && Math.abs(Date.parse(o.date) - Date.parse(line.date)) <= 3 * 86_400_000);
+
 export function buildMonth(m: { lines: BankLine[]; documents: OpenDocument[]; entries: Entry[]; currency: string; rules: Rule[]; answers: Answers; /** The lines whose bill the owner sent. */ bills?: Set<string> }): Draft {
   const draft: Draft = { entries: [], openLines: [], questions: [], rules: [] };
   const booked = new Set(m.entries.map((e) => e.bankId));
   const lines = m.lines.filter((l) => !booked.has(l.bankId));
   const documents = [...m.documents, ...inTransit(m.entries)];
   const matches = matchAll(lines, documents);
+  const several = new Set(m.lines.map((l) => l.account)).size > 1;
 
   for (const line of lines) {
     const { bankId } = line;
@@ -41,6 +46,8 @@ export function buildMonth(m: { lines: BankLine[]; documents: OpenDocument[]; en
     const open = (why: string) => draft.openLines.push({ bankId, why: why.slice(0, 300) });
 
     const match = matches.get(bankId)!;
+    const twin = twinOf(line, m.lines);
+    if (match.kind === "match" && twin) { open(`A document fits, but ${twin.account} has the same amount. It may be money moved between the shop's own accounts`); continue; }
     if (match.kind === "match") {
       const document = documents.find((d) => d.id === match.documentId)!;
       const transit = document.account === "in-transit";
@@ -54,7 +61,9 @@ export function buildMonth(m: { lines: BankLine[]; documents: OpenDocument[]; en
     const answer = m.answers.get(bankId);
     if (answer === undefined) {
       const what = line.direction === "out" ? "What did this payment buy" : "What is this money for";
-      draft.questions.push({ bankId, question: `${what}: ${line.money.amount} ${line.money.currency} on ${line.date}? The bank calls it "${line.reference.slice(0, 100)}".` });
+      const where = several && line.account ? `, ${line.direction === "out" ? "from" : "into"} ${line.account}` : "";
+      const moved = twin ? ` ${twin.account} has the same amount ${twin.direction === "in" ? "coming in" : "going out"} on ${twin.date}. If you only moved it between your own accounts, say so.` : "";
+      draft.questions.push({ bankId, question: `${what}: ${line.money.amount} ${line.money.currency} on ${line.date}${where}? The bank calls it "${line.reference.slice(0, 100)}".${moved}` });
       continue;
     }
     const bill = line.direction !== "out" ? "" : m.bills?.has(bankId) ? "The bill is here. " : "No bill. ";

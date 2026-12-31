@@ -24,9 +24,10 @@ What the shop gets, and no more than the [scope](scope.md) says:
 
 1. **What happened:** "The last time the money didn't agree, how much was it, and what did you do about it?"
 2. **What they pay:** "Who does the books today, and what did you pay for it last month?"
-3. **The offer,** in two sentences.
-4. **The price:** "It's PKR 5,000 for the month. Shall we start?" Then wait. The first words after the price are the answer we came for.
-5. **If no:** "What would have to be different?" and "What will you do about it instead?" Don't lower the price on the spot, or we learn nothing about it.
+3. **How many bank accounts:** "How many bank accounts does the shop use, and does money for it also go through your own?"
+4. **The offer,** in two sentences.
+5. **The price:** "It's PKR 5,000 for the month. Shall we start?" Then wait. The first words after the price are the answer we came for.
+6. **If no:** "What would have to be different?" and "What will you do about it instead?" Don't lower the price on the spot, or we learn nothing about it.
 
 ## What counts
 
@@ -60,5 +61,5 @@ So the date in the agreement is "when both sides are ready, and by [date]", and 
 
 Filled in by the founder, from real talks only. No name, shop, area or phone number.
 
-| # | Date | Kind of shop | First words after the price | Yes, no or later | The reason they gave | What they pay today |
-| --- | --- | --- | --- | --- | --- | --- |
+| # | Date | Kind of shop | First words after the price | Yes, no or later | The reason they gave | What they pay today | Bank accounts |
+| --- | --- | --- | --- | --- | --- | --- | --- |

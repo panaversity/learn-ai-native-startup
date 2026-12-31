@@ -68,7 +68,7 @@ describe("how it comes", () => {
     expect(weekToTell(new Date("2026-12-23T06:00:00Z"))).toBe("2026-12-14");
     expect(weekToTell(new Date("2026-12-20T06:00:00Z"))).toBe("2026-12-07");
     const work: Work[] = [];
-    await onSchedule({ ...env, EVENTS: { send: async (w: Work) => void work.push(w) } } as unknown as Env, "0 6 * * *", new Date("2026-12-21T06:00:00Z"));
+    await onSchedule({ ...env, EVENTS: { send: async (w: Work) => void work.push(w), sendBatch: async (all: Iterable<{ body: Work }>) => void work.push(...[...all].map((m) => m.body)) } } as unknown as Env, "0 6 * * *", new Date("2026-12-21T06:00:00Z"));
     expect(work.filter((w) => w.kind === "founder_brief")).toEqual([{ kind: "founder_brief", week: "2026-12-14" }]);
   });
 

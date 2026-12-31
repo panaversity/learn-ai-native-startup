@@ -93,6 +93,22 @@ SELECT job_id, status, why, correlation_id FROM jobs WHERE company_id = '...' OR
 - **Fix:** take it, or have somebody with the role `owner` take it. If the person it went to is away, that is the real fault: add a second one in our company.
 - **Good when:** nothing on `/desk` is past its time.
 
+## 7. No work may start, and it stays that way (the way by hand)
+
+One object, the coordinator, says yes before any close starts (finding D8). If it is away, or everything is stopped for longer than a shop can wait, a person does the month's list. **Not tried yet with a person: rehearse it once with made-up data before the first pilot.**
+
+- **You see:** starting a close fails in every shop, while pages still open.
+- **Stop:** nothing. It has stopped already.
+- **By hand, for each shop whose list is due:**
+  1. Tell the owner and the accountant that this month's list comes from a person, and by which day.
+  2. Open the shop's page `/bills` for the month, as somebody of the shop. It needs the database only. It has what is known so far. If it doesn't open, take the bank lines with `npm run export:company`, which writes down that it was used.
+  3. Go through every payment that went out, account by account: bill here, no bill, or moved between the shop's own accounts. Ask the owner about the ones left, by phone.
+  4. A second person checks the list against the bank statement: the number of payments and their sum.
+  5. The accountant gets the list and does the books in their own way, as before CloseBook.
+  6. Delete the exported folder.
+- **Afterwards:** don't type the list into the database, and don't mark the month as closed. When work may start again, the owner starts the close and gives the same answers. Compare its list with the one made by hand, and write down each difference.
+- **Good when:** a close starts in one shop, and then in the others.
+
 ## Tell customers
 
 **Within half an hour, also if you know little.** What they notice, whether their records are safe, what they should do, and when they hear from you next. Never guess a cause. Never name a shop.

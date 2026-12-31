@@ -68,7 +68,7 @@ async function month(q: Question, period: string, b: Books, read = readMonth(b, 
   if (hidden && (q.ask === "cash" || q.ask === "profit")) return { total: null, lines: [], closed, gaps: [LEFT_OUT] };
   if (q.ask === "cash") {
     return statement?.currency === b.currency
-      ? { total: toMinor(statement.closing), lines: [], closed, gaps: ["This is the bank account only. Cash in the till isn't counted"] }
+      ? { total: toMinor(statement.closing), lines: [], closed, gaps: [`${(statement.parts?.length ?? 1) > 1 ? `These are the shop's ${statement.parts!.length} bank accounts together` : "This is the bank account only"}. Cash in the till isn't counted`] }
       : { total: null, lines: [], closed, gaps: [`There is no bank statement for ${period}`] };
   }
 

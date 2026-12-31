@@ -55,7 +55,7 @@ export async function fillShop(base: string, letter: NextLetter, start = true): 
   must("Rae joins", (await rae(invitation, {})).text.includes(SHOP));
 
   const records = new FormData();
-  for (const [name, value] of Object.entries({ period: MONTH, opening: "2000.00", closing: "5322.20" })) records.set(name, value);
+  for (const [name, value] of Object.entries({ banks: "1", period: MONTH, opening: "2000.00", closing: "5322.20" })) records.set(name, value);
   for (const [name, file] of Object.entries({ bank: "bank-lines", accounts: "accounts", documents: "papers" })) records.set(name, new Blob([readFileSync(`demo/${file}.csv`)], { type: "text/csv" }), `${file}.csv`);
   must("the records", (await olive("/records", records)).text.includes("Sent to your accountant"));
   const approval = /\/approve\/[\w.-]+/.exec(await letter(RAE, /\/approve\//))![0];
