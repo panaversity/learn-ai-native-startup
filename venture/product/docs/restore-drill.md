@@ -33,12 +33,24 @@ It took about a second, because everything is small and on one disk. That says n
 
 *Not done. It needs the Neon project. The steps follow [Neon's pages on restoring](https://neon.com/docs/introduction/branch-restore), which the AI couldn't open from its computer. Check each button there.*
 
-1. How far back can we go? Neon's plan decides it. Write it here: *(open)*. The free plan is short.
+1. How far back can we go? **Six hours, on our free plan** (read from the project's settings on 2026-12-31). A mistake seen the next morning can't be undone. Before real shops, this must be longer.
 2. Set `OWNER_URL` to production's owner login, only in this terminal. Then `npm run check:restore -- --take before.json`. It holds counts and fingerprints, and company IDs. Don't commit it.
 3. In Neon: a new branch from `production`, **at a point in time**: the one the command printed. Never restore over `production` in a drill.
 4. Set `OWNER_URL` to the new branch, and run `npm run check:restore -- --compare before.json`.
 5. `npm run check:walls` against it.
 6. **Delete the branch the same day.** It is a full copy of real shops' books. Delete `before.json` too.
+
+### The first drill, on `dev` with made-up shops
+
+Production is empty, so `dev` stands in for it. The commands were tried by the AI against a local Postgres on 2026-12-31, not yet on Neon.
+
+1. Neon's connection string of the branch `dev`, with pooling off, goes to `OWNER_URL` in this terminal only.
+2. `npm run migrate -- --apply`, then `npm run made-up-jobs -- --this-is-the-dev-branch`.
+3. `npm run check:restore -- --take .demo/before.json`. Write down the time it prints. **Wait a minute.**
+4. The mistake, on purpose, in Neon's SQL editor on `dev`: `DELETE FROM usage;`
+5. A new branch from `dev` at the printed time. `OWNER_URL` is now that branch's.
+6. `npm run check:restore -- --compare .demo/before.json`: "the same". Against `dev` itself it must say that `usage` differs.
+7. Delete the new branch.
 
 | Date | Who | Back to | Time it took | The same? |
 | --- | --- | --- | --- | --- |

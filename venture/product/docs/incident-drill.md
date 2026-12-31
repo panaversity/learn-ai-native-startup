@@ -26,6 +26,19 @@ The founder plays the outage and says nothing. The other person has the runbook,
 4. Write down when they found the right chapter, when they stopped or decided not to, when they wrote to customers, and **each time they were stuck or asked you something.** Each of those is a hole in the runbook.
 5. Mend the runbook on the same day. Do it again with chapter 3.
 
+### The commands, on Windows
+
+Tried by the AI on Linux on 2026-12-31, and not yet on Windows. `--drill` looks for trouble every minute, so the alarm rings soon.
+
+| Who | Window | Command | What happens |
+| --- | --- | --- | --- |
+| Founder | 1 | `npm run demo -- --local --fresh --ready --drill` | wait for "CloseBook is running". Emails show here, the alarm too |
+| Friend | 2 | `. .\.demo\drill.ps1` | sets the address and the key for this window |
+| Friend | 2 | `curl.exe http://127.0.0.1:8791/health` | `{"ok":true}` |
+| Founder | 3 | `Stop-Process -Id (Get-Content .demo\postgres\postmaster.pid -TotalCount 1) -Force` | the database is gone. Say nothing |
+| Friend | 2 | *whatever the runbook says* | the founder only writes down times and places where they are stuck |
+| Founder | 1 | Ctrl+C, then `npm run demo -- --local --drill` | "Neon is back". Only after the friend has said what they would do |
+
 | Date | Who (role, no name) | Which chapter | Found after | Told customers after | Where they got stuck | What we changed |
 | --- | --- | --- | --- | --- | --- | --- |
 | *none yet* | | | | | | |

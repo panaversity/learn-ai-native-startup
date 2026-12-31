@@ -4,6 +4,7 @@
 //   npm run demo -- --ready     fills a made-up shop first: records in, checked, and its November close started
 //   npm run demo -- --ready --try-signing     leaves the close to you, and lets the accountant allow signing in the chat, which the product doesn't
 //   npm run demo -- --ready --meaning     also brings an embedder, about 590 MB the first time, and three papers to search
+//   npm run demo -- --local --ready --drill     looks every minute for trouble, as the real one does every ten, for docs/incident-drill.md
 //   npm run demo -- --fresh     forgets the made-up shops of last time first
 // Emails aren't sent: this terminal shows them. So nobody else can sign in, also when they have the link.
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
@@ -15,7 +16,7 @@ import EmbeddedPostgres from "embedded-postgres";
 import { Client } from "pg";
 import { fillShop, OLIVE } from "./demo-shop.ts";
 
-const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, ready: { type: "boolean", default: false }, meaning: { type: "boolean", default: false }, "try-signing": { type: "boolean", default: false }, url: { type: "string" } } });
+const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, ready: { type: "boolean", default: false }, meaning: { type: "boolean", default: false }, drill: { type: "boolean", default: false }, "try-signing": { type: "boolean", default: false }, url: { type: "string" } } });
 const [DOOR, WORKER, POSTGRES, EMBEDDER] = [8790, 8791, 25490, 8792];
 const DIR = ".demo"; // Git ignores it
 if (values.fresh) rmSync(DIR, { recursive: true, force: true });
@@ -218,6 +219,11 @@ try {
     filling = false;
     console.log(`Olive Shop is ready${values["try-signing"] ? "" : ", and the close of November 2026 has started"}. Sign in as ${OLIVE}.`);
   }
+  // Nothing keeps the clock on this computer, so we do. Without it /health says that the schedule stopped, and no alarm can ring.
+  const look = () => fetch(`http://127.0.0.1:${WORKER}/cdn-cgi/handler/scheduled?cron=${encodeURIComponent("*/10 * * * *")}`).then((r) => note(`look: ${r.status}\n`), note);
+  await look();
+  setInterval(look, (values.drill ? 1 : 10) * 60_000);
+  if (values.drill) writeFileSync(`${DIR}/drill.ps1`, `$env:BASE_URL = "http://127.0.0.1:${WORKER}"\n$env:OPS_SECRET = "${secret.OPS_SECRET}"\n`, { mode: 0o600 });
   console.log(`\nCloseBook is running.\n\n  Open:                       ${link}\n  Connector for an AI app:    ${link}/mcp\n
 Every email shows here instead of being sent. Use any made-up address, such as olive@example.com.
 Use made-up data only. ${key ? "" : "There is no Anthropic key, so messages and receipts aren't read. All else works.\n"}The walk-through: docs/demo.md. To stop: Ctrl+C.`);
