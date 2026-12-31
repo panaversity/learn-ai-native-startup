@@ -11,6 +11,7 @@
 - Only Claude answers about a shop's books. No other company's model takes over when it is down.
 - ChatGPT and WhatsApp stay open. The page where a person connects one names the company that gets the data, before they allow it. A line in the chat would come after the data had gone, and we can't make another company's app show it.
 - A month is signed only on our page (step 23).
+- From ChatGPT, Claude and WhatsApp an owner may also send: a small expense, an answer to our question, a bill, and the start of a close. Not only look.
 - **One exception, which the founder hasn't ruled on yet:** the model that finds documents by meaning, `bge-m3` at Cloudflare, reads a shop's documents and the questions about them, with names masked where the filter finds them. It writes no answers and doesn't read the books.
 - **Still to do by the founder:** read the terms of Anthropic, OpenAI and Meta: is the data used for training, and how long is it kept?
 

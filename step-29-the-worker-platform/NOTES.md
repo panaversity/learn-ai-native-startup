@@ -46,7 +46,7 @@ Four weeks from 2026-10-05, on the fifty made-up jobs of `scripts/made-up-jobs.t
 ## Open, and only the founder can do it
 
 - [x] Which model may see which data: the founder's rule is in the policy, 2026-12-31
-- [ ] What each worker may do alone, and what may be done from ChatGPT and WhatsApp
+- [x] What may be done from ChatGPT and WhatsApp: send as well as look, 2026-12-31
 - [ ] Read the terms of Anthropic, OpenAI and Meta: training, and how long data is kept
 - [ ] Choose the open-weight candidate, set the bar, run the trial, decide
 - [ ] Accept or overrule the refused routing change
