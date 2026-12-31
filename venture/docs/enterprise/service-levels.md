@@ -4,7 +4,7 @@
 
 | What a buyer wants promised | What our measurements say | May we promise it? |
 | --- | --- | --- |
-| Our part of a close takes under 15 minutes | 50 closes at once, none failed, all in under a minute of our own time, on one computer (`product/docs/load-report.md`) | **Not yet.** Good reason to expect it. Say it as an aim |
+| Our part of a close takes under an hour | 50 closes at once, none failed, all in under a minute of our own time, on one computer (`product/docs/load-report.md`) | **Not yet.** Good reason to expect it. Say it as an aim |
 | Messages go out within 15 minutes | Queue and retries are tested. No real email was sent | **Not yet** |
 | A close doesn't fail through our fault: 99% | No failure in 50 made-up closes. Fifty can't show 99% | **Not yet** |
 | The service can be reached 99.9% of the time | Nothing. No outside look is set up | **No.** Don't write a number |

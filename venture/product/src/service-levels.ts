@@ -5,7 +5,7 @@ type Count = { good: number; all: number };
 export type Level = "our_part" | "messages" | "whole";
 export type Tally = { counted: boolean } & Record<Level, Count>;
 export const LEVELS: Record<Level, { promise: string; target: number }> = {
-  our_part: { promise: "Our own part of a close takes under 15 minutes in all, without the time it waits for people", target: 0.99 },
+  our_part: { promise: "Our own part of a close takes under an hour in all, without the time it waits for people", target: 0.99 },
   messages: { promise: "A question, a reminder or an approval goes out within 15 minutes", target: 0.99 },
   whole: { promise: "A close that ended didn't end because of a fault of ours", target: 0.99 },
 };
@@ -26,7 +26,7 @@ export async function countShop(q: Query, days: number): Promise<Tally> {
         FROM case_records r WHERE topic = 'status'),
       ours AS (SELECT job, sum(CASE WHEN status IN ('matching', 'posting') THEN to_at - from_at WHEN status = 'waiting_owner' AND answered < to_at THEN to_at - greatest(answered, from_at) ELSE interval '0' END) AS took
         FROM s WHERE to_at IS NOT NULL GROUP BY job)
-      SELECT count(*) FILTER (WHERE took < interval '15 minutes') AS good, count(*) AS all FROM ours JOIN usage u ON u.job = ours.job AND u.part = 'process' WHERE u.at > ${since}`),
+      SELECT count(*) FILTER (WHERE took < interval '1 hour') AS good, count(*) AS all FROM ours JOIN usage u ON u.job = ours.job AND u.part = 'process' WHERE u.at > ${since}`),
     messages: await count(`SELECT count(*) FILTER (WHERE sent_at - created_at < interval '15 minutes') AS good, count(*) AS all FROM outbox
       WHERE kind IN ('question', 'reminder', 'approval') AND nudged_at IS NULL AND created_at > ${since} AND (sent_at IS NOT NULL OR created_at < now() - interval '15 minutes')`),
     whole: await count(`SELECT count(*) FILTER (WHERE j.status <> 'failed') AS good, count(*) AS all FROM jobs j JOIN usage u ON u.job = j.job_id AND u.part = 'process' WHERE u.at > ${since}`),

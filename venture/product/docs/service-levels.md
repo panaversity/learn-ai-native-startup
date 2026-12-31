@@ -1,10 +1,10 @@
 # Service levels
 
-What we promise about the jobs customers care about, and what wakes us. **The numbers are the AI's proposal. The founder decides them,** before the first contract names one.
+What we promise about the jobs customers care about, and what wakes us. **The founder decided the numbers on 2026-12-31.** They are looked at again after three real closes, and before a contract names one.
 
 | Promise | Target | Counted from |
 | --- | --- | --- |
-| Our own part of a close takes under 15 minutes in all, without the time it waits for the owner or the accountant | 99% of closes | when the case file says each status began, joined to the `usage` row of the close |
+| Our own part of a close takes under an hour in all, without the time it waits for the owner or the accountant | 99% of closes | when the case file says each status began, joined to the `usage` row of the close |
 | A question, a reminder or an approval goes out within 15 minutes | 99% of messages | `outbox`. One that never went out counts as late |
 | A close that ended didn't end because of a fault of ours | 99% of closes | `jobs`, joined to its `usage` row |
 
@@ -35,6 +35,8 @@ Every ten minutes the worker looks for what a customer would feel, shop by shop.
 | `dear_jobs` | jobs cost three times what they cost last week | 4 |
 | `worse_release` | people corrected a new set of lessons more often, and code took it back | 5 |
 | `late_ticket` | nobody of ours took what our own workers handed over, in time | 6 |
+
+**At night (the founder, 2026-12-31):** an alarm waits until the morning. Only one thing gets the founder up: somebody may have seen another shop's data, chapter 5. **No alarm can tell us that by itself.** It would come as a customer's message, so until something watches the inbox at night, we would hear of it in the morning.
 
 **What doesn't ring:** a single error in a log, a retry that worked, an owner who doesn't answer. Those need no person at night.
 

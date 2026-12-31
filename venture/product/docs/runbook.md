@@ -31,14 +31,15 @@ npx wrangler tail --env production --format json > log.txt
 npx wrangler rollback --env production
 ```
 
-Stopping works without the database: we tried it. It stops new work. A step that runs now ends properly. Read-only pages stay open. `npm run stop -- start all` ends it, and `stop <company ID>` stops one shop.
+Stopping works without the database: we tried it. It stops new work. A step that runs now ends properly. If a month is still in our hands after an hour, go to chapter 3. Read-only pages stay open. `npm run stop -- start all` ends it, and `stop <company ID>` stops one shop.
 
 ## 1. The database can't be reached
 
 - **You see:** the alarm `database`, or `/health` answers `{"ok":false,"part":"database"}`. Pages say "try again in a minute".
 - **Find:** look at neonstatus.com and at the project in Neon. Is it Neon, is our plan used up, or was a password changed?
 - **Stop:** nothing is needed. Without the database nobody is let in and nothing is booked. If it comes and goes, `stop all`.
-- **Fix:** plan used up: raise it in Neon. Password: `npm run setup -- production` sets new ones. Neon itself down: wait. **Restore only if data is wrong or gone,** never because it is away: `restore-drill.md`.
+- **Fix:** plan used up: raise it in Neon. Password: `npm run setup -- production` sets new ones. Neon itself down: wait. **Restore only if data is wrong or gone,** never because it is away: `restore-drill.md`. **How to tell, once it is back:** a month that was signed isn't `closed` in chapter 3's query, somebody's records from before the outage are missing, or `npm run check:restore` shows other counts than the last note. One of these: `stop all`, and restore into a new branch, never over the live one. None of them: don't restore.
+- **Tell customers:** "We can't reach our records right now, and we are working on it. Nothing new is booked meanwhile. We will write again by [time], and check your month as soon as we are back." **If somebody asks whether their signature is safe, don't say yes yet.** Look first, once the database is back: chapter 3's query shows that month as `closed`.
 - **Good when:** `/health` says `{"ok":true}` for half an hour. Messages go out by themselves. Then look at chapter 3: did a close lose its way?
 
 ## 2. Messages are late, or work was lost

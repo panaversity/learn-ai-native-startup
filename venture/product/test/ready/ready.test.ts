@@ -188,7 +188,7 @@ describe("the promises", () => {
   it("the days a month waits for people aren't ours, and an hour in our hands is", async () => {
     const steps = (gap: string) => [["matching", "5 days"], ["waiting_review", `5 days' - interval '${gap}`], ["posting", "1 hour"], ["closed", "59 minutes"]].map(([status, ago]) =>
       `INSERT INTO case_records (company_id, matter_id, record_key, kind, topic, body, origin, source, happened_at, recorded_at) VALUES ($S, '2026-11', 'j:${status}', 'episode', 'status', '${status}: x', 'observed', 'system', now(), now() - (interval '${ago}'))`);
-    for (const [gap, good] of [["1 minute", 1], ["20 minutes", 0]] as const) {
+    for (const [gap, good] of [["1 minute", 1], ["70 minutes", 0]] as const) {
       const id = await shop();
       await owner(id, JOB("closed", "5 days")[0]!, ...steps(gap), "INSERT INTO usage (company_id, usage_key, correlation_id, job, part, work, cost_usd) VALUES ($S, 'p', 'c', 'j', 'process', 'close', 0)");
       expect((await appDb().tx(id, (q) => countShop(q, 28))).our_part).toEqual({ good, all: 1 });

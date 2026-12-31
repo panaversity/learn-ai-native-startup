@@ -40,9 +40,9 @@
 
 ## Open, and only the founder can do it
 
-- [ ] **Decide the service levels:** three numbers, and why a shop would care
+- [x] Decide the service levels, 2026-12-31: our part of a close in an hour, messages in 15 minutes, 99%. At night only another shop's data gets the founder up
 - [ ] **The drill** with a partner or friend: `docs/incident-drill.md`. One hour, on your own computer, with the free demo. **This one needs no account**
-- [ ] The tabletop at 2 a.m. with your co-founder, and your decisions from it
+- [ ] The tabletop at 2 a.m.: begun on 2026-12-31. It showed three holes in chapter 1, now mended: how to tell that data is gone, how long to wait for a step, and what to write to an accountant who asks about a signature
 - [ ] Runbook: where access is kept, and who the second person is. No names in the repo
 - [ ] Put the status page online, away from Cloudflare
 - [ ] Later, with staging: the load test, one restore on Neon, `ALERT_EMAIL`, and a watcher from outside
