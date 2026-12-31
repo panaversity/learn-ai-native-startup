@@ -19,6 +19,8 @@ jobs:
         working-directory: venture/product
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, by exact commit: a tag can be moved
+        with:
+          fetch-depth: 0 # ksor reads the whole history, to see that no withdrawal was removed
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 24
@@ -38,7 +40,8 @@ jobs:
         run: |
           if [ -z "$(find knowledge -name '*.md' ! -name index.md)" ]; then echo "No rule yet, so there is nothing to build"; exit 0; fi
           npx --yes @panaversity/ksor@0.0.71 build
-          git diff --exit-code -- . || { echo "The committed build isn't the one these documents give. Run ksor build and commit it"; exit 1; }
+          # The lock holds the time of the build. Everything else must be the same.
+          git diff --exit-code -I '^  "as_of": ' -- . || { echo "The committed build isn't the one these documents give. Run ksor build and commit it"; exit 1; }
       - name: Search by meaning needs pgvector
         run: sudo apt-get update && sudo apt-get install -y postgresql-16-pgvector
       - name: The walls between shops
