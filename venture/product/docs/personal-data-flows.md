@@ -2,7 +2,7 @@
 
 Every way in which a customer's words leave us, or are kept longer than the job needs. Checked in the code on 2026-12-25.
 
-**The actions are the AI's proposal, built and tested. The founder hasn't argued or accepted them yet**, and each can be changed in one line of `src/privacy/privacy.ts`.
+**The founder decided `converse` on 2026-12-31. The other actions are still the AI's proposal, built and tested**, and each can be changed in one line of `src/privacy/privacy.ts`.
 
 - **pass:** it goes as it is
 - **mask:** `[PRIVATE_PERSON]` stands in its place, and nobody can turn it back
@@ -28,6 +28,8 @@ Every way in which a customer's words leave us, or are kept longer than the job 
 | Memory | Lessons made from the row above. One that holds something about a person is refused in code (`src/learning/rules.ts`) | none that the filter finds | No | mask | not affected |
 
 Dates and links aren't hidden from the model: it can't match a payment without its date.
+
+**The founder's reason for `converse`:** a name is hidden before it goes to the model, so that it doesn't reach Anthropic, and the real one comes back in the books, or the accountant wouldn't know who was paid. **On one condition, before the pilot:** the filter finds only 74 of 100 names, so it must find more, or a person must be asked about what it isn't sure of. And the privacy notice says plainly that it misses some.
 
 **How long we can turn a placeholder back:** 30 days after it was last used (`KEEP_DAYS`), a guess by the AI. After that an old chat shows `[PERSON_1]`. The entry in the books keeps the name.
 
