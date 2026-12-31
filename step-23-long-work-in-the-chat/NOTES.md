@@ -64,6 +64,15 @@ People signed in through the real pages and connected their apps. `local-long-wo
 | In a second run, the older app sent the code from the email | Signed and closed. The log says `code` |
 | A second owner started December, and was removed on our page | It stopped in under a second, and said why |
 
+## In Claude and ChatGPT
+
+On 2026-12-31 the founder connected both to the demo, as the made-up owner.
+
+- **Claude started the close** ([claude.png](claude.png)). It had an answer at once, "starting", and told the owner that it runs for days and that an accountant must sign.
+- **ChatGPT told where it stands** ([chatgpt.png](chatgpt.png)): `waiting_owner`, four questions for the owner, seven lines not booked. It said that the month isn't closed.
+- So work started in one app can be followed in the other.
+- **Not seen yet:** the question before signing, in either app.
+
 ## Which fallback each app needs
 
 From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/client-matrix), **not from trying them**:
@@ -94,7 +103,8 @@ From the protocol's [client matrix](https://modelcontextprotocol.io/extensions/c
 
 - [ ] Read `docs/long-work.md`. Is there a moment a customer must hear about that isn't there? An action that must ask first?
 - [x] Decide: is a code by email good enough for signing, or only our page? **Only our page**, on 2026-12-31. The chat only starts the process
-- [ ] `claude.png` and `chatgpt.png`, with the free demo: a close started, and a confirmation asked
+- [x] `claude.png` and `chatgpt.png`, with the free demo: a close started in one, and followed in the other
+- [ ] A confirmation asked before signing, in Claude and in ChatGPT
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What you would do differently: next time I would start long work, such as a close of 20 minutes, as a task and return the handle at once, instead of keeping a tool call open. Signing would be on our page and not in the chat
 
