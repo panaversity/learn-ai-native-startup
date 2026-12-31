@@ -1,6 +1,6 @@
 # Debt plan
 
-**2026-12-25, by the AI, for the founder to argue.** The founder hasn't rejected or accepted any finding yet. The findings are in `debt-audit.md`.
+**2026-12-25, by the AI, for the founder to argue.** On 2026-12-31 the founder went through a summary of the 18 findings and rejected none. The findings are in `debt-audit.md`.
 
 **The rule for sorting:** would a customer feel it at 50 shops? Then now. Does a later step need it anyway? Then alongside. Otherwise we keep it, with a date.
 

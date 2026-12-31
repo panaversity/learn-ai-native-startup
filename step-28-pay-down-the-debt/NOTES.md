@@ -35,7 +35,7 @@
 
 ## Open, and only the founder can do it
 
-- [ ] Read the 18 findings, and reject those that are wrong
+- [x] Go through the 18 findings, and reject those that are wrong: the founder rejected none on 2026-12-31, from a summary of one line each. The founder hasn't checked them against the code
 - [x] Argue the four debts we keep: done on 2026-12-31. The founder kept D8, D10 and D14, and had D11 (one bank account for each shop) fixed. The reasons are in `venture/product/docs/debt-plan.md`
 - [ ] Rehearse the way by hand once with made-up data (`venture/product/docs/runbook.md`, chapter 7)
 - [x] Set the rule on `main`: done by the founder on 2026-12-31. No one may bypass it, and no approval is needed
