@@ -71,7 +71,7 @@ async function signIn(request: Request, env: Env, fields: Record<string, string>
 
 const roleList = ROLES.map((r) => `<option>${r}</option>`).join("");
 const form = (action: string, inside: string, button: string) => `<form method="post" action="${action}">${inside}<button>${button}</button></form>`;
-const newCompany = `<h2>Add a shop</h2>${form("/company", '<label>Name <input name="name" maxlength="100" required></label><label>Currency, such as USD <input name="currency" pattern="[A-Z]{3}" required></label>', "Create")}`;
+const newCompany = `<h2>Add a shop</h2>${form("/company", '<label>Name <input name="name" maxlength="100" required></label><label>Currency, such as PKR <input name="currency" pattern="[A-Z]{3}" required></label>', "Create")}`;
 
 async function home(request: Request, env: Env, visitor: Exclude<Visitor, { kind: "stranger" }>): Promise<Response> {
   const all = await withAuth(env, (auth) => auth.api.listOrganizations({ headers: request.headers }));

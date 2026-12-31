@@ -7,8 +7,8 @@ const AGAIN_MS = 86_400_000; // what still rings after a day is told again
 const QUIET_MS = 3_600_000;
 const MESSAGES_A_MONTH = 1_000;
 const MESSAGES_FOR_ALL = 10_000; // anyone can sign up and open shops, so all of them together have an end too
-/** What the models may cost in a month, at list price: the founder sets these. The second is for every shop together. */
-export const DOLLARS = { shop: 5, all: 100 };
+/** What the models may cost in a month, at list price, in the dollars their makers charge. The founder set these on 2026-12-31 for a pilot of five shops. The second is for every shop together. */
+export const DOLLARS = { shop: 5, all: 25 };
 
 export class Coordinator extends DurableObject<Env> {
   private get kv() { return this.ctx.storage.kv; }
