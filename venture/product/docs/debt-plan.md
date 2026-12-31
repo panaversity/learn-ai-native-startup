@@ -56,7 +56,7 @@ The migration, `011_retry_later.sql`, adds two columns with constant values. Tha
 
 ## How to block a merge to `main`
 
-Only the owner of the repository can do it, once:
+**Done by the founder on 2026-12-31, and tried the same day:** a pull request with a failing test was blocked. Only the owner of the repository can do it, once:
 
 1. On GitHub: **Settings → Rules → Rulesets → New branch ruleset**.
 2. Name it `main`, set it to **Active**, and under **Target branches** add the default branch.
@@ -64,4 +64,4 @@ Only the owner of the repository can do it, once:
 4. Under the second, add the check with the name **check**. It is in the list after it has run once.
 5. **Create.** Then open a pull request with a broken test, and see that the button stays grey.
 
-If you sync your fork with the academy, use a pull request for that too, or allow yourself to bypass the rule.
+If you sync your fork with the academy, use a pull request for that too. Nobody may bypass the rule, the founder included.

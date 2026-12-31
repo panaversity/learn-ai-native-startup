@@ -2,7 +2,7 @@
 
 **Done when:** the audit has evidence for each finding, every finding is sorted, sprint 1 is fixed with tests that failed first, and a red check blocks a merge to `main`.
 
-**Status on 2026-12-25:** all but the last. The block is a setting on GitHub that only the founder can make: `venture/product/docs/debt-plan.md`, at the end.
+**Status on 2026-12-31:** all of it. The founder set the rule on `main` that day, and we tried it: [pull request 1](https://github.com/taha12-ok/learn-ai-native-startup/pull/1) had one test that failed on purpose. The check ran, went red at "The walls between shops", and GitHub reported the merge as blocked. Nobody merged it. It is closed, and its branch is deleted. The same code without that test was green just before (commit `19b3db3`). **Not tried yet:** that a green pull request can be merged by the founder alone.
 
 ## What was done
 
@@ -31,14 +31,14 @@
 | --- | --- | --- |
 | Audit | 7 | Measured, with file and evidence. Nobody else has looked |
 | Sprint 1 | 8 | Seven tests that failed first, six deliberate breaks |
-| Checks that block | 5 | They run. They block nothing yet |
+| Checks that block | 8 | Tried with a pull request that fails. A green one hasn't been merged yet |
 
 ## Open, and only the founder can do it
 
 - [ ] Read the 18 findings, and reject those that are wrong
 - [x] Argue the four debts we keep: done on 2026-12-31. The founder kept D8, D10 and D14, and had D11 (one bank account for each shop) fixed. The reasons are in `venture/product/docs/debt-plan.md`
 - [ ] Rehearse the way by hand once with made-up data (`venture/product/docs/runbook.md`, chapter 7)
-- [ ] Set the rule on `main`
+- [x] Set the rule on `main`: done by the founder on 2026-12-31. No one may bypass it, and no approval is needed
 - [ ] The ten practice questions, without AI: score and missed domains
 - [ ] What you would do differently
 
