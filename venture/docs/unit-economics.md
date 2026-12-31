@@ -41,7 +41,7 @@ The dollar tables below still hold the older guesses, $150 a month and $40 an ho
 **The accountant's checking: 94% of the direct cost.** The model is less than 2%. So:
 
 - A cheaper model saves cents. Ten minutes less checking saves $6.67.
-- What makes checking shorter: fewer lines without an answer, evidence beside each entry, and rules the expert approved. That is the work to do.
+- What makes checking shorter: fewer lines without an answer, evidence beside each entry, and rules the expert approved. That is the work to do. **Where the 40 minutes went, as the founder saw it:** finding the bills, and matching the entries. So a month should reach the accountant with its bills already there. Every ten minutes less is PKR 250 a shop.
 - **Who pays the accountant?** If the shop's own accountant checks, and the shop pays them already, this line isn't ours and Contribution I is about $147. If we bring the accountant, it is. *The founder decided on 2026-12-31: for the first five shops we pay, and measure.*
 
 ## If one number is wrong
