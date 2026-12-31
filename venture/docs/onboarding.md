@@ -10,6 +10,7 @@ It takes the owner about an hour, spread over a few days. That is a guess until 
 | 2 | Permission to use the records | owner | their yes, as in `data-permission.md` |
 | 2b | Add the owner's email to the secret `SHOP_OPENERS`: `npx wrangler secret put SHOP_OPENERS --env production` replaces the whole list, so give all addresses with commas between. Keep the list in the password manager, never in this repo | founder | the owner can open a shop, and a stranger can't |
 | 3 | Open the shop: sign in with an email, "Add a shop", choose the currency | owner | their home page shows its name |
+| 3b | Write the names of staff and family under "Names to hide", before the first message | owner | the names are on the list |
 | 4 | Invite the accountant, as **reviewer**. Never the same person as the owner | owner | the accountant is under "People" |
 | 5 | Bring in the first month: "Records" | owner | "Sent to your accountant" |
 | 6 | Check the records | accountant | the owner is told that they are in |

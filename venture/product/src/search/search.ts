@@ -23,7 +23,7 @@ const isCode = (w: string) => /\p{N}/u.test(w) && /\p{L}/u.test(w) && w.length >
 export async function search(env: Env, companyId: string, question: string): Promise<{ found: Found[]; by: "meaning and words" | "words only" }> {
   let near: string | null = null;
   try {
-    const [v] = (await seam.embed(env, [await mask(env, "search", question)])) ?? [];
+    const [v] = (await seam.embed(env, [await mask(env, "search", companyId, question)])) ?? [];
     near = v ? vector(v) : null;
   } catch (error) { // the filter or the embedder is down. Words are searched in our own database, and leave nobody
     logFailure("a question was searched by words only", error);

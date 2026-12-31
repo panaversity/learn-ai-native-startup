@@ -106,6 +106,44 @@ describe("a conversation", () => {
   });
 });
 
+describe("the names an owner told us to hide", () => {
+  const blind = () => { seam.ask = async () => []; }; // a filter that misses every name
+  it("are hidden where the filter misses them: in capitals on a bank line, in Urdu, and in feedback", async () => {
+    const [{ companyId, chat }, other] = [await shop(), await shop()];
+    blind();
+    const olive = await as(companyId, "olive");
+    expect((await olive.form("/names", { names: `  zanele   canary \nAli\nاحمد رضا\n` })).status).toBe(200);
+    expect(await (await olive.get("/names")).text()).toContain("zanele canary");
+    await database(env.OWNER_URL).tx(companyId, (q) => q("UPDATE bank_lines SET reference = 'IBFT ZANELE CANARY' WHERE company_id = $1 AND bank_id = (SELECT min(bank_id) FROM bank_lines WHERE company_id = $1)", [companyId]));
+    resetPlan([{ tool: "list_transactions", input: { period: NOV } }, { text: "Paid to [PERSON_1]." }]);
+    const seen = watch();
+    await chat().receive("olive", { id: "m1", text: "Zanele Canary ko 500 diye, aur احمد رضا ko 200. Ali ke sath, Alina nahi. It was quality." });
+    expect(await chat().result("m1")).toMatchObject({ text: `Paid to ${PERSON}.` });
+    expect(seen.join("")).toMatch(/\[PERSON_1\] ko 500 diye, aur \[PERSON_2\] ko 200\. \[PERSON_3\] ke sath, Alina nahi\. It was quality\./);
+    expect(seen.join("")).toContain("IBFT [PERSON_4]");
+    expect(seen.join("")).not.toMatch(/zanele|احمد/i);
+    await olive.form("/feedback", { kind: "bug", job: "", text: "ZANELE CANARY saw it" });
+    expect(await rows(companyId, "SELECT body FROM feedback")).toEqual([{ body: "[PRIVATE_PERSON] saw it" }]);
+    // Another shop's list is its own.
+    expect(await hide(env, other.companyId, "c", `for ${PERSON}`)).toBe(`for ${PERSON}`);
+    await olive.form("/names", { remove: "Ali" });
+    expect(await rows(companyId, "SELECT name FROM known_names WHERE name = 'Ali'")).toEqual([]);
+  });
+
+  it("don't open the door when the filter is down, and only the owner keeps the list", async () => {
+    const { companyId } = await shop();
+    await (await as(companyId, "olive")).form("/names", { names: PERSON });
+    down();
+    await expect(hide(env, companyId, "c", PERSON)).rejects.toThrow(FilterDown);
+    const rae = await as(companyId, "rae");
+    expect([(await rae.get("/names")).status, (await rae.form("/names", { names: "Someone Else" })).status]).toEqual([403, 403]);
+    const olive = await as(companyId, "olive");
+    expect((await olive.form("/names", { names: "Fine Name\n7" })).status).toBe(400);
+    expect((await olive.form("/names", { names: Array.from({ length: 201 }, (_, i) => `Name ${i} X`).join("\n") })).status).toBe(429);
+    expect(await rows(companyId, "SELECT name FROM known_names")).toEqual([{ name: PERSON }]);
+  });
+});
+
 describe("feedback", () => {
   it("is kept without the names in it", async () => {
     const { companyId } = await shop();

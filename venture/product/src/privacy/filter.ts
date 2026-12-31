@@ -2,6 +2,7 @@
 // It finds most, and never all. What it can't answer isn't sent on: the caller hears FilterDown.
 import { z } from "zod";
 import { onOurOwnComputer } from "../platform/models.ts";
+import { byNames } from "./names.ts";
 import { combine, type Span } from "./rules.ts";
 
 const LABELS = ["private_person", "private_address", "private_email", "private_phone", "private_url", "private_date", "account_number", "secret"] as const;
@@ -28,8 +29,8 @@ async function ask(env: Env, text: string, threshold: number): Promise<Span[]> {
   return Answer.parse(await response.json()).spans;
 }
 
-/** Where the personal data is, from the rules and the model together, without overlaps and in order. */
-export async function detect(env: Env, text: string, labels: readonly Span["label"][], threshold: number): Promise<Span[]> {
+/** Where the personal data is, from the rules, the shop's own list of names and the model together, without overlaps and in order. */
+export async function detect(env: Env, text: string, labels: readonly Span["label"][], threshold: number, names: readonly string[] = []): Promise<Span[]> {
   if (!text.trim()) return [];
   if (text.length > MOST) throw new FilterDown("The text is too long to check");
   let found: Span[];
@@ -39,5 +40,5 @@ export async function detect(env: Env, text: string, labels: readonly Span["labe
     throw error instanceof FilterDown ? error : new FilterDown("The filter can't be reached", { cause: error });
   }
   if (found.some((s) => s.end > text.length || s.end <= s.start)) throw new FilterDown("The filter's answer doesn't fit the text");
-  return combine(text, found, labels);
+  return combine(text, [...byNames(text, names), ...found], labels);
 }

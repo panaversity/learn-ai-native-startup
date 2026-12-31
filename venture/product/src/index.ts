@@ -25,6 +25,7 @@ import { health } from "./alerts.ts";
 import { StoreUnavailable } from "./db.ts";
 import { logFailure } from "./log.ts";
 import { bankFeed, consume, onSchedule, type Work } from "./events.ts";
+import { namesPage } from "./privacy/names.ts";
 
 export { CloseBookWorker } from "./closebook-worker.ts";
 export { MonthlyClose } from "./closing/monthly-close.ts";
@@ -49,6 +50,7 @@ async function route(request: Request, env: Env, ctx: ExecutionContext): Promise
   if (pathname === "/ops/erase") return opsErase(request, env);
   if (pathname === "/records" || pathname === "/records/undo") return recordsPage(request, env);
   if (pathname === "/bills" || pathname === "/bills/photo") return billsPage(request, env);
+  if (pathname === "/names") return namesPage(request, env);
   if (pathname === "/documents") return documentsPage(request, env);
   if (pathname === "/plans") return plansPage();
   if (pathname === "/billing") return billingPage(request, env);

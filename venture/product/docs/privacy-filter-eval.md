@@ -74,11 +74,13 @@ Marked, and not personal, both 0.5:
 
 | Flow | Threshold now | Who set it | Finds / marks wrongly |
 | --- | --- | --- | --- |
-| `converse` | 0.5 | the AI | 80% / 10 of 38 clean texts touched |
+| `converse` | 0.05, and the shop's list of names | the founder, 2026-12-31 | 86% / 14 of 38 clean texts touched, before the list |
 | `feedback` | 0.3 | the AI | 82% / 12 of 38 |
-| `search` | 0.5 | the AI | as `converse` |
+| `search` | 0.5 | the AI | 80% / 10 of 38 |
 
-Going down to 0.05 finds 86%, and touches 14 of 38 clean texts. A wrong mark costs little where code puts the value back, so a lower number may be right there. **Which mistake costs more in each flow is not decided yet.**
+Going down to 0.05 finds 86% of all parts, and 77% of names instead of 74%. It touches 14 of 38 clean texts. In `converse` code puts a wrong mark back. **For the other flows the founder hasn't decided yet which mistake costs more.**
+
+**The list of names** (`/names`, `src/privacy/names.ts`): an owner writes down the people who come up in their books, and code hides each of them wherever it stands as a whole word, in capitals or not. It finds every name that is on it and spelled that way. How many names in a real shop's books are on its list, nobody has measured.
 
 ## What it costs to run
 

@@ -40,7 +40,7 @@ export async function collect(env: Env, companyId: string): Promise<number> {
   const db = database(env.DATABASE_URL);
   const jobs = await db.tx(companyId, (q) => q<Finished>(FINISHED, [[...ENDED, "closed"], PROCESS]));
   for (const j of jobs) {
-    const clean = (text: string) => mask(env, "learn", text.slice(0, 2_000));
+    const clean = (text: string) => mask(env, "learn", companyId, text.slice(0, 2_000));
     const signals: Signal[] = [];
     for (const s of j.signals ?? []) signals.push({ from: (s.from ?? "viewer") as Voice, text: await clean(s.text) }); // somebody who left counts as nobody
     const [asked, did] = [await clean(j.asked), await clean(j.did)];

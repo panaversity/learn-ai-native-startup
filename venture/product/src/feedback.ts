@@ -41,7 +41,7 @@ export async function feedbackPage(request: Request, env: Env): Promise<Response
   if (!item.success || (item.data.job && !jobs.some((j) => j.id === item.data.job))) return page(400, "Tell us", form("Choose from the lists, and write a few words."));
   const { kind, job, text } = item.data;
   let body: string;
-  try { body = await mask(env, "feedback", withoutContacts(text)); } catch (error) {
+  try { body = await mask(env, "feedback", caller.companyId, withoutContacts(text)); } catch (error) {
     if (!(error instanceof FilterDown)) throw error;
     logFailure("feedback wasn't taken: the privacy filter is down", error);
     return page(503, "Tell us", form("We can't take this now. Nothing was kept. Please try again in a few minutes."));

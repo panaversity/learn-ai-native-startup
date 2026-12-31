@@ -25,7 +25,7 @@ Please don't send bank passwords, card numbers, or anything about staff pay or h
 
 - **An AI provider:** [Anthropic], for the text and photos a task needs. Its terms: [link, and whether it trains on this data, checked on date].
 - **Cloudflare and Neon** store it and run our software. A small model at Cloudflare also reads the documents you give us, such as an expense policy, and your questions about them, so that they can be found by meaning. Names are masked first where our filter finds them.
-- **We hide names, phone numbers and account numbers before the text of your messages goes to Anthropic, but our filter misses some.** In our own test with made-up texts it found about 3 names in 4. A name on a photo isn't hidden at all. So don't write what the books don't need.
+- **We hide names, phone numbers and account numbers before the text of your messages goes to Anthropic, but our filter misses some.** In our own test with made-up texts it found about 3 names in 4. You can write down the names that must always be hidden, under "Names to hide" on your home page. We keep that list only to hide them. A name on a photo isn't hidden at all. So don't write what the books don't need.
 - **The company behind the way you use us.** You choose it, and we name it before you connect:
 
 | You use CloseBook | Who gets what is asked and answered there, besides us, Cloudflare and Neon |

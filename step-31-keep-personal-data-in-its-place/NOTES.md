@@ -23,6 +23,8 @@ Written by the AI from the model's page, before measuring: names in capital lett
 - The model marks half words and the ends of amounts. A mark now grows to whole words, and never takes an amount or a date.
 - A tool may have done its work when the filter goes down. Its answer is then held back, and the model is told not to run it again.
 
+**Added on 2026-12-31, the founder's choice:** each owner keeps a list of names to hide on `/names`, and code hides them wherever they stand. The filter is the backup, now at 0.05 for conversations.
+
 ## Known gaps
 
 - **Photos aren't filtered.** A name on a receipt reaches the model.

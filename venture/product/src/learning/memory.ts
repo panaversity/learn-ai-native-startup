@@ -16,7 +16,7 @@ export async function recall(env: Env, companyId: string, text: string, from: re
   const ids = from.map((l) => `${l.memory_id}@${l.version}`);
   let near: string | null = null;
   try {
-    const [v] = (await seam.embed(env, [await mask(env, "search", text)])) ?? [];
+    const [v] = (await seam.embed(env, [await mask(env, "search", companyId, text)])) ?? [];
     near = v ? vector(v) : null;
   } catch (error) { logFailure("lessons were looked up by words only", error); }
   return db.tx(companyId, (q) => (near

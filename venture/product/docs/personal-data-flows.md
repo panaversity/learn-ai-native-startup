@@ -29,7 +29,7 @@ Every way in which a customer's words leave us, or are kept longer than the job 
 
 Dates and links aren't hidden from the model: it can't match a payment without its date.
 
-**The founder's reason for `converse`:** a name is hidden before it goes to the model, so that it doesn't reach Anthropic, and the real one comes back in the books, or the accountant wouldn't know who was paid. **On one condition, before the pilot:** the filter finds only 74 of 100 names, so it must find more, or a person must be asked about what it isn't sure of. And the privacy notice says plainly that it misses some.
+**The founder's reason for `converse`:** a name is hidden before it goes to the model, so that it doesn't reach Anthropic, and the real one comes back in the books, or the accountant wouldn't know who was paid. **On one condition, before the pilot:** the filter finds only 74 of 100 names, so it must find more, or a person must be asked about what it isn't sure of. And the privacy notice says plainly that it misses some. **What we did about it, also the founder's choice:** first a list of names that each owner keeps on `/names`, and the filter behind it, set to hide at less doubt (0.05).
 
 **How long we can turn a placeholder back:** 30 days after it was last used (`KEEP_DAYS`), a guess by the AI. After that an old chat shows `[PERSON_1]`. The entry in the books keeps the name.
 

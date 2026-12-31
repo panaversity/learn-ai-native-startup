@@ -25,7 +25,7 @@ export class ReadDocument extends WorkflowEntrypoint<Env, ReadParams> {
         if (!some.length) return;
         // The numbers are made from the text without names. The passage itself keeps them, in our own database.
         const hidden: string[] = [];
-        for (const p of some) hidden.push(await mask(this.env, "search", `${p.heading}\n${p.body}`));
+        for (const p of some) hidden.push(await mask(this.env, "search", companyId, `${p.heading}\n${p.body}`));
         const numbers = await seam.embed(this.env, hidden);
         await db.tx(companyId, async (q) => {
           if (!(await q("SELECT 1 FROM documents WHERE document_id = $1 FOR UPDATE", [documentId])).length) return;

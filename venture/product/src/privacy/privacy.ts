@@ -2,6 +2,7 @@
 // The table people read, and the founder decides: docs/personal-data-flows.md. A test compares the two.
 import { database, type Query } from "../db.ts";
 import { detect, FilterDown } from "./filter.ts";
+import { namesOf } from "./names.ts";
 import type { Span } from "./rules.ts";
 
 export { FilterDown };
@@ -10,7 +11,7 @@ const REACHES_A_PERSON = ["private_person", "private_address", "private_email", 
 type Flow = { action: "mask" | "mask and restore"; labels: readonly Span["label"][]; /** How sure the filter must be. Lower finds more, and marks more that isn't personal. */ threshold: number };
 export const FLOWS = {
   /** An owner's words and our tools' answers, on their way to the model. Dates and links stay: the work needs them. */
-  converse: { action: "mask and restore", labels: REACHES_A_PERSON, threshold: 0.5 },
+  converse: { action: "mask and restore", labels: REACHES_A_PERSON, threshold: 0.05 }, // the founder, 2026-12-31: a wrong mark is put back, a missed name isn't
   /** What people tell us about the product. We read it, and nobody needs a name in it. */
   feedback: { action: "mask", labels: [...REACHES_A_PERSON, "private_url"], threshold: 0.3 },
   /** Documents and questions about them, on their way to be turned into numbers. The meaning doesn't need a name. */
@@ -32,16 +33,16 @@ function put(text: string, spans: Span[], instead: (value: string, s: Span) => s
 }
 
 /** For a flow that never needs the value again. */
-export async function mask(env: Env, flow: "feedback" | "search" | "learn", text: string): Promise<string> {
+export async function mask(env: Env, flow: "feedback" | "search" | "learn", companyId: string, text: string): Promise<string> {
   const { labels, threshold } = FLOWS[flow];
-  return put(text, await detect(env, text, labels, threshold), (_, s) => `[${s.label.toUpperCase()}]`);
+  return put(text, await detect(env, text, labels, threshold, await namesOf(env, companyId)), (_, s) => `[${s.label.toUpperCase()}]`);
 }
 
 /** Puts a numbered placeholder for each value: the same value in one conversation is always the same one. The values
  *  stay in our database, under this shop and this conversation. */
 export async function hide(env: Env, companyId: string, conversationId: string, text: string): Promise<string> {
   const { labels, threshold } = FLOWS.converse;
-  const spans = await detect(env, text, labels, threshold);
+  const spans = await detect(env, text, labels, threshold, await namesOf(env, companyId));
   if (!spans.length) return text;
   const values = [...new Map(spans.map((s) => [text.slice(s.start, s.end), SHORT[s.label]]))];
   const known = await database(env.DATABASE_URL).tx(companyId, async (q) => {

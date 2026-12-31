@@ -35,6 +35,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `knowledge_passages` | The rules our expert approved, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
 | `shared_skills` | Our method, as the expert approved it, the same for every shop. No shop's key, and no shop's data | not at all: written only by the tables' owner |
 | `founder_briefs` | The founders' weekly numbers over all shops that count. Sums, and no shop's ID, name or words. With very few shops a sum can be one shop's | not at all |
+| `known_names` | The names an owner told us to hide from the model | shop, or one name on `/names` |
 | `placeholders` | What stands behind `[PERSON_1]` in a conversation: names and numbers we kept from the model | chat, or 30 days after it was last used |
 | `access_log` | Who got in, who changed what somebody may do, and what we did: IDs, times, and no name. The rows of `all` are ours, for every shop | shop, or when the period the founder set is over |
 | `access_reviews` | Which list of people and roles an owner confirmed, for which month | shop |
