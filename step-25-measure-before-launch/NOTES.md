@@ -63,12 +63,13 @@ Fifty made-up jobs in five made-up shops: `venture/product/docs/weekly-report-ma
 ## Open, and only the founder can do it
 
 - [x] Which number counts most, and its target: paid the full price, 3 of 5 shops
-- [ ] Argue the other targets, activation first: with 3 of 5, every shop that starts would have to pay.  Change what you don't believe in `metrics.md`, with a dated line
+- [x] The activation target: it stays 3 of 5. So if only three shops start, all three must pay
+- [ ] Argue the other targets: Day 7, Day 30, Day 60, referral, minutes and cost.  Change what you don't believe in `metrics.md`, with a dated line
 - [x] Write the predictions above
 - [ ] Put the survey in your own words
 - [ ] Go through lessons 24.6, 29.6, 35.6 and 36.8
 - [ ] Create the Neon project, then run the report on its dev branch
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
 
 ## Reflection
