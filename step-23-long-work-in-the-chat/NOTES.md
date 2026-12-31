@@ -73,6 +73,7 @@ On 2026-12-31 the founder connected both to the demo, as the made-up owner.
 - So work started in one app can be followed in the other.
 - **Claude asked before signing** ([claude-confirm.png](claude-confirm.png)), with the made-up accountant connected and `--try-signing` on. After "Approve November 2026" it showed our question in a box of its own, with the shop, 3 entries, 4 lines left open and "nobody can change it afterwards". So it needs no code by email.
 - It also warned her, before that, that two card sales weren't among the entries.
+- **The owner can't sign, seen by accident** ([chatgpt-owner-refused.png](chatgpt-owner-refused.png)). ChatGPT was still connected as the owner when it was told to approve. It was refused, and said that only the accountant can.
 - **Not seen yet:** the question before signing in ChatGPT.
 
 ## Which fallback each app needs
