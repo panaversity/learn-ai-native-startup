@@ -46,7 +46,8 @@ A job that nobody checked isn't counted as accepted. It is shown apart, as "not 
 | --- | --- |
 | Fewer than 2 of 5 activate | Stop inviting. Find the step where they stopped |
 | They activate, and don't close a second month | It was a clean-up, not a habit. Sell it once, or go back to the problem |
-| They stay, and nobody pays | The owner isn't the buyer. Ask the accountants |
+| Fewer than 3 of 5 pay | **The founder's rule:** take no new shops. Ask those who said no why: the price, tax not being included, trust, or no need. Only then change the price, the buyer or the work |
+| They stay, and nobody pays | The same. The AI's guess is that the owner isn't the buyer, so ask the accountants too |
 | Months take the accountant over two hours | The price doesn't work. Fix the work before finding more shops |
 
 ## Too small to prove anything
@@ -60,5 +61,6 @@ Five shops can show that something is broken. They can't show product-market fit
 | 2026-12-23 | First version | | 0 |
 | 2026-12-23 | No target changed. Made exact while building the report: Day 30 is judged 66 days after opening (21 and 45), and Day 60 after 96, so that lost shops and kept ones are judged on the same day. A job that was sent back at any point counts as corrected. Minutes are asked on our page and on the review screen, and not when somebody signs by a chat's question or a code. We mark by hand which shops count | The report needed one answer to each | 0 |
 | 2026-12-23 | No target changed. Bringing records in is the shop's own work, so it isn't one of our jobs. An expense that is taken back later makes the job that recorded it a corrected one, also if the accountant had accepted it | Both would have made the verified autonomy rate look better than it is | 0 |
+| 2026-12-31 | Added what we do if fewer than 3 of 5 pay | The founder expects 2, so it is decided before the numbers come | 0 |
 | 2026-12-31 | Harder: 3 of 5 shops must pay, and not 2. The founder's number | Paying is the number that counts most | 0 |
 | 2026-12-31 | No target changed. The founder chose revenue as the number that counts most | It is the hardest one to get by accident | 0 |

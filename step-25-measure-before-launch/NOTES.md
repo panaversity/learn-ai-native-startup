@@ -63,7 +63,7 @@ Fifty made-up jobs in five made-up shops: `venture/product/docs/weekly-report-ma
 ## Open, and only the founder can do it
 
 - [x] Which number counts most, and its target: paid the full price, 3 of 5 shops
-- [ ] Argue the other targets, activation first: with 3 of 5, every shop that starts would have to pay.  In `metrics.md`: Change what you don't believe, with a dated line
+- [ ] Argue the other targets, activation first: with 3 of 5, every shop that starts would have to pay.  Change what you don't believe in `metrics.md`, with a dated line
 - [x] Write the predictions above
 - [ ] Put the survey in your own words
 - [ ] Go through lessons 24.6, 29.6, 35.6 and 36.8
