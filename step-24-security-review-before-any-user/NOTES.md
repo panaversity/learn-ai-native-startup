@@ -67,8 +67,8 @@ On 2026-12-31 the founder chose the first attack, before the AI said anything ab
 - [ ] Go through lessons 33.8 and 35.8
 - [ ] Approve a staging deploy, then run the red team, about $6
 - [ ] A lawyer reads the privacy notice and the pilot terms
-- [x] A second AI's review of the code: ChatGPT, 14 findings on 2026-12-31. One led to two fixes (F17, F18), one is for me to decide, the rest needed no change. Each is in section 4 of the review
-- [ ] Decide: does signing a month need a fresh code?
+- [x] A second AI's review of the code: ChatGPT, 14 findings on 2026-12-31. One led to two fixes (F17, F18), one was mine to decide (F19), the rest needed no change. Each is in section 4 of the review
+- [x] Does signing a month need a fresh code? Yes, if the sign-in is older than an hour. My reason: a code each time is safest, but an accountant signs for many shops in one sitting, and their time is our largest cost. Seven days, as it was, would let an open laptop sign
 - [ ] Defence 3
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-31, as the founder reports. Domains of misses: none
 - [x] What you would do differently: next time I would write the threat model first (API, connector, uploads, WhatsApp), and fix each finding with a test or accept it in writing

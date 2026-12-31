@@ -13,6 +13,7 @@ import { answerQuestion } from "./closing/start.ts";
 import { database } from "./db.ts";
 import { openDoor } from "./doors.ts";
 import { escape, fromElsewhere, goTo, page, signInFirst } from "./html.ts";
+import { openLink } from "./links.ts";
 import { may, ROLES } from "./roles.ts";
 import { providerFor } from "./sso-page.ts";
 import { type Tenant, type Visitor, visitorOf } from "./tenant.ts";
@@ -62,7 +63,8 @@ async function signIn(request: Request, env: Env, fields: Record<string, string>
   }
   const done = await callAuth(env, request, "/sign-in/email-otp", { email: email.data, otp: fields.code.trim() });
   if (done.status === 429) return sorry(429, "Too many tries. Please wait a minute.");
-  return done.ok ? goTo(next, done.headers.getSetCookie()) : signInForm(next, email.data, "That code isn't right, or it is too old.", 400);
+  if (!done.ok) return signInForm(next, email.data, "That code isn't right, or it is too old.", 400);
+  return goTo(next, await openShopOf(env, request, next, done.headers.getSetCookie()));
 }
 
 // Home -------------------------------------------------------------------------
@@ -155,6 +157,16 @@ async function createCompany(request: Request, env: Env, fields: Record<string, 
 }
 
 /** The one place a company is chosen: from the person's own list, by a name that isn't its ID. */
+/** Somebody who signs for many shops comes back from the code to the shop their link is about. The library opens only a shop that they belong to. */
+async function openShopOf(env: Env, request: Request, next: string, cookies: string[]): Promise<string[]> {
+  const claims = next.startsWith("/approve/") ? await openLink(env.LINK_SECRET, next.slice("/approve/".length)) : null;
+  if (!claims) return cookies;
+  const headers = new Headers(request.headers);
+  headers.set("cookie", cookies.map((c) => c.split(";")[0]).join("; "));
+  const out = await callAuth(env, new Request(request.url, { headers }), "/organization/set-active", { organizationId: claims.companyId });
+  return out.ok ? [...cookies, ...out.headers.getSetCookie()] : cookies;
+}
+
 async function openCompany(request: Request, env: Env, fields: Record<string, string>): Promise<Response> {
   const mine = await withAuth(env, (auth) => auth.api.listOrganizations({ headers: request.headers }));
   const chosen = mine.find((c) => c.slug === fields.company);

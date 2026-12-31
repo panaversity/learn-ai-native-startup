@@ -11,7 +11,7 @@ export type Tenant = { caller: Caller; role: Role; company: string; currency: st
 export type Visitor =
   | { kind: "stranger" }
   | { kind: "no_company"; email: string } // signed in, and a member of nothing, or no longer of the company that was open
-  | { kind: "member"; email: string; tenant: Tenant };
+  | { kind: "member"; email: string; /** When they last showed who they are. Using the page doesn't move it. */ signedInAt: number; tenant: Tenant };
 
 /** Membership is read from the database each time, so a person who was removed is out on their next request. */
 async function membership(env: Env, companyId: string, memberId: string, via: Caller["via"]): Promise<Tenant | null> {
@@ -33,7 +33,7 @@ export async function visitorOf(request: Request, env: Env): Promise<Visitor> {
   if (!signedIn) return { kind: "stranger" };
   const { session, user } = signedIn;
   const tenant = session.activeOrganizationId ? await membership(env, session.activeOrganizationId, user.id, "direct") : null;
-  return tenant ? { kind: "member", email: user.email, tenant } : { kind: "no_company", email: user.email };
+  return tenant ? { kind: "member", email: user.email, signedInAt: new Date(session.createdAt).getTime(), tenant } : { kind: "no_company", email: user.email };
 }
 
 /** From an AI app's token, which our sign-in made for one person and the shop they chose. */

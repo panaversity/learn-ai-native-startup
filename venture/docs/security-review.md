@@ -57,6 +57,7 @@ Line numbers are those of commit `1f7300b`, before the fixes. "How we know" name
 | --- | --- | --- | --- | --- | --- |
 | F7 | Medium | `src/mcp.ts:71` | An error from inside, with whatever it says, reached the AI app | One fixed sentence and a reference | `F7` |
 | F8 | Medium | `src/channels/send.ts:30`, `src/events.ts:139,155`, `src/closing/monthly-close.ts:38`, `wrangler.jsonc:9` | Error texts and web addresses in the log can hold phone numbers and signed links | `src/log.ts` writes the kind, code and place, and never the words. No automatic line per request | `F8`. The `wrangler.jsonc` setting has no test |
+| F19 | Medium | `src/approval-page.ts` | From the second AI's review (H2). The accountant's laptop is left open, or their sign-in is stolen. For seven days somebody else can sign a month as them | Approving needs a sign-in from the last hour, or a new code. Reading and sending back don't. **Left:** within that hour an open laptop can still sign, a mailbox open on the same laptop gives the code too, and a company's own provider may let its people in again without asking them anything | `test/security/fresh-sign-in.test.ts` |
 | F13 | Low | all answers | A shared computer keeps a page with books in its cache | No storing, no guessing of types and HTTPS only, on every answer | `F13` |
 
 ### Input and injection
@@ -130,7 +131,7 @@ On 2026-12-31 the founder gave ten files to ChatGPT (`tenant`, `auth`, `links`, 
 | Its finding | What the code says | Result |
 | --- | --- | --- |
 | H1 A stored photo isn't checked when it is read | True. Nothing of ours changes a photo, so low and not high | Fixed: **F18.** Looking at it led to **F17** |
-| H2 A stolen sign-in of the accountant can sign | True, and it says itself that no app or key can approve. A sign-in lasts 7 days. The cookie can't be read by a script, needs HTTPS and isn't sent with another site's form, which now has a test | **Open:** the founder decides whether signing needs a fresh code |
+| H2 A stolen sign-in of the accountant can sign | True, and it says itself that no app or key can approve. A sign-in lasts 7 days. The cookie can't be read by a script, needs HTTPS and isn't sent with another site's form, which now has a test | Fixed: **F19,** as the founder chose |
 | M1 The upload link travels to other sites | No. Every page of ours sends `same-origin`. The link also needs that person's own sign-in | No change |
 | M2 Anybody who may see bills sees every bill's photo of the shop | True, and meant: the page lists them all to the same people. The walls keep other shops out | No change |
 | M3 The same WhatsApp message, twice at once | Both may start. The worker takes a message ID once, an answer is taken only while the question waits, and an expense has its own key | No change; `closebook.test.ts` tests the first |

@@ -34,4 +34,5 @@ Whoever comes in this way is a **viewer**. An owner gives more.
 | No "company sign-in only" | Codes by email keep working | |
 | One domain for each company | | |
 | The provider's client secret lies in the `auth` tables as the library writes it, readable only by the sign-in login and the tables' owner | A stolen database would hold it | The next thing to repair before a real customer. The customer can change the secret at any time |
+| Signing a month asks for a sign-in from the last hour. The provider may let somebody in again without asking them | A laptop left open at such a company could still sign | Ask the provider for a new sign-in, once a real customer uses this |
 | Single logout | Signing out there doesn't sign out here | |

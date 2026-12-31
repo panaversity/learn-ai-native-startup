@@ -9,6 +9,8 @@ import { approvalView } from "./screens/view.ts";
 import { visitorOf } from "./tenant.ts";
 import { minutesFrom } from "./usage.ts";
 
+/** The founder's decision of 2026-12-31. A sign-in lasts days, and a laptop left open may not sign. An hour covers one sitting with many shops. */
+const FRESH_MS = 60 * 60_000;
 const STATUS: Record<string, number> = { EXPIRED: 410, ALREADY_DECIDED: 409, APPROVAL_MISMATCH: 409, EVIDENCE_STORE_UNAVAILABLE: 503 };
 
 export async function approvalPage(request: Request, env: Env, token: string): Promise<Response> {
@@ -28,19 +30,25 @@ export async function approvalPage(request: Request, env: Env, token: string): P
   }
   if (request.method === "POST" && fromElsewhere(request, env)) return page(403, "Nothing was changed", "<p>This came from another site.</p>");
   const p = await door.show(caller, claims.proposalId);
+  const fresh = Date.now() - visitor.signedInAt < FRESH_MS;
+  const again = `<p><strong>To approve, we first ask for a new code,</strong> because you signed in more than an hour ago. <a href="/sign-in?next=${encodeURIComponent(new URL(request.url).pathname)}">Get a code</a>. Sending it back needs none.</p>`;
 
   if (request.method === "GET") {
     if (!p || p.reviewerId !== claims.memberId) return page(403, "This link isn't valid", "<p>Ask for a new one.</p>");
     if (p.status !== "PENDING" || Date.now() > p.expiresAt) return page(410, "There is nothing left to decide", `<p>Its status is ${escape(p.status)}.</p>`);
     const view = await door.read(caller, "review_close", (books) => approvalView(books, caller, p));
     if (view.status !== "OK") return wrong;
-    return page(200, view.value.title, `${p.operation === "close_month" ? `<p><a href="/bills?month=${escape(p.payload.posting.period)}">The bills of ${escape(p.payload.posting.period)}</a></p>` : ""}${approvalHtml(view.value, p.payloadHash)}`);
+    return page(200, view.value.title, `${fresh ? "" : again}${p.operation === "close_month" ? `<p><a href="/bills?month=${escape(p.payload.posting.period)}">The bills of ${escape(p.payload.posting.period)}</a></p>` : ""}${approvalHtml(view.value, p.payloadHash)}`);
   }
   if (request.method !== "POST") return new Response("Not allowed", { status: 405 });
 
   const form = await request.formData();
   const decision = form.get("decision");
   if (decision !== "approve" && decision !== "reject") return page(400, "Choose approve or send back", "");
+  if (decision === "approve" && !fresh) {
+    await door.refuse(caller, "decide", "SIGN_IN_TOO_OLD", "Approving needs a sign-in from the last hour");
+    return page(403, "Nothing was signed", again);
+  }
   const out: Outcome = await door.decide(caller, claims.proposalId, decision, String(form.get("payloadHash")), String(form.get("note") ?? ""), minutesFrom(form.get("minutes")));
   if (p) await afterDecision(env, caller, claims.proposalId, out);
   if (out.status === "DENIED") return page(STATUS[out.code] ?? 403, "Nothing was changed", `<p>${escape(out.reason)}.</p>`);
