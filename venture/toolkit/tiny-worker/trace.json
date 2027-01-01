@@ -1,0 +1,36 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "stopReason": "answer",
+  "answer": "I suggest the category **\"Cost of goods sold - Flour\"** for the bank line `METRO FLOUR SUPPLY 4,250.00 DR` for **Sample Bakery**.\n\n**Why:** Flour is a primary raw ingredient used directly in baking, making it a direct cost of goods sold. The supplier name (\"METRO FLOUR SUPPLY\") specifically points to flour as the purchased item, and the account \"Cost of goods sold - Flour\" is the most precise match in your chart of accounts.",
+  "trace": [
+    {
+      "call": 1,
+      "at": "2027-01-01T08:45:16.937Z",
+      "ms": 5924,
+      "inputTokens": 104,
+      "outputTokens": 16,
+      "costUsd": 0.000071,
+      "stopReason": "tool_use",
+      "tools": [
+        {
+          "name": "lookupCategories",
+          "input": {
+            "business": "Sample Bakery"
+          }
+        }
+      ]
+    },
+    {
+      "call": 2,
+      "at": "2027-01-01T08:45:22.862Z",
+      "ms": 6514,
+      "inputTokens": 204,
+      "outputTokens": 105,
+      "costUsd": 0.000324,
+      "stopReason": "end_turn",
+      "tools": []
+    }
+  ],
+  "totalCostUsd": 0.000395,
+  "toolCalls": 1
+}
