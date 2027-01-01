@@ -2,24 +2,25 @@
 
 `show_dashboard` puts one to four approved parts on one screen. The AI app's model picks the parts. **It never gives a value.** The server reads each one as the signed-in person.
 
-**Drafted by the AI on 2026-12-25.** The step asks the founder to choose the parts, from what pilot customers asked. **There are no pilot customers.** The questions below are the AI's guesses at what a shop owner asks. Replace them with real ones, and take out a part nobody needs.
+**Chosen by the founder on 2027-01-01,** from five that the AI had drafted. The founder first wrote down three questions as a shop's owner, then took out `figure`: one amount is just as clear in words, and the AI has one choice fewer. **There are no pilot customers yet.** Replace these questions with real ones, and take out a part nobody needs.
 
-## Questions no other screen answers
+## The questions
 
-| Question (guessed) | Part |
-| --- | --- |
-| "Where does our money go?" | comparison |
-| "What got more expensive than last month?" | comparison, with a month to compare |
-| "Are we growing?" | trend |
-| "Which months are done?" | status board |
-| "I've been away. What do I have to do?" | list to do, status board |
-| "What did we make, and is it more than in October?" | figure, with a month to compare |
+| Question | Whose | Part |
+| --- | --- | --- |
+| "Which bills of this month haven't come yet?" | the founder | list to do |
+| "Which payments wait for my answer?" | the founder | list to do. Asked alone, the questions' own screen answers it (`list_open_questions`) |
+| "How far is the month: with the accountant, or closed?" | the founder | status board |
+| "Where does our money go?" | the AI's guess | comparison |
+| "What got more expensive than last month?" | the AI's guess | comparison, with a month to compare |
+| "Are we growing?" | the AI's guess | trend |
+| "Which months are done?" | the AI's guess | status board |
+| "I've been away. What do I have to do?" | the AI's guess | list to do, status board |
 
-## The five parts
+## The four parts
 
 | Part | Answers | What it can show, and nothing else | Asks for the role of |
 | --- | --- | --- | --- |
-| `figure` | How much? | income, spending, profit, cash, for one month, and the change from another | `ask_books` |
 | `comparison` | Made of what? | spending by category or supplier, income by category, and another month beside it | `ask_books` |
 | `trend` | Up or down? | income, spending, profit or cash, for 3 to 12 months | `ask_books` |
 | `status_board` | How far? | the close of each of up to 12 months | `get_close_status` |
@@ -31,9 +32,10 @@ No. There is no free text, title, colour, link or number in the input, and an un
 
 ## What they miss
 
+- **Profit of two months side by side.** `ask_books` gives it in words, without a screen.
 - **What will happen:** "Can I pay the rent next month?" We don't forecast. An invented number is worse than none.
 - **One supplier over a year.** `ask_books` answers one month at a time. Add it if owners ask.
-- **Unpaid invoices.** We hold them, and no tool lists them. The most likely sixth part.
+- **Unpaid invoices.** We hold them, and no tool lists them. The most likely fifth part.
 - **Several shops side by side,** for an accountant. Each connection holds one shop, on purpose. An accountant's own board belongs on our page, not in a chat.
 
 ## Rules

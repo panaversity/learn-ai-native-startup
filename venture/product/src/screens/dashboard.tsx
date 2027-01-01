@@ -20,14 +20,6 @@ function Frame({ title, source, gaps, children }: { title: string; source?: stri
   );
 }
 
-const Figure = ({ p, currency }: { p: Is<"figure">; currency: string }) => (
-  <Frame title={`${p.title}, ${p.period}`} source={p.source} gaps={p.gaps}>
-    <p className="big"><Money amount={p.amount} currency={currency} /></p>
-    <p>The month is <Closed closed={p.closed} />.</p>
-    {p.against && <p>{`${p.against.period}: `}<Money amount={p.against.amount} currency={currency} />{". Change: "}<Money amount={p.against.change} currency={currency} />.</p>}
-  </Frame>
-);
-
 function Comparison({ p, currency }: { p: Is<"comparison">; currency: string }) {
   const most = Math.max(1, ...p.rows.flatMap((r) => [size(r.amount), size(r.before)]));
   const bar = (amount: string | null, kind: string) => <span aria-hidden="true" className={`bar ${kind}`} style={{ width: `${Math.max(0, (size(amount) / most) * 100)}%` }} />;
@@ -111,7 +103,6 @@ export function Overview({ view, open, busy }: { view: Dashboard; open: Open; bu
     <div data-review="overview">
       {view.parts.map((p, i) => {
         switch (p.part) {
-          case "figure": return <Figure key={i} p={p} currency={currency} />;
           case "comparison": return <Comparison key={i} p={p} currency={currency} />;
           case "trend": return <Trend key={i} p={p} currency={currency} />;
           case "status_board": return <StatusBoard key={i} p={p} open={open} busy={busy} />;

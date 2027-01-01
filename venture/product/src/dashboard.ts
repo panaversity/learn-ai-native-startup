@@ -29,12 +29,12 @@ const monthsOf = (p: Asked): string[] => (p.part === "to_do" ? [] : "to" in p ? 
 export const tooMany = (parts: Asked[]) => new Set(parts.flatMap(monthsOf)).size > MOST_MONTHS;
 
 const short = (text: string, most = 80) => (text.length > most ? `${text.slice(0, most - 1)}…` : text);
-const titleOf = (p: Asked) => (p.part === "figure" || p.part === "trend" ? NAME[p.show] : p.part === "comparison" ? COMPARED[p.show].title : p.part === "status_board" ? "The months" : p.show === "open_questions" ? "Questions for the owner" : "Months to sign");
+const titleOf = (p: Asked) => (p.part === "trend" ? NAME[p.show] : p.part === "comparison" ? COMPARED[p.show].title : p.part === "status_board" ? "The months" : p.show === "open_questions" ? "Questions for the owner" : "Months to sign");
 const notShown = (p: Asked, why: string): Shown => ({ part: "not_shown", title: titleOf(p), why });
 
 type Ask = (q: Question) => Promise<Answer>;
-type MoneyPart = Extract<Asked, { part: "figure" | "comparison" | "trend" }>;
-const isMoney = (p: Asked): p is MoneyPart => p.part === "figure" || p.part === "comparison" || p.part === "trend";
+type MoneyPart = Extract<Asked, { part: "comparison" | "trend" }>;
+const isMoney = (p: Asked): p is MoneyPart => p.part === "comparison" || p.part === "trend";
 
 async function moneyPart(p: MoneyPart, ask: Ask): Promise<Shown> {
   const title = titleOf(p);
@@ -43,11 +43,6 @@ async function moneyPart(p: MoneyPart, ask: Ask): Promise<Shown> {
     for (const period of monthsTo(p.to, p.months)) months.push(await ask({ ask: askOf(p.show), period }));
     const gaps = months.flatMap((m) => m.gaps.map((g) => (g.includes(m.period) || g.startsWith("Accounts") || g.startsWith("This is") ? g : `For ${m.period}: ${g}`)));
     return { part: "trend", title, source: p.show === "cash" ? "the bank statements" : "the shop's books", gaps: [...new Set(gaps)], points: months.map((m) => ({ period: m.period, amount: m.total, closed: m.closed })) };
-  }
-  if (p.part === "figure") {
-    const a = await ask({ ask: askOf(p.show), period: p.period, ...(p.against && { compareTo: p.against }) });
-    const gaps = [...a.gaps, ...(a.compared?.gaps.map((g) => `For ${a.compared!.period}: ${g}`) ?? [])];
-    return { part: "figure", title, source: a.source, gaps, period: p.period, amount: a.total, closed: a.closed, against: a.compared ? { period: a.compared.period, amount: a.compared.total, change: a.compared.change } : null };
   }
   const { ask: what, groupBy } = COMPARED[p.show];
   const now = await ask({ ask: what, groupBy, period: p.period });
@@ -122,7 +117,6 @@ export function dashboardInWords({ currency, readAt, parts }: Dashboard): string
   const say = (p: Shown): string => {
     if (p.part === "not_shown") return `${p.title}: not shown, because ${p.why}.`;
     const gaps = [...new Set(p.gaps)].map((g) => ` ${g}.`).join("");
-    if (p.part === "figure") return `${p.title} in ${p.period}: ${money(p.amount)}${p.closed ? "" : ", and the month isn't closed"}.${p.against ? ` In ${p.against.period}: ${money(p.against.amount)}. Change: ${money(p.against.change)}.` : ""}${gaps}`;
     if (p.part === "comparison") return `${p.title} in ${p.period}: ${money(p.total)} in all${p.closed ? "" : ", and the month isn't closed"}. Lines: ${p.rows.length}${p.against ? `, next to ${p.against}` : ""}. Read them from the facts.${gaps}`;
     if (p.part === "trend") return `${p.title} by month: ${p.points.map((x) => `${x.period} ${money(x.amount)}${x.closed ? "" : " (open)"}`).join(", ")}.${gaps}`;
     if (p.part === "status_board") return `${p.title}: ${p.months.map((m) => `${m.period}: ${m.says}`).join(". ")}.${gaps}`;

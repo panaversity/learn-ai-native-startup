@@ -10,7 +10,7 @@ const plain = (args = {}) => Object.fromEntries(Object.entries(args).map(([k, v]
 const FILL = { ask_books: { ask: "profit", period: "2026-11" }, record_expense: { receiptId: null, supplier: "Post office", date: null, amount: null, currency: "USD", tax: null, what: "stamps", paidFrom: "cash" }, search_documents: { question: "What do our papers say?" }, approve_close: { period: "2026-11", proposalId: "none" } };
 const partOf = (text) => {
   const [part, show] = text.split(":");
-  const when = { figure: { period: "2026-11" }, comparison: { period: "2026-11" }, trend: { to: "2026-11", months: 6 }, status_board: { to: "2026-11", months: 6 }, to_do: {} };
+  const when = { comparison: { period: "2026-11" }, trend: { to: "2026-11", months: 6 }, status_board: { to: "2026-11", months: 6 }, to_do: {} };
   return { part, show, ...when[part] };
 };
 const NO_INPUT = ["list_open_questions"];

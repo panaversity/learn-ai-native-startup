@@ -46,7 +46,10 @@ const free = model.startsWith("gemini-");
 if (free && !process.env.GEMINI_API_KEY && !process.env.GEMINI_BASE_URL) throw new Error("No GEMINI_API_KEY. Put it in .dev.vars, on a line of its own");
 async function choose(request: string): Promise<{ tool: string | null; stop: string | null }> {
   const system = `Today is 2026-12-02.\n${CONNECTOR_INSTRUCTIONS}`;
-  if (free) return chooseWithGemini(model, system, tools, request);
+  if (free) {
+    const { tool, stop } = await chooseWithGemini(model, system, tools, request);
+    return { tool, stop };
+  }
   const reply = await new Anthropic().messages.create({ model, max_tokens: 4000, system, tools, messages: [{ role: "user", content: request }] });
   return { tool: reply.content.find((b) => b.type === "tool_use")?.name ?? null, stop: reply.stop_reason };
 }

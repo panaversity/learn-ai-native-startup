@@ -6,8 +6,8 @@
 
 ## What was done
 
-- Five approved parts: a figure, a comparison, a trend, a status board, a list to do (`product/docs/parts.md`).
-- `show_dashboard` takes one to four of them. What each shows comes from fixed lists. There is no field for a value, a title or a shop.
+- Four approved parts: a comparison, a trend, a status board, a list to do. There were five until the founder took out the single figure on 2027-01-01 (`product/docs/parts.md`).
+- `show_dashboard` takes one to four on a screen. What each shows comes from fixed lists. There is no field for a value, a title or a shop.
 - The server reads every value, with the role of the tool behind it. It uses the same sums as `ask_books`.
 - A click opens the review screen or asks how a running close stands, as an ordinary tool call. There is a way back.
 - `evals/intents.jsonl`: twenty intents, three without a screen, added to step 34's Promptfoo set. Code compares the parts. The release gate wants 17 of 20.
@@ -18,7 +18,9 @@
 - Three parts broken on purpose. Two were caught at once: the role behind money, and the limit on months. **One wasn't:** a list that asked for the wrong role. No test looked at an owner asking for the accountant's list. One does now.
 - `overview-test-window.png` and `overview-phone-test-window.png` are from **our own test window** with a made-up shop. They are not Claude or ChatGPT.
 
-**The intent score: none.** No model was asked. The file is checked in CI, and nothing more.
+**The intent score: none.** No model was asked. The file is checked in CI, and nothing more. `npm run eval:intents` asks a model all twenty, free ones too, and judges its first choice. Seen to work with a stand-in only.
+
+**Step 21's recorded score is out of date,** because `show_dashboard` changed. I took the recording out (it is in Git at `step-21-done-v2`), so `npm run eval:tools` must run again
 
 ## What surprised us
 
@@ -43,7 +45,7 @@
 ## Open, and only the founder can do it
 
 - [x] **Chosen first, in my own words,** on 2027-01-01, in the decision log: the bills that are missing, the payments that wait for my answer, and how far the month is
-- [ ] Compared with `parts.md`: my three need `to_do` and `status_board`. None needs `figure`, `comparison` or `trend`. Which part goes?
+- [x] Compared with `parts.md`: my three need `to_do` and `status_board`. I kept the comparison and the trend, and took out `figure`. Two of my questions are in `evals/intents.jsonl`, in place of two guessed ones
 - [ ] The talk: ten questions a customer might ask
 - [ ] A key and staging, then `npm run eval:connector` and `npm run gate:connector`. Write the score here
 - [ ] Rows 12 and 13 of `product/docs/client-matrix.md` in Claude and ChatGPT: `claude.png`, `chatgpt.png`, and `text.png` with screens off
