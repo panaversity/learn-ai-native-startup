@@ -1,10 +1,10 @@
-**Defence 1:** *(link to your recording goes here)*
+**Defence 1:** https://drive.google.com/file/d/1dWXhwgfJ37WCnZhyrxZ6OimGv-oSXmyB/view?usp=sharing
 
 # Step 06: Measure an AI Worker — Notes
 
 **Done when:** twenty cases with answers set by me and my expert are scored on two models, the held-out score is reported apart, and I can say which model I would choose and why.
 
-**Status on 2027-01-01:** measured on two models, with a free Google key. The founder set the 20 right answers and the bar on 2026-12-28, before any score. Not tagged yet: only Defence 1 is open.
+**Status on 2027-01-01:** measured on two models, with a free Google key. The founder set the 20 right answers and the bar on 2026-12-28, before any score.
 
 ## What was done, and by whom
 
@@ -53,7 +53,9 @@ It also asks for a worker that says "ask a person" when it can't know. Both uncl
    **Or for nothing, since 2027-01-01:** a free Google key as `GEMINI_API_KEY`, and `npm run measure:free`. It compares `gemini-3.5-flash-lite` with the cheaper `gemini-3.1-flash-lite`. The first one is also the judge of the reasons, so it grades itself there. The category, which decides, is checked by code.
 3. Read every failure, and choose a model.
 
-## Grades, by the AI, for its own work
+## Gilsdorf grades, by the AI, for its own work
+
+Round 1, before any run: correctness 6/10. Round 2, after the real run: 8/10.
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
@@ -69,7 +71,7 @@ It also asks for a worker that says "ask a person" when it can't know. Both uncl
 - [x] Which model I would choose for this job, and why: `gemini-3.1-flash-lite`, thought through with an AI assistant. It meets the bar I set, with 20 of 20, and it costs less. The dearer one misses the bar on k01. I first said the dearer one, and changed it when I held it against my own bar. Keeping it would have meant changing the bar. **For this job on made-up lines only:** a real shop's data goes to Claude alone (step 29), and Claude hasn't been measured
 - [x] The quality bar needed before charging, in the decision log: at least 18 of 20, and both costly cases right. Set on 2026-12-28, before any score
 - [x] A second AI's review, without showing it the grades above: ChatGPT
-- [ ] Defence 1: record up to five minutes, with your voice, and link it at the top
+- [x] Defence 1: recorded by the founder on 2027-01-01, under three minutes, linked at the top. It shows the cases, the report and the output of the real run
 
 ## Practice questions
 
