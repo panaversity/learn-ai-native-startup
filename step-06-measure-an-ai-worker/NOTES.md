@@ -21,6 +21,7 @@ The AI developer built this at the founder's request, in `venture/toolkit/tiny-w
 
 1. Done on 2026-12-28: the 20 answers, committed before the first run.
 2. Put the key in `.env`, then in `venture/toolkit/tiny-worker/` run `npm install` and `npm run measure`. It makes the one real run of step 2, both evals and the report, on Windows as well.
+   **Or for nothing, since 2027-01-01:** a free Google key as `GEMINI_API_KEY`, and `npm run measure:free`. It compares `gemini-3.5-flash-lite` with the cheaper `gemini-3.1-flash-lite`. The first one is also the judge of the reasons, so it grades itself there. The category, which decides, is checked by code.
 3. Read every failure, and choose a model.
 
 ## Grades, by the AI, for its own work

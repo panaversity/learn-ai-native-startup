@@ -8,6 +8,10 @@ export const PRICES: Record<string, Price> = {
   "claude-sonnet-5-6": { input: 2, output: 10 },
   // Only for prompts up to 100K tokens. Ours are about 1K.
   "claude-haiku-5-5": { input: 0.1, output: 0.5 },
+  // What these would cost on Google's paid plan. Its free plan charges nothing. From price
+  // lists other than Google's own, seen on 2027-01-01: check before you rely on them.
+  "gemini-3.5-flash-lite": { input: 0.3, output: 2.5 },
+  "gemini-3.1-flash-lite": { input: 0.25, output: 1.5 },
 };
 
 export const DEFAULT_MODEL = "claude-sonnet-5-6";

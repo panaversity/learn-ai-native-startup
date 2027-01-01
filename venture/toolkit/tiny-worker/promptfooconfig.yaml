@@ -8,10 +8,10 @@ prompts:
 
 providers:
   - id: file://provider.ts
-    label: sonnet
+    label: claude-sonnet-5-6
     config: { model: claude-sonnet-5-6 }
   - id: file://provider.ts
-    label: haiku
+    label: claude-haiku-5-5
     config: { model: claude-haiku-5-5 }
 
 tests: file://eval/cases.ts

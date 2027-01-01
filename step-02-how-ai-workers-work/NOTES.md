@@ -62,7 +62,7 @@ The trace also records how long each call took. The turn cap was broken again on
 
 ## Still to do in this step
 
-- One real run on the live model, with `trace.json` committed and no key in it. The workspace, the monthly spending limit and the key are done; the run waits on **credit** in the Anthropic Console (at least $5). Then `npm run run` in `venture/toolkit/tiny-worker/` writes `trace.json`.
+- One real run on the live model, with `trace.json` committed and no key in it. The workspace, the monthly spending limit and the key are done; the run waits on **credit** in the Anthropic Console (at least $5). Then `npm run run` in `venture/toolkit/tiny-worker/` writes `trace.json`. Since 2027-01-01 a free Google key does as well: `npm run measure:free` makes this run first.
 
 **Status on 2026-12-27:** everything is done but the real run. So this step is not finished and has no `step-02-done` tag yet.
 

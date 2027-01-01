@@ -1,9 +1,9 @@
 // Why: lets Promptfoo run the real worker (the same loop, tool and caps), so the
 // eval measures the worker and not a lookalike prompt.
 
-import { anthropicModel } from "./src/anthropic.ts";
 import { type Job, readAnswer, taskFor } from "./src/job.ts";
 import { runLoop } from "./src/loop.ts";
+import { modelCall } from "./src/model.ts";
 import { priceFor } from "./src/price.ts";
 
 export default class TinyWorkerProvider {
@@ -19,11 +19,9 @@ export default class TinyWorkerProvider {
   }
 
   async callApi(_prompt: string, context: { vars: Record<string, unknown> }) {
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    if (!apiKey) return { error: "No ANTHROPIC_API_KEY. See .env.example." };
     try {
       const result = await runLoop({
-        callModel: anthropicModel(this.model, apiKey),
+        callModel: modelCall(this.model),
         task: taskFor(context.vars as unknown as Job),
         price: priceFor(this.model),
       });

@@ -101,16 +101,17 @@ export function section(title: string, rows: Row[]): string {
 
 if (import.meta.main) {
   const [main = "results.json", heldOut = "held-out.json"] = process.argv.slice(2);
+  const rows = readRows(readFileSync(main, "utf8"));
   const parts = [
     "# Eval report: categorize one bank line",
     "",
-    `Written on ${new Date().toISOString().slice(0, 10)} by \`eval/report.ts\`. Costs are the worker's own calls, without the judge.`,
+    `Written on ${new Date().toISOString().slice(0, 10)} by \`eval/report.ts\`. Costs are the worker's own calls at list price, without the judge. On a free plan nothing was charged.`,
     "",
-    ...Object.entries(PRICES).map(
+    ...Object.entries(PRICES).filter(([model]) => rows.some((r) => r.model === model)).map(
       ([model, p]) => `- ${model}: $${p.input} in and $${p.output} out, per million tokens`,
     ),
     "",
-    section("Cases we may improve on", readRows(readFileSync(main, "utf8"))),
+    section("Cases we may improve on", rows),
   ];
   parts.push(
     existsSync(heldOut)
