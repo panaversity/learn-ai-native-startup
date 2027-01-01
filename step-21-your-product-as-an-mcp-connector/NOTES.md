@@ -135,7 +135,7 @@ One thing the run brought up: the longer set of step 34 (`connector.jsonl`) acce
 - [x] `npm run eval:tools` with a key: a free one from Google, 69 of 75
 - [x] Decide on each of the two misses: mend the description
 - [x] A run of three rounds: passed
-- [ ] Commit its recording, `evals/tool-selection.recorded.json`
+- [x] Its recording is in `evals/tool-selection.recorded.json`, and CI scores it on every push
 - [ ] The same with a Claude model, once there is credit
 - [x] Connect Claude: `claude.png`
 - [x] Connect ChatGPT: `chatgpt.png`
