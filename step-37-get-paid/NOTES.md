@@ -2,7 +2,7 @@
 
 **Done when:** a signed month is charged once and only once, a shop that hasn't paid can read and start nothing, and no card ever comes near a chat.
 
-**Status on 2026-12-25:** built and tested against a made-up Stripe. **The step's second target isn't met:** the whole flow in Stripe's test mode needs a Stripe account, and that is the founder's. The plan is a default until the founder chooses.
+**Status on 2026-12-25:** built and tested against a made-up Stripe. **The step's second target isn't met:** the whole flow in Stripe's test mode needs a Stripe account, and that is the founder's. The founder chose the plan on 2027-01-01. The product still has the default.
 
 ## What was done
 
@@ -47,8 +47,8 @@
 
 ## Open, and only the founder can do it
 
-- [ ] **Choose the plan first, in your own words,** in the decision log: by seat, by organization, by subscription or by use, and why. Then compare with `pricing.md`
-- [ ] The prices, and the free time
+- [x] **Choose the plan first, in your own words:** by use, for each signed month, on 2027-01-01. Two questions follow from it, in `pricing.md`
+- [x] The price and the free time: PKR 5,000, and none
 - [ ] A Stripe test account, or your processor's sandbox. The key goes in `.dev.vars`, never in the chat. Then the seven steps in `docs/billing.md`
 - [ ] The country, then the table in `payments-from-abroad.md`
 - [ ] A lawyer for the terms, before anybody agrees to them

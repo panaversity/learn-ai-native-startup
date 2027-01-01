@@ -1,6 +1,11 @@
 # Pricing
 
-**The plan is the founder's decision, and it is open.** The step asks you to write your choice in the decision log before asking an AI. What the product does now is a default, so that it could be built and tested. Changing it is one file: `product/src/billing/plans.ts`.
+**Decided by the founder on 2027-01-01, before the co-founder argued:** a shop pays for **each signed month**, PKR 5,000, **with no free time**, by **bank transfer** for the first shops. New work stops 14 days after a payment is late. The reasons are in the decision log.
+
+**Not in the product yet.** It still has the default below: dollars, three sizes, 60 free days and Stripe. Two things must be settled first:
+
+1. **When is the money due?** The contract of success says at the start. Paying for a signed month says after the signature. Both can't be true.
+2. **What about a month that isn't signed because the shop didn't answer?** We did the work, and our accountant wants to be paid.
 
 ## The default that is built
 
