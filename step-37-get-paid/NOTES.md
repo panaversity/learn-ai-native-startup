@@ -63,5 +63,5 @@ Practice: 10 of 10
 ## Reflection
 
 - What I learned: a free month isn't a good idea, so the first month costs PKR 5,000 too, paid after it is signed. And the plan must be checked before each new piece of work. (Said in Roman Urdu. The AI translated it, and the founder confirmed when the money is due.)
-- What was hard and how I got past it:
+- What was hard and how I got past it: I had mixed up two things, "PKR 5,000 from the first day" and "the money comes after the signature". I took them apart: no month is free, the first one is paid too, but the money comes after the accountant has signed. (Translated by the AI from Roman Urdu.)
 - What I will learn next on my own:
