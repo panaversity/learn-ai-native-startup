@@ -109,7 +109,7 @@ const currencyOf = async (t: ToolContext) => (await t.db.tx(t.caller.companyId, 
 export const askBooks = tool({
   name: "ask_books",
   title: "Ask about money",
-  description: "Answer a question about money from this shop's books, for one month: what was spent, earned or left, by category or supplier, on one thing such as flour, or against another month. The totals are exact. Repeat them as they are, never add up or estimate yourself, and tell the person the date, whether the month is closed, and each gap. A null total means not known, not zero.",
+  description: "Answer one question about money in a sentence, from this shop's books, for one month: one total, what one thing such as flour cost, which single supplier or category was the biggest, or whether it was more than in another month. When the answer is a list or a breakdown, or they want money in, money out and what is left together, use show_dashboard by itself instead, also if they don't say \"show\". The totals are exact. Repeat them as they are, never add up or estimate yourself, and tell the person the date, whether the month is closed, and each gap. A null total means not known, not zero.",
   input: Question,
   output: Answer,
   annotations,
@@ -224,7 +224,7 @@ export const listExceptions = tool({
 export const showDashboard = tool({
   name: "show_dashboard",
   title: "Show an overview",
-  description: "Show a screen made for one question that needs more than one number: where money goes, how something changes over months, which months are done, or what waits for this person. When they ask for several things at once, such as how far the month is and which bills are missing, show them together here and don't call a tool for each. You choose one to four parts and what each shows. The server fills in every value, so never put an amount or a name in the input. Not for one simple fact: use ask_books or get_close_status. Not for answering questions or signing: use list_open_questions or review_close.",
+  description: "Show a screen for any question whose answer is more than one number: a ranking or a breakdown of costs or income by supplier or category, how something changes over months, which months are done, or what waits for this person. When they ask for several things at once, such as how far the month is and which bills are missing, show them together here and don't call a tool for each. You choose one to four parts and what each shows. The server fills in every value, so never put an amount or a name in the input. Not for one simple fact: use ask_books or get_close_status. Not for answering questions or signing: use list_open_questions or review_close.",
   input: Layout,
   output: Dashboard,
   annotations,

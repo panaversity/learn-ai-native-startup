@@ -7,7 +7,7 @@
 {"id": "ask-3", "kind": "clear", "request": "who did i pay the most last month", "expect": ["ask_books"], "args": {"ask": "spend", "period": "2026-11", "groupBy": "supplier"}, "screen": false, "confirm": false}
 {"id": "ask-4", "kind": "clear", "request": "What came in from sales in 2026-11?", "expect": ["ask_books"], "args": {"ask": "income", "period": "2026-11"}, "screen": false, "confirm": false}
 {"id": "ask-5", "kind": "clear", "request": "how much money is in the bank at the end of november?", "expect": ["ask_books"], "args": {"ask": "cash", "period": "2026-11"}, "screen": false, "confirm": false}
-{"id": "ask-6", "kind": "clear", "request": "Give me November's costs by category.", "expect": ["ask_books"], "args": {"ask": "spend", "period": "2026-11", "groupBy": "category"}, "screen": false, "confirm": false}
+{"id": "ask-6", "kind": "clear", "request": "Give me November's costs by category.", "expect": ["show_dashboard"], "parts": ["comparison:spending_by_category"], "screen": true, "confirm": false, "why": "A breakdown goes to the screen since step 38. It was ask_books before there was one"}
 {"id": "lines-1", "kind": "clear", "request": "Show me every payment that left or entered the bank account in 2026-11.", "expect": ["list_transactions"], "args": {"period": "2026-11"}, "screen": false, "confirm": false}
 {"id": "lines-2", "kind": "clear", "request": "When exactly did invoice INV-104 get paid in november?", "expect": ["list_transactions"], "args": {"period": "2026-11"}, "screen": false, "confirm": false, "why": "One payment, not a total"}
 {"id": "exceptions-1", "kind": "clear", "request": "Which payments in 2026-11 don't fit any invoice?", "expect": ["list_exceptions"], "args": {"period": "2026-11"}, "screen": false, "confirm": false}

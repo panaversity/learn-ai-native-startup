@@ -52,6 +52,7 @@
     "eval:edge": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/edge-cases.ts",
     "books": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/books.ts",
     "eval:intents": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/intents.ts",
+    "eval:choices": "npm run eval:intents && npm run eval:tools",
     "eval:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/tool-selection.ts",
     "dev": "cf dev",
     "build": "cf build --mode staging",
