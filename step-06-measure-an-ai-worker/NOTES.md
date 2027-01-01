@@ -66,7 +66,7 @@ It also asks for a worker that says "ask a person" when it can't know. Both uncl
 - [x] The 20 right answers, by the founder
 - [ ] The expert's look at the same 20
 - [x] The real run on both models: 19 and 20 of 20
-- [ ] Which model I would choose for this job, and why:
+- [x] Which model I would choose for this job, and why: `gemini-3.1-flash-lite`, thought through with an AI assistant. It meets the bar I set, with 20 of 20, and it costs less. The dearer one misses the bar on k01. I first said the dearer one, and changed it when I held it against my own bar. Keeping it would have meant changing the bar. **For this job on made-up lines only:** a real shop's data goes to Claude alone (step 29), and Claude hasn't been measured
 - [x] The quality bar needed before charging, in the decision log: at least 18 of 20, and both costly cases right. Set on 2026-12-28, before any score
 - [x] A second AI's review, without showing it the grades above: ChatGPT
 - [ ] Defence 1: record up to five minutes, with your voice, and link it at the top
