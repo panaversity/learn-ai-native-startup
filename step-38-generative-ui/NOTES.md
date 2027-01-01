@@ -42,7 +42,8 @@
 
 ## Open, and only the founder can do it
 
-- [ ] **Choose the parts first, in your own words,** in the decision log. Then compare with `parts.md`, and say which part goes
+- [x] **Chosen first, in my own words,** on 2027-01-01, in the decision log: the bills that are missing, the payments that wait for my answer, and how far the month is
+- [ ] Compared with `parts.md`: my three need `to_do` and `status_board`. None needs `figure`, `comparison` or `trend`. Which part goes?
 - [ ] The talk: ten questions a customer might ask
 - [ ] A key and staging, then `npm run eval:connector` and `npm run gate:connector`. Write the score here
 - [ ] Rows 12 and 13 of `product/docs/client-matrix.md` in Claude and ChatGPT: `claude.png`, `chatgpt.png`, and `text.png` with screens off
