@@ -7,6 +7,7 @@
 | A month that the accountant signed | **PKR 5,000** | billed after the signature |
 | A month that nobody can sign, because its bills never came | **PKR 2,500** | billed when a person here decides it. The other PKR 2,500 only if the month is signed later |
 | A month that the accountant sent back | nothing | |
+| A mistake of ours in a signed month | **PKR 500 off for each one**, up to the whole price | when a person here has looked at the dispute |
 | Free time | none | |
 
 By bank transfer for the first shops, and by card later. The number of bank lines doesn't change the price. After six months it is PKR 6,000 (`first-price.md`): that change isn't built, and no shop is near it.
@@ -29,6 +30,8 @@ Not in it: our own hours, and the cost of winning the shop.
 2. **A late payer can have a second month done.** New work goes on for 14 days after the bill.
 3. **"The bills never came" can start a quarrel.** The shop may say that it sent them. So half is billed only by a person, with the reason in words, and only if the month never reached the accountant. We need the reminders we sent as proof.
 4. **One price for every size.** A shop with 600 lines costs more checking and pays the same. We don't know how much more.
+
+5. **PKR 500 a mistake can end in counting.** Is one wrong supplier on three payments one mistake or three? We have no rule yet. And four small mistakes cost us PKR 2,000 of the 3,260 that is left.
 
 ## Four ways to charge
 
@@ -59,6 +62,6 @@ Months signed before the plan began are free.
 
 ## Disputes
 
-The owner says on `/billing` what was wrong. A month that isn't paid yet then waits, and stops nothing. A person here decides, with `npm run disputes`, and the owner reads the answer. If the owner is right, the month isn't charged or its money comes back on the next invoice, and our own quality numbers count that month as corrected.
+The owner says on `/billing` what was wrong. A month that isn't paid yet then waits, and stops nothing. A person here decides, with `npm run disputes`, and the owner reads the answer. If the owner is right, PKR 500 comes off for each mistake, and what was already paid comes back. A half that was billed though the bills had come is taken off whole. In each case and our own quality numbers count that month as corrected.
 
 An accountant's signature isn't the end of the talk. Somebody can sign and see the mistake a week later.

@@ -105,9 +105,26 @@ describe("a shop that pays by bank transfer", () => {
     expect(await other.person((q) => paid(q, NOV, "5000"))).toBe("");
     await (await as(other.companyId, "olive")).form("/billing", { do: "dispute", period: NOV, note: "Two payments are wrong" });
     expect(await other.person((q) => givenBack(q, NOV))).toBe(false);
-    await other.person((q) => decideDispute(q, other.companyId, NOV, "upheld", "You are right."));
+    await other.person((q) => decideDispute(q, other.companyId, NOV, "upheld", "You are right.", 2));
+    expect(await rows(other.companyId, "SELECT off::text FROM charges")).toEqual([{ off: "1000.00" }]);
     expect(await other.person((q) => givenBack(q, NOV))).toBe(true);
     expect(await other.person((q) => givenBack(q, NOV))).toBe(false);
+  });
+
+  it("a mistake found before they pay makes the bill smaller, and ten or more make it nothing", async () => {
+    for (const [mistakes, owed] of [[2, "4000"], [12, null]] as const) {
+      const shop = await open();
+      await shop.sign();
+      await shop.settle();
+      await (await as(shop.companyId, "olive")).form("/billing", { do: "dispute", period: NOV, note: "wrong" });
+      await expect(shop.person((q) => decideDispute(q, shop.companyId, NOV, "upheld", "Yes."))).rejects.toThrow("how many");
+      await shop.person((q) => decideDispute(q, shop.companyId, NOV, "upheld", "Yes.", mistakes));
+      expect(await shop.standing()).toMatchObject({ status: owed ? "due" : "active" });
+      if (!owed) continue;
+      expect(await shop.person((q) => paid(q, NOV, "5000"))).toContain("4000");
+      expect(await shop.person((q) => paid(q, NOV, owed))).toBe("");
+      expect(await shop.person((q) => givenBack(q, NOV))).toBe(false); // they never paid it
+    }
   });
 
   it("a plan that ended starts nothing", async () => {
@@ -132,6 +149,18 @@ describe("a month that can't be signed because the bills never came", () => {
     expect(await shop.bills()).toEqual([{ band: "half", amount: "2500.00" }, { band: "rest", amount: "2500.00" }]);
     expect(await shop.letters()).toHaveLength(2);
     expect(await shop.person((q) => paid(q, NOV, "5000"))).toBe("");
+  });
+
+  it("the bills had come after all: the half goes whole, and a signed month costs its full price", async () => {
+    const shop = await open();
+    await shop.job("waiting_owner");
+    await shop.half();
+    await (await as(shop.companyId, "olive")).form("/billing", { do: "dispute", period: NOV, note: "We sent them" });
+    await shop.person((q) => decideDispute(q, shop.companyId, NOV, "upheld", "You did."));
+    expect(await shop.standing()).toMatchObject({ status: "active" });
+    await shop.sign();
+    await shop.settle();
+    expect(await shop.bills()).toEqual([{ band: "half", amount: "2500.00" }, { band: "month", amount: "5000.00" }]);
   });
 
   it("never for a month that the accountant sent back, that we stopped, or that we never began", async () => {

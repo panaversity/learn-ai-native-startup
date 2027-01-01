@@ -9,7 +9,7 @@ import { may } from "../roles.ts";
 import { visitorOf } from "../tenant.ts";
 import { refused, type ToolResult } from "../tools/tool.ts";
 import { customerOf, ensureCustomer } from "./billing.ts";
-import { GRACE_DAYS, priceOf, standingOf, UNPAID, words } from "./plans.ts";
+import { GRACE_DAYS, OFF_PER_MISTAKE, priceOf, standingOf, UNPAID, words } from "./plans.ts";
 import { managePage, payPage, stripeFor } from "./stripe.ts";
 
 /** What an AI app may show: OpenAI's directory allows a page that explains plans, and no link to one where a person buys. */
@@ -25,7 +25,7 @@ const home = '<p><a href="/">Home</a></p>';
 const day = (d: Date | null) => d?.toISOString().slice(0, 10) ?? "";
 const Form = z.discriminatedUnion("do", [z.strictObject({ do: z.literal("pay") }), z.strictObject({ do: z.literal("manage") }), z.strictObject({ do: z.literal("dispute"), period: Period, note: z.string().trim().min(1).max(1000) })]);
 
-const prices = () => `<p>You pay when your accountant has signed a month. A month they send back costs nothing. There is no free time.</p>
+const prices = () => `<p>You pay when your accountant has signed a month. A month they send back costs nothing. There is no free time. If we made a mistake in a signed month, ${words(OFF_PER_MISTAKE)} comes off for each one, up to the whole price.</p>
 <table><tr><th>What<th>Price<tr><td>A signed month<td>${words(priceOf("month").amount)}<tr><td>A month that nobody can sign, because its bills never came to us. The other half is due only if it is signed later<td>${words(priceOf("half").amount)}</table>`;
 
 /** For anybody, without a sign-in. Nothing here buys, and nothing here leads to a page that does. */
@@ -72,7 +72,7 @@ export async function billingPage(request: Request, env: Env): Promise<Response>
 
   const { standing, months } = await db.tx(companyId, async (q) => ({
     standing: await standingOf(q, Date.now()),
-    months: await q<{ period: string; band: string; bank_lines: number; amount: string; currency: string; disputed_at: Date | null; dispute_outcome: string | null; dispute_answer: string | null; paid_at: Date | null; why: string | null }>("SELECT period, band, bank_lines, amount::text, currency, disputed_at, dispute_outcome, dispute_answer, paid_at, why FROM charges ORDER BY period DESC, band LIMIT 36"),
+    months: await q<{ period: string; band: string; bank_lines: number; amount: string; currency: string; disputed_at: Date | null; dispute_outcome: string | null; dispute_answer: string | null; off: string; paid_at: Date | null; why: string | null }>("SELECT period, band, bank_lines, amount::text, currency, disputed_at, dispute_outcome, dispute_answer, off::text, paid_at, why FROM charges ORDER BY period DESC, band LIMIT 36"),
   }));
   const paying = standing.status === "active" || standing.status === "past_due" || standing.status === "due";
   const byHand = standing.payBy === "transfer";
@@ -85,7 +85,7 @@ export async function billingPage(request: Request, env: Env): Promise<Response>
     ended: "You have no plan. Your books stay open to read, and no new work starts.",
   }[standing.status];
   const button = (what: string, label: string) => `<form method="post"><input type="hidden" name="do" value="${what}"><button>${label}</button></form>`;
-  const state = (m: (typeof months)[number]) => (m.dispute_outcome === "upheld" ? "you don't pay for it" : m.dispute_outcome === "refused" ? "we looked, and the charge stays" : m.disputed_at ? "we are looking at it" : m.paid_at ? "paid" : byHand ? "waits for payment" : "");
+  const state = (m: (typeof months)[number]) => (m.dispute_outcome === "upheld" ? `you were right: ${words(m.off, m.currency)} comes off${m.paid_at ? ", paid" : ""}` : m.dispute_outcome === "refused" ? "we looked, and the charge stays" : m.disputed_at ? "we are looking at it" : m.paid_at ? "paid" : byHand ? "waits for payment" : "");
   const what = (m: (typeof months)[number]) => (m.band === "half" ? `half: not signed. ${escape(m.why ?? "")}` : m.band === "rest" ? "the other half: signed later" : "signed");
   return page(200, "Plan and payment", `<p>For <strong>${escape(visitor.tenant.company)}</strong>. ${now}</p>
 <h2>What a month costs</h2>${prices()}

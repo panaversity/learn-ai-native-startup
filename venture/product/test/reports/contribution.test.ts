@@ -54,7 +54,7 @@ describe("from the rows", () => {
       await insertUsage(q, companyId, { key: "5", correlationId: "c0", job: "j", part: "model", work: "close", by, tokens: tokens(9) });
       await q("UPDATE usage SET at = '2031-05-10' WHERE usage_key <> '5'");
       await q("UPDATE usage SET at = '2031-04-30T23:59:59Z' WHERE usage_key = '5'");
-      for (const [period, outcome] of [["2031-04", null], ["2031-03", "upheld"]] as const) await q("INSERT INTO charges (company_id, period, proposal_id, correlation_id, band, bank_lines, amount, currency, accepted_at, disputed_at, dispute_outcome, decided_at) VALUES ($1, $2, 'p', 'c1', 'small', 3, 150, 'USD', '2031-05-10', CASE WHEN $3::text IS NULL THEN NULL ELSE now() END, $3, CASE WHEN $3::text IS NULL THEN NULL ELSE now() END)", [companyId, period, outcome]);
+      for (const [period, outcome] of [["2031-04", null], ["2031-03", "upheld"]] as const) await q("INSERT INTO charges (company_id, period, proposal_id, correlation_id, band, bank_lines, amount, currency, accepted_at, disputed_at, dispute_outcome, decided_at, off) VALUES ($1, $2, 'p', 'c1', 'small', 3, 150, 'USD', '2031-05-10', CASE WHEN $3::text IS NULL THEN NULL ELSE now() END, $3, CASE WHEN $3::text IS NULL THEN NULL ELSE now() END, CASE WHEN $3::text IS NULL THEN 0 ELSE 150 END)", [companyId, period, outcome]);
     });
     await write(mine.companyId);
     const only = async () => (await readMonths(appDb(), "2031-05")).filter((s) => s.used.length);

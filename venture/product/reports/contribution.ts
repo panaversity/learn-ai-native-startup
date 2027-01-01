@@ -62,7 +62,7 @@ const USED = `
       (part = 'model')::int AS calls, COALESCE(review_minutes, 0) AS minutes, (part = 'review' AND work IN ('close_month', 'close') AND review_minutes IS NULL)::int AS no_minutes, 0 AS signed
     FROM usage u LEFT JOIN who w USING (correlation_id) WHERE at >= $1 AND at < $2
     UNION ALL
-    SELECT w.worker, (CASE WHEN dispute_outcome = 'upheld' THEN 0 ELSE amount END / CASE currency WHEN 'PKR' THEN $3::numeric ELSE 1 END)::float8, (CASE WHEN disputed_at IS NOT NULL AND dispute_outcome IS NULL THEN amount ELSE 0 END / CASE currency WHEN 'PKR' THEN $3::numeric ELSE 1 END)::float8, 0, 0, 0, 0, 0, 0, (band <> 'half')::int
+    SELECT w.worker, ((amount - off) / CASE currency WHEN 'PKR' THEN $3::numeric ELSE 1 END)::float8, (CASE WHEN disputed_at IS NOT NULL AND dispute_outcome IS NULL THEN amount ELSE 0 END / CASE currency WHEN 'PKR' THEN $3::numeric ELSE 1 END)::float8, 0, 0, 0, 0, 0, 0, (band <> 'half')::int
     FROM charges c LEFT JOIN who w USING (correlation_id) WHERE accepted_at >= $1 AND accepted_at < $2)
   SELECT worker, sum(revenue)::float8 AS revenue, sum(disputed)::float8 AS disputed, sum(model)::float8 AS model, sum(unpriced)::int AS unpriced, sum(steps)::int AS steps, sum(calls)::int AS "modelCalls",
     sum(minutes)::int AS "reviewMinutes", sum(no_minutes)::int AS "reviewsWithoutMinutes", sum(signed)::int AS "signedMonths" FROM lines GROUP BY worker ORDER BY worker`;

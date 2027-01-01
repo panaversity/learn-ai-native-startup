@@ -1,7 +1,7 @@
 // Why: bills that are paid by bank transfer. A person here sees the money arrive, so a person writes it down, with the tables'
 // owner's login: `npm run bills`. The Worker can do none of this, and our bank details are in the agreement and not here.
 import type { Query } from "../db.ts";
-import { cents, CURRENCY, OPEN, priceOf } from "./plans.ts";
+import { cents, CURRENCY, OPEN, priceOf, TO_GIVE_BACK } from "./plans.ts";
 
 /** The shop has signed the agreement. Months signed before this moment are free. */
 export async function agree(q: Query, companyId: string): Promise<boolean> {
@@ -33,12 +33,12 @@ export async function billHalf(q: Query, companyId: string, period: string, why:
 
 /** The whole open amount of a month arrived. Anything else is refused: a person looks at it first. */
 export async function paid(q: Query, period: string, amount: string): Promise<string> {
-  const open = await q<{ amount: string }>(`SELECT amount::text FROM charges WHERE period = $1 AND ${OPEN} FOR UPDATE`, [period]);
+  const open = await q<{ amount: string }>(`SELECT (amount - off)::text AS amount FROM charges WHERE period = $1 AND ${OPEN} FOR UPDATE`, [period]);
   const owed = open.reduce((n, c) => n + cents(c.amount), 0);
   if (!open.length) return "No bill waits for that month";
   if (Math.round(Number(amount) * 100) !== owed) return `That month's bill is ${owed / 100}, and not ${amount}`;
   await q(`UPDATE charges SET paid_at = now() WHERE period = $1 AND ${OPEN}`, [period]);
   return "";
 }
-/** A dispute was upheld after they had paid, and we sent the money back. */
-export const givenBack = async (q: Query, period: string) => (await q("UPDATE charges SET credited_at = now() WHERE period = $1 AND paid_at IS NOT NULL AND dispute_outcome = 'upheld' AND credited_at IS NULL RETURNING 1", [period])).length > 0;
+/** A dispute was upheld after they had paid, and we sent back what was taken off. */
+export const givenBack = async (q: Query, period: string) => (await q(`UPDATE charges SET credited_at = now() WHERE period = $1 AND ${TO_GIVE_BACK} RETURNING 1`, [period])).length > 0;

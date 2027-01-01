@@ -1,17 +1,17 @@
 // Why: a person decides a dispute, never the worker and never by itself.
 //   npm run disputes                                                       those that wait for us
-//   npm run disputes -- --company ID --period 2026-11 --outcome upheld --answer "Two lines were sorted wrong"
-// Upheld: the month isn't charged, or its money comes back as a credit within ten minutes. OWNER_URL is the tables' owner.
+//   npm run disputes -- --company ID --period 2026-11 --outcome upheld --mistakes 2 --answer "Two lines were sorted wrong"
+// Upheld: PKR 500 comes off for each mistake. By card it is a credit within ten minutes. By transfer the bill is smaller, or `npm run bills` says what to give back. OWNER_URL is the tables' owner.
 import { parseArgs } from "node:util";
 import { decideDispute } from "../src/billing/billing.ts";
 import { database } from "../src/db.ts";
 
-const { values: v } = parseArgs({ options: { company: { type: "string" }, period: { type: "string" }, outcome: { type: "string" }, answer: { type: "string" } } });
+const { values: v } = parseArgs({ options: { company: { type: "string" }, period: { type: "string" }, outcome: { type: "string" }, answer: { type: "string" }, mistakes: { type: "string" } } });
 if (!process.env.OWNER_URL) throw new Error("Set OWNER_URL (the tables' owner)");
 const db = database(process.env.OWNER_URL);
 if (v.company) {
   if (!v.period || !v.answer?.trim() || (v.outcome !== "upheld" && v.outcome !== "refused")) throw new Error("Give --company, --period, --outcome upheld or refused, and --answer: the shop reads it");
-  const done = await db.tx(v.company, (q) => decideDispute(q, v.company!, v.period!, v.outcome as "upheld" | "refused", v.answer!.trim()));
+  const done = await db.tx(v.company, (q) => decideDispute(q, v.company!, v.period!, v.outcome as "upheld" | "refused", v.answer!.trim(), Number(v.mistakes ?? 0)));
   console.log(done ? "Done. The owner is told." : "Nothing was changed: no dispute waits for that shop and month.");
 } else {
   // Sent, and no answer came for a day. Look at the customer's usage at Stripe, then set reported_at, or clear tried_at, by hand.

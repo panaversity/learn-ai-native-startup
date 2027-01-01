@@ -12,7 +12,7 @@ A new shop can look around and starts nothing. A person here moves it on, with t
 | They signed the agreement | `--company ID --agree` |
 | The money is in our account | `--company ID --period 2026-11 --paid 5000` |
 | No bills came, so nobody can sign the month | `--company ID --period 2026-11 --half "What was missing"` |
-| A dispute was upheld after they had paid, and we sent the money back | `--company ID --period 2026-11 --given-back` |
+| A dispute was upheld after they had paid, and we sent back what came off | `--company ID --period 2026-11 --given-back` |
 | The plan ends | `--company ID --end` |
 
 1. The accountant signs. Within ten minutes the owner gets one message with the bill. **It never holds an account number:** that is in the agreement, so a message with one isn't ours.
@@ -74,10 +74,10 @@ npm run demo -- --fresh --ready --stripe
 ```powershell
 . .\.demo\owner.ps1
 npm run disputes
-npm run disputes -- --company ID --period 2026-11 --outcome upheld --answer "We looked, and you are right"
+npm run disputes -- --company ID --period 2026-11 --outcome upheld --mistakes 2 --answer "We looked, and you are right"
 ```
 
-Within two minutes the credit is on the customer's balance in Stripe.
+Within two minutes the credit, PKR 500 for each mistake, is on the customer's balance in Stripe.
 
 ## Not done
 

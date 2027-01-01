@@ -2,7 +2,7 @@
 import { database, type Query } from "../db.ts";
 import { logFailure, logShop } from "../log.ts";
 import { insertUsage } from "../usage.ts";
-import { type Band, CURRENCY, GRACE_DAYS, OPEN, priceOf, type Standing, standingOf, words } from "./plans.ts";
+import { type Band, cents, CURRENCY, GRACE_DAYS, OFF_PER_MISTAKE, OPEN, priceOf, type Standing, standingOf, words } from "./plans.ts";
 import { type Charge, creditMonth, makeCustomer, reportMonth, stripeFor } from "./stripe.ts";
 
 const DAY = 86_400_000;
@@ -13,7 +13,7 @@ export const SURE_FOR = DAY - 3_600_000;
 export async function noteMonths(q: Query, companyId: string): Promise<void> {
   const months = await q<{ period: string; proposal_id: string; correlation_id: string; accepted_at: Date; lines: number; half: boolean }>(
     `SELECT p.period, p.proposal_id, p.correlation_id, a.at AS accepted_at, (SELECT count(*)::int FROM bank_lines b WHERE b.period = p.period) AS lines,
-       EXISTS (SELECT 1 FROM charges c WHERE c.period = p.period AND c.band = 'half' AND c.dispute_outcome IS DISTINCT FROM 'upheld') AS half
+       EXISTS (SELECT 1 FROM charges c WHERE c.period = p.period AND c.band = 'half' AND c.off < c.amount) AS half
      FROM proposals p JOIN subscriptions s USING (company_id) JOIN LATERAL (SELECT max(at) AS at FROM audit WHERE proposal_id = p.proposal_id AND kind = 'transition' AND outcome = 'APPROVED') a ON true
      WHERE p.operation = 'close_month' AND p.status = 'COMMITTED' AND a.at >= s.started_at AND NOT EXISTS (SELECT 1 FROM charges c WHERE c.period = p.period AND c.band <> 'half')`);
   for (const m of months) {
@@ -26,7 +26,7 @@ export async function noteMonths(q: Query, companyId: string): Promise<void> {
 /** One message for each bill by bank transfer. How to pay is in the agreement: we never send an account number, so one that arrives isn't ours. */
 async function sendBills(q: Query, env: Env, companyId: string): Promise<void> {
   const bills = await q<{ period: string; band: Band; amount: string; currency: string; why: string | null }>(
-    `SELECT period, band, amount::text, currency, why FROM charges c JOIN subscriptions s USING (company_id) WHERE s.pay_by = 'transfer' AND ${OPEN} AND NOT EXISTS (SELECT 1 FROM outbox o WHERE o.message_id LIKE 'bill:' || c.period || ':' || c.band || ':%')`);
+    `SELECT period, band, (amount - off)::text AS amount, currency, why FROM charges c JOIN subscriptions s USING (company_id) WHERE s.pay_by = 'transfer' AND ${OPEN} AND NOT EXISTS (SELECT 1 FROM outbox o WHERE o.message_id LIKE 'bill:' || c.period || ':' || c.band || ':%')`);
   for (const b of bills) {
     const what = b.band === "month" ? `Your accountant signed ${b.period}.` : b.band === "half" ? `${b.period} couldn't be signed without the missing bills, so you pay half for it now. ${b.why}` : `${b.period} is signed after all, so here is the other half.`;
     await q("INSERT INTO outbox (company_id, message_id, to_member, kind, ref, body) SELECT company_id, 'bill:' || $1 || ':' || $2 || ':' || member_id, member_id, 'billing', $1, $3 FROM members WHERE role = 'owner' AND active ON CONFLICT DO NOTHING",
@@ -40,13 +40,13 @@ export async function settleBills(env: Env, companyId: string, now = Date.now())
   const { due, credits, unsure, standing } = await db.tx(companyId, async (q) => {
     await noteMonths(q, companyId);
     await sendBills(q, env, companyId);
-    const read = (where: string, params: unknown[] = []) => q<{ customer: string; period: string; band: string; amount: string; currency: string; accepted_at: Date }>(
-      `SELECT s.stripe_customer AS customer, c.period, c.band, c.amount::text, c.currency, c.accepted_at FROM charges c JOIN subscriptions s USING (company_id) WHERE s.pay_by = 'stripe' AND s.stripe_customer IS NOT NULL AND ${where} ORDER BY c.period`, params);
+    const read = (where: string, params: unknown[] = [], amount = "c.amount") => q<{ customer: string; period: string; band: string; amount: string; currency: string; accepted_at: Date }>(
+      `SELECT s.stripe_customer AS customer, c.period, c.band, ${amount}::text AS amount, c.currency, c.accepted_at FROM charges c JOIN subscriptions s USING (company_id) WHERE s.pay_by = 'stripe' AND s.stripe_customer IS NOT NULL AND ${where} ORDER BY c.period`, params);
     return {
       // A month under dispute isn't charged until a person has decided. One that may have arrived already is settled first, so that a credit can follow.
-      due: await read("c.reported_at IS NULL AND (c.disputed_at IS NULL OR c.dispute_outcome = 'refused' OR c.tried_at IS NOT NULL) AND (c.tried_at IS NULL OR c.tried_at > $1)", [new Date(now - SURE_FOR)]),
+      due: await read("c.reported_at IS NULL AND (c.disputed_at IS NULL OR c.dispute_outcome IS NOT NULL OR c.tried_at IS NOT NULL) AND (c.tried_at IS NULL OR c.tried_at > $1)", [new Date(now - SURE_FOR)]),
       unsure: await read("c.reported_at IS NULL AND c.tried_at <= $1", [new Date(now - SURE_FOR)]),
-      credits: await read("c.reported_at IS NOT NULL AND c.dispute_outcome = 'upheld' AND c.credited_at IS NULL"),
+      credits: await read("c.reported_at IS NOT NULL AND c.off > 0 AND c.credited_at IS NULL", [], "c.off"),
       standing: await standingOf(q, now),
     };
   });
@@ -117,12 +117,24 @@ export async function stripeWebhook(request: Request, env: Env): Promise<Respons
   return Response.json({ status: "taken" });
 }
 
-/** A person here decides, with the tables' owner's login. Upheld means that our work was wrong, so our own quality numbers hear of it too. */
-export async function decideDispute(q: Query, companyId: string, period: string, outcome: "upheld" | "refused", answer: string): Promise<boolean> {
-  const [c] = await q<{ correlation_id: string; band: string }>("UPDATE charges SET dispute_outcome = $1, dispute_answer = $2, decided_at = now() WHERE period = $3 AND disputed_at IS NOT NULL AND dispute_outcome IS NULL RETURNING correlation_id, band", [outcome, answer, period]);
+/** A person here decides, with the tables' owner's login. Upheld means that our work was wrong, so our own quality numbers hear of it too.
+ *  Each mistake takes PKR 500 off. A half that we should never have billed goes whole: its bills had come. */
+export async function decideDispute(q: Query, companyId: string, period: string, outcome: "upheld" | "refused", answer: string, mistakes = 0): Promise<boolean> {
+  const open = await q<{ correlation_id: string; band: string; amount: string; currency: string }>("SELECT correlation_id, band, amount::text, currency FROM charges WHERE period = $1 AND disputed_at IS NOT NULL AND dispute_outcome IS NULL ORDER BY band DESC FOR UPDATE", [period]);
+  const [c] = open;
   if (!c) return false;
-  if (outcome === "upheld") await insertUsage(q, companyId, { key: `dispute:${period}`, correlationId: c.correlation_id, job: `close:${period}`, part: "review", work: "dispute", review: { outcome: "corrected", minutes: null } });
+  const unsigned = open.length === 1 && c.band === "half" && !(await q("SELECT 1 FROM charges WHERE period = $1 AND band = 'rest'", [period])).length;
+  if (outcome === "upheld" && !unsigned && !(Number.isInteger(mistakes) && mistakes > 0)) throw new Error("Say how many mistakes of ours there were");
+  let left = outcome === "refused" ? 0 : unsigned ? cents(c.amount) : mistakes * cents(OFF_PER_MISTAKE);
+  let off = 0;
+  for (const row of open) {
+    const now = Math.min(left, cents(row.amount));
+    left -= now; off += now;
+    // The mistakes were fewer than one half of the month: nothing is left to take off the other.
+    await q("UPDATE charges SET dispute_outcome = $1, dispute_answer = $2, decided_at = now(), off = $3 WHERE period = $4 AND band = $5", [now ? "upheld" : "refused", answer, now / 100, period, row.band]);
+  }
+  if (off) await insertUsage(q, companyId, { key: `dispute:${period}`, correlationId: c.correlation_id, job: `close:${period}`, part: "review", work: "dispute", review: { outcome: "corrected", minutes: null } });
   await q("INSERT INTO outbox (company_id, message_id, to_member, kind, ref, body) SELECT company_id, 'dispute:' || $1 || ':' || $3 || ':' || member_id, member_id, 'billing', $1, $2 FROM members WHERE role = 'owner' AND active ON CONFLICT DO NOTHING",
-    [period, `About the month ${period} that you disputed: ${outcome === "upheld" ? "you are right, and you don't pay for it" : "we looked, and we think the charge is right"}. ${answer}`, c.band]);
+    [period, `About the month ${period} that you disputed: ${off ? `you are right, and ${words(off / 100, c.currency)} comes off` : "we looked, and we think the charge is right"}. ${answer}`, c.band]);
   return true;
 }

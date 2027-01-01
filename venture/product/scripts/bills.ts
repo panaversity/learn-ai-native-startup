@@ -3,11 +3,11 @@
 //   npm run bills -- --company ID --agree                                they signed the agreement: work may start
 //   npm run bills -- --company ID --period 2026-11 --paid 5000           the money is in our account
 //   npm run bills -- --company ID --period 2026-11 --half "No bills came for nine payments"
-//   npm run bills -- --company ID --period 2026-11 --given-back          we sent back what they had paid
+//   npm run bills -- --company ID --period 2026-11 --given-back          we sent back what was taken off
 //   npm run bills -- --company ID --end                                  the plan ends. What is owed stays owed
 // OWNER_URL is the tables' owner. No account number, name or reference of a bank belongs here.
 import { parseArgs } from "node:util";
-import { OPEN, standingOf, words } from "../src/billing/plans.ts";
+import { OPEN, standingOf, TO_GIVE_BACK, words } from "../src/billing/plans.ts";
 import { agree, billHalf, end, givenBack, paid } from "../src/billing/transfer.ts";
 import { database } from "../src/db.ts";
 
@@ -35,7 +35,7 @@ if (v.company || asked) {
     const s = await standingOf(q, Date.now());
     if (s.payBy !== "transfer") return;
     console.log(`${company_id}  ${s.status}${s.until ? `, new work until ${s.until.toISOString().slice(0, 10)}` : ""}`);
-    for (const c of await q<{ period: string; band: string; amount: string; currency: string; back: boolean }>(`SELECT period, band, amount::text, currency, NOT (${OPEN}) AS back FROM charges
-      WHERE (${OPEN}) OR (paid_at IS NOT NULL AND dispute_outcome = 'upheld' AND credited_at IS NULL) ORDER BY period, band`)) console.log(`  ${c.period}  ${c.band}  ${words(c.amount, c.currency)}  ${c.back ? "to give back" : "waits for payment"}`);
+    for (const c of await q<{ period: string; band: string; amount: string; currency: string; back: boolean }>(`SELECT period, band, CASE WHEN ${OPEN} THEN amount - off ELSE off END::text AS amount, currency, NOT (${OPEN}) AS back FROM charges
+      WHERE (${OPEN}) OR (${TO_GIVE_BACK}) ORDER BY period, band`)) console.log(`  ${c.period}  ${c.band}  ${words(c.amount, c.currency)}  ${c.back ? "to give back" : "waits for payment"}`);
   });
 }

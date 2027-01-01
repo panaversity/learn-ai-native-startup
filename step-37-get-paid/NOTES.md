@@ -23,7 +23,7 @@
 | A repeated report charges once | "once, however often we look and report", and "the report arrived and its answer didn't" |
 | Unpaid: reads, starts nothing | "page, API, key, AI app, chat, process and schedule", and "has 14 days: then no new work, until the money is there" |
 | No other shop's usage on an invoice | "one shop's month never reaches another's invoice" |
-| An upheld dispute gives a credit | "the money comes back once, the shop is told" |
+| An upheld dispute gives a credit | "PKR 500 comes back for each mistake, once, the shop is told" |
 
 ## What surprised us
 
@@ -53,7 +53,7 @@
 - [ ] Stripe's test mode, chosen on 2027-01-01. The key goes in `.dev.vars`, never in the chat. Then the seven steps in `docs/billing.md`
 - [ ] The country, then the table in `payments-from-abroad.md`
 - [ ] A lawyer for the terms, before anybody agrees to them
-- [ ] The talk: a customer says "your result was wrong, so we won't pay"
+- [x] The talk: a customer says "your result was wrong, so we won't pay". **My answer, translated by the AI:** "I have noted what you said. We will take out the records and show you whether the two payments were wrong. If the mistake was ours, we give you a credit out of that month's fee. The rest stays due." **What came of it:** our terms gave back the whole month, and I chose PKR 500 for each mistake. The answer didn't say by when we reply: the terms say five working days, still in brackets
 - [ ] If a pilot pays: a redacted invoice in `venture/evidence/payments/`
 - [x] The ten practice questions, without AI: 10 / 10 on 2027-01-01, as the founder reports. Domains of misses: none
 - [x] What I would do differently: write down at the very start, as two separate things, "no free month" and "the money comes after the signature", so that I don't mix them up later. (Translated by the AI.)

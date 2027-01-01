@@ -105,12 +105,12 @@ describe("what is charged", () => {
     expect(await theirs.charges()).toEqual([]);
     expect(stripe.state.customers.get(me.customer)).toBe(mine.companyId);
     // The Worker can't set a price or decide a dispute, whatever a bug asks of it.
-    for (const sql of ["UPDATE charges SET amount = 0", "UPDATE charges SET dispute_outcome = 'upheld'", "UPDATE subscriptions SET trial_until = now() + interval '9 years'", "DELETE FROM charges"]) await expect(rows(mine.companyId, sql)).rejects.toThrow(/permission denied/);
+    for (const sql of ["UPDATE charges SET amount = 0", "UPDATE charges SET dispute_outcome = 'upheld'", "UPDATE subscriptions SET trial_until = now() + interval '9 years'", "UPDATE charges SET off = 1", "DELETE FROM charges"]) await expect(rows(mine.companyId, sql)).rejects.toThrow(/permission denied/);
   });
 });
 
 describe("a dispute", () => {
-  it("upheld: the money comes back once, the shop is told, and our own numbers call the month corrected", async () => {
+  it("upheld: PKR 500 comes back for each mistake, once, the shop is told, and our own numbers call the month corrected", async () => {
     const shop = await open();
     const { customer } = await shop.pays();
     await shop.sign();
@@ -118,7 +118,7 @@ describe("a dispute", () => {
     const owner = await as(shop.companyId, "olive");
     expect((await owner.form("/billing", { do: "dispute", period: NOV, note: "Two lines were sorted wrong" })).status).toBe(303);
     expect((await owner.form("/billing", { do: "dispute", period: NOV, note: "again" })).status).toBe(409);
-    const decide = () => database(env.OWNER_URL).tx(shop.companyId, (q) => decideDispute(q, shop.companyId, NOV, "upheld", "We looked, and they were."));
+    const decide = () => database(env.OWNER_URL).tx(shop.companyId, (q) => decideDispute(q, shop.companyId, NOV, "upheld", "We looked, and they were.", 2));
     expect(await decide()).toBe(true);
     expect(await decide()).toBe(false);
     stripe.state.lose = (path) => path.endsWith("balance_transactions"); // it arrived, and its answer didn't
@@ -126,9 +126,9 @@ describe("a dispute", () => {
     stripe.state.lose = null;
     await shop.settle();
     await shop.settle();
-    expect(stripe.invoice(customer)).toEqual({ months: 1, total: 0 });
+    expect(stripe.invoice(customer)).toEqual({ months: 1, total: 400_000 });
     expect(await rows(shop.companyId, "SELECT outcome FROM usage WHERE work = 'dispute'")).toEqual([{ outcome: "corrected" }]);
-    expect(await (await owner.get("/billing")).text()).toContain("you don't pay for it");
+    expect(await (await owner.get("/billing")).text()).toContain("PKR 1,000 comes off");
   });
 
   it("while a person looks, a month that isn't charged yet isn't charged; refused, it is", async () => {
@@ -146,7 +146,7 @@ describe("a dispute", () => {
 });
 
 describe("a dispute while we don't know if the month arrived", () => {
-  it("settles that first, so that the money still comes back", async () => {
+  it("settles that first, so that the money still comes back: never more than the month", async () => {
     const shop = await open();
     const { customer } = await shop.pays();
     await shop.sign();
@@ -154,7 +154,7 @@ describe("a dispute while we don't know if the month arrived", () => {
     await shop.settle();
     stripe.state.lose = null;
     await (await as(shop.companyId, "olive")).form("/billing", { do: "dispute", period: NOV, note: "wrong" });
-    await database(env.OWNER_URL).tx(shop.companyId, (q) => decideDispute(q, shop.companyId, NOV, "upheld", "Yes."));
+    await database(env.OWNER_URL).tx(shop.companyId, (q) => decideDispute(q, shop.companyId, NOV, "upheld", "Yes.", 20));
     await shop.settle();
     await shop.settle();
     expect(stripe.invoice(customer)).toEqual({ months: 1, total: 0 });

@@ -15,6 +15,9 @@ export const cents = (amount: string): number => Number(amount.replace(".", ""))
 /** As people read it: PKR 5,000 */
 export const words = (amount: string | number, currency: string = CURRENCY) => `${currency} ${Number(amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 
+/** What one mistake of ours takes off a signed month, and never more than the month. */
+export const OFF_PER_MISTAKE = "500.00";
+
 /** How long new work goes on with a bill that isn't paid, or after a payment failed. That shouldn't stop a month's close. */
 export const GRACE_DAYS = 14;
 
@@ -24,8 +27,10 @@ export const NEW_WORK: ReadonlySet<string> = new Set(["start_close", "record_exp
 /** `none`: no agreement yet. `trial`: free time that a person gave by hand. `due`: a bill by bank transfer waits. */
 export type Standing = { status: "none" | "trial" | "active" | "due" | "past_due" | "ended"; payBy: "stripe" | "transfer"; mayStart: boolean; /** When that changes by itself. */ until: Date | null };
 const DAY = 86_400_000;
-/** A bill that waits for money by transfer. One that the shop disputes waits for us, and not for them. */
-export const OPEN = "paid_at IS NULL AND (disputed_at IS NULL OR dispute_outcome = 'refused')";
+/** A bill that waits for money by transfer: `amount - off`. One that the shop disputes waits for us, and not for them. */
+export const OPEN = "paid_at IS NULL AND off < amount AND (disputed_at IS NULL OR dispute_outcome IS NOT NULL)";
+/** They had paid before we took something off. */
+export const TO_GIVE_BACK = "paid_at < decided_at AND off > 0 AND credited_at IS NULL";
 export async function standingOf(q: Query, now: number): Promise<Standing> {
   const [s] = await q<{ status: "trial" | "active" | "past_due" | "ended"; pay_by: Standing["payBy"]; trial_until: Date | null; changed_at: Date; oldest: Date | null }>(
     `SELECT status, pay_by, trial_until, changed_at, (SELECT min(GREATEST(billed_at, decided_at)) FROM charges WHERE ${OPEN}) AS oldest FROM subscriptions`);
