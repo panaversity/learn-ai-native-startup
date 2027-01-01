@@ -35,7 +35,7 @@ The person gets a message at once. "In hand" means that they pressed **I have it
 ## Switch it on
 
 1. Open our own company on the site like a shop. Don't mark it as counted.
-2. Put its ID in `OUR_COMPANY` in `wrangler.jsonc`. Empty means that nothing of this runs.
+2. Put its ID in `OUR_COMPANY` in `cloudflare.config.ts`. Empty means that nothing of this runs.
 3. Invite a second `owner`, or a week away can't work.
 
 **Not known yet:** how well the model sorts. That needs thirty real reports, sorted by a person first.

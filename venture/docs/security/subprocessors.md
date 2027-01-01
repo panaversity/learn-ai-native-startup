@@ -21,4 +21,4 @@
 
 ## When the list changes
 
-Tell every customer before a new company gets data, *(open: how many days before, with the lawyer)*. In the code, a new one shows in `product/src/platform/models.ts` or `product/wrangler.jsonc`.
+Tell every customer before a new company gets data, *(open: how many days before, with the lawyer)*. In the code, a new one shows in `product/src/platform/models.ts` or `product/cloudflare.config.ts`.

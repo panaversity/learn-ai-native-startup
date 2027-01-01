@@ -1,6 +1,6 @@
 // Why: shows one job from its first request to its end, wherever it ran. It reads our own log lines, which hold IDs,
 // names of steps and times, and never a person's words.
-//   npm run trace -- <correlation ID> [log file]     without a file it reads what is piped in, such as `wrangler tail --format json`
+//   npm run trace -- <correlation ID> [log file]     without a file it reads what is piped in, such as `cf observability tail`
 //   --otlp trace.json                                also writes it as OpenTelemetry, which any tracing tool can read
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";

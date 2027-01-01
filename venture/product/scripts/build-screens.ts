@@ -3,7 +3,7 @@ import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { build } from "esbuild";
 import { STYLE } from "../src/screens/style.ts";
 
-const OUT = "dist/screens"; // outside src: `wrangler dev` watches src, and would build without end
+const OUT = "dist/screens"; // outside src: `cf dev` watches src, and would build without end
 
 export async function buildScreens(): Promise<number> {
   const { outputFiles } = await build({ entryPoints: ["src/screens/app.tsx"], bundle: true, minify: true, format: "iife", target: "es2022", jsx: "automatic", charset: "utf8", legalComments: "none", write: false, define: { "process.env.NODE_ENV": '"production"' } });

@@ -12,7 +12,7 @@
     "skipLibCheck": true,
     "types": [
       "node",
-      "./worker-configuration.d.ts",
+      "./.cloudflare/types/index.d.ts",
       "@cloudflare/vitest-plugin/types"
     ],
     "jsx": "react-jsx",
@@ -36,6 +36,8 @@
     "scripts/stripe-setup.ts",
     "reports",
     "vitest.config.ts",
+    "cloudflare.config.ts",
+    "vite.config.ts",
     "vitest.cost.config.ts"
   ],
   "exclude": [

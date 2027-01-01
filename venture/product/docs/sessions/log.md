@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2027-01-01, from wrangler to cf
+
+- **Changed:** `cloudflare.config.ts` in place of `wrangler.jsonc`, Vite as the builder, `npm run deploy` and `npm run rollback`, and the demo runs the same build as a deploy.
+- **Tests:** all pass, with step 16's two expected failures. The demo ran with a local address and with an https one. Setting up and going back ran against a stand-in for `cf`.
+- **Decisions:** in `venture/docs/decision-log.md`.
+- **Unfinished:** nothing of this has touched a Cloudflare account. The demo's public link wasn't tried here, and neither was Windows.
+- **Surprises:** `cf deploy` without a mode means production. And locally a Worker gets only the secrets its settings name, so the demo first lost two of them without an error.
+
 ## 2026-12-26, step 52, the exam scorer
 
 - Built: `step-52-know-the-exam/exam/scorer/`, and the blueprint of 34 objectives.

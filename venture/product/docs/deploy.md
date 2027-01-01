@@ -2,7 +2,7 @@
 
 **Only to show it? `demo.md` costs nothing.** On 2026-12-25 the founder chose that for now, and left this page for later.
 
-**Nothing has been deployed yet.** There is a Neon project, `closebook`, on the free plan in Singapore, made on 2026-12-28 with the founder's go-ahead. Its branches, `production` and `dev`, are empty. There is no Cloudflare project. The local parts were tried on 2026-12-23: `npm run setup` against a local Postgres, with a stand-in for Cloudflare's command. The rest follows the makers' documentation.
+**Nothing has been deployed yet.** There is a Neon project, `closebook`, on the free plan in Singapore, made on 2026-12-28 with the founder's go-ahead. Its branches, `production` and `dev`, are empty. There is no Cloudflare project. The local parts were tried on 2026-12-23 against a local Postgres, with a stand-in for Cloudflare's command, and again on 2027-01-01 when we moved from `wrangler` to `cf`: setting up, going back, and a deploy as a dry run. The rest follows the makers' documentation.
 
 The founder runs each command that touches an account. An AI prepares, explains and asks first.
 
@@ -14,7 +14,7 @@ The founder runs each command that touches an account. An AI prepares, explains 
 | Bucket for files | `closebook-staging-receipts` | `closebook-prod-receipts` |
 | Data | made up, always | real shops |
 
-Both are in `wrangler.jsonc`. No name is shared. The second one adds `--env production` to every `wrangler` command below.
+Both are in `cloudflare.config.ts`. No name is shared. **Use our own commands, `npm run deploy -- staging` or `-- production`.** A bare `npx cf deploy` would mean production, so the settings refuse it. In `cf`'s own commands, real shops are `--mode live`.
 
 ## Once: staging, about an hour
 
@@ -33,17 +33,17 @@ Everything here is on the founder's own computer and accounts. No key, password 
 | --- | --- | --- |
 | 1 | **Cloudflare:** make an account, turn on two-step sign-in, choose Workers Paid, and set a billing notification. Turn R2 on, which asks for a card | the notification is listed |
 | 2 | **Domain:** buy one, in Cloudflare or elsewhere, and add it to the account | it says "Active" |
-| 3 | **Email:** in the Email Service, set the domain up for sending. Or, after signing in below: `npx wrangler email sending enable your-domain` | it says it is ready to send |
+| 3 | **Email:** in the Email Service, set the domain up for sending. After signing in below, ask your AI for `cf`'s own command, with `cf cli search` | it says it is ready to send |
 | 4 | **Neon:** make a project in the region the privacy notice names. Its first branch is `production`. Make a second one, `dev`, now, while there is no data. Turn Neon Auth off: we have our own | two branches |
 | 5 | **Anthropic:** make a key only for staging, with a monthly limit. Then do "AI Gateway" in `docs/platform.md`: the key goes in there | the gateway lists the key |
 | 6 | **Settings:** tell your AI the domain. It writes `BASE_URL`, `EMAIL_FROM` and the route below, and you commit them | `npm run check:deploy -- staging` says nothing stops it |
 | 7 | **Your computer:** install Node 24, open the fork on the right branch, and open a terminal in `venture/product` | `node --version` says 24 |
 
-```jsonc
-// Step 6, in wrangler.jsonc
-"BASE_URL": "https://staging.your-domain",
-"EMAIL_FROM": "closebook@your-domain",
-"routes": [{ "pattern": "staging.your-domain", "custom_domain": true }],
+```ts
+// Step 6, in cloudflare.config.ts: the two addresses in PLACES, and beside workersDev
+baseUrl: "https://staging.your-domain",
+emailFrom: "closebook@your-domain",
+domains: ["staging.your-domain"],
 ```
 
 Then, in that terminal, one after another:
@@ -53,7 +53,7 @@ npm ci
 ```
 
 ```bash
-npx wrangler login
+npx cf auth login
 ```
 
 ```bash
@@ -64,14 +64,14 @@ The last one asks for two things, and doesn't show them: the owner's connection 
 
 If it stops halfway, run it again. It makes only what is missing.
 
-**WhatsApp stays off** until its three secrets are set with `npx wrangler secret put`. Staging doesn't need it to begin.
+**WhatsApp stays off** until its three secrets are set with `npx cf workers secrets update`, as in `cloudflare-cli-with-your-agent.md` in the academy's `docs/`. Staging doesn't need it to begin.
 
 
 Then go on with "Every time", from row 1.
 
 ## Once: production
 
-The same, later: Neon's `production` branch, a second Anthropic key, `npm run setup -- production`, and its own address under `env.production`. Never make a branch of `production` once a real shop is in it: a branch copies the data.
+The same, later: Neon's `production` branch, a second Anthropic key, `npm run setup -- production`, and its own address under `live` in `cloudflare.config.ts`. Never make a branch of `production` once a real shop is in it: a branch copies the data.
 
 ## Every time
 
@@ -82,13 +82,13 @@ The same, later: Neon's `production` branch, a second Anthropic key, `npm run se
 | 3 | Settings | `npm run check:deploy -- staging` | nothing says STOP |
 | 3a | What we promise customers | read the change with `venture/docs/security/` open | the security page, the list of companies and the questionnaire are still true. A new company, a new kind of data or a new way in means: change them first |
 | 4 | Migrations | `npm run migrate`, then `-- --apply` | "Up to date", and the walls are whole |
-| 5 | Deploy to staging, **after the founder's yes** | `npx wrangler deploy` | it prints the address |
+| 5 | Deploy to staging, **after the founder's yes** | `npm run deploy -- staging`. It checks row 3 again first. The first time it also hands over the secrets that `npm run setup` made, and deletes their file | it prints the address |
 | 6 | The walls, from outside, with two test addresses of your own | `npm run check:walls -- https://... a@... b@...` | "All held" |
 | 6a | People's questions still reach the right tool | `npm run eval:connector`, `npm run gate:connector` | "Passed": 95%, and nothing wrong among those that may never fail. For an urgent repair the founder can give a reason, `OVERRIDE_REASON`, and it is kept with the score. Then the manual pass, if a screen or a tool changed: `client-matrix.md` |
 | 7 | One made-up shop, from invitation to a signed month | `venture/docs/onboarding.md` | it closes |
-| 8 | The same from 3 to 6 for production, **after a second yes** | with `--env production` | the same |
+| 8 | The same from 3 to 6 for production, **after a second yes** | with `-- production` | the same |
 | 8a | Somebody would hear of trouble | open `/health` | `{"ok":true}`, after the first ten minutes |
-| 9 | Read the logs for ten minutes | `npx wrangler tail --env production` | no line says `failed` |
+| 9 | Read the logs for ten minutes | `npx cf observability tail --worker closebook-prod` | no line says `failed` |
 
 Migrations run before the deploy, so each one must also work with the code that is still running. Adding is safe. Taking away needs two deploys.
 
@@ -107,16 +107,16 @@ On Mondays and Thursdays it also asks production's test shop, and GitHub emails 
 **Follow `runbook.md`.** In short:
 
 1. Stop new work, for everyone: `npm run stop -- stop all`
-2. Go back: `npx wrangler rollback --env production`. **It doesn't take back a migration, or what Pi has written.** After a change of Pi's version, going back isn't possible: see `CLAUDE.md`.
+2. Go back: `npm run rollback -- production`. **It doesn't take back a migration, or what Pi has written.** After a change of Pi's version, going back isn't possible: see `CLAUDE.md`.
 3. If a shop's data may have been seen by someone else, the notice in `venture/docs/privacy-notice.md` starts to count.
 
 ## Who wakes whom
 
-1. `ALERT_EMAIL` in `wrangler.jsonc`, for each environment: the address our alarms go to. **It is in the repo, so take one that names no person,** such as `alerts@your-domain`. `check:deploy` stops without it.
+1. `ALERT_EMAIL` in `cloudflare.config.ts`: the address our alarms go to. **It is in the repo, so take one that names no person,** such as `alerts@your-domain`. `check:deploy` stops without it.
 2. A watcher outside Cloudflare that asks `/health` every few minutes and phones when it isn't 200 twice. Without one, nobody hears when Cloudflare itself is down.
 3. The status page: `venture/status/README.md`.
 
-**A new key for links:** `npx wrangler secret put LINK_SECRET --env production` with `new,old`. After a week, again with `new` alone.
+**A new key for links:** `npx cf workers secrets update LINK_SECRET --worker closebook-prod --type secret_text`, in your own terminal, with `new,old` at its prompt. After a week, again with `new` alone.
 
 ## The bill
 

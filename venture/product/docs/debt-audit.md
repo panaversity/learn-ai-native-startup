@@ -13,7 +13,7 @@ The book lessons 33.8, 34.8 and 35.8 weren't read: the site can't be opened from
 | D1 | `src/channels/send.ts`, `sendWaiting` | A message that fails was tried again every ten minutes for ever, oldest first, and only a log line said so. And "at most twenty" didn't hold: a test found 26 taken in one turn | One closed mailbox costs work all day. With the limit working, twenty dead messages would have stopped all others of that shop |
 | D5 | `src/events.ts`, `onSchedule` | Every ten minutes, one run visited every shop in turn, with at least two connections each | One slow shop delays all behind it, and the run dies when it reaches the platform's limit |
 | D6 | `src/closing/monthly-close.ts` | A close holds 500 lines, but the bank feed may bring more. It was found out only at the end | The owner answers a hundred questions, and then hears that the month can't be closed |
-| D7 | `wrangler.jsonc`, the queue named `...-failed` | Work that failed six times goes there, and nobody is told | A lost reply looks like silence. A lost usage row makes our numbers wrong |
+| D7 | `cloudflare.config.ts`, the queue named `...-failed` | Work that failed six times goes there, and nobody is told | A lost reply looks like silence. A lost usage row makes our numbers wrong |
 | D8 | `src/coordinator.ts` | One object answers for all shops before any work starts | It holds far more than 50 shops. If it is away, nothing starts anywhere, which is what a stop switch should do |
 
 ## Expensive

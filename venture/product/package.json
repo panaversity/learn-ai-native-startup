@@ -28,7 +28,7 @@
     "check:deploy": "node scripts/check-deploy.ts",
     "check:walls": "node scripts/check-walls.ts",
     "made-up-jobs": "node scripts/made-up-jobs.ts",
-    "typecheck": "npm run build:screens && wrangler types --env-file .dev.vars.example && tsc --noEmit && tsc --noEmit -p tsconfig.screens.json",
+    "typecheck": "npm run build:screens && cf workers types --mode staging && tsc --noEmit && tsc --noEmit -p tsconfig.screens.json",
     "eval": "npx -y promptfoo@0.128.0 eval -c lab/promptfooconfig.yaml --no-cache",
     "eval:trial": "npx -y promptfoo@0.128.0 eval -c evals/model-trial/promptfooconfig.yaml --env-file .dev.vars --no-cache",
     "eval:connector": "npx --yes promptfoo@0.128.0 eval -c evals/connector/promptfooconfig.yaml --env-file .env --no-cache -o evals/connector/results.json",
@@ -50,7 +50,10 @@
     "eval:edge": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/edge-cases.ts",
     "books": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/books.ts",
     "eval:tools": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/tool-selection.ts",
-    "dev": "wrangler dev",
+    "dev": "cf dev",
+    "build": "cf build --mode staging",
+    "deploy": "node scripts/deploy.ts",
+    "rollback": "node scripts/rollback.ts",
     "test:screens": "vitest run --config vitest.screens.config.ts",
     "build:screens": "node scripts/build-screens.ts",
     "eval:privacy": "node scripts/privacy-eval.ts",
@@ -81,6 +84,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "2.2.3",
+    "cf": "1.4.0",
     "@anthropic-ai/sdk": "^1.25.0",
     "@cloudflare/vitest-plugin": "~1.13.2",
     "@modelcontextprotocol/client": "2.4.0",
@@ -92,7 +97,6 @@
     "esbuild": "0.28.2",
     "playwright": "1.63.0",
     "typescript": "~5.9.0",
-    "vitest": "^5.1.0",
-    "wrangler": "^4.177.0"
+    "vitest": "^5.1.0"
   }
 }

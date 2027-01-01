@@ -24,11 +24,11 @@ npm run stop -- stop all
 ```
 
 ```bash
-npx wrangler tail --env production --format json > log.txt
+npx cf observability tail --worker closebook-prod > log.txt
 ```
 
 ```bash
-npx wrangler rollback --env production
+npm run rollback -- production
 ```
 
 Stopping works without the database: we tried it. It stops new work. A step that runs now ends properly. If a month is still in our hands after an hour, go to chapter 3. Read-only pages stay open. `npm run stop -- start all` ends it, and `stop <company ID>` stops one shop.
@@ -78,7 +78,7 @@ SELECT job_id, status, why, correlation_id FROM jobs WHERE company_id = '...' OR
 ## 5. Somebody may have seen another shop's data, or a release went wrong
 
 - **You see:** a customer says so, a wall test fails, or trouble began within an hour of a release.
-- **Stop, at once: `npm run stop -- stop all`.** Stopping leaves the pages open for reading. If the leak is there, also go back: `npx wrangler rollback --env production`. **After a change of Pi's version going back isn't possible:** `CLAUDE.md`.
+- **Stop, at once: `npm run stop -- stop all`.** Stopping leaves the pages open for reading. If the leak is there, also go back: `npm run rollback -- production`. **After a change of Pi's version going back isn't possible:** `CLAUDE.md`.
 - **Keep everything.** Delete no log and no row. Save `log.txt` outside the repo.
 - **Find:** `npm run check:walls`. What was seen, whose, by whom, and from when to when? `access_log` and `audit` say who did what.
 - **Fix:** a leaked key: make a new one, then take the old one out. For links, `LINK_SECRET` may hold two, `"new,old"`: open links still work, and you take the old one out a week later. Other secrets: `docs/deploy.md`.

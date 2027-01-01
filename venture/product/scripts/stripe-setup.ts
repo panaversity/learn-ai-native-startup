@@ -20,4 +20,4 @@ for (const b of BANDS) {
     product_data: { name: `Month signed by your accountant, ${b.upTo === Infinity ? "large" : `up to ${b.upTo} bank lines`}` },
   }, { idempotencyKey: `price:${lookup}` })).id);
 }
-console.log(`Put this in wrangler.jsonc, or in .dev.vars on your own computer:\nSTRIPE_PRICES=${ids.join(",")}`);
+console.log(`Put this in cloudflare.config.ts, or in .dev.vars on your own computer:\nSTRIPE_PRICES=${ids.join(",")}`);

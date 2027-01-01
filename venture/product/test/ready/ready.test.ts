@@ -203,6 +203,7 @@ describe("a trace", () => {
     const log = ["Ready on http://localhost", line("work", 5_000, { ms: 100, ok: false }), JSON.stringify({ outcome: "ok", logs: [{ message: [line("close.step", 4_000, { ms: 3_000, name: "post" })] }] }), line("door", 1, {}).replace(ID, "another-job"), `half a line {"event":"x","correlationId":"${ID}"`].join("\n");
     const found = linesOf(log, ID);
     expect(found.map((l) => l.event)).toEqual(["close.step", "work"]);
+    expect(linesOf(JSON.stringify({ source: JSON.parse(line("close.step", 4_000)) }), ID)).toHaveLength(1); // as an object, too
     const [root, first, second] = toOtlp(found, ID).resourceSpans[0]!.scopeSpans[0]!.spans;
     expect(root).toMatchObject({ traceId: "5da12ded3f3d48efa8e5e599b859bbea", startTimeUnixNano: "1000000000", endTimeUnixNano: "5000000000" });
     expect(first).toMatchObject({ name: "close.step: post", parentSpanId: root!.spanId, startTimeUnixNano: "1000000000" });

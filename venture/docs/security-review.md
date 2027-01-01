@@ -56,7 +56,7 @@ Line numbers are those of commit `1f7300b`, before the fixes. "How we know" name
 | ID | Severity | Where | How it is used | Fix | How we know |
 | --- | --- | --- | --- | --- | --- |
 | F7 | Medium | `src/mcp.ts:71` | An error from inside, with whatever it says, reached the AI app | One fixed sentence and a reference | `F7` |
-| F8 | Medium | `src/channels/send.ts:30`, `src/events.ts:139,155`, `src/closing/monthly-close.ts:38`, `wrangler.jsonc:9` | Error texts and web addresses in the log can hold phone numbers and signed links | `src/log.ts` writes the kind, code and place, and never the words. No automatic line per request | `F8`. The `wrangler.jsonc` setting has no test |
+| F8 | Medium | `src/channels/send.ts:30`, `src/events.ts:139,155`, `src/closing/monthly-close.ts:38`, `cloudflare.config.ts` | Error texts and web addresses in the log can hold phone numbers and signed links | `src/log.ts` writes the kind, code and place, and never the words. No automatic line per request | `F8`. `npm run check:deploy`, in CI, stops if the setting is off |
 | F19 | Medium | `src/approval-page.ts` | From the second AI's review (H2). The accountant's laptop is left open, or their sign-in is stolen. For seven days somebody else can sign a month as them | Approving needs a sign-in from the last hour, or a new code. Reading and sending back don't. **Left:** within that hour an open laptop can still sign, a mailbox open on the same laptop gives the code too, and a company's own provider may let its people in again without asking them anything | `test/security/fresh-sign-in.test.ts` |
 | F13 | Low | all answers | A shared computer keeps a page with books in its cache | No storing, no guessing of types and HTTPS only, on every answer | `F13` |
 

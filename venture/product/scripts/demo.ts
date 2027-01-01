@@ -49,20 +49,23 @@ async function stop(code: number) {
 process.on("SIGINT", () => void stop(0));
 process.on("SIGTERM", () => void stop(0));
 
-/** Runs our own copy of wrangler, and gives back what it says. */
-function wrangler(args: string[], hear: (all: string) => void) {
-  const child = spawn(process.execPath, ["node_modules/wrangler/bin/wrangler.js", ...args], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, WRANGLER_SEND_METRICS: "false", CI: "1", NO_COLOR: "1" } });
+/** Runs one of our own programs, and gives back what it says. */
+type Program = { file: string; env?: Record<string, string> };
+const CF: Program = { file: "node_modules/cf/bin/cf" };
+const VITE: Program = { file: "node_modules/vite/bin/vite.js" };
+function run(program: Program, args: string[], hear: (all: string) => void) {
+  const child = spawn(process.execPath, [program.file, ...args], { stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, ...program.env, CI: "1", NO_COLOR: "1" } });
   children.push(child);
   let all = "";
   for (const out of [child.stdout, child.stderr]) out.on("data", (d: Buffer) => { all += d; note(d); hear(all); });
-  child.on("exit", () => { if (!stopping) { console.error(`\nThis part stopped: wrangler ${args[0]}\n${all.slice(-1500)}`); void stop(1); } });
+  child.on("exit", () => { if (!stopping) { console.error(`\nThis part stopped: ${args[0]}\n${all.slice(-1500)}`); void stop(1); } });
 }
-const hearing = (args: string[], what: RegExp, seconds: number, also: (all: string) => void = () => {}) =>
+const hearing = (program: Program, args: string[], what: RegExp, seconds: number, also: (all: string) => void = () => {}) =>
   new Promise<string>((found, failed) => {
     let said = ""; // shown if it never gets ready, without this computer's passwords
     const hide = (text: string) => Object.values(secret).reduce((t, s) => t.replaceAll(s, "***"), text);
-    const timer = setTimeout(() => failed(new Error(`No answer after ${seconds} seconds from: wrangler ${args[0]}\nIts last words:\n${hide(said).slice(-1500) || "(none)"}`)), seconds * 1000);
-    wrangler(args, (all) => { said = all; also(all); const m = what.exec(all); if (m) { clearTimeout(timer); found(m[0]); } });
+    const timer = setTimeout(() => failed(new Error(`No answer after ${seconds} seconds from: ${args[0]}\nIts last words:\n${hide(said).slice(-1500) || "(none)"}`)), seconds * 1000);
+    run(program, args, (all) => { said = all; also(all); const m = what.exec(all); if (m) { clearTimeout(timer); found(m[0]); } });
   });
 
 async function database() {
@@ -84,17 +87,17 @@ async function database() {
 const at = (role: "owner" | "app_worker" | "app_auth") => `postgresql://${role}:${secret[role]}@127.0.0.1:${POSTGRES}/closebook`;
 
 /**
- * Stands between the link and the Worker. Wrangler's own tools under /cdn-cgi/ can read every shop, so they
+ * Stands between the link and the Worker. Cloudflare's local tools under /cdn-cgi/ can read every shop, so they
  * never go out. And Cloudflare's free link holds back a streamed answer, so one that holds a single message
  * goes out as plain JSON, which MCP allows.
  */
-function door(host: string) {
+function door({ host, protocol }: URL) {
   return createServer((req, res) => {
     const path = new URL(req.url ?? "/", "http://x").pathname;
     let plain = "/cdn-cgi"; // what can't be read is refused
     try { plain = decodeURIComponent(path).replaceAll("\\", "/"); } catch {}
     if (/^\/+(cdn-cgi|lab|ops)(\/|$)/i.test(plain)) return void res.writeHead(404).end("Not found");
-    const on = call({ host: "127.0.0.1", port: WORKER, method: req.method, path: req.url, headers: { ...req.headers, host } }, (answer) => {
+    const on = call({ host: "127.0.0.1", port: WORKER, method: req.method, path: req.url, headers: { ...req.headers, host, "x-forwarded-host": host, "x-forwarded-proto": protocol.slice(0, -1) } }, (answer) => {
       const headers = { ...answer.headers };
       if (!/^text\/event-stream/.test(headers["content-type"] ?? "")) return void answer.pipe(res.writeHead(answer.statusCode!, headers));
       const parts: Buffer[] = [];
@@ -181,7 +184,7 @@ async function nextLetter(to: string, about: RegExp): Promise<string> {
   throw new Error(`No email came for ${to}`);
 }
 let filling = values.ready;
-/** Wrangler keeps each email in a file, and names it. */
+/** The local runtime keeps each email in a file, and names it. */
 function letters(all: string) {
   for (const [, to, subject, file] of all.matchAll(/To: ([^\r\n]+)\r?\nSubject: ([^\r\n]+)[\s\S]*?Text: ([^\r\n]+\.txt)\r?\n/g)) {
     if (shown.has(file!)) continue;
@@ -201,18 +204,23 @@ try {
     // The link is printed, and the tunnel program also tells it on a small page of its own. On one computer the first never came.
     let asked = false;
     link = await new Promise<string>((found, failed) => {
-      hearing(["tunnel", "quick-start", `http://127.0.0.1:${DOOR}`], /https:\/\/[\w-]+\.trycloudflare\.com/, 240, (all) => {
+      hearing(CF, ["tunnels", "quick-start", `http://127.0.0.1:${DOOR}`], /https:\/\/[\w-]+\.trycloudflare\.com/, 240, (all) => {
         const page = /metrics server on (127\.0\.0\.1:\d+)/.exec(all)?.[1];
         if (page && !asked) { asked = true; void tunnelName(page).then((name) => { if (name) found(`https://${name}`); }); }
       }).then(found, failed);
     });
   }
-  await new Promise<void>((ready, failed) => door(new URL(link).host).on("error", failed).listen(DOOR, "127.0.0.1", ready));
+  await new Promise<void>((ready, failed) => door(new URL(link)).on("error", failed).listen(DOOR, "127.0.0.1", ready));
 
   const key = existsSync(".dev.vars") ? /^ANTHROPIC_API_KEY=.+$/m.exec(readFileSync(".dev.vars", "utf8"))?.[0] : undefined;
   const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, "ALERT_EMAIL=founder@example.com", "SHOP_OPENERS=*", ...(values["try-signing"] ? ["SIGN_IN_CHAT=on"] : []), ...(values.meaning ? [`LOCAL_EMBEDDER_URL=http://127.0.0.1:${EMBEDDER}`] : []), ...(["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
-  writeFileSync(`${DIR}/vars`, vars.join("\n"), { mode: 0o600 });
-  await hearing(["dev", "--local", "--port", String(WORKER), "--ip", "127.0.0.1", "--local-upstream", new URL(link).host, "--upstream-protocol", new URL(link).protocol.slice(0, -1), "--env-file", `${DIR}/vars`, "--persist-to", `${DIR}/state`], /Ready on/, 300, letters); // a slow computer needs minutes the first time
+  writeFileSync(`${DIR}/.dev.vars`, vars.join("\n"), { mode: 0o600 });
+  // The same build as a deploy makes, with the extras of our own computer. Vite's own server would also hand out our source, and this one may have a public link.
+  const env = { DEMO_DIR: DIR, DEMO_HOST: new URL(link).hostname };
+  const built = spawnSync(process.execPath, [CF.file, "build", "--mode", "development"], { encoding: "utf8", env: { ...process.env, ...env, NO_COLOR: "1" } });
+  note(`${built.stdout}${built.stderr}`);
+  if (built.status !== 0) throw new Error(`The Worker couldn't be built:\n${built.stderr.slice(-1500)}`);
+  await hearing({ ...VITE, env }, ["preview", "--port", String(WORKER), "--host", "127.0.0.1", "--strictPort"], /Local:\s+http/, 300, letters); // a slow computer needs minutes the first time
 
   if (values.ready) {
     const shop = values.pk ? SHOPS.mobile : SHOPS.olive;
@@ -222,7 +230,7 @@ try {
     console.log(`${shop.name} is ready${values["try-signing"] ? "" : ", and the close of November 2026 has started"}. Sign in as ${OLIVE}.`);
   }
   // Nothing keeps the clock on this computer, so we do. Without it /health says that the schedule stopped, and no alarm can ring.
-  const look = () => fetch(`http://127.0.0.1:${WORKER}/cdn-cgi/handler/scheduled?cron=${encodeURIComponent("*/10 * * * *")}`).then((r) => note(`look: ${r.status}\n`), note);
+  const look = () => fetch(`http://127.0.0.1:${WORKER}/cdn-cgi/local/scheduled?cron=${encodeURIComponent("*/10 * * * *")}`).then((r) => note(`look: ${r.status}\n`), note);
   await look();
   setInterval(look, (values.drill ? 1 : 10) * 60_000);
   if (values.drill) writeFileSync(`${DIR}/drill.ps1`, `$env:BASE_URL = "http://127.0.0.1:${WORKER}"\n$env:OPS_SECRET = "${secret.OPS_SECRET}"\n`, { mode: 0o600 });

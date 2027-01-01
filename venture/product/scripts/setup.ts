@@ -1,29 +1,19 @@
 // Why: sets up everything one environment needs, once, on the founder's own computer. Run it in a terminal:
 //   npm run setup -- staging            (or production)
-// First: `npx wrangler login`, and the Neon branch. It asks for two things, and shows neither while you paste:
+// First: `npx cf auth login`, and the Neon branch. It asks for two things, and shows neither while you paste:
 // the owner's connection string of that Neon branch, and a Cloudflare token for AI Gateway. All other secrets it makes itself.
-// It writes no secret to a file. Run it again after a failure: it only makes what is missing.
+// Secrets go to Cloudflare in a file that only you can read, never as words of a command, and the file is deleted. Before the
+// Worker's first deploy it can't take any, so then they wait in .cloudflare/, and `npm run deploy` hands them over and deletes them.
+// Run it again after a failure: it only makes what is missing.
 import { spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { Client } from "pg";
-import { unstable_readConfig as readConfig } from "wrangler";
+import { cf, modeOf, must, placeFrom, waitingSecrets, workerOf } from "./cf.ts";
 
-const which = process.argv[2];
-if (which !== "staging" && which !== "production") throw new Error("Say staging or production");
-const inEnv = which === "production" ? ["--env", "production"] : [];
-const config = readConfig({ config: "wrangler.jsonc", ...(which === "production" && { env: which }) }, { hideWarnings: true });
-
-/** Runs wrangler. A secret goes in through `input`, never as an argument, where other programs could read it. */
-function wrangler(args: string[], input?: string) {
-  const r = spawnSync("npx", ["wrangler", ...args], { encoding: "utf8", input: input ?? "", shell: process.platform === "win32" });
-  return { ok: r.status === 0, out: `${r.stdout}${r.stderr}` };
-}
-function must(args: string[], input?: string) {
-  const r = wrangler(args, input);
-  if (!r.ok) throw new Error(`wrangler ${args.join(" ")} failed:\n${r.out}`);
-  return r.out;
-}
+const which = placeFrom(process.argv[2]);
+const settings = workerOf(which);
+const at = ["--worker", settings.name, "--mode", modeOf(which)];
 
 /** Asks without showing what is typed. */
 function ask(question: string): Promise<string> {
@@ -58,20 +48,22 @@ const login = async <T>(url: string, work: (db: Client) => Promise<T>) => {
   try { return await work(db); } finally { await db.end(); }
 };
 
-console.log(`Setting up ${which}: ${config.name}\n`);
-if (/not authenticated/i.test(wrangler(["whoami"]).out)) throw new Error("First sign in: npx wrangler login");
+console.log(`Setting up ${which}: ${settings.name}\n`);
+if (!/"authenticated":\s*true/.test(cf(["auth", "whoami", "--json"]).out)) throw new Error("First sign in: npx cf auth login");
 
-for (const queue of [config.queues.consumers![0]!.dead_letter_queue!, config.queues.producers![0]!.queue]) {
-  if (!wrangler(["queues", "info", queue]).ok) must(["queues", "create", queue, "--message-retention-period-secs", "1209600"]); // 14 days: what failed is tried again for twelve
+for (const queue of [`${settings.name}-events-failed`, `${settings.name}-events`]) {
+  if (!must(["queues", "list", "--name", queue]).answer.includes(`"${queue}"`)) must(["queues", "create", "--queue-name", queue, "--settings-message-retention-period", "1209600"]); // 14 days: what failed is tried again for twelve
   console.log(`Queue ${queue}: there`);
 }
-const bucket = config.r2_buckets[0]!.bucket_name!;
-if (!wrangler(["r2", "bucket", "info", bucket]).ok) must(["r2", "bucket", "create", bucket]);
+const bucket = String(settings.env.RECEIPTS!.name);
+if (!cf(["r2", "buckets", "get", bucket]).ok) must(["r2", "buckets", "create", "--name", bucket]);
 console.log(`Bucket ${bucket}: there`);
 
-const listed = wrangler(["secret", "list", "--format", "json", ...inEnv]);
+const WAITING = waitingSecrets(which);
+const waiting: Record<string, string> = existsSync(WAITING) ? JSON.parse(readFileSync(WAITING, "utf8")) : {};
+const listed = cf(["workers", "secrets", "list", ...at]);
 if (!listed.ok && !/not found|does not exist|10007/i.test(listed.out)) throw new Error(`The secrets can't be listed:\n${listed.out}`);
-const have = new Set(listed.ok ? [...listed.out.matchAll(/"name":\s*"(\w+)"/g)].map((m) => m[1]!) : []);
+const have = new Set([...Object.keys(waiting), ...(listed.ok ? [...listed.answer.matchAll(/"name":\s*"(\w+)"/g)].map((m) => m[1]!) : [])]);
 const secrets: Record<string, string> = {};
 
 if (!have.has("DATABASE_URL") || !have.has("AUTH_DATABASE_URL")) {
@@ -99,7 +91,18 @@ if (!have.has("CLOUDFLARE_API_KEY")) {
 }
 for (const name of ["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"]) if (!have.has(name)) secrets[name] = randomBytes(32).toString("hex");
 
-if (Object.keys(secrets).length) must(["secret", "bulk", ...inEnv], JSON.stringify(secrets));
+if (Object.keys(secrets).length) {
+  mkdirSync(".cloudflare", { recursive: true });
+  if (listed.ok) {
+    const file = `.cloudflare/handing-over.${process.pid}.json`;
+    try {
+      writeFileSync(file, JSON.stringify({ secrets: Object.fromEntries(Object.entries(secrets).map(([name, text]) => [name, { name, text, type: "secret_text" }])) }), { mode: 0o600 });
+      must(["workers", "secrets", "bulk-edit", ...at, "--file", file]);
+    } finally {
+      rmSync(file, { force: true });
+    }
+  } else writeFileSync(WAITING, JSON.stringify({ ...waiting, ...secrets }), { mode: 0o600 });
+}
 console.log(`Secrets: ${Object.keys(secrets).length ? `set ${Object.keys(secrets).join(", ")}` : "all there already"}`);
 if (secrets.OPS_SECRET) console.log(`\nKeep this in your password manager, as "CloseBook ${which} OPS_SECRET". It works the emergency stop, and isn't shown again:\n${secrets.OPS_SECRET}`);
 const missing = readFileSync(".dev.vars.example", "utf8").match(/^WHATSAPP_\w+(?==)/gm)!.filter((n) => !have.has(n));

@@ -6,7 +6,7 @@ Two things can change how the worker behaves. Each has its own way in and its ow
 | --- | --- | --- |
 | A release is | a row in `releases`: a number, and a manifest that never changes | a commit, deployed as one version of the Worker |
 | Tried first | on one job in **10** of that shop | on staging, then for one shop: a new version of a worker (`platform.md`) |
-| Taken back | `npm run learning -- rollback --company <shop>` | `npx wrangler rollback`, and `runbook.md`, chapter 5 |
+| Taken back | `npm run learning -- rollback --company <shop>` | `npm run rollback -- production`, and `runbook.md`, chapter 5 |
 
 The manifest names the lessons word for word, how each did in the gate, who approved it, and which instructions, workers and rules were shared when it was made.
 

@@ -20,7 +20,7 @@ The AI made the design and wrote the code, under the founder's general go-ahead.
 
 ## The founder's decision: sign only on our page
 
-On 2026-12-31 the founder chose our page over a code by email. So signing in the chat is off (`SIGN_IN_CHAT` in `wrangler.jsonc`), also for an app that was allowed before. The question, the seal and the code stay built and tested, because the step asks for them, and `npm run demo -- --fresh --ready --try-signing` shows them. The test for "no app may sign" was written first and failed.
+On 2026-12-31 the founder chose our page over a code by email. So signing in the chat is off (`SIGN_IN_CHAT` in `cloudflare.config.ts`), also for an app that was allowed before. The question, the seal and the code stay built and tested, because the step asks for them, and `npm run demo -- --fresh --ready --try-signing` shows them. The test for "no app may sign" was written first and failed.
 
 ## Tests
 

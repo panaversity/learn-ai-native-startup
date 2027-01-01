@@ -2,6 +2,17 @@
 // Workflow, a queue and a conversation is still one trace. Cloudflare's own tracing would keep addresses, and some hold a signed link.
 export type Line = { event: string; at: number; ms?: number; ok?: boolean; correlationId: string } & Record<string, string | number | boolean | null | undefined>;
 
+/** Cloudflare's live log puts our lines inside its own, as an object or as text. So look at every level. */
+function within(json: unknown): Record<string, unknown>[] {
+  if (typeof json === "string") {
+    if (!json.startsWith("{")) return [];
+    try { return within(JSON.parse(json)); } catch { return []; }
+  }
+  if (!json || typeof json !== "object") return [];
+  if ("correlationId" in json && "at" in json) return [json as Record<string, unknown>];
+  return Object.values(json).flatMap(within);
+}
+
 /** Our own lines about one job, in the order things began. Other text, and other programs' lines, are passed over. */
 export function linesOf(log: string, correlationId: string): Line[] {
   const found: Line[] = [];
@@ -10,9 +21,7 @@ export function linesOf(log: string, correlationId: string): Line[] {
     const at = raw.indexOf('{"');
     let json: unknown;
     try { json = JSON.parse(raw.slice(at).replace(/\u001b\[[0-9;]*m/g, "")); } catch { continue; }
-    // `wrangler tail` puts our lines inside its own.
-    const inner = (json as { logs?: { message: unknown[] }[] }).logs?.flatMap((l) => l.message).map((m) => { try { return JSON.parse(String(m)); } catch { return null; } }) ?? [json];
-    for (const l of inner as (Line | null)[]) if (l?.correlationId === correlationId && typeof l.at === "number") found.push(l);
+    for (const l of within(json)) if (l.correlationId === correlationId && typeof l.at === "number" && typeof l.event === "string") found.push(l as Line);
   }
   return found.sort((a, b) => a.at - (a.ms ?? 0) - (b.at - (b.ms ?? 0)));
 }

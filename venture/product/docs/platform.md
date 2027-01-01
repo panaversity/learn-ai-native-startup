@@ -27,7 +27,7 @@ On a public address every model call goes through it, and the Worker refuses to 
 2. Store the Anthropic key in the gateway (Provider Keys). The Worker never has it.
 3. Set a rate limit and a spending limit there: a second wall, if ours fails.
 4. Make an API token that may only run AI Gateway. `npm run setup` asks for it.
-5. Put the account ID and the gateway's name in `wrangler.jsonc`. Neither is a secret.
+5. Put the account ID and the gateway's name in `cloudflare.config.ts`. Neither is a secret.
 
 **Not tried yet:** there is no Cloudflare account. The tests check the address and the headers, not a real answer.
 
