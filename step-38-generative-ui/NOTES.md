@@ -18,7 +18,7 @@
 - Three parts broken on purpose. Two were caught at once: the role behind money, and the limit on months. **One wasn't:** a list that asked for the wrong role. No test looked at an owner asking for the accountant's list. One does now.
 - `overview-test-window.png` and `overview-phone-test-window.png` are from **our own test window** with a made-up shop. They are not Claude or ChatGPT.
 
-**The intent score: none.** No model was asked. The file is checked in CI, and nothing more. `npm run eval:intents` asks a model all twenty, free ones too, and judges its first choice. Seen to work with a stand-in only.
+**The intent score: 19 of 20,** with 17 needed: `npm run eval:intents`, on a free model, judging its first choice only. The recording is in `evals/intents.recorded.json`, and CI scores it again. The whole way through the connector, with Claude, hasn't been measured.
 
 **First real run, 2027-01-01, by the founder with `gemini-3.5-flash-lite`: 3 of 20.** 17 are needed.
 
@@ -33,7 +33,7 @@
 - **Step 21's eval, run again on the same descriptions: 71 of 75,** with 69 needed and 69 before. So the overview took nothing that belongs to another tool, but for one of three tries on `questions-1`. `none-2` still fails three of three.
 - Our server refused every made-up name, so no wrong screen was shown.
 
-**Step 21's recorded score is out of date,** because `show_dashboard` changed. I took the recording out (it is in Git at `step-21-done-v2`), so `npm run eval:tools` must run again
+**Step 21's recording was out of date,** because `show_dashboard` changed, so both evals ran again: 71 of 75, in `evals/tool-selection.recorded.json`
 
 ## What surprised us
 
@@ -61,6 +61,7 @@
 - [x] Compared with `parts.md`: my three need `to_do` and `status_board`. I kept the comparison and the trend, and took out `figure`. Two of my questions are in `evals/intents.jsonl`, in place of two guessed ones
 - [x] The talk, cut to four questions: no forecasts, udhaar later, several shops on our own page, and the trend goes first if nobody opens it. In the decision log
 - [ ] Before the first pilot: count which parts are shown. Without it, nobody can say whether the trend is opened
+- [x] `npm run eval:choices` with my free key, four runs of the intents on 2027-01-01: 3, 15, 15 and 19 of 20
 - [ ] A key and staging, then `npm run eval:connector` and `npm run gate:connector`. Write the score here
 - [ ] Rows 12 and 13 of `product/docs/client-matrix.md` in Claude and ChatGPT: `claude.png`, `chatgpt.png`, and `text.png` with screens off
 - [ ] After the first pilot: replace the guessed questions with real ones
