@@ -36,6 +36,7 @@
     "learning": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/learning.ts",
     "check:restore": "node --experimental-transform-types --disable-warning=ExperimentalWarning scripts/check-restore.ts",
     "stripe:setup": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/stripe-setup.ts",
+    "bills": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/bills.ts",
     "disputes": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/disputes.ts",
     "contribution": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars scripts/contribution.ts",
     "sensitivity": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.dev.vars reports/sensitivity.ts",

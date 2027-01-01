@@ -137,6 +137,7 @@ describe("a shop's life", () => {
     await database(env.OWNER_URL).tx(companyId, async (q) => {
       await q("INSERT INTO statements VALUES ($1, '2026-11', 100, 80, 'USD')", [companyId]);
       await q("INSERT INTO bank_lines VALUES ($1, 'x1', '2026-11', '2026-11-05', 20, 'USD', 'out', 'UNKNOWN 1', false)", [companyId]);
+      await q("INSERT INTO subscriptions (company_id, trial_until) VALUES ($1, now() + interval '1 day')", [companyId]); // a new shop has no plan
     });
     await startClose(env, { companyId, memberId, via: "agent" }, "2026-11");
     const status = async () => (await rows<{ status: string }>(companyId, "SELECT status FROM matters"))[0]?.status;

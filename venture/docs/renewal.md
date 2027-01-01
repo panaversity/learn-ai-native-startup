@@ -9,7 +9,7 @@ The contract of success names a day on which we both say whether it was met. Eve
 | At the start | The price after success is in `contract-of-success.md`, agreed before any work | founder and sponsor |
 | A week before | Count results 1 to 3 from CloseBook, with `npm run report`. Bring what went wrong too | founder |
 | The talk, 20 minutes | Ask for their yes or no on result 4 first, before showing our numbers | founder |
-| **All met** | The order form the same day, at the price they had agreed to. The owner chooses the plan on `/billing` | founder |
+| **All met** | The order form the same day, at the price they had agreed to. Once it is signed, `npm run bills -- --company ID --agree` | founder |
 | **One missed** | One new date and one thing to change, in writing. Once, not again and again | both |
 | **Not met** | Export, delete, thank them, and ask what they will use now | founder |
 

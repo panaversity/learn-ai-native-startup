@@ -14,6 +14,11 @@ export type Statement = {
   signedMonths: number; disputed: number; unpriced: number; reviewsWithoutMinutes: number;
 };
 
+/** The costs are in dollars and the bills in rupees. The State Bank's rate of 22 December 2026: venture/docs/first-price.md */
+export const PKR_PER_USD = 276.15;
+/** What these reports used before there was a price. In dollars, until step 49 is done again with the real one. */
+export const OLD_PRICE_USD = 150;
+
 export const NOBODY = "people and their own apps";
 const COSTS = ["model", "runtime", "privacyFilter", "review"] as const;
 const none = (): Line => ({ revenue: 0, model: 0, runtime: 0, privacyFilter: 0, review: 0, contribution1: 0 });
@@ -57,7 +62,7 @@ const USED = `
       (part = 'model')::int AS calls, COALESCE(review_minutes, 0) AS minutes, (part = 'review' AND work IN ('close_month', 'close') AND review_minutes IS NULL)::int AS no_minutes, 0 AS signed
     FROM usage u LEFT JOIN who w USING (correlation_id) WHERE at >= $1 AND at < $2
     UNION ALL
-    SELECT w.worker, CASE WHEN dispute_outcome = 'upheld' THEN 0 ELSE amount END, CASE WHEN disputed_at IS NOT NULL AND dispute_outcome IS NULL THEN amount ELSE 0 END, 0, 0, 0, 0, 0, 0, 1
+    SELECT w.worker, (CASE WHEN dispute_outcome = 'upheld' THEN 0 ELSE amount END / CASE currency WHEN 'PKR' THEN $3::numeric ELSE 1 END)::float8, (CASE WHEN disputed_at IS NOT NULL AND dispute_outcome IS NULL THEN amount ELSE 0 END / CASE currency WHEN 'PKR' THEN $3::numeric ELSE 1 END)::float8, 0, 0, 0, 0, 0, 0, (band <> 'half')::int
     FROM charges c LEFT JOIN who w USING (correlation_id) WHERE accepted_at >= $1 AND accepted_at < $2)
   SELECT worker, sum(revenue)::float8 AS revenue, sum(disputed)::float8 AS disputed, sum(model)::float8 AS model, sum(unpriced)::int AS unpriced, sum(steps)::int AS steps, sum(calls)::int AS "modelCalls",
     sum(minutes)::int AS "reviewMinutes", sum(no_minutes)::int AS "reviewsWithoutMinutes", sum(signed)::int AS "signedMonths" FROM lines GROUP BY worker ORDER BY worker`;
@@ -69,7 +74,7 @@ export const monthOf = (month: string): [Date, Date] => {
 };
 const readMonth = async (q: Query, [from, until]: [Date, Date]): Promise<ShopMonth | null> => {
   const [c] = await q<{ counted: boolean }>("SELECT counted FROM companies WHERE opened_at < $1", [until]);
-  return c ? { counted: c.counted, used: await q<Used>(USED, [from, until]) } : null;
+  return c ? { counted: c.counted, used: await q<Used>(USED, [from, until, PKR_PER_USD]) } : null;
 };
 /** One shop at a time, through the same walls as the product. No ID and no name comes out. */
 export async function readMonths(db: Db, month: string): Promise<ShopMonth[]> {

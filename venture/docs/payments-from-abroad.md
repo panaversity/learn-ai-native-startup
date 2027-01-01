@@ -1,6 +1,8 @@
 # Payments from customers abroad
 
-**Open: the country where our company is registered.** It isn't chosen, and there is no company yet. Which processors serve it, their fees and how fast they pay out all depend on it. **We don't guess, and the AI couldn't open these pages from its computer.** The founder checks each one and writes the date.
+**The first shops are in Pakistan and pay by bank transfer** (the founder, 2027-01-01), so nothing comes from abroad yet.
+
+**Open: the country where our company is registered.** There is no company yet. Which processors serve it, their fees and how fast they pay out all depend on it. **We don't guess, and the AI couldn't open these pages from its computer.** The founder checks each one and writes the date.
 
 ## Check first: can we use Stripe at all?
 

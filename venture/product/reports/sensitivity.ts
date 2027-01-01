@@ -2,7 +2,7 @@
 // The month it starts from is the cost model of step 13, where every input says if it is guessed.
 import { parseArgs } from "node:util";
 import { baseCase, contribution, costOfJob, type Job, type PRICES } from "../../toolkit/cost-model/model.ts";
-import { BANDS } from "../src/billing/plans.ts";
+import { OLD_PRICE_USD } from "./contribution.ts";
 
 /** Each case changes one thing in the month. `context` is everything a model reads in one call. */
 export const CASES: [string, (j: Job) => void][] = [
@@ -33,7 +33,7 @@ export const payback = (cac: number, perMonth: number) => (perMonth > 0 ? cac / 
 export const ltv = (perMonth: number, lostPerMonth: number) => perMonth / lostPerMonth;
 
 if (process.argv[1]?.endsWith("sensitivity.ts")) {
-  const { values } = parseArgs({ options: { price: { type: "string", default: BANDS[0].amount } } });
+  const { values } = parseArgs({ options: { price: { type: "string", default: String(OLD_PRICE_USD) } } });
   const price = Number(values.price);
   if (!(price > 0)) throw new Error("Give --price as 150");
   const cost = costOfJob(baseCase).total;

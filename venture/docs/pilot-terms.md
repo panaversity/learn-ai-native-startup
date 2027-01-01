@@ -28,7 +28,7 @@ An expense under the limit your accountant agreed to is recorded without asking.
 
 ## Price
 
-PKR 5,000 for the month, from the [pilot offer](pilot-offer.md). Nothing renews by itself.
+PKR 5,000 for the month, after it is signed, or PKR 2,500 if it can't be signed because the bills never reached us. From the [pilot offer](pilot-offer.md). Nothing renews by itself.
 
 ## Data
 

@@ -54,6 +54,7 @@ export const appDb = (): Db => database(env.DATABASE_URL);
 export async function seed(shop: Shop): Promise<Shop> {
   await database(env.OWNER_URL).tx(shop.companyId, async (q) => {
     await q("INSERT INTO companies VALUES ($1, 'Made-up shop', 'USD', $2)", [shop.companyId, shop.adapter]);
+    await q("INSERT INTO subscriptions (company_id, trial_until) VALUES ($1, now() + interval '60 days')", [shop.companyId]); // free time, given by hand
     for (const [id, role] of [["olive", "owner"], ["rae", "reviewer"], ["vic", "viewer"]]) await q("INSERT INTO members VALUES ($1, $2, $3)", [shop.companyId, id, role]);
     for (const a of shop.accounts) await q("INSERT INTO accounts VALUES ($1, $2, $3, $4)", [shop.companyId, a.code, a.name, a.kind]);
     const s = shop.statement;

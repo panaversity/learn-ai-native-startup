@@ -34,7 +34,7 @@ async function begin(db: Db, companyId: string, conversationId: string | null, a
     const [open] = await q<{ erasure_id: string; plan: Plan }>("SELECT erasure_id, plan FROM erasures WHERE company_id = $1 AND conversation_id IS NOT DISTINCT FROM $2 AND done_at IS NULL", [companyId, conversationId]);
     if (open) return { erasureId: open.erasure_id, plan: open.plan }; // one that broke off
     if (!(await count(q, "companies WHERE company_id = $1", [companyId]))) throw new NotNow("There is no such company");
-    if (!conversationId && (await count(q, "subscriptions WHERE company_id = $1 AND status IN ('active', 'past_due')", [companyId]))) throw new NotNow("This shop still has a plan. End it with the payment company first, so that nobody is charged for a shop that is gone");
+    if (!conversationId && (await count(q, "subscriptions WHERE company_id = $1 AND status IN ('active', 'past_due')", [companyId]))) throw new NotNow("This shop still has a plan. End it first: with the payment company, or with `npm run bills`, so that nobody is charged for a shop that is gone");
     const where = "WHERE company_id = $1 AND ($2::text IS NULL OR conversation_id = $2)";
     const both = [companyId, conversationId];
     const ids = async (sql: string, params: unknown[] = both) => (await q<{ id: string }>(sql, params)).map((r) => r.id);

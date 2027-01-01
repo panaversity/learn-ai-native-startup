@@ -2,7 +2,7 @@
 // Your own cash and pay stay out of this public repo: give them on the command line. US dollars.
 import { parseArgs } from "node:util";
 import { baseCase, costOfJob } from "../../toolkit/cost-model/model.ts";
-import { BANDS } from "../src/billing/plans.ts";
+import { OLD_PRICE_USD } from "./contribution.ts";
 import rates from "./rates.json" with { type: "json" };
 
 export type Assumed<T = number> = { value: T; label: "measured" | "assumed"; why: string };
@@ -87,7 +87,7 @@ const assumed = <T>(value: T, why: string): Assumed<T> => ({ value, label: "assu
 const job = costOfJob(baseCase);
 const hourly = baseCase.reviewerPerHour.value;
 const expected: Assumptions = {
-  price: assumed(Number(BANDS[0].amount), "The placeholder in our plans. Nobody was asked"),
+  price: assumed(OLD_PRICE_USD, "An old placeholder. The price for the first shops is PKR 5,000, about $18: venture/docs/pricing.md"),
   directCost: assumed(cents(job.total), "Step 13's cost model. Nearly all of it is an hour of checking that nobody timed"),
   paymentFee: assumed(0.035, "What card payments often cost. Not looked up for a country"),
   newShops: assumed([0, 0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3], "The first pilots pay from month 3. No channel is proven"),

@@ -135,7 +135,7 @@ describe("the triager", () => {
 });
 
 describe("the renewer", () => {
-  const soon = (id: string, days: number, status = "trial") => owner(id, `INSERT INTO subscriptions (company_id, status, trial_until, stripe_subscription, changed_at) VALUES ($1, $2, now() + $3 * interval '1 day', 's', now()) ON CONFLICT DO NOTHING`, [id, status, days]);
+  const soon = (id: string, days: number, status = "trial") => owner(id, `INSERT INTO subscriptions (company_id, status, trial_until, stripe_subscription, changed_at) VALUES ($1, $2, now() + $3 * interval '1 day', 's', now()) ON CONFLICT (company_id) DO UPDATE SET status = $2, trial_until = EXCLUDED.trial_until, stripe_subscription = 's'`, [id, status, days]);
   const counted = (id: string) => owner(id, "UPDATE companies SET counted = true");
   const of = (id: string) => rows<{ why: string; level: string; worker: string }>(US, `SELECT why, level, worker FROM tickets WHERE shop = '${id}'`);
 

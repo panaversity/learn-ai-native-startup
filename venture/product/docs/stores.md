@@ -23,7 +23,7 @@ One wall for all: each row has `company_id`, forced row-level security, and the 
 | `events_in`, `events_out`, `member_events` | Which events were taken, and which months moved. No record | shop |
 | `app_rights`, `api_keys`, `webhooks`, `webhook_messages`, `connections` | What an app, a key or an address may do. Keys as hashes, a connection's secret encrypted | shop |
 | `workers`, `usage`, `feedback` | Which workers a shop has, what they cost, and what people told us about the product | shop |
-| `subscriptions`, `charges` | Whether a shop may start new work, its customer ID at Stripe, and one line for each month it owes, with a dispute in its own words. No card and no invoice | shop |
+| `subscriptions`, `charges` | Whether a shop may start new work, how it pays, its customer ID at Stripe, and a line for each bill and when it was paid, with a dispute in its own words. No card and no invoice | shop |
 | `company_skills`, `connect_rules` | What the shop's own AI apps are told about its books, in every version the owner made, with the owner's own rules. Who may connect an app: roles and member IDs | shop |
 | `files` | Which conversation each file came from: the lineage that a deletion follows | chat |
 | `experience` | What happened in each finished job, with names masked | chat. shop: all |

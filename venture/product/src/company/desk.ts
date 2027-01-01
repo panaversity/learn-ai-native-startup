@@ -78,15 +78,15 @@ async function file(env: Env, as: ReturnType<typeof actingAs>, t: Ticket, found:
   if (out.status !== "OK") await put(env, as.companyId, t, UNSORTED, "nobody: it was refused");
 }
 
-/** Looks whether a shop's trial, or its days after a failed payment, run out soon. Only real shops: made-up ones never renew. */
+/** Looks whether a shop's trial, or its days with a bill that isn't paid, run out soon. A bill by transfer is late after a week, not on its first day. Only real shops: made-up ones never renew. */
 export async function watchRenewal(env: Env, shop: string, now = Date.now()): Promise<void> {
   if (!env.OUR_COMPANY || shop === env.OUR_COMPANY) return;
   const s = await database(env.DATABASE_URL).tx(shop, async (q) => ((await q("SELECT 1 FROM companies WHERE counted")).length ? standingOf(q, now) : null));
-  if (!s?.until || !s.mayStart || s.until.getTime() - now > RENEW_DAYS * 24 * HOUR) return;
+  if (!s?.until || !s.mayStart || s.until.getTime() - now > (s.status === "due" ? RENEW_DAYS / 2 : RENEW_DAYS) * 24 * HOUR) return;
   const duty = await onDuty(env, "renewal");
   if (!duty) return;
   const day = s.until.toISOString().slice(0, 10);
-  const why = s.status === "trial" ? `The trial ends on ${day}. Prepare the talk: the contract of success, and what went wrong` : `A payment failed, and new work stops on ${day}`;
+  const why = s.status === "trial" ? `The trial ends on ${day}. Prepare the talk: the contract of success, and what went wrong` : `${s.status === "due" ? "A bill isn't paid" : "A payment failed"}, and new work stops on ${day}`;
   const t: Ticket = { id: `renewal:${shop}:${day}`, kind: "renewal", shop, correlationId: `renewal-${shop}-${day}` };
   if (!duty.who) return put(env, duty.caller.companyId, t, { level: "renewal", why }, "nobody: the worker is paused");
   await file(env, actingAs(duty.who.def, duty.caller), t, { level: "renewal", why }, `${duty.who.by.worker}@${duty.who.by.workerVersion}`);

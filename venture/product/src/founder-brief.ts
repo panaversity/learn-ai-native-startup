@@ -2,6 +2,7 @@
 // written in docs/metrics.md and docs/unit-economics.md of the venture, and not made up on the day.
 import { type Rates, readMonths, type ShopMonth, type Statement, statement } from "../reports/contribution.ts";
 import guessedRates from "../reports/rates.json";
+import { standingOf } from "./billing/plans.ts";
 import { type Db, database, type Query } from "./db.ts";
 import { mail } from "./email.ts";
 import { readShops, report, type Shop, weekOf } from "./weekly-report.ts";
@@ -41,7 +42,7 @@ export function overTheLimit({ now, month: { total, disputed, unpriced }, late }
   if (now.dearestShop !== null && now.dearestShop > 2) over.push(`One shop's model calls cost ${usd(now.dearestShop)} this month, and the limit is $2.00`);
   if (total.revenue > 0 && total.contribution1 < total.revenue / 2) over.push(`Contribution I was ${usd(total.contribution1)} of ${usd(total.revenue)}: less than half`);
   if (disputed > 0) over.push(`${usd(disputed)} is disputed and waits for a person's answer`);
-  if (late > 0) over.push(`The last payment didn't work for ${late} ${late === 1 ? "shop" : "shops"}`);
+  if (late > 0) over.push(`A bill is late, or the last payment failed, for ${late} ${late === 1 ? "shop" : "shops"}`);
   if (unpriced > 0) over.push(`${unpriced} model calls have no price, so the costs here are too low`);
   return over;
 }
@@ -84,9 +85,15 @@ export async function readFacts(db: Db, monday: Date, rates = guessedRates as un
   const month = new Date(Date.UTC(until.getUTCFullYear(), until.getUTCMonth() - 1, 1)).toISOString().slice(0, 7); // the last whole one
   const all = await readShops(db, until);
   const shops = all.filter((s) => s.counted);
-  const plan = (q: Query) => q<{ status: string }>("SELECT status FROM subscriptions");
+  // By transfer, a shop pays once money has come, and not when it agreed.
+  const plan = async (q: Query) => {
+    const s = await standingOf(q, until.getTime());
+    if (s.payBy !== "transfer") return s.status;
+    if (s.status === "due" && !s.mayStart) return "past_due";
+    return s.status !== "ended" && (await q("SELECT 1 FROM charges WHERE paid_at IS NOT NULL LIMIT 1")).length ? "active" : "agreed";
+  };
   const plans: string[] = [];
-  for (const s of shops) plans.push((await db.tx(s.companyId, plan))[0]?.status ?? "none");
+  for (const s of shops) plans.push(await db.tx(s.companyId, plan));
   const months: ShopMonth[] = (await readMonths(db, month)).filter((m) => m.counted);
   const signed = (s: Shop) => s.signed.length > 0;
   const lastWeek = new Date(monday.getTime() - 7 * DAY);

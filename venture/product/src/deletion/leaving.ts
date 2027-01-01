@@ -17,7 +17,7 @@ export async function leave(db: Db, remote: Remote, companyId: string, askedBy: 
   const { until, chats } = await db.tx(companyId, async (q) => {
     const has = async (sql: string) => (await q(`SELECT 1 FROM ${sql} LIMIT 1`, [companyId])).length > 0;
     if (!(await has("companies WHERE company_id = $1"))) throw new NotNow("There is no such company");
-    if (await has("subscriptions WHERE company_id = $1 AND status IN ('active', 'past_due')")) throw new NotNow("This shop still has a plan. End it with the payment company first");
+    if (await has("subscriptions WHERE company_id = $1 AND status IN ('active', 'past_due')")) throw new NotNow("This shop still has a plan. End it first: with the payment company, or with `npm run bills`");
     if (await has("proposals WHERE company_id = $1 AND status IN ('PENDING', 'APPROVED', 'EXECUTING', 'OUTCOME_UNKNOWN')")) throw new NotNow("Something still waits for a decision, or its result is unknown. Settle it first");
     if (await has("jobs WHERE company_id = $1 AND status NOT IN ('closed', 'sent_back', 'expired', 'stopped', 'needs_person', 'failed')")) throw new NotNow("A close is still under way");
     // Nobody gets in from here on: no sign-in, app, phone number, key or bank feed. So nothing new is written behind us.

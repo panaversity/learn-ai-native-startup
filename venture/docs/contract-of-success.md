@@ -25,7 +25,7 @@ Fill in the brackets with the sponsor, in their words. Names and signatures stay
 
 **Who says whether it was met:** [the sponsor's role], on [date], in a talk of 20 minutes.
 
-**The price:** PKR 5,000 for this month, paid at the start. We start when the papers in `pilot-terms.md` are ready, and by [date].
+**The price:** PKR 5,000 for this month, by bank transfer within 14 days after it is signed. If it can't be signed because the bills never reached us, PKR 2,500. We start when the papers in `pilot-terms.md` are ready, and by [date].
 
 **What happens then:** if it was, we ask you whether to go on, at PKR 5,000 a month for the first six months. If not, we stop, or agree on one new date together. Nothing goes on by itself.
 

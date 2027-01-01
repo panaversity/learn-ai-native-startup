@@ -2,7 +2,7 @@
 import { env, exports } from "cloudflare:workers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { decideDispute, ensureCustomer, settleBills, SURE_FOR } from "../../src/billing/billing.ts";
-import { bandOf, cents, standingOf } from "../../src/billing/plans.ts";
+import { cents, PRICES, standingOf, words } from "../../src/billing/plans.ts";
 import { stripeFor } from "../../src/billing/stripe.ts";
 import { startClose } from "../../src/closing/start.ts";
 import { database } from "../../src/db.ts";
@@ -36,7 +36,7 @@ async function open() {
     companyId, olive, ask, say, asOwner,
     sign: async () => { const id = await ask(); await say(id, "approve"); expect(await door.execute(olive, id)).toMatchObject({ status: "COMMITTED" }); },
     pays: async () => { const customer = await ensureCustomer(env, companyId); return { customer, ...(await stripe.subscribe(customer)) }; },
-    ranOut: () => asOwner("UPDATE companies SET opened_at = now() - interval '61 days'"),
+    ranOut: () => asOwner("UPDATE subscriptions SET trial_until = now() - interval '1 day'"),
     settle: (now?: number) => settleBills(env, companyId, now),
     charges: () => rows<{ period: string; amount: string; reported_at: Date | null; credited_at: Date | null }>(companyId, "SELECT * FROM charges"),
     standing: () => db.tx(companyId, (q) => standingOf(q, Date.now())),
@@ -49,7 +49,7 @@ describe("what is charged", () => {
     const { customer } = await shop.pays();
     await shop.sign();
     for (let i = 0; i < 3; i++) await shop.settle();
-    expect(stripe.invoice(customer)).toEqual({ months: 1, total: 15_000 });
+    expect(stripe.invoice(customer)).toEqual({ months: 1, total: 500_000 });
     expect(stripe.state.sent.filter((s) => s.path.endsWith("meter_events"))).toHaveLength(1);
   });
 
@@ -90,9 +90,9 @@ describe("what is charged", () => {
     for (const c of [...customers, late]) expect(stripe.invoice(c)).toEqual({ months: 0, total: 0 });
   });
 
-  it("the price follows the month's bank lines, and the edges are where the page says", () => {
-    expect([0, 200, 201, 600, 601].map((n) => bandOf(n).band)).toEqual(["small", "small", "medium", "medium", "large"]);
-    expect(cents("150.00")).toBe(15_000);
+  it("the founder's price, in whole paisa, and half of it is exactly half", () => {
+    expect(PRICES.map((p) => cents(p.amount))).toEqual([500_000, 250_000]);
+    expect(words("5000.00")).toBe("PKR 5,000");
   });
 
   it("Tenant isolation: one shop's month never reaches another's invoice", async () => {
@@ -136,12 +136,12 @@ describe("a dispute", () => {
     const { customer } = await shop.pays();
     await shop.sign();
     // Noted, and disputed before it was sent
-    await shop.asOwner("INSERT INTO charges (company_id, period, proposal_id, correlation_id, band, bank_lines, amount, currency, accepted_at, disputed_at, disputed_by, dispute_note) VALUES ($1, $2, 'p', 'c', 'small', 3, 150, 'USD', now(), now(), 'olive', 'wrong')", [shop.companyId, NOV]);
+    await shop.asOwner("INSERT INTO charges (company_id, period, proposal_id, correlation_id, band, bank_lines, amount, currency, accepted_at, disputed_at, disputed_by, dispute_note) VALUES ($1, $2, 'p', 'c', 'month', 3, 5000, 'PKR', now(), now(), 'olive', 'wrong')", [shop.companyId, NOV]);
     await shop.settle();
     expect(stripe.invoice(customer).months).toBe(0);
     await database(env.OWNER_URL).tx(shop.companyId, (q) => decideDispute(q, shop.companyId, NOV, "refused", "The lines are as you confirmed them."));
     await shop.settle();
-    expect(stripe.invoice(customer)).toEqual({ months: 1, total: 15_000 });
+    expect(stripe.invoice(customer)).toEqual({ months: 1, total: 500_000 });
   });
 });
 

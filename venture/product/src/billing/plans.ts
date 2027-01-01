@@ -1,33 +1,38 @@
-// Why: what a closed month costs a shop, in one place. The numbers are placeholders until the founder sets them: venture/docs/pricing.md
+// Why: what a closed month costs a shop, in one place. The founder set the numbers on 2027-01-01: venture/docs/pricing.md
 import type { Query } from "../db.ts";
 
-/** By the number of bank lines in the month. The amount is what the payment company has too: `npm run stripe:setup` makes it from here. */
-export const BANDS = [
-  { band: "small", upTo: 200, amount: "150.00", event: "closebook_month_small" },
-  { band: "medium", upTo: 600, amount: "250.00", event: "closebook_month_medium" },
-  { band: "large", upTo: Infinity, amount: "400.00", event: "closebook_month_large" },
+/** What the payment company has too: `npm run stripe:setup` makes it from here. */
+export const PRICES = [
+  { price: "month", amount: "5000.00", event: "closebook_signed_month", name: "Month signed by your accountant" },
+  { price: "half", amount: "2500.00", event: "closebook_half_month", name: "Half a month: it couldn't be signed without the bills, or was signed later" },
 ] as const;
-export const CURRENCY = "USD";
-export type Band = (typeof BANDS)[number];
-export const bandOf = (lines: number): Band => BANDS.find((b) => lines <= b.upTo)!;
-export const bandNamed = (name: string): Band => BANDS.find((b) => b.band === name)!;
+export const CURRENCY = "PKR";
+/** What a bill is for. "rest" is the other half, when a month that was billed by half is signed after all. */
+export type Band = "month" | "half" | "rest";
+export const priceOf = (band: string) => PRICES[band === "month" ? 0 : 1];
 /** Whole cents, without passing through a fraction. */
 export const cents = (amount: string): number => Number(amount.replace(".", ""));
+/** As people read it: PKR 5,000 */
+export const words = (amount: string | number, currency: string = CURRENCY) => `${currency} ${Number(amount).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 
-export const TRIAL_DAYS = 60;
-/** How long new work goes on after a payment failed. A card that ran out shouldn't stop a month's close. */
+/** How long new work goes on with a bill that isn't paid, or after a payment failed. That shouldn't stop a month's close. */
 export const GRACE_DAYS = 14;
 
 /** New work, which costs us money. Reading, answering and signing what has begun always stay open: the books are the shop's. */
 export const NEW_WORK: ReadonlySet<string> = new Set(["start_close", "record_expense", "import_records", "send_message"]);
 
-export type Standing = { status: "trial" | "active" | "past_due" | "ended"; mayStart: boolean; /** When that changes by itself. */ until: Date | null };
+/** `none`: no agreement yet. `trial`: free time that a person gave by hand. `due`: a bill by bank transfer waits. */
+export type Standing = { status: "none" | "trial" | "active" | "due" | "past_due" | "ended"; payBy: "stripe" | "transfer"; mayStart: boolean; /** When that changes by itself. */ until: Date | null };
 const DAY = 86_400_000;
+/** A bill that waits for money by transfer. One that the shop disputes waits for us, and not for them. */
+export const OPEN = "paid_at IS NULL AND (disputed_at IS NULL OR dispute_outcome = 'refused')";
 export async function standingOf(q: Query, now: number): Promise<Standing> {
-  const [s] = await q<{ status: Standing["status"]; trial_until: Date; changed_at: Date }>(
-    `SELECT COALESCE(s.status, 'trial') AS status, COALESCE(s.trial_until, c.opened_at + $1 * interval '1 day') AS trial_until, COALESCE(s.changed_at, c.opened_at) AS changed_at FROM companies c LEFT JOIN subscriptions s USING (company_id)`, [TRIAL_DAYS]);
-  if (!s) return { status: "ended", mayStart: false, until: null };
-  const until = s.status === "trial" ? s.trial_until : s.status === "past_due" ? new Date(s.changed_at.getTime() + GRACE_DAYS * DAY) : null;
-  return { status: s.status, mayStart: s.status === "active" || (until !== null && until.getTime() > now), until };
+  const [s] = await q<{ status: "trial" | "active" | "past_due" | "ended"; pay_by: Standing["payBy"]; trial_until: Date | null; changed_at: Date; oldest: Date | null }>(
+    `SELECT status, pay_by, trial_until, changed_at, (SELECT min(GREATEST(billed_at, decided_at)) FROM charges WHERE ${OPEN}) AS oldest FROM subscriptions`);
+  if (!s || (s.status === "trial" && !s.trial_until)) return { status: "none", payBy: "stripe", mayStart: false, until: null };
+  const due = s.pay_by === "transfer" && s.status === "active" && s.oldest;
+  const status = due ? "due" : s.status;
+  const until = status === "trial" ? s.trial_until : due ? new Date(due.getTime() + GRACE_DAYS * DAY) : status === "past_due" ? new Date(s.changed_at.getTime() + GRACE_DAYS * DAY) : null;
+  return { status, payBy: s.pay_by, mayStart: status === "active" || (until !== null && until.getTime() > now), until };
 }
-export const UNPAID = ["PAYMENT_NEEDED", "This shop has no plan that is paid. Its books can still be read, and what has begun goes on"] as const;
+export const UNPAID = ["PAYMENT_NEEDED", "This shop has no plan, or a bill that is late. Its books can still be read, and what has begun goes on"] as const;

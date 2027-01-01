@@ -1,6 +1,6 @@
 // Why: the only place that talks to the payment company. No card detail ever passes through us, a chat or a model.
 import Stripe from "stripe";
-import { BANDS, bandNamed, cents } from "./plans.ts";
+import { cents, priceOf, PRICES } from "./plans.ts";
 
 export type Charge = { companyId: string; customer: string; period: string; band: string; amount: string; currency: string; acceptedAt: Date };
 
@@ -19,7 +19,7 @@ export const makeCustomer = async (stripe: Stripe, companyId: string): Promise<s
 /** The payment company's own page, where the owner gives a card. */
 export async function payPage(stripe: Stripe, env: Env, customer: string): Promise<string> {
   const prices = env.STRIPE_PRICES.split(",").filter(Boolean);
-  if (prices.length !== BANDS.length) throw new Error("STRIPE_PRICES needs one price for each band");
+  if (prices.length !== PRICES.length) throw new Error("STRIPE_PRICES needs one price for each line of PRICES");
   const back = `${env.BASE_URL}/billing`;
   const { url } = await stripe.checkout.sessions.create({ mode: "subscription", customer, line_items: prices.map((price) => ({ price })), success_url: back, cancel_url: back });
   if (!url) throw new Error("No payment page came back");
@@ -28,12 +28,12 @@ export async function payPage(stripe: Stripe, env: Env, customer: string): Promi
 /** Where they change the card, see invoices or end the plan. */
 export const managePage = async (stripe: Stripe, env: Env, customer: string) => (await stripe.billingPortal.sessions.create({ customer, return_url: `${env.BASE_URL}/billing` })).url;
 
-export const keyOf = (c: Pick<Charge, "companyId" | "period">, what: "month" | "credit") => `${what}:${c.companyId}:${c.period}`;
+export const keyOf = (c: Pick<Charge, "companyId" | "period" | "band">, what: "month" | "credit") => `${what}:${c.companyId}:${c.period}${c.band === "month" ? "" : `:${c.band}`}`;
 
 /** Says once that a month was accepted. The payment company drops a second one with the same identifier, for a day at least. */
 export async function reportMonth(stripe: Stripe, c: Charge): Promise<void> {
   await stripe.billing.meterEvents.create({
-    event_name: bandNamed(c.band).event, identifier: keyOf(c, "month"), timestamp: Math.floor(c.acceptedAt.getTime() / 1000),
+    event_name: priceOf(c.band).event, identifier: keyOf(c, "month"), timestamp: Math.floor(c.acceptedAt.getTime() / 1000),
     payload: { stripe_customer_id: c.customer, value: "1" },
   }, { idempotencyKey: keyOf(c, "month") });
 }

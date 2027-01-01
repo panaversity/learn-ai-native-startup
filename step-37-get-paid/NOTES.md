@@ -2,11 +2,12 @@
 
 **Done when:** a signed month is charged once and only once, a shop that hasn't paid can read and start nothing, and no card ever comes near a chat.
 
-**Status on 2026-12-25:** built and tested against a made-up Stripe. **The step's second target isn't met:** the whole flow in Stripe's test mode needs a Stripe account, and that is the founder's. The founder chose the plan on 2027-01-01. The product still has the default.
+**Status on 2026-12-25:** built and tested against a made-up Stripe. **The step's second target isn't met:** the whole flow in Stripe's test mode needs a Stripe account, and that is the founder's. The founder chose the plan on 2027-01-01, and it is built.
 
 ## What was done
 
-- Billing: `venture/product/src/billing/`, explained in `docs/billing.md`. A charge for each signed month, by the number of bank lines, reported once.
+- Billing: `venture/product/src/billing/`, explained in `docs/billing.md`. A bill of PKR 5,000 for each signed month, once. Half for a month that can't be signed without its bills.
+- Bank transfer for the first shops: a person writes down what arrived, with `npm run bills`. The card way through Stripe is there beside it.
 - The paid check in the tenant module, asked at every way in: page, API, key, AI app, chat, WhatsApp, process, schedule.
 - An AI app sends the person to our own page through MCP's URL-mode question. An app that can't gets the same link in words.
 - Disputes, decided by a person. Upheld: a credit, and the month counts as corrected in our own numbers.
@@ -18,9 +19,9 @@
 
 | The step asks | Test in `test/billing/` |
 | --- | --- |
-| A rejected result is never charged | "nothing for a month that was sent back, that waits, or that was signed before the plan began" |
+| A rejected result is never charged | "nothing for a month that was sent back, that waits, or that was signed before the plan began". Nor half: "never for a month that the accountant sent back, that we stopped, or that we never began" |
 | A repeated report charges once | "once, however often we look and report", and "the report arrived and its answer didn't" |
-| Unpaid: reads, starts nothing | "page, API, key, AI app, chat, process and schedule" |
+| Unpaid: reads, starts nothing | "page, API, key, AI app, chat, process and schedule", and "has 14 days: then no new work, until the money is there" |
 | No other shop's usage on an invoice | "one shop's month never reaches another's invoice" |
 | An upheld dispute gives a credit | "the money comes back once, the shop is told" |
 
@@ -47,9 +48,9 @@
 
 ## Open, and only the founder can do it
 
-- [x] **Choose the plan first, in your own words:** by use, for each signed month, on 2027-01-01. Two questions follow from it, in `pricing.md`
+- [x] **Choose the plan first, in your own words:** by use, for each signed month, on 2027-01-01. Paid after the signature
 - [x] The price and the free time: PKR 5,000, and none
-- [ ] A Stripe test account, or your processor's sandbox. The key goes in `.dev.vars`, never in the chat. Then the seven steps in `docs/billing.md`
+- [ ] Stripe's test mode, chosen on 2027-01-01. The key goes in `.dev.vars`, never in the chat. Then the seven steps in `docs/billing.md`
 - [ ] The country, then the table in `payments-from-abroad.md`
 - [ ] A lawyer for the terms, before anybody agrees to them
 - [ ] The talk: a customer says "your result was wrong, so we won't pay"

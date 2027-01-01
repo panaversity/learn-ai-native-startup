@@ -38,7 +38,7 @@ describe("a shop without a plan", () => {
     const { companyId } = await seed(demoShop());
     const { access } = await authorize(companyId, "olive");
     const asOwner = (sql: string) => database(env.OWNER_URL).tx(companyId, (q) => q(sql));
-    await asOwner("UPDATE companies SET opened_at = now() - interval '61 days'");
+    await asOwner("DELETE FROM subscriptions");
     const { result } = await rpc(access, "tools/list");
     const names = (result.tools as { name: string }[]).map((t) => t.name);
     expect([...names].sort()).toEqual(Object.keys(INPUT).sort());

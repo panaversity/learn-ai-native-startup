@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2027-01-01, the founder's price
+
+- **Changed:** PKR 5,000 for a signed month in place of three prices in dollars, no free time, bills by bank transfer with 14 days, and half the price for a month that can't be signed without its bills. `npm run bills`, migration 031.
+- **Tests:** `test/billing/transfer.test.ts`. The Stripe side is still tested against a made-up Stripe.
+- **Decisions:** the founder's, in `venture/docs/decision-log.md`.
+- **Unfinished:** the real test mode at Stripe. The reports in dollars still use the old $150.
+- **Surprises:** the Worker's login could have given a shop a plan or free time when it made the row. Now it can't.
+
 ## 2027-01-01, the first score from a real model
 
 - **Changed:** the tool-selection eval can ask a free Gemini model, and asks each request three times. `search_documents` says what it isn't for.

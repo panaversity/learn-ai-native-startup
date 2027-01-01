@@ -6,6 +6,7 @@
 //   npm run demo -- --ready --try-signing     leaves the close to you, and lets the accountant allow signing in the chat, which the product doesn't
 //   npm run demo -- --ready --meaning     also brings an embedder, about 590 MB the first time, and three papers to search
 //   npm run demo -- --local --ready --drill     looks every minute for trouble, as the real one does every ten, for docs/incident-drill.md
+//   npm run demo -- --fresh --ready --stripe     pays with a test card at the real Stripe, in its test mode: docs/billing.md
 //   npm run demo -- --fresh     forgets the made-up shops of last time first
 // Emails aren't sent: this terminal shows them. So nobody else can sign in, also when they have the link.
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
@@ -16,8 +17,9 @@ import { parseArgs } from "node:util";
 import EmbeddedPostgres from "embedded-postgres";
 import { Client } from "pg";
 import { fillShop, OLIVE, SHOPS } from "./demo-shop.ts";
+import { listenAt, makePrices, testStripe } from "./stripe-setup.ts";
 
-const { values } = parseArgs({ options: { local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, ready: { type: "boolean", default: false }, meaning: { type: "boolean", default: false }, drill: { type: "boolean", default: false }, pk: { type: "boolean", default: false }, "try-signing": { type: "boolean", default: false }, url: { type: "string" } } });
+const { values } = parseArgs({ options: { stripe: { type: "boolean", default: false }, local: { type: "boolean", default: false }, fresh: { type: "boolean", default: false }, ready: { type: "boolean", default: false }, meaning: { type: "boolean", default: false }, drill: { type: "boolean", default: false }, pk: { type: "boolean", default: false }, "try-signing": { type: "boolean", default: false }, url: { type: "string" } } });
 const [DOOR, WORKER, POSTGRES, EMBEDDER] = [8790, 8791, 25490, 8792];
 const DIR = ".demo"; // Git ignores it
 if (values.fresh) rmSync(DIR, { recursive: true, force: true });
@@ -39,11 +41,12 @@ const pg = new EmbeddedPostgres({
   onLog: note, onError: note,
 });
 let stopping = false;
+let hangUp = async (): Promise<unknown> => {}; // Stripe stops telling a link that is gone
 async function stop(code: number) {
   if (stopping) return;
   stopping = true;
   for (const c of children) c.kill();
-  await pg.stop().catch(() => {});
+  await Promise.all([pg.stop().catch(() => {}), hangUp().catch(note)]);
   process.exit(code);
 }
 process.on("SIGINT", () => void stop(0));
@@ -79,6 +82,7 @@ async function database() {
     const done = spawnSync(process.execPath, ["scripts/migrate.ts", "--apply"], { encoding: "utf8", env: { ...process.env, OWNER_URL: at("owner") } });
     if (done.status !== 0) throw new Error(`The database couldn't be made ready:\n${done.stdout}${done.stderr}`);
     if (values.meaning) await standIn();
+  await freeTime();
     for (const role of ["app_worker", "app_auth"] as const) await db.query(`ALTER ROLE ${role} PASSWORD '${secret[role]}'`);
   } finally {
     await db.end();
@@ -132,6 +136,22 @@ async function standIn() {
       ALTER TABLE knowledge_passages ADD COLUMN embedding vector;
       ALTER TABLE memory ADD COLUMN embedding vector;
       COMMIT`);
+  } finally {
+    await db.end();
+  }
+}
+
+/** A new shop has no plan, so it starts nothing. In the demo each one gets free time, as a person could give it by hand. */
+async function freeTime() {
+  const db = new Client({ connectionString: at("owner") });
+  await db.connect();
+  try {
+    await db.query(`CREATE OR REPLACE FUNCTION demo_time() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+      BEGIN
+        INSERT INTO subscriptions (company_id, trial_until) VALUES (NEW.company_id, now() + interval '1 year') ON CONFLICT DO NOTHING;
+        RETURN NULL;
+      END $$;
+      CREATE OR REPLACE TRIGGER demo_time AFTER INSERT ON companies FOR EACH ROW EXECUTE FUNCTION demo_time()`);
   } finally {
     await db.end();
   }
@@ -212,8 +232,20 @@ try {
   }
   await new Promise<void>((ready, failed) => door(new URL(link)).on("error", failed).listen(DOOR, "127.0.0.1", ready));
 
-  const key = existsSync(".dev.vars") ? /^ANTHROPIC_API_KEY=.+$/m.exec(readFileSync(".dev.vars", "utf8"))?.[0] : undefined;
-  const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, "ALERT_EMAIL=founder@example.com", "SHOP_OPENERS=*", ...(values["try-signing"] ? ["SIGN_IN_CHAT=on"] : []), ...(values.meaning ? [`LOCAL_EMBEDDER_URL=http://127.0.0.1:${EMBEDDER}`] : []), ...(["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
+  const mine = existsSync(".dev.vars") ? readFileSync(".dev.vars", "utf8") : "";
+  const key = /^ANTHROPIC_API_KEY=.+$/m.exec(mine)?.[0];
+  const paying: string[] = [];
+  if (values.stripe) {
+    if (!link.startsWith("https://")) throw new Error("Stripe has to reach the demo, so leave --local out");
+    const theirs = /^STRIPE_KEY=(.+)$/m.exec(mine)?.[1]?.trim().replace(/^["']|["']$/g, "");
+    const stripe = testStripe(theirs);
+    console.log("Making our prices in your Stripe test account.");
+    const prices = await makePrices(stripe);
+    const hook = await listenAt(stripe, link);
+    hangUp = hook.remove;
+    paying.push(`STRIPE_KEY=${theirs}`, `STRIPE_PRICES=${prices.join(",")}`, `STRIPE_WEBHOOK_SECRET=${hook.secret}`);
+  }
+  const vars = [`DATABASE_URL=${at("app_worker")}`, `AUTH_DATABASE_URL=${at("app_auth")}`, `BASE_URL=${link}`, "ALERT_EMAIL=founder@example.com", "SHOP_OPENERS=*", ...paying, ...(values["try-signing"] ? ["SIGN_IN_CHAT=on"] : []), ...(values.meaning ? [`LOCAL_EMBEDDER_URL=http://127.0.0.1:${EMBEDDER}`] : []), ...(["LINK_SECRET", "EVENT_SECRET", "CONNECTION_SECRET", "AUTH_SECRET", "OPS_SECRET"] as const).map((n) => `${n}=${secret[n]}`), ...(key ? [key] : [])];
   writeFileSync(`${DIR}/.dev.vars`, vars.join("\n"), { mode: 0o600 });
   // The same build as a deploy makes, with the extras of our own computer. Vite's own server would also hand out our source, and this one may have a public link.
   const env = { DEMO_DIR: DIR, DEMO_HOST: new URL(link).hostname };
@@ -232,8 +264,9 @@ try {
   // Nothing keeps the clock on this computer, so we do. Without it /health says that the schedule stopped, and no alarm can ring.
   const look = () => fetch(`http://127.0.0.1:${WORKER}/cdn-cgi/local/scheduled?cron=${encodeURIComponent("*/10 * * * *")}`).then((r) => note(`look: ${r.status}\n`), note);
   await look();
-  setInterval(look, (values.drill ? 1 : 10) * 60_000);
+  setInterval(look, (values.drill || values.stripe ? 1 : 10) * 60_000);
   if (values.drill) writeFileSync(`${DIR}/drill.ps1`, `$env:BASE_URL = "http://127.0.0.1:${WORKER}"\n$env:OPS_SECRET = "${secret.OPS_SECRET}"\n`, { mode: 0o600 });
+  if (values.stripe) writeFileSync(`${DIR}/owner.ps1`, `$env:OWNER_URL = "${at("owner")}"\n`, { mode: 0o600 });
   console.log(`\nCloseBook is running.\n\n  Open:                       ${link}\n  Connector for an AI app:    ${link}/mcp\n
 Every email shows here instead of being sent. Use any made-up address, such as olive@example.com.
 Use made-up data only. ${key ? "" : "There is no Anthropic key, so messages and receipts aren't read. All else works.\n"}The walk-through: docs/demo.md. To stop: Ctrl+C.`);

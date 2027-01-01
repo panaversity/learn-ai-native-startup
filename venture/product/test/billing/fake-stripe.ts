@@ -2,7 +2,7 @@
 import { env, exports } from "cloudflare:workers";
 import Stripe from "stripe";
 import { vi } from "vitest";
-import { BANDS, cents } from "../../src/billing/plans.ts";
+import { cents, PRICES } from "../../src/billing/plans.ts";
 
 type Sent = { method: string; path: string; body: URLSearchParams; key: string | null };
 const answer = (json: object, status = 200) => Response.json(json, { status });
@@ -54,7 +54,7 @@ export function fakeStripe() {
     invoice: (customer: string) => {
       const months = [...state.months.values()].filter((m) => m.customer === customer);
       const credit = state.credits.filter((c) => c.customer === customer).reduce((n, c) => n + c.amount, 0);
-      return { months: months.length, total: months.reduce((n, m) => n + cents(BANDS.find((b) => b.event === m.event)!.amount), 0) + credit };
+      return { months: months.length, total: months.reduce((n, m) => n + cents(PRICES.find((b) => b.event === m.event)!.amount), 0) + credit };
     },
     /** They paid: a subscription begins, and Stripe tells us. */
     async subscribe(customer: string, created = 1_700_000_000) {
