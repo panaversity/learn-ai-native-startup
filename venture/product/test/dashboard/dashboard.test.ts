@@ -1,10 +1,12 @@
 // Why: a screen made for one question may choose its parts, and nothing else. The server says what is in them, and for whom.
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { database } from "../../src/db.ts";
 import { monthsTo } from "../../src/dashboard.ts";
 import { NativeNeonLedger } from "../../src/dsor/native-neon.ts";
 import { BUDGET } from "../../src/screens/view.ts";
+import { connectorTools } from "../../src/tools/index.ts";
 import { connect } from "../mcp/connect.ts";
 import { eventually } from "../people.ts";
 import { appDb, demoShop, line, rows, seed, usd } from "../seed.ts";
@@ -37,6 +39,11 @@ describe("the layout", () => {
     ];
     for (const layout of bad) expect((await call("show_dashboard", layout)).summary, JSON.stringify(layout)).toMatch(/^Refused, INVALID_INPUT/);
     expect(await rows(shop.companyId, "SELECT 1 FROM audit WHERE operation = 'show_dashboard' AND outcome = 'DENY' AND reason LIKE 'INVALID_INPUT%'")).toHaveLength(bad.length);
+  });
+
+  it("names its parts in a way that every AI app's model is told", () => {
+    const schemas = connectorTools.map((t) => [t.name, JSON.stringify(z.toJSONSchema(t.input, { io: "input" }))] as const);
+    expect(schemas.filter(([, s]) => s.includes('"const"')).map(([name]) => name)).toEqual([]);
   });
 
   it("can't carry an amount, a name or a shop in", async () => {

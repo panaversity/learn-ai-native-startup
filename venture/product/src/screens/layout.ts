@@ -3,11 +3,12 @@ import { z } from "zod";
 import { Period } from "../dsor/port.ts";
 
 export const Money = z.enum(["income", "spending", "profit", "cash"]);
+// A list of one, not z.literal: that gives "const" in the schema, which Gemini let pass, and it made up names for the parts (2027-01-01).
 export const Asked = z.discriminatedUnion("part", [
-  z.strictObject({ part: z.literal("comparison"), show: z.enum(["spending_by_category", "spending_by_supplier", "income_by_category"]), period: Period, against: Period.optional().describe("Another month, side by side") }).describe("What an amount is made of, largest first, for one month or for two side by side. For 'where does our money go?' and 'what costs more than last month?'"),
-  z.strictObject({ part: z.literal("trend"), show: Money, to: Period.describe("The last month"), months: z.int().min(3).max(12) }).describe("One amount month by month, for three to twelve months. For 'are we growing?'. Not for two months: use comparison with against"),
-  z.strictObject({ part: z.literal("status_board"), show: z.enum(["closes"]), to: Period.describe("The last month"), months: z.int().min(1).max(12) }).describe("How far the close of each month is. For 'which months are done?'"),
-  z.strictObject({ part: z.literal("to_do"), show: z.enum(["open_questions", "months_to_sign"]) }).describe("What waits for this person, to open and do. open_questions for the owner, months_to_sign for the accountant"),
+  z.strictObject({ part: z.enum(["comparison"]), show: z.enum(["spending_by_category", "spending_by_supplier", "income_by_category"]), period: Period, against: Period.optional().describe("Another month, side by side") }).describe("What an amount is made of, largest first, for one month or for two side by side. For 'where does our money go?' and 'what costs more than last month?'"),
+  z.strictObject({ part: z.enum(["trend"]), show: Money, to: Period.describe("The last month"), months: z.int().min(3).max(12) }).describe("One amount month by month, for three to twelve months. For 'are we growing?'. Not for two months: use comparison with against"),
+  z.strictObject({ part: z.enum(["status_board"]), show: z.enum(["closes"]), to: Period.describe("The last month"), months: z.int().min(1).max(12) }).describe("How far the close of each month is. For 'which months are done?'"),
+  z.strictObject({ part: z.enum(["to_do"]), show: z.enum(["open_questions", "months_to_sign"]) }).describe("What waits for this person, to open and do. open_questions for the owner, months_to_sign for the accountant"),
 ]);
 export type Asked = z.infer<typeof Asked>;
 export const Layout = z.strictObject({ parts: z.array(Asked).min(1).max(4).describe("Two or three are usually enough. The one that answers the question comes first") });
