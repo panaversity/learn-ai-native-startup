@@ -109,7 +109,7 @@ const currencyOf = async (t: ToolContext) => (await t.db.tx(t.caller.companyId, 
 export const askBooks = tool({
   name: "ask_books",
   title: "Ask about money",
-  description: "Answer a question about money from this shop's books, for one month: what was spent, earned or left, by category or supplier, on one thing such as flour, or against another month. The totals are exact. Repeat them as they are, never add up or estimate yourself, and tell the person the date, whether the month is closed, and each gap. A null total means not known, not zero. For one amount. To see what money was made of, such as which suppliers cost the most or where income comes from, use show_dashboard.",
+  description: "Answer a question about money from this shop's books, for one month: what was spent, earned or left, by category or supplier, on one thing such as flour, or against another month. The totals are exact. Repeat them as they are, never add up or estimate yourself, and tell the person the date, whether the month is closed, and each gap. A null total means not known, not zero.",
   input: Question,
   output: Answer,
   annotations,
@@ -128,7 +128,7 @@ const questionsAbout = (t: ToolContext, subjects: string[]) =>
 export const getCloseStatus = tool({
   name: "get_close_status",
   title: "How far is the month?",
-  description: "Say how far the close of one month is, and what it waits for. Use it first for any question like 'is October done?' or 'what is still open?'. It gives numbers only: for the open questions use list_open_questions, for unclear payments use list_exceptions.",
+  description: "Say how far the close of one month is, and what it waits for. Use it for a question about that alone, like 'is October done?' or 'what is still open?'. Asked for the open questions or the money as well, use show_dashboard by itself. It gives numbers only: for the open questions use list_open_questions, for unclear payments use list_exceptions.",
   input: z.strictObject({ period: Period }),
   output: z.object({ period: Period, status: z.string(), closed: z.boolean(), openQuestions: z.int(), unbookedLines: z.int().nullable().describe("null: there is no bank statement"), waitsForAccountantUntil: z.string().nullable() }),
   annotations,
