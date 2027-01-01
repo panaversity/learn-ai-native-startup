@@ -33,10 +33,10 @@ No. There is no free text, title, colour, link or number in the input, and an un
 ## What they miss
 
 - **Profit of two months side by side.** `ask_books` gives it in words, without a screen.
-- **What will happen:** "Can I pay the rent next month?" We don't forecast. An invented number is worse than none.
+- **What will happen:** "Can I pay the rent next month?" We don't forecast, and the AI is told to say so and to offer today's cash and costs: the founder's decision. An invented number is worse than none.
 - **One supplier over a year.** `ask_books` answers one month at a time. Add it if owners ask.
-- **Unpaid invoices.** We hold them, and no tool lists them. The most likely fifth part.
-- **Several shops side by side,** for an accountant. Each connection holds one shop, on purpose. An accountant's own board belongs on our page, not in a chat.
+- **Which customers still owe us** (udhaar, credit in a notebook). Later, says the founder: it isn't on a bank statement, so real shopkeepers must first tell us how they write it down. We do hold invoices a shop brings in, and no tool lists them.
+- **Several shops side by side,** for an accountant. Each connection holds one shop, on purpose. An accountant's own board belongs on our page, not in a chat: the founder's decision. That page isn't built. Today our page shows one shop at a time, with a button for each other one.
 
 ## Rules
 

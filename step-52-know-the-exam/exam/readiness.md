@@ -1,6 +1,6 @@
 # Readiness
 
-Written by `npm run score` from `my-answers.md`. Don't edit it. **35 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
+Written by `npm run score` from `my-answers.md`. Don't edit it. **36 of 51 steps answered.** A step without answers is missing, and counts in no percentage. A question left out of a step that was begun counts as wrong.
 
 ## By domain
 
@@ -9,7 +9,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **35 of 51 steps
 | 1. The AI-Native Founder's Toolkit | 26 of 26 | 100% |
 | 2. Idea Validation and Customer Discovery | 63 of 63 | 100% |
 | 3. Market Entry and Defensibility | 9 of 9 | 100% |
-| 4. Building Universal AI Applications | 170 of 170 | 100% |
+| 4. Building Universal AI Applications | 179 of 181 | 99% |
 | 5. Trust: Security, Compliance and Honest Evidence | 34 of 34 | 100% |
 | 6. Product-Market Fit | 17 of 17 | 100% |
 | 7. Unit Economics, Pricing and Growth | 31 of 31 | 100% |
@@ -35,9 +35,9 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **35 of 51 steps
 | 4.4 Durable Workers on Pi Durable and Durable Objects | 8 of 8 | 100% |
 | 4.5 Business Processes on Workflows, Queues and Cron Triggers | 7 of 7 | 100% |
 | 4.6 The Three Governed Records | 11 of 11 | 100% |
-| 4.7 Multi-Tenant Data on Neon and Better Auth | 32 of 32 | 100% |
+| 4.7 Multi-Tenant Data on Neon and Better Auth | 33 of 33 | 100% |
 | 4.8 The Product as an MCP Connector | 10 of 10 | 100% |
-| 4.9 MCP Apps and Generative UI | 9 of 9 | 100% |
+| 4.9 MCP Apps and Generative UI | 17 of 19 | 89% |
 | 4.10 Long Work and Confirmations in the Chat | 10 of 10 | 100% |
 | 4.11 Search with pgvector, Skills over MCP and Distribution | 7 of 7 | 100% |
 | 4.12 Running Workers as a Platform with AI Gateway | 11 of 11 | 100% |
@@ -95,7 +95,7 @@ Written by `npm run score` from `my-answers.md`. Don't edit it. **35 of 51 steps
 | 35 | 10 of 10 | 100% |  |  |
 | 36 | 10 of 10 | 100% |  |  |
 | 37 | 10 of 10 | 100% |  |  |
-| 38 | missing | | | |
+| 38 | 9 of 11 | 82% | 1 (4.9), 4 (4.9) |  |
 | 39 | missing | | | |
 | 40 | missing | | | |
 | 41 | missing | | | |

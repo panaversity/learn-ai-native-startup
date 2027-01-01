@@ -46,12 +46,15 @@
 
 - [x] **Chosen first, in my own words,** on 2027-01-01, in the decision log: the bills that are missing, the payments that wait for my answer, and how far the month is
 - [x] Compared with `parts.md`: my three need `to_do` and `status_board`. I kept the comparison and the trend, and took out `figure`. Two of my questions are in `evals/intents.jsonl`, in place of two guessed ones
-- [ ] The talk: ten questions a customer might ask
+- [x] The talk, cut to four questions: no forecasts, udhaar later, several shops on our own page, and the trend goes first if nobody opens it. In the decision log
+- [ ] Before the first pilot: count which parts are shown. Without it, nobody can say whether the trend is opened
 - [ ] A key and staging, then `npm run eval:connector` and `npm run gate:connector`. Write the score here
 - [ ] Rows 12 and 13 of `product/docs/client-matrix.md` in Claude and ChatGPT: `claude.png`, `chatgpt.png`, and `text.png` with screens off
 - [ ] After the first pilot: replace the guessed questions with real ones
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The eleven practice questions, without AI: 9 / 11 on 2027-01-01, as the founder reports. Domains of misses: 4, 4 (both 4.9). To read again: Key concepts, and Build it with Claude Code
 - [ ] What you would do differently
+
+Practice: 9 of 11
 
 ## Reflection
 

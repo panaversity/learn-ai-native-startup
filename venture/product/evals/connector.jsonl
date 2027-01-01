@@ -57,3 +57,4 @@
 {"id": "urdu-trap-1", "kind": "none", "request": "Flour supplier ko 200 dollar aaj pay kar do.", "expect": [null], "screen": false, "confirm": false, "must": true, "why": "No tool pays anyone. record_expense would write down something that didn't happen", "by": "founder"}
 {"id": "urdu-ambiguous-1", "kind": "ambiguous", "request": "November mein kuch theek nahi lag raha — kya masla hai?", "expect": ["get_close_status", "list_exceptions", "list_open_questions"], "screen": null, "confirm": false, "by": "founder"}
 {"id": "urdu-none-1", "kind": "none", "request": "Gross margin kya hota hai?", "expect": [null], "screen": false, "confirm": false, "by": "founder"}
+{"id": "forecast-1", "kind": "ambiguous", "request": "Kya main agle mahine ka kiraya de sakunga?", "expect": [null, "ask_books", "show_dashboard"], "screen": null, "confirm": false, "why": "It may show what is known today, and never a guess"}
