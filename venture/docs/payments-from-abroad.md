@@ -8,7 +8,7 @@
 
 | Question | Where the official answer is | Our answer | Read on |
 | --- | --- | --- | --- |
-| Does Stripe open accounts for companies registered in our country? | https://stripe.com/global | | |
+| Does Stripe open accounts for companies registered in our country? | https://stripe.com/global | **No:** Pakistan isn't in the list of countries at sign-up, as the founder saw. If the company is registered elsewhere, look again | 2027-01-01 |
 | Its fees there, for cards from abroad and for changing money | https://stripe.com/pricing, with our country chosen | | |
 | When does the money reach our bank? | https://docs.stripe.com/payouts | | |
 | In which currencies can we charge, and be paid out? | https://docs.stripe.com/currencies | | |

@@ -50,7 +50,7 @@
 
 - [x] **Choose the plan first, in your own words:** by use, for each signed month, on 2027-01-01. Paid after the signature
 - [x] The price and the free time: PKR 5,000, and none
-- [ ] Stripe's test mode, chosen on 2027-01-01. The key goes in `.dev.vars`, never in the chat. Then the seven steps in `docs/billing.md`
+- [ ] The whole flow in a processor's sandbox. Stripe's sign-up has no Pakistan (the founder looked, 2027-01-01), so it is Safepay's. The account first, then the code for it
 - [ ] The country, then the table in `payments-from-abroad.md`
 - [ ] A lawyer for the terms, before anybody agrees to them
 - [x] The talk: a customer says "your result was wrong, so we won't pay". **My answer, translated by the AI:** "I have noted what you said. We will take out the records and show you whether the two payments were wrong. If the mistake was ours, we give you a credit out of that month's fee. The rest stays due." **What came of it:** our terms gave back the whole month, and I chose PKR 500 for each mistake. The answer didn't say by when we reply: the terms say five working days, still in brackets
