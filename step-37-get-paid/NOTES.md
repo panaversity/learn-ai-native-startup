@@ -56,7 +56,7 @@
 - [ ] The talk: a customer says "your result was wrong, so we won't pay"
 - [ ] If a pilot pays: a redacted invoice in `venture/evidence/payments/`
 - [x] The ten practice questions, without AI: 10 / 10 on 2027-01-01, as the founder reports. Domains of misses: none
-- [ ] What you would do differently
+- [x] What I would do differently: write down at the very start, as two separate things, "no free month" and "the money comes after the signature", so that I don't mix them up later. (Translated by the AI.)
 
 Practice: 10 of 10
 
@@ -64,4 +64,4 @@ Practice: 10 of 10
 
 - What I learned: a free month isn't a good idea, so the first month costs PKR 5,000 too, paid after it is signed. And the plan must be checked before each new piece of work. (Said in Roman Urdu. The AI translated it, and the founder confirmed when the money is due.)
 - What was hard and how I got past it: I had mixed up two things, "PKR 5,000 from the first day" and "the money comes after the signature". I took them apart: no month is free, the first one is paid too, but the money comes after the accountant has signed. (Translated by the AI from Roman Urdu.)
-- What I will learn next on my own:
+- What I will learn next on my own: how to show a customer clearly, from the usage rows and the approvals, what happened when they dispute a bill. I will learn it from my accountant and from Stripe's documents about disputes. (Translated by the AI.)
