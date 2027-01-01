@@ -1,5 +1,5 @@
 // Why: a model chooses a tool by its name and description. This measures how often it chooses the right one.
-// Run it with `npm run eval:tools`. It makes twenty-five short calls to Claude. It keeps
+// Run it with `npm run eval:tools`. It makes twenty-five short calls to Claude, or to the model in EVAL_MODEL. It keeps
 // what the model chose in evals/tool-selection.recorded.json. With --check, as in CI, it scores that file and calls no model.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -7,6 +7,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
 import { CONNECTOR_INSTRUCTIONS } from "../src/instructions.ts";
 import { connectorTools } from "../src/tools/index.ts";
+import { chooseWithGemini } from "./gemini.ts";
 
 const NEEDED = 23;
 const offered = connectorTools.filter((t) => !t.hidden); // an AI app keeps the others from its model
@@ -40,16 +41,19 @@ if (process.argv.includes("--check")) {
 }
 
 const model = process.env.EVAL_MODEL ?? "claude-opus-5-6";
-const client = new Anthropic();
+const free = model.startsWith("gemini-");
 async function choose(request: string): Promise<{ tool: string | null; stop: string | null }> {
-  const reply = await client.messages.create({ model, max_tokens: 4000, system: `Today is 2026-12-02.\n${CONNECTOR_INSTRUCTIONS}`, tools, messages: [{ role: "user", content: request }] });
+  const system = `Today is 2026-12-02.\n${CONNECTOR_INSTRUCTIONS}`;
+  if (free) return chooseWithGemini(model, system, tools, request);
+  const reply = await new Anthropic().messages.create({ model, max_tokens: 4000, system, tools, messages: [{ role: "user", content: request }] });
   return { tool: reply.content.find((b) => b.type === "tool_use")?.name ?? null, stop: reply.stop_reason };
 }
 
 const choices: Choice[] = [];
-for (let from = 0; from < cases.length; from += 5) choices.push(...await Promise.all(cases.slice(from, from + 5).map(async (c) => ({ id: c.id, ...(await choose(c.request)) }))));
+const at = free ? 1 : 5; // together
+for (let from = 0; from < cases.length; from += at) choices.push(...await Promise.all(cases.slice(from, from + at).map(async (c) => ({ id: c.id, ...(await choose(c.request)) }))));
 const failed = score(model, choices);
-if (!failed && !process.env.EVAL_MODEL) writeFileSync(RECORDED, `${JSON.stringify({ model, shown, choices }, null, 1)}\n`); // only a pass is worth comparing with
+if (!failed) writeFileSync(RECORDED, `${JSON.stringify({ model, shown, choices }, null, 1)}\n`); // only a pass is worth comparing with
 process.exitCode = failed;
 
 function score(by: string, chosen: Choice[]): 0 | 1 {

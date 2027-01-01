@@ -14,10 +14,12 @@
 
 `tool-selection.jsonl` has twenty-five requests a shop owner or accountant might make: twenty clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
 
-**Not run yet:** it needs an Anthropic key with credit.
+**Not run yet:** it needs a key, from Anthropic with credit or from Google for nothing.
 
 1. Put the key in `.dev.vars`.
-2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`.
+2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`. A name that begins with `gemini-` goes to Google, with `GEMINI_API_KEY` in `.dev.vars`. Its free plan is enough, and takes about three minutes.
+
+A score speaks for the model that was asked, and for no other. Our customers use Claude and ChatGPT, so a pass with Gemini says that the descriptions are clear, and not that Claude reads them the same.
 
 It needs 23 of 25. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.
 
