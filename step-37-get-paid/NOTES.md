@@ -62,6 +62,6 @@ Practice: 10 of 10
 
 ## Reflection
 
-- What I learned:
+- What I learned: a free month isn't a good idea, so the first month costs PKR 5,000 too, paid after it is signed. And the plan must be checked before each new piece of work. (Said in Roman Urdu. The AI translated it, and the founder confirmed when the money is due.)
 - What was hard and how I got past it:
 - What I will learn next on my own:
