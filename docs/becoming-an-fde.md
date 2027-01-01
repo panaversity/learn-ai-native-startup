@@ -99,7 +99,7 @@ All of these use the academy's reference stack:
 
 | Skill | What you use | Steps |
 | --- | --- | --- |
-| Building full apps, with AI | TypeScript, with Zod to check every piece of data that comes in. You direct Claude Code or Codex from a written plan and tests | 1, 3, 17 |
+| Building full apps, with AI | TypeScript, with Zod to check every piece of data that comes in. You direct Claude Code (or Codex) from a written plan and tests | 1, 3, 17 |
 | Working with data | The Neon Postgres database, with rules so each company sees only its own data; Durable Objects; R2 for files | 5, 30 |
 | Sign-in and permissions | Better Auth, for users, companies and roles | 20, 21 |
 | AI agents that use tools | An AI Worker that keeps running and remembers (Pi Durable), business processes as Cloudflare Workflows, and every action checked before it happens | 2, 18, 19 |
@@ -152,7 +152,7 @@ This plan is fast. It assumes you study full-time. Follow the order, but don't t
 | Months | Stage | What you do |
 | --- | --- | --- |
 | 1 to 3 | Basics | Steps 1 to 6, the Founder's Toolkit: a real app on the internet with a database, running on Cloudflare |
-| 3 to 5 | Working with AI | Directing Claude Code or Codex from a written plan and tests, and Agent Skills (steps 3 and 4); later, choosing models and searching by meaning (steps 29 and 32) |
+| 3 to 5 | Working with AI | Directing Claude Code (or Codex) from a written plan and tests, and Agent Skills (steps 3 and 4); later, choosing models and searching by meaning (steps 29 and 32) |
 | 5 to 7 | AI agents | Steps 16 to 24: an AI Worker that keeps running, Workflows, MCP connectors and apps, evals, and asking a person to confirm |
 | 7 to 9 | One industry | Steps 7 to 15: choose one area of work and talk to the people who do it (see the playbook below) |
 | 9 to 12 | First real project | Steps 25 to 27: a trial with a real business. Measure the result. Write it up as a case study (step 50) |
@@ -177,7 +177,7 @@ This table replaces the tools in Usman's original slides, so that what you build
 
 | Tool | What it does for you | Where you learn it |
 | --- | --- | --- |
-| Claude Code or Codex, on your own computer | Builds the product with you. You check the work and save it to GitHub yourself, in GitHub Desktop | Every step |
+| Claude Code (or Codex), on your own computer | Builds the product with you. You check the work and save it to GitHub yourself, in GitHub Desktop | Every step |
 | TypeScript and Zod | TypeScript checks your code. Zod checks the data | Every step |
 | Cloudflare Workers, Durable Objects, Workflows and Queues | Run your product on the internet, run the AI Worker that keeps going (Pi Durable), and run business processes | Steps 5, 18, 19 |
 | MCP and MCP Apps | Let customers use your product inside their own Claude or ChatGPT | Steps 21 to 23, 38 to 40 |
@@ -207,7 +207,7 @@ If you are an FDE, start this once your first product works (step 24). A founder
 | --- | --- | --- |
 | 1 to 2 | Choose one industry. Find three local businesses that are willing to talk to you. | A business ready to work with you |
 | 3 to 4 | Spend time at one business and watch how they work. Write down the work process that causes them the most pain. | A real problem, in their own words |
-| 5 to 8 | Build the AI Worker and its MCP connector with the academy's tools and Claude Code or Codex, using their real data. Get their written permission first. Never put their data in your GitHub repository. | A working system |
+| 5 to 8 | Build the AI Worker and its MCP connector with the academy's tools and Claude Code (or Codex), using their real data. Get their written permission first. Never put their data in your GitHub repository. | A working system |
 | 9 to 10 | Put it live, behind sign-in, with a person approving every important action. Measure the work before and after. | A number that shows the result |
 | 11 to 12 | Write a one-page case study (a short story of the problem, what you built and the result). Share it online. Apply for jobs. | Proof that you can do the job |
 
@@ -224,7 +224,7 @@ If you are an FDE, start this once your first product works (step 24). A founder
 Reading this guide does not make you an FDE. Working with one real business does. Do this exercise once, next to whichever step you are on. It is not graded, and it does not add anything to a submission checklist.
 
 1. Choose one local business you can reach, such as a family shop, a clinic, a factory or a friend's company. If you can, talk to the owner or a worker for 20 minutes first. Use the questions in step 6 of the playbook, and the rules in [Privacy and evidence](privacy-and-evidence.md). Write down their words, not your guesses.
-2. Ask your AI co-founder (Claude Code or Codex) to coach you, not to give you the answers:
+2. Ask your AI co-founder (Claude Code (or Codex)) to coach you, not to give you the answers:
 
 ```text
 I'm reading docs/becoming-an-fde.md. Coach me, and don't answer for me. Use simple English. The business I chose is: <what it does, and what the person I spoke to said>. Ask me questions, one at a time, to help me fit its most painful work process into the six stages of an FDE's job (discover, scope, build, deploy, measure, feed back). Then question the one result I choose to measure: does the owner care about it, and can I measure it before and after? Finally, tell me which academy steps build what I would need, and which part of Ledger Desk (see docs/domain-switch-fork.md) I could reuse. Don't write any code and don't change any files.
@@ -237,3 +237,5 @@ I'm reading docs/becoming-an-fde.md. Coach me, and don't answer for me. Use simp
 - [For Forward Deployed Engineers](../README.md#for-forward-deployed-engineers), the steps that matter most for FDE work
 - [The Domain Switch Fork](domain-switch-fork.md#if-you-are-an-fde-solving-one-clients-problem), how to rewrite Ledger Desk for one client's problem
 - [The FDE 2027 Master Plan](https://agentfactory.panaversity.org/fde-2027-master-plan/), the book's plan for training FDEs
+- [Automating Repeatable Processes with AI](https://agentfactory.panaversity.org/automating-repeatable-processes/overview/), a case study for FDEs and AI-native startup founders: turning a client's process into one its own staff can run, with people in charge of the decisions that matter. Read it before client work
+- [The AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook) (Louis Claxton, Anthropic, August 2026; one vendor's view of its own products, not a study), optional reading for client work: how a team can plan, build, test and ship with Claude, where each stage ends in a file people review and the agent stops at the production gate. Steps [17](../step-17-architecture-scope-and-claude-md/README.md) and [34](../step-34-every-client-every-release/README.md) point to the matching sections

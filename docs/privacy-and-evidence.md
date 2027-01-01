@@ -38,7 +38,7 @@ Follow the data-protection law where you and the people you talk to live. If you
 - Dates in Git (your commits) show when evidence arrived; targets committed before results (step 25's `metrics.md`) show you didn't move them.
 - Redacted agreements and invoices show commitments without exposing the people.
 
-## Working with Claude Code or Codex
+## Working with Claude Code (or Codex)
 
 - Paste only anonymized notes into your AI. If you paste raw notes by mistake, ask it to anonymize them before anything is written to a file, and check the result yourself.
 - Prompts in this academy that touch real people remind your AI of these rules. Your company's `CLAUDE.md` (which Codex reaches through `venture/AGENTS.md`) repeats them from step 1, so every session starts with them.

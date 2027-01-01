@@ -1,8 +1,12 @@
 # Step 5: The Cloud in an Afternoon
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 05` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 Your product will run on Cloudflare and keep its records in Neon, so in this step you meet both, once, on something small. You set a billing notification before anything else, deploy a Cloudflare Worker, give it one Durable Object that keeps a counter, and connect it to a Neon database with one table that each company can read only its own rows of. Then you delete it all, so you know how to clean up. It is your first lesson in multi-tenancy, the rule that runs through the whole academy: many customer companies on one platform, and no company ever sees another's data.
 
 > 🚀 **For your venture:** from your first pilot, you will hold several businesses' books on one platform. One leak between them ends the company. For Ledger Desk: two made-up shops in one table, and a query as one shop that cannot see the other's rows.
+
+> 🎓 **In a class?** This step is part of **class 3 of 31**, with step 4. Open the [class 3 workspace](../docs/classes/class-03.md) for the day's plan and prompts. In class: instructions 1 to 4. At home: instructions 5 to 8, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 **Time:** about 5 hours.
 
@@ -14,7 +18,7 @@ Your product will run on Cloudflare and keep its records in Neon, so in this ste
 
 **Official docs:**
 
-- [Cloudflare Workers: get started](https://developers.cloudflare.com/workers/get-started/guide/). Your first Worker, with Wrangler.
+- [Cloudflare CLI: deploy your first Worker](https://developers.cloudflare.com/cf/get-started/first-worker/). Your first Worker, with `cf` and a typed `cloudflare.config.ts`.
 - [Durable Objects](https://developers.cloudflare.com/durable-objects/). Small, strongly consistent state with a name.
 - [Neon: sign up and get started](https://neon.com/docs/get-started/signing-up). A serverless Postgres database.
 - [Neon: row-level security](https://neon.com/docs/guides/row-level-security). Policies that filter rows by company.
@@ -35,7 +39,7 @@ The cloud is where a founder's money leaks first: a forgotten resource, a missin
 ## What you will learn
 
 - Create a Cloudflare account with a billing notification set first
-- Deploy a Worker with Wrangler, and keep its secrets out of Git
+- Deploy a Worker with the Cloudflare CLI (`cf`), and keep its secrets out of Git
 - Use a Durable Object, and see why its name decides whose state it is
 - Create a Neon table with row-level security forced on, and set the company once per transaction
 - Prove with a test that one company can't read another's rows
@@ -51,7 +55,7 @@ The cloud is where a founder's money leaks first: a forgotten resource, a missin
 - **Durable Object**: A named object with its own storage; the name decides whose state it holds.
 - **Row-level security (RLS)**: A Postgres rule that filters every query by company, forced on even for the table's owner.
 - **Tenant**: One customer company on a shared platform.
-- **Secret**: A key or connection string, kept in `.dev.vars` locally and `wrangler secret put` when deployed, never in Git.
+- **Secret**: A key or connection string, kept in `.dev.vars` locally and in Worker secrets (`cf workers secrets update`) when deployed, never in Git.
 
 ## Outline
 
@@ -68,11 +72,11 @@ The cloud is where a founder's money leaks first: a forgotten resource, a missin
 - [Step 4](../step-04-agent-skills/)
 - A Cloudflare account and a Neon account, made for this academy
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Treat this step as high-risk work: it touches accounts, secrets and company data.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what you would do if a bill surprised you. As your **developer**, it deploys the Worker, the Durable Object and Neon, proves the wall and deletes it all. This step doesn't need its **domain expert** role.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it asks what you would do if a bill surprised you. As your **developer**, it deploys the Worker, the Durable Object and Neon, proves the wall and deletes it all. This step doesn't need its **domain expert** role.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 5, and write your "Done when" sentence at the top of `step-05-the-cloud-in-an-afternoon/NOTES.md`.
 
@@ -80,12 +84,12 @@ The cloud is where a founder's money leaks first: a forgotten resource, a missin
 You are my co-founder for this step. Read AGENTS.md, step-05-the-cloud-in-an-afternoon/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Set the notification first.** In the Cloudflare dashboard, turn on a billing notification. In Neon, note your plan's limits. Write both in `NOTES.md`. Nothing is deployed until these are set.
+**2. Set the notification first.** Ask the agent to turn on a Cloudflare billing notification with cf (`npx cf alerting policies create`, alert type `billing_usage_alert`), and read the command before you approve it. In Neon, note your plan's limits. Write both in `NOTES.md`. Nothing is deployed until these are set.
 
 **3. Deploy a Worker and a Durable Object.**
 
 ```text
-Read the Workers get-started guide and the Durable Objects docs. In venture/toolkit/cloud-afternoon/, create a TypeScript Worker named [venture]-toolkit with a /hello route and a /count/<company> route that increments a Durable Object named "company:<company>". Set compatibility_date to today. Explain why the object's name decides whose counter it is. Then run it locally with wrangler dev and show me two companies' counters staying apart. Ask me before you deploy.
+Read the Cloudflare CLI's first-Worker guide and the Durable Objects docs. In venture/toolkit/cloud-afternoon/, create a TypeScript Worker with cf init (Cloudflare's CLI; if it asks a question you can't answer, stop and ask me) named [venture]-toolkit with a /hello route and a /count/<company> route that increments a Durable Object named "company:<company>". Set compatibilityDate in cloudflare.config.ts to today's date in UTC, and declare the Durable Object there with exports.durableObject({ storage: "sqlite" }). Explain why the object's name decides whose counter it is. Then run it locally with cf dev and show me two companies' counters staying apart. Ask me before you deploy.
 ```
 
 **4. Add Neon with row-level security.**
@@ -106,7 +110,7 @@ Write tests that prove: a query as company A returns only A's rows; a query as A
 List every resource we created in Cloudflare and Neon. Write CLEANUP.md with how to delete each one, then walk me through deleting them myself, one at a time, and confirm each is gone. Don't delete anything yourself.
 ```
 
-**7. Talk it through with your co-founder.** Understand what you deployed. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**7. Talk it through with your co-founder.** Understand what you deployed. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Walk me through what we just deployed: where each piece runs, what it would cost at 10 and at 1,000 customers, and what would break first. Then ask me to explain the row-level security policy back to you, and correct me. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -121,109 +125,132 @@ Walk me through what we just deployed: where each piece runs, what it would cost
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-05.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A startup keeps two shops' sales in one Postgres table with a shop_id column. Its code adds WHERE shop_id = ? to every query. Which change adds the strongest protection against one shop seeing another's rows? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 5` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Turn on row-level security, forced even for the table owner, with the shop set once per transaction from the sign-in
-- **B.** Add a code review rule that every new query must include the WHERE clause before it is ever merged
-- **C.** Give each shop a separate table in the same database, created automatically whenever a new shop signs up
-- **D.** Name each shop's rows with a random prefix, so that nobody can guess another shop's row IDs and request them directly
+#### Case 1: Nine schools by the sea
 
-**2.** A founder names each customer conversation's Durable Object from a "workspace" value the browser sends with the request. Why is this a problem? *Choose one.*
+> Marta's startup in Portugal takes bookings for nine surf schools. All bookings are in one Neon database, with the school's ID on every row.
+>
+> Each morning a job stores a weather company's wave forecasts in a table. Each school pays the company for the beaches it uses, and may not see the forecasts for others.
+>
+> Marta tried everything first in a trial: a second Worker, and a second database with two made-up schools. The tourist office gives out a leaflet that sends visitors to the trial page, until the end of October. Neither part costs anything while nobody uses it.
+>
+> In winter a school gets two or three bookings a week by email, and enters them later. The database sleeps when nobody uses it, so the first answer then takes a few seconds.
+>
+> **Constraints**
+>
+> 1. The town allows each school at most 20 learners in the water at one time, on all its beaches together.
+> 2. The town's own surf school joins in May. Its contract asks for a database that no other customer uses.
+> 3. The nine schools pay a low price, and Marta runs everything alone.
 
-- **A.** Each Durable Object can only be used by one request in its whole lifetime, so the object will fail when it is reused
-- **B.** Durable Object names must be numeric, so a text value from the browser will fail to create an object
-- **C.** The name decides whose state the object holds, so anyone can send another company's value and reach its state
-- **D.** The browser can't send custom values in a request, so the workspace value will always arrive empty
+**1.** A Durable Object will count the learners in the water, and refuse a group when there is no room. What should decide the object's name? *Choose one.*
 
-**3.** A founder creates a cloud account for the academy's first deploy. Which should be done first? *Choose one.*
+- **A.** The clerk, as in `user:42`
+- **B.** The beach, as in `beach:north`
+- **C.** The school, as in `school:7`
+- **D.** Both, as in `school:7:north`
 
-- **A.** Create a database with sample data, so that later steps have something to query
-- **B.** Set a billing notification, so an unexpected cost is noticed early
-- **C.** Invite the co-founder as an administrator, so that both partners can deploy
-- **D.** Deploy a test Worker, so that the account has something running to check
+**2.** How should Marta set up the table with the wave forecasts? *Choose one.*
 
-**4.** A founder's Worker needs a database connection string. Which TWO practices keep it safe? *Choose two.*
+- **A.** Row-level security is forced, with a school ID on each row
+- **B.** Each school gets its own copy of the table to read
+- **C.** The table goes, and the Worker's memory holds the rows
+- **D.** All schools may read every row, and none may write
 
-- **A.** Put it in the code as a constant, but split it across two lines so that a secret scanner won't find it
-- **B.** Put it in the Worker's configuration file, since that file is only read by the host during each deploy
-- **C.** Keep it in a local secrets file that Git ignores, and commit only an example file with a placeholder
-- **D.** Store the deployed value with the host's secret command, so it never appears in configuration files
+**3.** In June, Marta tidies up the cloud accounts. What should happen to the trial? *Choose one.*
 
-**5.** A founder's test queries the sales table as Shop A and gets only Shop A's rows. Is that enough to prove isolation? *Choose one.*
+- **A.** Both parts go now, and `CLEANUP.md` says how it was done
+- **B.** The database goes, and the trial page reads the real one
+- **C.** Both stay for now, with an end date in `CLEANUP.md`
+- **D.** The database goes now, and the Worker stays until October
 
-- **A.** No: the test must also try to read and write Shop B's rows as Shop A and confirm that both attempts fail
-- **B.** No: the test must be run in production, because isolation can't be tested against a development database
-- **C.** Yes: if Shop A sees only its own rows, then the database must be filtering correctly for every shop
-- **D.** Yes, provided the test is run for every shop in the table, one by one, each seeing only its own rows
+**4.** Where should the bookings be from May on? *Choose one.*
 
-**6.** A founder learns that a Cloudflare Worker keeps nothing in memory between requests. A counter kept in a module-level variable keeps resetting. Where should the counter live? *Choose one.*
+- **A.** One database for the town's school, shared tables for the nine
+- **B.** One database for each of the ten, so that all are alike
+- **C.** Shared tables for all ten, with forced row-level security
+- **D.** One database for all, with a separate schema for each school
 
-- **A.** In a longer-lived Worker, configured to stay in memory for as long as possible between requests
-- **B.** In a Durable Object or a database, which keep state between requests, not in the Worker's memory
-- **C.** In the Worker's code, as a constant that is updated by a fresh deploy each time the count changes
-- **D.** In a cookie in the customer's browser, which the Worker reads and increments on every single request
+**5.** In January, a clerk says that the booking page is slow at the first try. What should Marta do? *Choose one.*
 
-**7.** A startup's database has row-level security turned on, but the migration tool connects as the table's owner, and a test shows the owner can read every company's rows. What is missing? *Choose one.*
+- **A.** Leave it, and show a line that it is starting
+- **B.** Keep the database awake with a query every minute
+- **C.** Keep the bookings in the Worker's memory as well
+- **D.** Move the bookings to a server that never stops
 
-- **A.** A separate database for the migration tool, so that it never touches the production tables at all
-- **B.** An index on the company column, so that queries filtered by company return faster than before
-- **C.** A longer password for the owner, so that it is much harder for anyone to connect as the owner
-- **D.** Forcing row-level security, so that the rules apply to the table's owner too
+#### Single questions
 
-**8.** Exhibit: a request handler.
+**6.** A founder has set a billing notification at 10 dollars. Tonight, while the founder sleeps, the agent will send requests to the new Worker, to see how it behaves under load. The account has no other limit, and nobody else reads the founder's email. What should the founder add before going to bed? *Choose one.*
+
+- **A.** A second notification, at a lower sum of 2 dollars
+- **B.** A second person who also gets the notification
+- **C.** A fixed number of requests, after which the test stops
+- **D.** A note in the brief that the test shouldn't cost much
+
+**7.** A new partner copies the repo of a startup in Galway and starts the Worker on a laptop. It stops with "DATABASE_URL is missing". The live Worker runs well. For work on laptops there is a test database with invented data. Which TWO steps get the partner started? *Choose two.*
+
+- **A.** Send the partner the founder's own file in the team chat
+- **B.** Make a `.dev.vars` file on the laptop, from the example file
+- **C.** Put the address of the test database into that file
+- **D.** Set the secret of the live Worker once more, with `cf`
+
+**8.** A startup in Split keeps the bookings of six harbours in one table. A test signs in as harbour 1 and asks for the bookings of harbour 2. The list is empty, and the test passes. The test database was filled yesterday with 40 bookings, all of harbour 1. What should the founder do? *Choose one.*
+
+- **A.** Add bookings of harbour 2, and run the test again
+- **B.** Accept the result, as nothing of harbour 2 came back
+- **C.** Run the same test for the other four harbours too
+- **D.** Test that harbour 1 gets all of its own 40 bookings
+
+**9.** A startup in Porto Alegre keeps the orders of 30 shops in one database. A coding agent adds a new table nearly every week, and the founder reads each diff. Last week the table `refunds` came without any rule that keeps the shops apart. The founder missed it in the diff. The table is repaired now. What protects the next new table best? *Choose one.*
+
+- **A.** A line in `AGENTS.md` that asks for the rule on each new table
+- **B.** A test that fails when any table with a shop ID lacks the rule
+- **C.** A second look by the founder at each diff with a new table
+- **D.** A filter by shop in each query that the agent writes
+
+**10.** Exhibit: a request handler in a live product.
 
 ```
 const shop = request.headers.get("x-shop-id");
-await sql`select set_config('app.shop', ${shop}, true)`;
+await db.transaction(async (tx) => {
+  await tx.query("select set_config('app.shop', $1, true)", [shop]);
+  return tx.query("select * from sales");
+});
 ```
 
 What is wrong with this code? *Choose one.*
 
 - **A.** The setting is local to the transaction, so it should be made global for the whole session to work
-- **B.** The shop comes from a header the caller controls, so a caller can set any shop; it must come from the verified sign-in
-- **C.** Postgres can't store text settings with set_config, so the shop must first be converted to a number before calling set_config
-- **D.** The shop should be set after the query rather than before it, so that the query runs with less overhead
-
-**9.** A founder finishes learning the cloud tools and wants to tidy up the practice resources. What is the main reason to delete everything they made? *Choose one.*
-
-- **A.** Because practice resources slow down the account, so new deploys take longer while the old ones remain
-- **B.** Because the host deletes unused resources after a day, so they will disappear anyway if not deleted
-- **C.** To know how to clean up fully, and to stop paying for or exposing resources nobody uses
-- **D.** Because the academy grades the number of resources in the account, and fewer resources mean a better grade
-
-**10.** A founder argues that a separate database for each customer is safer than shared tables, so the startup should start that way with its three pilot customers. What is the best response? *Choose one.*
-
-- **A.** Shared tables with forced row-level security now; a dedicated database later for customers who need one
-- **B.** A separate database per customer can't be backed up, so shared tables are the only safe choice in practice
-- **C.** Separate databases from day one, because the law requires them for business data held about other companies
-- **D.** Shared tables without row-level security, because filtering in the code is faster and is enough for three customers
+- **B.** The shop comes from a header the caller controls; it must come from the verified sign-in
+- **C.** The query passes the shop as a raw value, so it is open to SQL injection through the header
+- **D.** The shop should be checked against the list of known shops before it is used in the query
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A.** The database itself filters every query by shop, so a forgotten WHERE clause can't leak another shop's rows. (B) a review rule helps, but one missed query still leaks; the database enforcing it doesn't depend on people; (C) separate tables are possible, but they multiply schema work; forced row-level security is the shared-table defence; (D) hiding IDs doesn't stop a query without a filter from returning every shop's rows. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**1. C.** The limit is for a school, on all its beaches together (constraint 1). One object for each school keeps exactly that count. (A) gives every clerk a separate count. (B) is right when a beach has the limit. Here one school's learners would take the places of another. (D) counts each beach by itself, so a school at three beaches could have 60 learners in the water. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
 
-**2. C.** A Durable Object's name decides whose state it is; it must come from the verified sign-in, never from what a caller sends. (A) objects handle many requests; the issue is that the caller picks which object; (B) names can be text; the problem is who controls the name; (D) browsers send whatever the page sends; that is exactly why it can't be trusted. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**2. A.** A school may see only what it has paid for. The database then gives each school its own rows, as it does for the bookings. (B) keeps them apart too, but gives one person nine tables to fill and to change. (C) loses them, because a Worker keeps nothing in memory between requests. (D) is right for public forecasts. Here every school would see forecasts that only others have paid for. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**3. B.** Setting a billing alert first means a runaway cost from a mistake is noticed before it grows. (A) the data can wait; the alert protects against everything that follows; (C) sharing admin access isn't the first safeguard; the cost alert is; (D) deploying first means anything that goes wrong is already costing money unseen. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+**3. C.** The leaflet sends visitors to the trial page until the end of October, and idle parts cost nothing. The date makes sure that they do go later. (A) is the right habit after most trials. Here visitors with the leaflet would find a dead page. (B) would put real schools' bookings behind a page that is open to every visitor. (D) leaves a page that has no schools to show. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will build](#what-you-will-build)
 
-**4. C, D.** The real value stays on the founder's machine; the committed example shows what is needed without the secret. The host's secret store keeps the deployed value out of the repository and out of config. (A) splitting a secret hides it from a scanner, not from anyone who reads the code; (B) configuration files are committed, so the secret would be in the history. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
+**4. A.** The town's contract asks for a database of its own (constraint 2). The others don't, and shared tables keep their price and Marta's work low. (B) means ten databases to change and check, for one person and nine low prices. (C) keeps the schools apart very well, and suits the nine. It breaks the contract with the town. (D) still puts the town's school into a database with other customers. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Why this technology for a startup: Workers, Durable Objects and Neon](#why-this-technology-for-a-startup-workers-durable-objects-and-neon)
 
-**5. A.** A cross-tenant test tries to cross the wall; seeing your own rows proves nothing about whether the wall holds. (B) isolation is tested in development first; production tests add risk; (C) a query can return its own rows for other reasons, such as a WHERE clause; the attempt to cross is the proof; (D) every shop seeing its own rows still never tries to reach another's. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**5. A.** The clerk enters a few emails a week, and no customer is waiting. A few seconds do no harm, and the line explains them. (B) is worth its price when callers wait on the phone. Here Marta would pay all winter for an almost empty page. (C) doesn't work, because the Worker keeps nothing between requests. (D) is paid for day and night, and Marta would have to look after it alone. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Why this technology for a startup: Workers, Durable Objects and Neon](#why-this-technology-for-a-startup-workers-durable-objects-and-neon)
 
-**6. B.** Workers are stateless between requests, so state belongs in a Durable Object or a database. (A) there is no guarantee any copy stays alive; state in memory is lost; (C) deploying to change a number is not state; it is a misuse of deployment; (D) the browser can change a cookie, so it can't hold a trustworthy count. *Domain 4, Building Universal AI Applications (4.4 Durable Workers on Pi Durable and Durable Objects).* Re-read: [Key concepts](#key-concepts)
+**6. C.** A notification tells somebody, but it stops nothing. Tonight nobody reads it, so the test itself has to end. (A) is useful by day, when the founder can act on it. At night it's one more unread email. (B) helps when that person is awake and may stop the test. Here nobody like that is awake. (D) asks the agent to be careful, but nothing in the code holds it to a number. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Why this step matters](#why-this-step-matters)
 
-**7. D.** Without forcing it, the owner bypasses the policies; forced row-level security applies them to everyone. (A) migrations must run on the real tables; the fix is to force the policies; (B) an index changes speed, not who can read which rows; (C) the issue is what the owner can see when connected, not how hard it is to connect. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**7. B, C.** On a laptop, the Worker reads its secrets from a file that Git ignores, so a copied repo never has it. The example file shows which names are needed. (A) is quick, but the chat then keeps a secret, and the partner may work on real data. (D) helps when the live Worker has no value. It runs well, and a laptop doesn't read its secrets. *Domain 1, The AI-Native Founder's Toolkit (1.1 Working with an AI Teammate Under Human Control).* Re-read: [Key concepts](#key-concepts)
 
-**8. B.** Setting the tenant per transaction is right, but its value must come from the verified identity, not a header. (A) per-transaction is correct; it stops one request's shop leaking into the next; (C) set_config stores text; the problem is where the value comes from; (D) the tenant must be set before the query, or the query runs unfiltered. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**8. A.** The list would be empty with no wall at all, because harbour 2 has no rows. A test proves something only if it can fail. (B) is right when harbour 2 has bookings that could come back. Here there were none. (C) repeats a test that can't fail, because those harbours have no bookings either. (D) shows that the page works, but not that one harbour is kept away from another. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [What you will learn](#what-you-will-learn)
 
-**9. C.** Deleting what you made proves you can clean up, and stops idle resources costing money or leaking data. (A) unused resources don't slow new deploys; cost and exposure are the reasons; (B) hosts don't reliably delete your resources; idle ones keep costing and keep data; (D) grading isn't about resource counts; knowing how to clean up is the skill. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**9. B.** The test looks at every table, also the one that nobody has thought of yet, and it doesn't get tired. (A) helps the agent to remember, but nothing happens when it forgets. (C) is the control that has just failed, and new tables come nearly every week. (D) is a good second wall, but one forgotten filter opens the table again. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
-**10. A.** Shared tables with forced RLS isolate tenants well and cheaply; a dedicated database is an option for a later enterprise tier. (B) separate databases can be backed up; their cost is running many of them; (C) no general law requires a database per customer; it is a design choice; (D) isolation matters from the first pilot; speed isn't the deciding reason. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
+**10. B.** Setting the tenant per transaction is right, but its value must come from the verified identity, not a header. (A) per-transaction is correct; it stops one request's shop leaking into the next; (C) the query sends the value as a parameter, so injection isn't the flaw; who chose the value is; (D) a check that the shop exists still lets a caller pick any real shop; it must come from the verified sign-in. *Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -235,11 +262,11 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `venture/`, with your notes in `step-05-the-cloud-in-an-afternoon/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] A billing notification was set before the first deploy, and `NOTES.md` says so
-- [ ] The connection string is only in a git-ignored `.dev.vars` and in Wrangler secrets
+- [ ] The connection string is only in a git-ignored `.dev.vars` and in Worker secrets
 - [ ] Tenant isolation: a query as one company can't see the other company's rows, even when it asks for them, and a query with no company set sees nothing; tests prove both
 - [ ] `cloud.png` shows the deployed `/rows` route, and `CLEANUP.md` records each resource deleted
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** any decision this step asked of you is in `venture/docs/decision-log.md`, with the options you weighed and who decided it, and the main one is yours
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-05-done` and pushed

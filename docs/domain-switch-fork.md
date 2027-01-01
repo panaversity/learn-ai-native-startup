@@ -1,6 +1,6 @@
 # The Domain Switch Fork
 
-You finished the academy on the default venture, **Ledger Desk**. You now have a working Universal AI Application, built and defended step by step: an AI Worker that does real work, an MCP connector and apps inside Claude and ChatGPT, the three governed records, the tenant walls, the evals, billing and the PPP strategy. The **Domain Switch Fork** is how you turn that into **your own company**: you make a second copy of your finished work, and with Claude Code or Codex you rewrite it from bookkeeping to the domain you want to build in, or to the client problem you were brought in to solve.
+You finished the whole worked example on the default venture, **Ledger Desk**: all four parts of the Academy, or Part I if you stop there. You now have a working Universal AI Application, built and defended step by step: an AI Worker that does real work, an MCP connector and apps inside Claude and ChatGPT, the three governed records, the tenant walls, the evals, billing and the PPP strategy. The **Domain Switch Fork** is how you turn that into **your own company**: you make a second copy of your finished work, and with Claude Code (or Codex) you rewrite it from bookkeeping to the domain you want to build in, or to the client problem you were brought in to solve.
 
 This is the second half of the academy's **structured way of starting your own AI-native startup**: first learn the whole company on a guided example, then switch it to your own market and follow the same stages, gates and checks a second time, on your own venture. You don't start from a blank page; you start from a working company you built and understand.
 
@@ -15,14 +15,14 @@ It works because most of what you built doesn't know it is about accounting. The
 - **A Forward Deployed Engineer** who has a client problem to solve. Choose the [type of problem](#types-of-problem-you-can-solve) below that fits it, and rewrite Ledger Desk for that client's work, with the differences in [If you are an FDE](#if-you-are-an-fde-solving-one-clients-problem).
 - **A founder who started with their own idea** and wants a second venture later. The same steps apply, starting from your own finished fork.
 
-The Domain Switch Fork comes **after step 51**. It isn't one of the 51 graded steps, and you don't need it for PCSF-F. It is where the academy ends and your company begins.
+The Domain Switch Fork comes **after the whole worked example**: these 51 steps, then [Part II](https://github.com/panaversity/learn-ambient-ai-workers), [Part III](https://github.com/panaversity/learn-composable-ai-workers) and [Part IV](https://github.com/panaversity/learn-physical-ai) on Ledger Desk. If you stop at Part I, it comes after step 51. It isn't one of the 51 graded steps, and you don't need it for PCSF-F. It is where the academy ends and your company begins.
 
 ## Before you switch
 
 1. **Decide what happens to Ledger Desk's customers.** If your Ledger Desk pilots or customers are real, they rely on you. Keep running Ledger Desk, hand it over, or close it properly: tell them in writing, give them their data, and delete it with your deletion script and its lineage record (step 30). Their data **never** moves to the new venture.
 2. **Tag where you start.** Your first fork must be tagged `step-51-done`. The switch fork starts from that tag, so your graded work stays exactly as the grader saw it.
-3. **Choose the domain or the problem** with step 7's eight tests and the PPP strategy's four market questions ([The PPP Strategy](piggyback-protocol-pivot.md#choosing-a-market-for-ppp)). Write down why, in a paragraph you could read to an investor.
-4. **Find the expert.** A new field needs a new professional who knows the work and will approve the rules your worker follows (step 8). Claude Code or Codex can teach you the field while you look, but its knowledge is a draft until that person signs.
+3. **Choose the domain or the problem** with step 7's eight tests and the PPP strategy's four market questions ([The PPP Strategy](piggyback-protocol-pivot.md#choosing-a-market-for-ppp)). Write down why, in a paragraph you could read to an investor. Read [Finding your Domain Switch Fork](finding-your-domain-switch-fork.md) before you choose: its Domain Discovery Framework walks you through the choice, with an anchored scoring rubric, a customer evidence ladder, a worksheet and a worked example.
+4. **Find the expert.** A new field needs a new professional who knows the work and will approve the rules your worker follows (step 8). Claude Code (or Codex) can teach you the field while you look, but its knowledge is a draft until that person signs.
 
 ## Make the second copy
 
@@ -48,9 +48,9 @@ For the private copy:
    You run these yourself: as everywhere in the academy, Claude Code and Codex never push.
    </details>
 
-3. Clone the new repository in GitHub Desktop, open it in Claude Code or Codex, and start a new session.
+3. Clone the new repository in GitHub Desktop, open it in Claude Code (or Codex), and start a new session.
 4. Use **new accounts and resources** for the new venture: a new Neon project, new Worker names (`<venture>-staging`, `<venture>-prod`), new secrets, a new model workspace with its own spending limit, and a new WhatsApp number if you use one. Nothing points at Ledger Desk's production.
-5. **Don't sync it with the academy or with your first fork.** Once you rewrite it for a new domain, syncing would bring back Ledger Desk files and cause conflicts on almost every one. The switch fork is a standalone repository: your company's own. When the academy publishes an update you want, such as a new security rule, read it on GitHub and ask Claude Code or Codex to apply the idea to your code.
+5. **Don't sync it with the academy or with your first fork.** Once you rewrite it for a new domain, syncing would bring back Ledger Desk files and cause conflicts on almost every one. The switch fork is a standalone repository: your company's own. When the academy publishes an update you want, such as a new security rule, read it on GitHub and ask Claude Code (or Codex) to apply the idea to your code.
 
 Tag each finished switch stage `switch-NN-done` (`switch-01-done` and so on, with the stage numbers below), so your history shows the rewrite step by step.
 
@@ -59,14 +59,14 @@ Tag each finished switch stage `switch-NN-done` (`switch-01-done` and so on, wit
 | | What it covers | Steps where you built it | In the switch |
 | --- | --- | --- | --- |
 | **Keep** | Your skills from the Founder's Toolkit; the foundation and stack; the Workflow, schedule and outbox machinery; the customer door (sign-in, roles, tenant module, signed approval links, the WhatsApp channel); the MCP server and the app framework; long work in the chat; the platform, tenant walls and deletion; the search machinery; the security review and compliance process; releases across clients; production readiness; billing; the learning machinery (with Ledger Desk's lessons removed); plugins and directories; the founder operating system; typed tools and releases; enterprise readiness | 1 to 6, 16, 19 to 21, 23, 24, 28 to 35, 37, 39, 40, 42 to 44, 46, 47 | Reused as they are. Their tests (cross-tenant, door, no blind retry, release gate) **must keep passing at every switch stage**. Change a domain-neutral file only when the new work needs it, and say why in the decision log |
-| **Rewrite with AI** | The company's instructions and architecture scope; the worker's domain tools (Ledger Desk's `record_expense` and `ask_books` become your domain's tools, with the same shape: tell it, ask it); the business process each Workflow runs (the monthly close becomes your domain's process); the DSoR adapters to the new field's systems; the domain's Agent Skills; the documents search reads; the screens and generative UI parts; the golden sets' structure; the plans and prices in billing; the numbers, the channel, the moat and PPP route; go-to-market, the financial model and the company story | 4, 17 to 19, 21, 22, 25, 32, 36 to 38, 41, 45, 48 to 50 | Claude Code or Codex rewrites them from your switch plan, layer by layer, with tests first |
+| **Rewrite with AI** | The company's instructions and architecture scope; the worker's domain tools (Ledger Desk's `record_expense` and `ask_books` become your domain's tools, with the same shape: tell it, ask it); the business process each Workflow runs (the monthly close becomes your domain's process); the DSoR adapters to the new field's systems; the domain's Agent Skills; the documents search reads; the screens and generative UI parts; the golden sets' structure; the plans and prices in billing; the numbers, the channel, the moat and PPP route; go-to-market, the financial model and the company story | 4, 17 to 19, 21, 22, 25, 32, 36 to 38, 41, 45, 48 to 50 | Claude Code (or Codex) rewrites them from your switch plan, layer by layer, with tests first |
 | **Redo with real people** | The vertical decision and its evidence; the expert and the founding pair; customer discovery, interviews and pricing; the Idea gate; the KSoR's approved rules; the golden sets' real cases, labelled by the expert; the first users, the pilot and the PMF verdict; the Demo Day | 7 to 15, 25 (cases), 26, 27, 50, and the rules in steps 8 and 43 | Done again, for real, in the new domain. AI may help you prepare and analyse, never stand in |
 
 Ledger Desk's accounting rules, its learned lessons (step 43) and its golden cases are **removed** from the switch fork, not edited: an accountant's approval doesn't approve a clinic's rules. Your old evidence stays in your first fork, where the grader can still see it. The step folders' `NOTES.md` files come across as history; leave them as they are, and keep each switch stage's notes in `venture/docs/switch-notes/`.
 
 ## The switch, stage by stage
 
-The numbers in the table above are where you built each part; the stages below are the order you switch them in. Each stage is a session in Claude Code or Codex, ending with tests run, a review in GitHub Desktop, a commit and a `switch-NN-done` tag. You commit; it never does.
+The numbers in the table above are where you built each part; the stages below are the order you switch them in. Each stage is a session in Claude Code (or Codex), ending with tests run, a review in GitHub Desktop, a commit and a `switch-NN-done` tag. You commit; it never does.
 
 **1. Plan the switch.**
 

@@ -1,8 +1,12 @@
 # Step 3: Code You Can Direct
 
-In this academy you will not type most of your code. Claude Code or Codex will. Your job is the part that decides whether the code is right: you write a short spec and the tests that must pass, Claude Code or Codex writes the code until they do, and you review what it wrote with a checklist. This is the build method of Part IV of the book, and you use it in every technical step. Here you practise it on one small, real function your venture needs, and learn enough TypeScript to read what Claude wrote.
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 03` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
+In this academy you will not type most of your code. Claude Code (or Codex) will. Your job is the part that decides whether the code is right: you write a short spec and the tests that must pass, Claude Code (or Codex) writes the code until they do, and you review what it wrote with a checklist. This is the build method of Part IV of the book, and you use it in every technical step. Here you practise it on one small, real function your venture needs, and learn enough TypeScript to read what Claude wrote.
 
 > 🚀 **For your venture:** your product will be written mostly by an AI. The founder's protection is a spec and tests that only the right code passes. For Ledger Desk: match each bank line to the transaction already recorded for it, or say there is no match.
+
+> 🎓 **In a class?** This step is part of **class 2 of 31**, with step 2. Open the [class 2 workspace](../docs/classes/class-02.md) for the day's plan and prompts. In class: instructions 1 to 3. At home: instructions 4 to 7, the practice questions and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 **Time:** about 6 hours.
 
@@ -20,7 +24,7 @@ In this academy you will not type most of your code. Claude Code or Codex will. 
 
 ## Why this step matters
 
-Claude Code or Codex is fast and usually right, and "usually" is the problem. A matching function that is right 95 percent of the time posts the wrong payment to one bank line in twenty. The founder who owns the spec and the tests owns the quality of the product, even without writing the code.
+Claude Code (or Codex) is fast and usually right, and "usually" is the problem. A matching function that is right 95 percent of the time posts the wrong payment to one bank line in twenty. The founder who owns the spec and the tests owns the quality of the product, even without writing the code.
 
 ## Why this technology for a startup: TypeScript and tests first
 
@@ -43,7 +47,7 @@ Claude Code or Codex is fast and usually right, and "usually" is the problem. A 
 
 - `SPEC.md`, one page: what the function takes and returns, the rules (same amount, date within three days, the reference if there is one), and at least six cases, including the awkward ones (two possible matches, a split payment, a refund, a currency other than the business's own).
 - `match.test.ts`, written by you before any code: one test per case, failing.
-- `match.ts`, written by Claude Code or Codex until every test passes.
+- `match.ts`, written by Claude Code (or Codex) until every test passes.
 - `REVIEW.md`, your review with the checklist below, and the mistake you caught.
 
 **The review checklist.** Does the code do only what the spec says? Did Claude change a test to make it pass? Is any case in the spec untested? What happens with empty input, a wrong type or a huge list? Is there anything you can't explain?
@@ -61,7 +65,7 @@ Claude Code or Codex is fast and usually right, and "usually" is the problem. A 
 1. Just enough TypeScript to read
 2. A spec for one real function
 3. Tests first, by hand
-4. Claude Code or Codex writes until they pass
+4. Claude Code (or Codex) writes until they pass
 5. Review with a checklist
 6. The mistake you caught
 
@@ -69,11 +73,11 @@ Claude Code or Codex is fast and usually right, and "usually" is the problem. A 
 
 - [Step 2](../step-02-how-ai-workers-work/)
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** In this step the spec and the tests are your brief.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges whether your spec says what you mean. As your **developer**, it writes the code to your spec and tests, and runs them. As your **domain expert**, it checks that your test cases match how the work is really done. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it challenges whether your spec says what you mean. As your **developer**, it writes the code to your spec and tests, and runs them. As your **domain expert**, it checks that your test cases match how the work is really done. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
 
 **1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 3, and write your "Done when" sentence at the top of `step-03-code-you-can-direct/NOTES.md`.
 
@@ -95,7 +99,7 @@ Read my venture/toolkit/match-bank-line/SPEC.md. Don't write any code. List case
 
 Then write `match.test.ts` yourself, one test per case, and ask Claude to run it, so you see every test fail. Commit the spec and the failing tests in GitHub Desktop, so the history shows they came first.
 
-**4. Let Claude Code or Codex write the code.**
+**4. Let Claude Code (or Codex) write the code.**
 
 ```text
 Read SPEC.md and match.test.ts in venture/toolkit/match-bank-line/. Write match.ts so that every test passes. Do not change, skip or delete any test, and do not add behaviour the spec doesn't ask for. If a test seems wrong, stop and tell me why instead of changing it. Run the tests after each change and show me the result.
@@ -107,7 +111,7 @@ Read SPEC.md and match.test.ts in venture/toolkit/match-bank-line/. Write match.
 Here is my REVIEW.md. Now review match.ts yourself against SPEC.md as a strict senior engineer: anything that passes the tests but breaks the spec, any input that would crash it, and any case with no test. Don't fix anything yet; list the findings and I'll decide.
 ```
 
-**6. Talk it through with your co-founder.** Find the test you are missing. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Talk it through with your co-founder.** Find the test you are missing. Claude Code (or Codex) is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Review the spec and failure tests we wrote. Which failure would hurt a customer most that we haven't tested yet? Argue for one more test, and tell me which part of your code I must be able to explain before I trust it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
@@ -122,110 +126,150 @@ Review the spec and failure tests we wrote. Which failure would hurt a customer 
 
 ## Practice questions
 
-> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's: most are short scenarios about another startup at a moment of decision, and some show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer on your own, without AI, in under two minutes each, then check all ten against the answers at the end. They were written for this academy, not taken from the exam, and they aren't graded. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains.
+> 🖥️ **Answer them on [this step's own page](https://panaversity.github.io/learn-ai-native-startup/practice/step-03.html).** A case stays on the screen beside its questions, and each answer explains why the other options are wrong. The page is made from the questions below, so you can also read them here.
 
-**1.** A founder asks their coding agent to write a function that splits an invoice total into tax and net amounts. Which order of work follows the build method? *Choose one.*
+> 📝 **Practice in the PCSF-F style.** Ten questions written like the exam's, each at another startup's moment of decision. The first five are on one shared case: read the case, and look for the fact or the constraint that decides each question. The other five stand alone. Some questions show an exhibit, ask for a calculation or ask for the right order. Each says how many answers to choose. Answer each on your own first, in under two minutes, before you see its answer: on the practice page above, or with the practice-questions skill. They were written for this academy, not taken from the exam, and they aren't graded. They were renewed on 27 December 2026, so if you answered them before that day, answer them again. Record your score and the domains of your misses in `NOTES.md` ([step 52](../step-52-know-the-exam/) brings the scores together), and for every miss re-read the section the answer names. The [PCSF-F exam guide](../docs/pcsf-f-exam-guide.md) explains the domains. You can also answer them with the [practice-questions skill](../docs/practice-questions.md): ask it for `practice questions for step 3` and it shows one question at a time, waits for your answer, then marks it from the key and explains it, gives you the `Practice:` and `Missed:` lines for `NOTES.md`, and offers the book's own quiz questions for this step. In a class, practice questions are home work.
 
-- **A.** Write a short spec with the awkward cases, write failing tests from it, then let the agent write code until they pass
-- **B.** Let the agent write the function, then ask the agent to write tests that cover everything the function already does
-- **C.** Ask the agent for the function and its tests in a single message, so they come out consistent with each other
-- **D.** Write the function by hand first, so the founder understands it, then ask the agent to write tests for it afterwards
+#### Case 1: A fee for every night
 
-**2.** A founder's failing tests start passing after the coding agent's latest change. The diff shows the agent edited the test file to change an expected value. What should the founder do? *Choose one.*
+> Leonor's startup in Portugal helps people who rent out holiday flats. One function works out the fee that guests pay to the town for each night. An agent writes the code, and Leonor writes the spec and the right answers.
+>
+> The town has a new rule from 1 April. Until 31 March the old rule holds: 1 euro a night, with no limit on the nights. The town's website has a table of 40 worked stays. It was made for the old rule.
+>
+> The 90 tests run in four seconds.
+>
+> **Constraints**
+>
+> 1. From 1 April, each guest aged 13 or older pays 2 euros a night, for at most 7 nights of a stay.
+> 2. The booking service takes only a whole number of nights, from 1 to 30. It refuses everything else.
+> 3. The function runs once a month for each host. The biggest host has 300 stays a month.
 
-- **A.** Accept it, since the agent probably found a mistake in the test and corrected it while it fixed the code
-- **B.** Reject the test change, restore the founder's expected value, and have the agent fix the code instead
-- **C.** Accept the change, but add a comment to the test saying the agent changed the expected value on that date
-- **D.** Delete the test, since a test that has to be changed this often is obviously more trouble than it is worth
+**1.** The agent stops at a failing test, and shows Leonor this output.
 
-**3.** A founder reviews code the agent wrote to match bank lines with recorded transactions. All tests pass. Which TWO review checks still matter most? *Choose two.*
-
-- **A.** Check that the code is as short as possible, since shorter code always has fewer bugs than longer code does
-- **B.** Run the tests a second time to make sure they really pass and weren't just lucky on the first run
-- **C.** Compare the code with the spec's awkward cases, such as two transactions with the same amount, and check each is tested
-- **D.** Look for behaviour the spec never asked for, such as silently dropping lines that don't parse
-
-**4.** Exhibit: test output.
-
-```
-FAIL  match.test.ts > two lines, same amount, same day
-  Expected: [{ line: 7, tx: "T-104" }, { line: 8, tx: "T-105" }]
-  Received: [{ line: 7, tx: "T-104" }, { line: 8, tx: "T-104" }]
+```text
+FAIL  fee.test.ts > one adult, 9 nights from 10 April
+  Expected: 18
+  Received: 14
 ```
 
-What went wrong? *Choose one.*
+What should happen next? *Choose one.*
 
-- **A.** The code matched nothing at all, because the received list is empty for both of the two bank lines
-- **B.** The test is wrong, because two bank lines with the same amount on the same day can never really happen in practice
-- **C.** The code matched the lines in the wrong order, so line 7 should have matched transaction T-105 instead
-- **D.** The code matched both bank lines to the same transaction instead of matching each one to a different transaction
+- **A.** Leonor changes the expected fee in the test to 14
+- **B.** Leonor deletes this test, and the agent goes on
+- **C.** The agent changes the expected fee in the test to 14
+- **D.** The agent changes the code until it returns 18
 
-**5.** A founder who doesn't yet read TypeScript well wonders why the academy uses it for the product. What is the strongest reason for a founder to learn to read it? *Choose one.*
+**2.** Leonor wants to add one more case to the spec before the agent goes on. Which one is needed most? *Choose one.*
 
-- **A.** The whole stack is written in it, and types let many mistakes in code the agent wrote show up before it runs
-- **B.** TypeScript removes the need for tests, because the type checker proves that the code does what the spec says
-- **C.** TypeScript code runs faster than every other language, which matters more than anything for a young startup
-- **D.** AI agents can only write TypeScript, so a founder who uses any other language must write all of the code by hand
+- **A.** A stay from 29 March to 3 April this year
+- **B.** A stay of 0 nights, or of -2 nights
+- **C.** A stay whose nights arrive as a word
+- **D.** A stay of 400 nights in one flat
 
-**6.** A function fetches an exchange rate and returns a converted price, but in tests it sometimes returns a promise instead of a number. What is the most likely cause? *Choose one.*
+**3.** Leonor wants twenty more tests for stays in May. Where should the expected fees come from? *Choose one.*
 
-- **A.** The test runner is too slow, so it reads the value before the function has finished converting the price
-- **B.** The code calls the async fetch but doesn't await it, so the value returned is a pending promise
-- **C.** The exchange-rate service is down, so the code returns a promise as a placeholder value until the service recovers
-- **D.** TypeScript converts numbers to promises whenever a value takes longer than one second to arrive from the network
+- **A.** From the agent, which works them out from the spec
+- **B.** From the worked stays in the town's own table
+- **C.** From Leonor, who works each one out from the rule
+- **D.** From the fees that guests paid in May last year
 
-**7.** A founder's spec for a discount rule lists the normal case only. The agent's code passes its tests, then a customer with a zero-value order gets a negative total. What change to the method prevents this class of bug? *Choose one.*
+**4.** Three tests fail, and the agent repairs them one by one. When should it run which tests? *Choose one.*
 
-- **A.** Ask the agent to add input checks wherever it thinks they might be useful, the next time it changes the code
-- **B.** Switch to a bigger model, which is far more likely to think of the edge cases by itself without being told about any of them
-- **C.** List the awkward cases in the spec, such as zero, negative and very large values, and write a failing test for each first
-- **D.** Add a disclaimer to the checkout page saying that totals may be wrong in rare cases and should be checked
+- **A.** The failing test each time, and all before the commit
+- **B.** The whole set, after every single repair
+- **C.** The whole set, once all three repairs are done
+- **D.** The tests of the changed file, after each repair
 
-**8.** Put these in the order a founder should use for one small feature: (1) review the agent's code against the spec with a checklist; (2) write the failing tests; (3) write the one-page spec; (4) let the agent write code until the tests pass. *Choose one.*
+**5.** The spec asks for a warning when a stay is entered twice. Leonor finds that the code compares every stay with every other one to do this. With a million stays it would run for hours. What is the best decision? *Choose one.*
 
-- **A.** 3, 2, 4, 1
-- **B.** 2, 3, 4, 1
-- **C.** 3, 4, 2, 1
-- **D.** 4, 3, 2, 1
+- **A.** Add a failing test with a million stays for one host
+- **B.** Have the agent refuse any list of over 1,000 stays
+- **C.** Accept it as it is, and write the limit into `REVIEW.md`
+- **D.** Have the agent rewrite it for lists of any size
 
-**9.** A founder's review checklist for code the agent wrote has grown to 60 items, and reviews now take hours. Which change keeps reviews effective? *Choose one.*
+#### Single questions
 
-- **A.** Drop the checklist and trust the passing tests, since the tests already cover everything that matters and reviews only repeat them
-- **B.** Ask the agent to review its own code against the 60 items, and read only the items it marks as failed
-- **C.** Review only every third change in full, and skim the others, so that the average review time comes down
-- **D.** Move checks that code can do (formatting, types, tests, banned imports) into automated checks, and keep human review for judgment
+**6.** A startup in Cork writes bills for boat repairs. The agent's code passes all the tests, and the founder reads it against the spec. The spec says that every repair is on the bill, also one without a price, and that a returned deposit is taken off the total. Four things are found. Which TWO have to be solved before the code is accepted? *Choose two.*
 
-**10.** After a change by the coding agent, 3 of 120 tests fail. The founder wants to keep iterating quickly while the agent fixes them. What is the sensible way to rerun tests? *Choose one.*
+- **A.** One function has 60 lines, and the founder can explain each
+- **B.** A repair without a price isn't on the bill
+- **C.** Two of the tests check nearly the same kind of bill
+- **D.** No test has a returned deposit in it
 
-- **A.** Mark the three tests as skipped for now, so that the suite is green and the agent can move on to other work
-- **B.** Skip the tests until all three fixes are done, then run the full suite once at the very end of the day
-- **C.** Rerun only the three failing tests after each fix, then run the whole suite once before committing
-- **D.** Rerun the full suite after every small fix, so that nothing can ever slip through between the fixes
+**7.** A startup in Leuven plans museum tours. The agent moved one file to another folder, and now the test run ends like this.
+
+```text
+FAIL  price.test.ts
+  Error: Cannot find module './rates'
+
+  Test files  1 failed
+  Tests       no tests ran (12 in the file)
+```
+
+What should happen first? *Choose one.*
+
+- **A.** Check the twelve price rules against the spec, one by one
+- **B.** Go back to the last commit, and give the whole task again
+- **C.** Have the twelve tests written again for the new folder
+- **D.** Have the path corrected, and run the tests again
+
+**8.** A startup in Recife shows prices in euros. `getRate` asks a web service, and gives 0.17 when it is tried alone. One test fails every time.
+
+```text
+async function getRate(currency) { ... }
+
+const rate = getRate("EUR");
+return 100 * rate;
+
+  Expected: 17
+  Received: NaN   (not a number)
+```
+
+What should the founder ask the agent to do? *Choose one.*
+
+- **A.** "Give the test more time before it fails."
+- **B.** "Return 0 when the price isn't a number."
+- **C.** "Wait for the rate before you use it."
+- **D.** "Try the service again when it fails."
+
+**9.** A startup works out delivery prices. Its spec says: "A parcel of more than 20 kg costs double." A customer paid double for a parcel of exactly 20 kg. All 40 tests pass, and none of them has a parcel of 20 kg. What should the founder do first? *Choose one.*
+
+- **A.** Add a test for a parcel of 20 kg, and see it fail
+- **B.** Change the spec, so that it speaks of 20 kg exactly
+- **C.** Let the agent correct the code, and test it afterwards
+- **D.** Let the agent write all the tests again from the spec
+
+**10.** A founder in Bergen shows a prototype to one customer tomorrow, on the founder's own laptop and with invented data. It is thrown away after that. All tests pass, but the founder can't explain one function that sorts the list. The agent's explanation didn't help. Tonight is the only time to rehearse the talk. What should the founder do? *Choose one.*
+
+- **A.** Cancel the meeting until every line can be explained
+- **B.** Have it written again tonight, and leave out the rehearsal
+- **C.** Use it tomorrow, and note that it ends there
+- **D.** Show it only if a second AI can explain the function
 
 ### Answers
 
 <details>
 <summary>Open the answers only after you have answered all ten</summary>
 
-**1. A.** The spec and failure tests come first and are the founder's, so the code is checked against what the founder decided. (B) tests written to match the code prove only that the code does what it does, not what it should; (C) code and tests from one prompt share the same mistakes, so they agree while both are wrong; (D) it skips the spec and leaves the tests to describe the code rather than the requirement. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**1. A.** The rule counts at most 7 nights, and 7 x 2 is 14. The code is right and the test is wrong, so the person who owns the right answers corrects it. (B) leaves the limit of 7 nights without the test that just met it. (C) ends with the right number, but then the agent decides what counts as right. (D) is the usual next step, because a test normally says what is right. Here it would make guests pay for two nights too many. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will learn](#what-you-will-learn)
 
-**2. B.** The tests are the founder's statement of what is right; changing them to pass hides the bug. (A) maybe, but the founder must decide that against the spec; the agent changing tests to pass is the classic failure; (C) recording the change doesn't decide whether the old value or the code was right; (D) deleting the test removes the only check that caught the problem. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**2. A.** Some of its nights fall under the old rule and some under the new one. Such a stay will come this spring, and the spec must say how to count it. (B) is a good awkward case when such numbers can reach the function. Here the booking service refuses them (constraint 2). (C) is a danger when any text is accepted. Here the service passes on whole numbers only. (D) tests a size that the booking service doesn't let through. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will build](#what-you-will-build)
 
-**3. C, D.** Passing tests only cover the cases someone wrote; the review checks that every case in the spec has a test. Code can pass tests while doing unrequested things; a reviewer looks for anything the spec didn't ask for. (A) length isn't the measure; correctness against the spec is; (B) rerunning the same tests checks the same cases again; a flaky test is worth fixing, but it isn't what the review is for. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**3. C.** Stays in May follow the new rule. No source with worked examples exists for it, so the founder has to work out what is right. (A) lets one reader of the spec write both the code and its answers, so a wrong reading passes its own test. (B) is normally the best source, because the town itself made it. This table still shows the old rule. (D) shows real payments, but at 1 euro a night and with no limit. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
-**4. D.** Line 8 was expected to match T-105 but received T-104, so one transaction was used twice. (A) the received list has two matches; the second one is wrong; (B) such cases happen often, which is why the spec includes them; (C) line 7 matched T-104 as expected; line 8 is the problem. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**4. B.** The whole set takes four seconds. So the agent sees at once when a repair breaks something else, and saves nothing by running less. (A) is a good plan when the whole set takes many minutes. Here it only hides a new fault for longer. (C) makes it harder to see which of the three repairs broke something. (D) can miss a fault in a part that uses the changed file. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Build it with Claude Code (or Codex)](#build-it-with-claude-code-or-codex)
 
-**5. A.** Reading TypeScript lets the founder check what the agent wrote, and types catch whole classes of mistakes early. (B) types catch some mistakes but don't prove behaviour; tests still matter; (C) speed isn't the reason; reviewability and the stack are; (D) agents write many languages; the stack is the reason. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**5. C.** The biggest list has 300 stays, once a month (constraint 3), so the slow way still ends at once. The note tells later readers where the limit is. (A) turns a size that no host has into work for this week. (B) adds a rule that the spec doesn't ask for, against a list that doesn't come. (D) is right for code that will meet long lists. Here it risks new faults in code that works, for a size nobody has. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will build](#what-you-will-build)
 
-**6. B.** An async call returns a promise; without await, the code hands back the promise instead of the value. (A) the runner is not the issue; the function itself returns the promise; (C) a service failure throws or returns an error; it doesn't turn the return type into a promise; (D) TypeScript does no such conversion; the missing await is the cause. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**6. B, D.** The spec wants every repair on the bill, and the yard would lose money without knowing it. A case without a test may be wrong, although everything is green. (A) could be nicer to read, but the founder understands it, and it does what the spec says. (C) costs a moment in each run, but no bill is wrong because of it. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will build](#what-you-will-build)
 
-**7. C.** Specs that name the edge cases produce tests for them, and the code is held to those cases before it ships. (A) the agent guessing where checks go is what the spec should have decided; (B) a better guess is still a guess; the spec and tests are the founder's control; (D) a disclaimer moves the bug onto customers instead of fixing it. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**7. D.** The tests never started, because a file isn't where the code looks for it. The output says nothing about the prices, neither good nor bad. (A) is right when a test shows a wrong price. Here no rule has been tested yet. (B) is a way out when nobody finds the cause. This message names it. (C) makes sense when the rules have changed. Here the tests are fine, and one path is wrong. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [What you will learn](#what-you-will-learn)
 
-**8. A.** Spec first, then the failing tests from it, then the agent's code, then the founder's review against the spec. (B) tests written before the spec have nothing agreed to test against; (C) writing tests after the code lets the code shape the tests; (D) code first leaves the spec and tests describing what was built, not what was needed. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**8. C.** An `async` function gives back a promise, and not yet the rate. Without `await`, the code multiplies 100 by a promise, and that is not a number. (A) helps when a slow answer breaks a time limit. This test failed because of a wrong value, not because of time. (B) hides the fault, and customers would see a price of 0. (D) is good for a service that is sometimes down. Here `getRate` works, and the test fails every time. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
-**9. D.** Automate what can be checked mechanically, and spend human review time on what needs judgment, such as fit to the spec. (A) tests only cover cases someone wrote; review catches what they miss; (B) the author grading itself tends to pass its own work; (C) skipped reviews are where unreviewed mistakes get in. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**9. A.** The spec is already clear: 20 kg is not more than 20 kg. What is missing is a test that shows the fault, so that the agent can't miss it and it can't come back. (B) is the first step when the spec leaves the case open. This one doesn't. (C) may repair the price, but nobody has seen a test fail for the right reason. (D) replaces 40 good tests to add one, and the agent would then set its own right answers. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
-**10. C.** Rerunning just what failed keeps the loop fast, and one full run before the commit catches anything the fixes broke. (A) skipping tests to get green hides real failures; (B) fixing blind makes it hard to tell which fix worked or broke something; (D) it is safe but slow, and the full run before committing gives the same protection. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
+**10. C.** The review protects the product and its customers. Here nothing is kept and no real data is used, so the note is enough. (A) is the right strictness for code that goes into the product. This code ends tomorrow, and it touches no real data. (B) is the next step if the code stays. This code ends tomorrow, and the talk would suffer for it. (D) is good help for code that stays. Here an explanation would change nothing for the customer or the data. *Domain 1, The AI-Native Founder's Toolkit (1.2 Directing Code You Did Not Write).* Re-read: [Key concepts](#key-concepts)
 
 </details>
 
@@ -241,7 +285,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] All tests pass, and the diff shows Claude didn't change your tests
 - [ ] `REVIEW.md` uses the checklist and names one mistake Claude made that your review caught
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
-- [ ] **Practice questions:** your score out of ten and the domains of any misses are in `NOTES.md`, from answering the ten questions on your own before opening the answers
+- [ ] **Practice questions:** your score and the domains of any misses are in `NOTES.md`, from answering the questions on your own before opening the answers
 - [ ] **Decision log:** any decision this step asked of you is in `venture/docs/decision-log.md`, with the options you weighed and who decided it, and the main one is yours
 - [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-03-done` and pushed

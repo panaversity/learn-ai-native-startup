@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t d" xmlns:c2pa="http://c2pa.org/manifest">
-  <title id="t">The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn</title>
+  <title id="t">The AI-Native Founders Academy: Build a Universal AI Application, Become an FDE or a One-Person Unicorn</title>
   <desc id="d">Take one startup through four stages, Idea, MVP, Launch and Scale, passing a gate with real evidence at steps 15, 27, 42 and 51, after a six-step Founder's Toolkit. Build a Universal AI Application: one product with two faces, a standalone AI Worker and MCP Apps in Claude and ChatGPT, on a core you own, built on three records you own: KSoR knows, SSoR tracks and DSoR acts. A structured venture-building academy for the AI Worker economy. Prepares for PCSF-F.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="0.55" stop-color="#121a36"/><stop offset="1" stop-color="#1a1640"/></linearGradient>
@@ -26,7 +26,7 @@
     <text x="64" y="514" fill="#9aa5d1" font-size="17">Durable AI Workers · Agent Skills · Claude Code or Codex</text>
     <text x="64" y="540" fill="#9aa5d1" font-size="17">Customer discovery · Pricing · Multi-tenant SaaS · Generative UI</text>
     <text x="64" y="566" fill="#9aa5d1" font-size="17">Go-to-market · Unit economics · Financial model · Demo Day</text>
-    <text x="64" y="600" fill="#6f7aa8" font-size="15">Become a one-person unicorn · Built on The Founder's Playbook</text>
+    <text x="64" y="600" fill="#6f7aa8" font-size="15">Become an FDE or a one-person unicorn · Built on The Founder's Playbook</text>
     <g font-size="14" font-weight="700" text-anchor="middle">
       <rect x="680" y="44" width="536" height="40" rx="20" fill="#141c3c" stroke="#33407a"/>
       <text x="948" y="69" fill="#e3e8ff">The Founder's Toolkit · steps 1 to 6 · Claude Code or Codex, skills, MCP, cloud</text>

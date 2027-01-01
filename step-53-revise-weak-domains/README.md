@@ -1,8 +1,12 @@
 # Step 53: Revise Your Weak Domains
 
+> 🧑‍🏫 **Don't read this page like a book.** Open the academy's folder in Claude Code or OpenCode and say `hi`. Your agent starts your next unfinished step by itself (or type `Teach me step 53` for this one) and takes you through it, one piece at a time ([how it works](../README.md#how-to-use-this-academy-the-ai-teaches-you)).
+
 The second exam-preparation step. Step 52 measured where you start; this step moves the domains that held you back. You revise by objective, not by re-reading everything: for each objective in your plan you diagnose a made-up startup's hidden flaw without AI, find a fault your co-founder planted in a throwaway copy of your own product, explain the objective to a skeptical examiner, and build one missing piece of evidence for real. Then you drill your pace and measure what moved. Step 54 takes you to the two full mock exams.
 
 > 🚀 **For your venture:** your weakest domain might be one you built well but never had to explain, such as why Ledger Desk reconciles an unknown bank outcome instead of retrying. Finding that fault on a `drill/` branch of your own product, from its logs alone, is the fastest way to make the rule yours.
+
+> 🎓 **In a class?** This step is part of **class 31 of 31**, with steps 52 and 54. Open the [class 31 workspace](../docs/classes/class-31.md) for the day's plan and prompts. In class: instructions 1 and 2 (second meeting). At home: instructions 3 to 10 and `NOTES.md`. Studying on your own? Follow the step as written and submit once at the end ([semester edition](../docs/semester-edition.md)).
 
 **Time:** about 10 to 14 hours, depending on how many objectives your plan holds. Spread it over at least a week: revision that sleeps on it sticks.
 
@@ -63,11 +67,11 @@ In this step's `exam/` folder:
 - [Step 52](../step-52-know-the-exam/), with `exam/baseline.md` and your design call in the decision log
 - A clean working copy of your fork, so a drill branch can be created and deleted safely
 
-## Build it with Claude Code or Codex
+## Build it with Claude Code (or Codex)
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Your co-founder writes cases and plants faults; you diagnose them. It never answers a practice question for you and never sees a mock question.
 
-> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it plays the skeptical examiner and challenges your plan. As your **developer**, it plants faults on throwaway branches and cleans them up. As your **domain expert**, it writes realistic cases about startups in other fields, each with one flaw tied to an objective. Its cases are drafts: if a case's sealed answer contradicts the exam guide or the step it names, the guide and the step win, and you note it.
+> 🦄 **One human and AI: the three roles Claude Code (or Codex) plays in this step.** As your **co-founder**, it plays the skeptical examiner and challenges your plan. As your **developer**, it plants faults on throwaway branches and cleans them up. As your **domain expert**, it writes realistic cases about startups in other fields, each with one flaw tied to an objective. Its cases are drafts: if a case's sealed answer contradicts the exam guide or the step it names, the guide and the step win, and you note it.
 
 **1. Start a new session for this step.** Sync your fork in GitHub Desktop, open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 53, and write your "Done when" sentence at the top of `step-53-revise-weak-domains/NOTES.md`.
 

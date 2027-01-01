@@ -69,7 +69,7 @@ Taught here beyond the playbook: the self-improvement platform from Part IV (ste
 
 ## How the playbook's Claude advice is restated
 
-The playbook describes several Claude surfaces. This academy works in one setup throughout: **Claude Code or Codex** on your local fork, as your AI co-founder for discussion and building alike, one session per step, and GitHub Desktop for every commit ([How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Where the playbook mentions Cowork, read it as part of Claude.
+The playbook describes several Claude surfaces. This academy works in one setup throughout: **Claude Code (or Codex)** on your local fork, as your AI co-founder for discussion and building alike, one session per step, and GitHub Desktop for every commit ([How we work](../README.md#how-we-work-local-first-human-in-the-loop)). Where the playbook mentions Cowork, read it as part of Claude.
 
 ---
 
