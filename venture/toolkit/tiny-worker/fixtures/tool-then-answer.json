@@ -1,0 +1,24 @@
+[
+  {
+    "stop_reason": "tool_use",
+    "content": [
+      {
+        "type": "tool_use",
+        "id": "toolu_01",
+        "name": "lookupCategories",
+        "input": { "business": "Sample Bakery" }
+      }
+    ],
+    "usage": { "input_tokens": 620, "output_tokens": 48 }
+  },
+  {
+    "stop_reason": "end_turn",
+    "content": [
+      {
+        "type": "text",
+        "text": "Use 'Cost of goods sold - Flour'. The line is a flour supplier, and a bakery buys flour as a direct cost of the goods it sells. This is a suggestion, not a posting: a person must approve it."
+      }
+    ],
+    "usage": { "input_tokens": 900, "output_tokens": 70 }
+  }
+]

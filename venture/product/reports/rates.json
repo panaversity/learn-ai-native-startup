@@ -1,0 +1,8 @@
+{
+  "about": "What usage rows can't know, in US dollars. Every number is guessed until a bill or a contract replaces it: then change its value and its label. Bills themselves are never committed.",
+  "reviewerPerHour": { "value": 40, "label": "guessed", "note": "What an hour of the accountant's checking costs, whoever pays for it" },
+  "runtimePerMonth": { "value": 10, "label": "guessed", "note": "Cloudflare for the whole month: Workers, Durable Objects, Workflows, Queues, R2, Workers AI" },
+  "privacyFilterPerMonth": { "value": 15, "label": "guessed", "note": "The container that finds personal details, for the whole month" },
+  "workersPerMonth": { "bookkeeper": { "value": 0, "label": "guessed", "note": "Keeping its rules, tests and measured runs in order" }, "closer": { "value": 0, "label": "guessed", "note": "The same" } },
+  "platformPerMonth": { "value": 25, "label": "guessed", "note": "Neon, email, the domain and watching, for the whole month" }
+}

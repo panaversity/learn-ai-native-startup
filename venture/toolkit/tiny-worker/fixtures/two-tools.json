@@ -1,0 +1,15 @@
+[
+  {
+    "stop_reason": "tool_use",
+    "content": [
+      { "type": "tool_use", "id": "toolu_a", "name": "lookupCategories", "input": { "business": "Sample Bakery" } },
+      { "type": "tool_use", "id": "toolu_b", "name": "lookupCategories", "input": { "business": "Sample Bakery" } }
+    ],
+    "usage": { "input_tokens": 620, "output_tokens": 90 }
+  },
+  {
+    "stop_reason": "end_turn",
+    "content": [{ "type": "text", "text": "Use 'Cost of goods sold - Flour'." }],
+    "usage": { "input_tokens": 980, "output_tokens": 20 }
+  }
+]

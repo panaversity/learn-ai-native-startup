@@ -1,0 +1,23 @@
+{
+  "name": "pcsf-f-scorer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "score": "node src/cli.ts score",
+    "draw": "node src/cli.ts draw",
+    "grade": "node src/cli.ts grade"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

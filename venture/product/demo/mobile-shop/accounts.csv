@@ -1,0 +1,12 @@
+code,name,kind,private
+sales,Sales,income,no
+stock,Stock: phones and accessories,other,no
+rent,Rent,expense,no
+wages,Salaries,expense,yes
+power,Electricity,expense,no
+repairs,Repairs,expense,no
+adverts,Advertising,expense,no
+software,Software,expense,no
+packing,Packaging,expense,no
+courier,Courier,expense,no
+fees,Bank charges,expense,no

@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# The gate for a proposed lesson: each held-out case with it and without it, then a judge. See ../README.md.
+description: CloseBook, may this become a lesson?
+prompts: ["{{ask}}"]
+providers: [file://provider.mjs]
+tests: file://tests.mjs
+evaluateOptions: { maxConcurrency: 4 }

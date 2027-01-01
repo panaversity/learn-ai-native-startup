@@ -1,0 +1,13 @@
+interview_id,role,segment,company_size_band,channel,status,date
+INT-01,shop owner,bakery (relative; not counted),2 shops,in person,on hold,2026-12-27
+INT-02,shop owner,general store (own books; not counted),1 shop,phone by referral,on hold,2026-12-27
+INT-03,shop owner,clothing,3 shops,whatsapp by trade association,on hold,2026-12-27
+INT-04,bookkeeper,part-time,8 clients,phone by referral,on hold,2026-12-28
+INT-05,bookkeeper,small firm,12 clients,whatsapp by referral,on hold,2026-12-28
+INT-06,shop owner,medical,1 shop,phone by referral,on hold,2026-12-28
+INT-07,shop owner,general store,1 shop,phone (a stranger),done,2026-12-28
+INT-08,shop owner,medical,2 shops,phone (friend of a friend),done,2026-12-28
+INT-09,shop owner,clothing (own books; not counted),1 shop,phone,done,2026-12-28
+INT-10,shop owner,mart,1 shop,friend's acquaintance,done,2026-12-28
+INT-11,shop owner,medical,1 shop,phone by reference,done,2026-12-28
+INT-12,shop owner,dairy,2 shops,phone (friend's brother),done,2026-12-28

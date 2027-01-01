@@ -1,0 +1,5 @@
+number,kind,amount,expected date,account
+INV-104,invoice,300.00,2026-11-08,sales
+B-311,bill,412.50,2026-11-06,flour
+E-77,bill,96.20,2026-11-15,power
+B-318,bill,75.00,2026-12-10,flour

@@ -1,0 +1,386 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "shown": "67319a357f35fdeb7fe02c93b9544f99d4f54f276a098d056c2c16dd318a262f",
+ "date": "2027-01-01",
+ "choices": [
+  {
+   "id": "intent-where",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "period": "2026-11",
+        "show": "spending_by_category",
+        "part": "comparison"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-supplier",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "against": "2026-11",
+        "period": "2026-11",
+        "show": "spending_by_supplier",
+        "part": "comparison"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-dearer",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "spending_by_category",
+        "part": "comparison",
+        "against": "2026-10",
+        "period": "2026-11"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-growing",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "income",
+        "to": "2026-11",
+        "months": 6,
+        "part": "trend"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-profit-year",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "months": 12,
+        "show": "profit",
+        "to": "2026-11",
+        "part": "trend"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-cash-trend",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "months": 6,
+        "to": "2026-11",
+        "show": "cash",
+        "part": "trend"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-behind",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "to": "2026-11",
+        "months": 6,
+        "show": "closes",
+        "part": "status_board"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-catch-up",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "open_questions",
+        "part": "to_do"
+       },
+       {
+        "months": 6,
+        "show": "closes",
+        "to": "2026-11",
+        "part": "status_board"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-monday",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "months": 1,
+        "part": "status_board",
+        "show": "closes",
+        "to": "2026-11"
+       },
+       {
+        "show": "open_questions",
+        "part": "to_do"
+       },
+       {
+        "part": "comparison",
+        "show": "income_by_category",
+        "period": "2026-11"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-sources",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "part": "comparison",
+        "period": "2026-11",
+        "show": "income_by_category"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-cut",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "spending_by_category",
+        "against": "2026-10",
+        "period": "2026-11",
+        "part": "comparison"
+       },
+       {
+        "show": "spending",
+        "part": "trend",
+        "months": 6,
+        "to": "2026-11"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-bank-meeting",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "income",
+        "part": "trend",
+        "to": "2026-11",
+        "months": 12
+       },
+       {
+        "to": "2026-11",
+        "months": 12,
+        "show": "profit",
+        "part": "trend"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-price-rise",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "part": "comparison",
+        "against": "2026-10",
+        "period": "2026-11",
+        "show": "spending_by_supplier"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-sign-list",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "months_to_sign",
+        "part": "to_do"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-missing-bills",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "open_questions",
+        "part": "to_do"
+       },
+       {
+        "months": 1,
+        "to": "2026-11",
+        "part": "status_board",
+        "show": "closes"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-partner",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "show": "spending_by_category",
+        "period": "2026-11",
+        "against": "2026-11",
+        "part": "comparison"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-how-far",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "show_dashboard",
+     "input": {
+      "parts": [
+       {
+        "part": "status_board",
+        "show": "closes",
+        "months": 3,
+        "to": "2026-11"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-plain-status",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "get_close_status",
+     "input": {
+      "period": "2026-11"
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-plain-sum",
+   "stop": "tool_use",
+   "calls": [
+    {
+     "name": "ask_books",
+     "input": {
+      "ask": "spend",
+      "period": "2026-11",
+      "only": "electricity"
+     }
+    }
+   ]
+  },
+  {
+   "id": "intent-plain-thanks",
+   "stop": "end_turn",
+   "calls": []
+  }
+ ]
+}

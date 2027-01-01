@@ -1,0 +1,6 @@
+code,name,kind,private
+sales,Sales,income,no
+flour,Flour and ingredients,expense,no
+power,Electricity,expense,no
+fees,Bank fees,expense,no
+wages,Wages,expense,yes

@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "build_id": "sha256:a79f34b124b9d51cf9a9c1dfdfca24f84cfeb905ade836376b80c2c13bdeba0c",
+  "ksor_version": "0.0.71",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": "15cf1f95399f42ad5efc7bf89ec38e2390617aae",
+  "dirty": false,
+  "as_of": "2026-12-28T12:43:44.488Z",
+  "drafts": "hidden",
+  "instance_sha256": "523f4327a0c2f55f021fa9e9eaa737d502aa5bf5ed2cfcd830de5814f8c53810",
+  "policy_sha256": "c1984d31a639bd383e585c8c750ad17b6b7df914e4294bbce5c75b03995069d2",
+  "people_sha256": "01755a5e3cf0b00cd93a6844a765547fff8c5e22e378098193e13044a9bb4721",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/01-exact-amount.md",
+      "sha256": "ac0dfbec4293567d0f38daa2b29f4747aaa93694765988fa3e887ce8af896964",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/02-same-currency.md",
+      "sha256": "15526ae8551ddfd3fec8253850a674cb940ddb105b609f06cc17b1a03439ca6b",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/03-expected-payment-date.md",
+      "sha256": "7f45b8021892f06aaf84df2387c10b3abc1f6a4fb8216c751777855030604515",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/04-reference-names-another.md",
+      "sha256": "1bb30732aae44394e8fc94790b68fec236e5e4d98169d9fe40c373ffc6316613",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/05-two-documents-fit.md",
+      "sha256": "f18568e96b7fa41219d53009d2c63830b68141cc93ea7598b7e100ee456be688",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/06-one-payment-several-documents.md",
+      "sha256": "80a1ff0f4b55bbae72a867de372b9968928c3176b3d881408a0d74f10d8f0f09",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/07-returned-payment.md",
+      "sha256": "32d119c6fce6847e81081967c70a4af312e5b508097b06cf271b0bc0325cc61c",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/08-what-the-cost-was-for.md",
+      "sha256": "c91d0e9e293b27295c98409483e6d07283069a9aff7b95423cc643340a2b7c54",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/09-mixed-cost.md",
+      "sha256": "cb44ec0984e561a2cdf4dd4d987ff038c5213e5825d51acdbaf9ba086832be52",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/10-personal-cost.md",
+      "sha256": "c9f2f83651d1c895965b14f2d20ea60ba3ab243d18a9d2f33ad69c093cea82b9",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/11-owner-puts-money-in.md",
+      "sha256": "3a3f381cd50099ed6f9cb8bcf129a085b186c4d10bfded1e8d3acf1fe6052d8e",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/12-stock-taken-home.md",
+      "sha256": "3ca74510e4eb39ceecec579a41e8e4219d1fb019b8a2b414f6bb8d7ca08b1434",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/13-cash-withdrawal.md",
+      "sha256": "1a8f57b9d23dc59335afe4e227c55d90e61e462008534e465727b853094c95e8",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/14-no-receipt.md",
+      "sha256": "cec76bea546e6963afe1c0e7f824f9b8fd5c73051ae3ab009f637cc41705ed0d",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/15-bank-balance-agrees.md",
+      "sha256": "1f529009ed325a958fdcf52cd89fb6223df86064dbbd7755c982fba7226dfb35",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/16-every-line-accounted-for.md",
+      "sha256": "85d59395031e8892535c02ccc109ab7a899137b7b7d2dfc4400ec0319776464c",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/17-month-of-a-bill.md",
+      "sha256": "7bf81db0cf1cdba22262ef71819b7fe75326a08aae887d3e0672e1d1dc5c5b84",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/18-duplicate-bill.md",
+      "sha256": "422cdcf50fc3d5ceb33eb97df407b1ef07988f42c04c2b9a5fcb6b5f5030e411",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/19-closed-month.md",
+      "sha256": "d4f36f2f7912c4e830d0d65a2b300fd666498e50805ad0a0cda41c8395fdcfce",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/20-refer-to-accountant.md",
+      "sha256": "a4fc952b40d294212003cdf5f2e1fc0e737593d5c877b88ed3e5c522eeff6621",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "52b544be9a01c87c689f656917f8d4f819257cd0ccb6b28d0103493c2c22b398"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "242dda6b3c91a9190d744b17156b0ce18a7ae09f5afe8546e292627ec71de3da"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "29e965af27d0d7e7172f942997e445c0e9b3b30a6a0da1d39e39fd248b9f7747",
+      "files": 22
+    }
+  ]
+}

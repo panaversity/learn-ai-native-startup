@@ -1,0 +1,8 @@
+{
+  "name": "closebook-privacy-filter",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server.ts", "weights": "node weights.ts" },
+  "dependencies": { "@huggingface/transformers": "4.3.2", "zod": "4.6.7" }
+}

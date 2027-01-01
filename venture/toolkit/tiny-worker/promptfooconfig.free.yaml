@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# The same eval on two models of Google's free plan. Made-up data only.
+# The judge is one of the two, so it also grades itself. Only the category decides.
+# Code checks the category. A judge model grades only the reason.
+description: CloseBook tiny worker, categorize one bank line
+
+# The provider builds the full task from the case, so this is only a label.
+prompts:
+  - "{{line}}"
+
+providers:
+  - id: file://provider.ts
+    label: gemini-3.5-flash-lite
+    config: { model: gemini-3.5-flash-lite }
+  - id: file://provider.ts
+    label: gemini-3.1-flash-lite
+    config: { model: gemini-3.1-flash-lite }
+
+tests: file://eval/cases.ts
+
+defaultTest:
+  assert:
+    - type: javascript
+      metric: category
+      value: output.category === context.vars.expected
+    - type: llm-rubric
+      metric: reason
+      provider: { id: file://eval/judge.ts, config: { model: gemini-3.5-flash-lite } }
+      value: >-
+        The output suggests a bookkeeping category for this bank line:
+        "{{line}}". Known facts: "{{note}}". Grade only the "reason", not
+        whether the category is right. Sound (score 1): it follows from the line
+        or the known facts, and adds no invented fact. Weak (score 0.5): true but
+        too vague to help a person check it. Wrong (score 0): it is missing,
+        invents a fact, or contradicts the line. Pass only when it is sound.
+
+evaluateOptions: { maxConcurrency: 1 }

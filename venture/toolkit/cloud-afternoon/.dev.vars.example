@@ -1,0 +1,2 @@
+# Copy to .dev.vars (git-ignored). Use the app_worker role, never the owner role.
+DATABASE_URL=postgresql://app_worker:your-password@your-neon-host/neondb?sslmode=require

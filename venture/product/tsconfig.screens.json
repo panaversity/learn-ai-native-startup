@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "src/screens/app.tsx",
+    "test/screens/host.ts",
+    "test/screens/screen.browser.ts",
+    "scripts/build-screens.ts",
+    "vitest.screens.config.ts"
+  ],
+  "exclude": []
+}

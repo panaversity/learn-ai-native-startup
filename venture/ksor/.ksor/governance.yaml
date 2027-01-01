@@ -1,0 +1,7 @@
+# Who has authority over this record. Actors are roles, never names.
+# Only the qualified accounting expert may approve a rule. An AI never does.
+version: "0.1"
+approval_authorities:
+  - actors: [human:expert]
+takedown_authorities:
+  actors: [human:expert]

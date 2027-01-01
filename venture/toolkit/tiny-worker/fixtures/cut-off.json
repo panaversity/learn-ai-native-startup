@@ -1,0 +1,7 @@
+[
+  {
+    "stop_reason": "max_tokens",
+    "content": [{ "type": "text", "text": "Use 'Cost of" }],
+    "usage": { "input_tokens": 620, "output_tokens": 4096 }
+  }
+]
