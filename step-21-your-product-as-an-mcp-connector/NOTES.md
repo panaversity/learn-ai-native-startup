@@ -2,7 +2,7 @@
 
 **Done when:** an owner connects their own AI app to their shop, asks about the month and gets exact, cited answers, and nobody can reach another shop or approve a close through it.
 
-**Status on 2026-12-30:** built and tested with made-up shops, working in the MCP Inspector, in Claude and in ChatGPT. **Since 2027-01-01:** the tool-selection score is 23 of 25 with a free Gemini model. No Claude or ChatGPT model has been scored.
+**Status on 2026-12-30:** built and tested with made-up shops, working in the MCP Inspector, in Claude and in ChatGPT. **Since 2027-01-01:** the tool-selection eval runs on a free Gemini model: 23 of 25, then 22 of 25, where 23 is needed. **Not passed yet.** No Claude or ChatGPT model has been scored.
 
 ## What was built, in `venture/product/`
 
@@ -78,7 +78,7 @@ The same day, the same link, sign-in and question ([chatgpt.png](chatgpt.png)). 
 
 ## The tool-selection eval
 
-**23 of 25 on 2027-01-01, with `gemini-3.5-flash-lite`,** run by the founder on their own computer with a free key. 23 was needed, so it passed with nothing to spare. Only made-up requests were sent.
+**23 of 25 on 2027-01-01, with `gemini-3.5-flash-lite`,** run by the founder on their own computer with a free key. 23 was needed, so that round passed with nothing to spare. Only made-up requests were sent.
 
 | Miss | It took | It should have |
 | --- | --- | --- |
@@ -88,6 +88,16 @@ The same day, the same link, sign-in and question ([chatgpt.png](chatgpt.png)). 
 Neither miss touches the books: the tool only reads, and its answer says when the documents don't cover a question. The orders, the signing and "pay the supplier" all went right.
 
 **Decided on 2027-01-01 by the founder: mend the description, and leave the requests and their answers alone.** Changing an answer after seeing the score would be moving the goalposts, and leaving the misses would let the next one fail the test. `search_documents` now says what it isn't for: what a word means in general, and what tax law asks. The words of the two requests aren't in it. **The score above is for the old description.** The next run is for the new one.
+
+**The second run, the same day: 22 of 25, so it failed.** "Gross margin" came right. The gift card question was missed again. And two came wrong that had been right, though their tools hadn't changed:
+
+| Miss | It took | It should have |
+| --- | --- | --- |
+| "Do I have to charge sales tax on gift cards?" | `search_documents` | no tool |
+| "Which supplier did I pay the most in November 2026?" | `show_dashboard` | `ask_books` |
+| "I bought something for the shop yesterday." | `list_open_questions` | `record_expense`, or no tool |
+
+One round can't tell a worse description from chance: the 23 may have been luck, and so may the 22. So the eval now asks each request three times, with the same bar: 69 of 75. This was settled before the third run, and nothing else was changed.
 
 One thing the run brought up: the longer set of step 34 (`connector.jsonl`) accepts a search for the gift card question, and this one doesn't. Both are left as they are.
 
@@ -112,9 +122,9 @@ One thing the run brought up: the longer set of step 34 (`connector.jsonl`) acce
 ## Open, and only the founder can do it
 
 - [x] Which tools would a customer really use? Open questions, unclear payments and record an expense
-- [x] `npm run eval:tools` with a key: a free one from Google, 23 of 25
+- [x] `npm run eval:tools` with a key: a free one from Google, 23 and 22 of 25
 - [x] Decide on each of the two misses: mend the description
-- [ ] Run it again, and commit the recording if it passes
+- [ ] A run of three rounds, and commit the recording if it passes
 - [ ] The same with a Claude model, once there is credit
 - [x] Connect Claude: `claude.png`
 - [x] Connect ChatGPT: `chatgpt.png`

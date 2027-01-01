@@ -1,5 +1,5 @@
 // Why: a model chooses a tool by its name and description. This measures how often it chooses the right one.
-// Run it with `npm run eval:tools`. It makes twenty-five short calls to Claude, or to the model in EVAL_MODEL. It keeps
+// Run it with `npm run eval:tools`. It makes seventy-five short calls, three for each request, to Claude, or to the model in EVAL_MODEL. It keeps
 // what the model chose in evals/tool-selection.recorded.json. With --check, as in CI, it scores that file and calls no model.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -9,7 +9,8 @@ import { CONNECTOR_INSTRUCTIONS } from "../src/instructions.ts";
 import { connectorTools } from "../src/tools/index.ts";
 import { chooseWithGemini } from "./gemini.ts";
 
-const NEEDED = 23;
+const NEEDED = 23; // of 25, in each round on average
+const ROUNDS = 3; // a model doesn't choose the same each time, so one round can pass or fail by luck
 const offered = connectorTools.filter((t) => !t.hidden); // an AI app keeps the others from its model
 const names = offered.map((t) => t.name);
 const Case = z.strictObject({
@@ -52,7 +53,10 @@ async function choose(request: string): Promise<{ tool: string | null; stop: str
 
 const choices: Choice[] = [];
 const at = free ? 1 : 5; // together
-for (let from = 0; from < cases.length; from += at) choices.push(...await Promise.all(cases.slice(from, from + at).map(async (c) => ({ id: c.id, ...(await choose(c.request)) }))));
+for (let round = 1; round <= ROUNDS; round += 1) {
+  console.log(`Round ${round} of ${ROUNDS}`);
+  for (let from = 0; from < cases.length; from += at) choices.push(...await Promise.all(cases.slice(from, from + at).map(async (c) => ({ id: c.id, ...(await choose(c.request)) }))));
+}
 const failed = score(model, choices);
 if (!failed) writeFileSync(RECORDED, `${JSON.stringify({ model, shown, choices }, null, 1)}\n`); // only a pass is worth comparing with
 process.exitCode = failed;
@@ -60,12 +64,14 @@ process.exitCode = failed;
 function score(by: string, chosen: Choice[]): 0 | 1 {
   let right = 0;
   for (const c of cases) {
-    const { tool, stop } = chosen.find((x) => x.id === c.id) ?? { tool: null, stop: "missing" };
-    const complete = stop === "tool_use" || stop === "end_turn"; // a refusal or a cut-off answer isn't a choice of "no tool"
-    const ok = complete && c.expect.includes(tool);
-    if (ok) right += 1;
-    console.log(`${ok ? "right" : "WRONG"}  ${c.id}: chose ${complete ? (tool ?? "no tool") : `nothing (${stop})`}${ok ? "" : `, expected ${c.expect.map((e) => e ?? "no tool").join(" or ")}`}`);
+    const said = chosen.filter((x) => x.id === c.id).slice(0, ROUNDS).map(({ tool, stop }) => {
+      const complete = stop === "tool_use" || stop === "end_turn"; // a refusal or a cut-off answer isn't a choice of "no tool"
+      return { ok: complete && c.expect.includes(tool), what: complete ? (tool ?? "no tool") : `nothing (${stop})` };
+    });
+    const good = said.filter((x) => x.ok).length;
+    right += good;
+    console.log(`${good === ROUNDS ? "right" : "WRONG"}  ${c.id}: ${good} of ${ROUNDS}. Chose ${said.map((x) => x.what).join(", ")}${good === ROUNDS ? "" : `. Expected ${c.expect.map((e) => e ?? "no tool").join(" or ")}`}`);
   }
-  console.log(`\n${right} of ${cases.length} with ${by}. Needed: ${NEEDED}.`);
-  return right >= NEEDED ? 0 : 1;
+  console.log(`\n${right} of ${cases.length * ROUNDS} with ${by}. Needed: ${NEEDED * ROUNDS}.`);
+  return right >= NEEDED * ROUNDS ? 0 : 1;
 }

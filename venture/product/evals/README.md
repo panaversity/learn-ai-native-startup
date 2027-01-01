@@ -14,14 +14,14 @@
 
 `tool-selection.jsonl` has twenty-five requests a shop owner or accountant might make: twenty clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
 
-**First run on 2027-01-01:** 23 of 25 with `gemini-3.5-flash-lite`. Not yet with a Claude model. It needs a key, from Anthropic with credit or from Google for nothing.
+**Two runs of one round on 2027-01-01,** with `gemini-3.5-flash-lite`: 23 of 25, then 22 of 25 after a change to one description. Between them, two requests changed whose tools nobody had touched. So now it takes three rounds. Not yet with a Claude model. It needs a key, from Anthropic with credit or from Google for nothing.
 
 1. Put the key in `.dev.vars`.
-2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`. A name that begins with `gemini-` goes to Google, with `GEMINI_API_KEY` in `.dev.vars`. Its free plan is enough, and takes about three minutes.
+2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`. A name that begins with `gemini-` goes to Google, with `GEMINI_API_KEY` in `.dev.vars`. Its free plan is enough, and takes about ten minutes.
 
 A score speaks for the model that was asked, and for no other. Our customers use Claude and ChatGPT, so a pass with Gemini says that the descriptions are clear, and not that Claude reads them the same.
 
-It needs 23 of 25. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.
+Each request is asked three times, because a model doesn't choose the same each time. It needs 69 of 75, which is the 23 of 25 from before. For each miss, change that tool's description in `src/tools/`, not the request, and write down why. A run that passes writes `tool-selection.recorded.json`. Commit it: CI then scores that recording on every push, without a key, and fails when a tool's words changed since. **There is no recording yet**, so CI only checks that the file is whole.
 
 ## Does it work through the connector?
 
