@@ -4,10 +4,10 @@ import { readFileSync } from "node:fs";
 
 export const OLIVE = "olive@example.com";
 const RAE = "rae@example.com";
-/** The made-up shops. The founder made up the one in Pakistan, on 31 December 2026: a phone shop with three bills missing. */
+/** The made-up shops. The AI made up the one in Pakistan, on 1 January 2027: a phone shop with three bills missing. */
 export const SHOPS = {
   olive: { name: "Olive Shop", currency: "USD", files: "demo", opening: "2000.00", closing: "5322.20" },
-  mobile: { name: "Made-up Mobile Shop A", currency: "PKR", files: "demo/mobile-shop", opening: "300000.00", closing: "174250.00" },
+  mobile: { name: "Made-up Phone Shop", currency: "PKR", files: "demo/mobile-shop", opening: "180000.00", closing: "180875.00" },
 };
 const MONTH = "2026-11";
 
