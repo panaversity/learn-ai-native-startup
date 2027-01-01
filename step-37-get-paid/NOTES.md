@@ -55,8 +55,10 @@
 - [ ] A lawyer for the terms, before anybody agrees to them
 - [ ] The talk: a customer says "your result was wrong, so we won't pay"
 - [ ] If a pilot pays: a redacted invoice in `venture/evidence/payments/`
-- [ ] The ten practice questions, without AI: score and missed domains
+- [x] The ten practice questions, without AI: 10 / 10 on 2027-01-01, as the founder reports. Domains of misses: none
 - [ ] What you would do differently
+
+Practice: 10 of 10
 
 ## Reflection
 
