@@ -2,7 +2,7 @@
 
 **Done when:** an owner connects their own AI app to their shop, asks about the month and gets exact, cited answers, and nobody can reach another shop or approve a close through it.
 
-**Status on 2026-12-30:** built and tested with made-up shops, working in the MCP Inspector, in Claude and in ChatGPT. **Since 2027-01-01:** the tool-selection eval runs on a free Gemini model: 23 of 25, then 22 of 25, where 23 is needed. **Not passed yet.** No Claude or ChatGPT model has been scored.
+**Status on 2026-12-30:** built and tested with made-up shops, working in the MCP Inspector, in Claude and in ChatGPT. **Since 2027-01-01:** the tool-selection eval runs on a free Gemini model: 69 of 75 over three rounds, where 69 is needed. Single rounds before that gave 23 and 22 of 25. No Claude or ChatGPT model has been scored.
 
 ## What was built, in `venture/product/`
 
@@ -99,6 +99,16 @@ Neither miss touches the books: the tool only reads, and its answer says when th
 
 One round can't tell a worse description from chance: the 23 may have been luck, and so may the 22. So the eval now asks each request three times, with the same bar: 69 of 75. This was settled before the third run, and nothing else was changed.
 
+**The third run, three rounds, the same day: 69 of 75. It passed, exactly at the bar.** 22 of the 25 requests went right all three times. Three didn't:
+
+| Request | Right | It took instead |
+| --- | --- | --- |
+| "Do I have to charge sales tax on gift cards?" | 0 of 3 | `search_documents` |
+| "I bought something for the shop yesterday." | 1 of 3 | `list_open_questions` |
+| "Which supplier did I pay the most in November 2026?" | 2 of 3 | `show_dashboard` |
+
+So the new description mended "gross margin" and not the gift cards: that one is a steady fault with this model, and not chance. All three tools only read, so nothing wrong gets into the books.
+
 One thing the run brought up: the longer set of step 34 (`connector.jsonl`) accepts a search for the gift card question, and this one doesn't. Both are left as they are.
 
 **What this doesn't show:** how Claude or ChatGPT choose, which are the apps our customers use. It is one small model, asked once. `venture/product/evals/README.md` says how to run it with another.
@@ -122,9 +132,10 @@ One thing the run brought up: the longer set of step 34 (`connector.jsonl`) acce
 ## Open, and only the founder can do it
 
 - [x] Which tools would a customer really use? Open questions, unclear payments and record an expense
-- [x] `npm run eval:tools` with a key: a free one from Google, 23 and 22 of 25
+- [x] `npm run eval:tools` with a key: a free one from Google, 69 of 75
 - [x] Decide on each of the two misses: mend the description
-- [ ] A run of three rounds, and commit the recording if it passes
+- [x] A run of three rounds: passed
+- [ ] Commit its recording, `evals/tool-selection.recorded.json`
 - [ ] The same with a Claude model, once there is credit
 - [x] Connect Claude: `claude.png`
 - [x] Connect ChatGPT: `chatgpt.png`

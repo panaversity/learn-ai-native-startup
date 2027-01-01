@@ -2,6 +2,14 @@
 
 Newest first. One short entry per session, from `template.md`.
 
+## 2027-01-01, the first score from a real model
+
+- **Changed:** the tool-selection eval can ask a free Gemini model, and asks each request three times. `search_documents` says what it isn't for.
+- **Tests:** 69 of 75 with `gemini-3.5-flash-lite`, run by the founder. 69 is needed.
+- **Decisions:** the founder chose to mend the description, and not the answers.
+- **Unfinished:** the gift card question is still missed. No Claude model has been asked.
+- **Surprises:** one round gave 23 and the next 22, with misses in tools nobody had touched.
+
 ## 2027-01-01, from wrangler to cf
 
 - **Changed:** `cloudflare.config.ts` in place of `wrangler.jsonc`, Vite as the builder, `npm run deploy` and `npm run rollback`, and the demo runs the same build as a deploy.
