@@ -42,6 +42,7 @@ if (process.argv.includes("--check")) {
 
 const model = process.env.EVAL_MODEL ?? "claude-opus-5-6";
 const free = model.startsWith("gemini-");
+if (free && !process.env.GEMINI_API_KEY && !process.env.GEMINI_BASE_URL) throw new Error("No GEMINI_API_KEY. Put it in .dev.vars, on a line of its own");
 async function choose(request: string): Promise<{ tool: string | null; stop: string | null }> {
   const system = `Today is 2026-12-02.\n${CONNECTOR_INSTRUCTIONS}`;
   if (free) return chooseWithGemini(model, system, tools, request);

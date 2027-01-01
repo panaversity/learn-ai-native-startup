@@ -15,7 +15,7 @@ export async function chooseWithGemini(model: string, system: string, tools: Off
     await new Promise((r) => setTimeout(r, GAP_MS * tries));
     const answer = await fetch(`${BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY || "set-by-the-network" },
+      headers: { "content-type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY ?? "" },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: system }] },
         contents: [{ role: "user", parts: [{ text: request }] }],

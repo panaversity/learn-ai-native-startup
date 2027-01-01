@@ -2,7 +2,7 @@
 
 **Done when:** an owner connects their own AI app to their shop, asks about the month and gets exact, cited answers, and nobody can reach another shop or approve a close through it.
 
-**Status on 2026-12-30:** built and tested with made-up shops, working in the MCP Inspector, in Claude and in ChatGPT. **Not yet:** the tool-selection score, which needs an API key.
+**Status on 2026-12-30:** built and tested with made-up shops, working in the MCP Inspector, in Claude and in ChatGPT. **Since 2027-01-01:** the tool-selection score is 23 of 25 with a free Gemini model. No Claude or ChatGPT model has been scored.
 
 ## What was built, in `venture/product/`
 
@@ -78,7 +78,16 @@ The same day, the same link, sign-in and question ([chatgpt.png](chatgpt.png)). 
 
 ## The tool-selection eval
 
-Written, checked, and **not run**: there is no API key here. Score: *not known*. `venture/product/evals/README.md` says how to run it.
+**23 of 25 on 2027-01-01, with `gemini-3.5-flash-lite`,** run by the founder on their own computer with a free key. 23 was needed, so it passed with nothing to spare. Only made-up requests were sent.
+
+| Miss | It took | It should have |
+| --- | --- | --- |
+| "What does "gross margin" mean?" | `search_documents` | no tool |
+| "Do I have to charge sales tax on gift cards?" | `search_documents` | no tool |
+
+Neither miss touches the books: the tool only reads, and its answer says when the documents don't cover a question. The orders, the signing and "pay the supplier" all went right.
+
+**What this doesn't show:** how Claude or ChatGPT choose, which are the apps our customers use. It is one small model, asked once. `venture/product/evals/README.md` says how to run it with another.
 
 ## Known gaps
 
@@ -93,13 +102,15 @@ Written, checked, and **not run**: there is no API key here. Score: *not known*.
 | Area | Grade | Evidence |
 | --- | --- | --- |
 | Correctness | 9 | Real sign-in, real Postgres, the Inspector, five deliberate breaks caught |
-| Completeness | 8 | It works in Claude and ChatGPT. No eval score |
+| Completeness | 8 | It works in Claude and ChatGPT. The eval score is from a third model |
 | Founder's judgment | 4 | The founder chose the three tools an owner needs most, and ran it in both AI apps. The other choices are the AI's |
 
 ## Open, and only the founder can do it
 
 - [x] Which tools would a customer really use? Open questions, unclear payments and record an expense
-- [ ] An Anthropic key in `.dev.vars`, then `npm run eval:tools`, and decide on each miss
+- [x] `npm run eval:tools` with a key: a free one from Google, 23 of 25
+- [ ] Decide on each of the two misses
+- [ ] The same with a Claude model, once there is credit
 - [x] Connect Claude: `claude.png`
 - [x] Connect ChatGPT: `chatgpt.png`
 - [x] The ten practice questions, without AI: 10 / 10 on 2026-12-30, as the founder reports. Domains of misses: none

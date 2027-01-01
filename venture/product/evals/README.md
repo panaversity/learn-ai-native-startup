@@ -14,7 +14,7 @@
 
 `tool-selection.jsonl` has twenty-five requests a shop owner or accountant might make: twenty clear ones, three that need no tool, and two where more than one choice is fine. The AI wrote them. They are guesses until real customers' words replace them.
 
-**Not run yet:** it needs a key, from Anthropic with credit or from Google for nothing.
+**First run on 2027-01-01:** 23 of 25 with `gemini-3.5-flash-lite`. Not yet with a Claude model. It needs a key, from Anthropic with credit or from Google for nothing.
 
 1. Put the key in `.dev.vars`.
 2. `npm run eval:tools`. To use another model, set `EVAL_MODEL`. A name that begins with `gemini-` goes to Google, with `GEMINI_API_KEY` in `.dev.vars`. Its free plan is enough, and takes about three minutes.
