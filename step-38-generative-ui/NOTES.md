@@ -24,6 +24,7 @@
 
 - In 11 of the 17 misses the model took `show_dashboard`, and nearly always the right things to show, but made up the part's name, such as `where_money_goes`. Our schema said each name with `const`, and this model didn't keep to it. Each is now a list of one (`enum`), with a test for every tool.
 - In six it took other tools: `ask_books` for suppliers, for income and for a partner's page, and `list_open_questions` for an overview. Their descriptions overlap with the overview's. What to change is the founder's choice: `show_dashboard` first, for several questions at once, and one change at a time.
+- **Second run, the same day: 15 of 20.** All eleven made-up names are gone. The overview for several questions at once repaired one of its three (`catch-up`); `monday` and `missing-bills` still took two or three tools. Then the founder's second change, to `ask_books`, for `supplier`, `sources` and `partner`.
 - Our server refused every made-up name, so no wrong screen was shown.
 
 **Step 21's recorded score is out of date,** because `show_dashboard` changed. I took the recording out (it is in Git at `step-21-done-v2`), so `npm run eval:tools` must run again

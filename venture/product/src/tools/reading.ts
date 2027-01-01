@@ -109,7 +109,7 @@ const currencyOf = async (t: ToolContext) => (await t.db.tx(t.caller.companyId, 
 export const askBooks = tool({
   name: "ask_books",
   title: "Ask about money",
-  description: "Answer a question about money from this shop's books, for one month: what was spent, earned or left, by category or supplier, on one thing such as flour, or against another month. The totals are exact. Repeat them as they are, never add up or estimate yourself, and tell the person the date, whether the month is closed, and each gap. A null total means not known, not zero.",
+  description: "Answer a question about money from this shop's books, for one month: what was spent, earned or left, by category or supplier, on one thing such as flour, or against another month. The totals are exact. Repeat them as they are, never add up or estimate yourself, and tell the person the date, whether the month is closed, and each gap. A null total means not known, not zero. For one amount. To see what money was made of, such as which suppliers cost the most or where income comes from, use show_dashboard.",
   input: Question,
   output: Answer,
   annotations,
