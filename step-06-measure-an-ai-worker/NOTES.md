@@ -4,7 +4,7 @@
 
 **Done when:** twenty cases with answers set by me and my expert are scored on two models, the held-out score is reported apart, and I can say which model I would choose and why.
 
-**Status on 2027-01-01:** measured on two models, with a free Google key. The founder set the 20 right answers and the bar on 2026-12-28, before any score. Not tagged: see the open items.
+**Status on 2027-01-01:** measured on two models, with a free Google key. The founder set the 20 right answers and the bar on 2026-12-28, before any score. Not tagged yet: only Defence 1 is open.
 
 ## What was done, and by whom
 
@@ -64,7 +64,7 @@ It also asks for a worker that says "ask a person" when it can't know. Both uncl
 ## Open, and only the founder can do it
 
 - [x] The 20 right answers, by the founder
-- [ ] The expert's look at the same 20
+- [x] The expert's look at the same 20: on 2027-01-01 the accountant went through them and agrees with all, as the founder reports. That was after the first score, and no answer changed. One remark came with it: a01 is a credit, so it lowers the cost and the category stays
 - [x] The real run on both models: 19 and 20 of 20
 - [x] Which model I would choose for this job, and why: `gemini-3.1-flash-lite`, thought through with an AI assistant. It meets the bar I set, with 20 of 20, and it costs less. The dearer one misses the bar on k01. I first said the dearer one, and changed it when I held it against my own bar. Keeping it would have meant changing the bar. **For this job on made-up lines only:** a real shop's data goes to Claude alone (step 29), and Claude hasn't been measured
 - [x] The quality bar needed before charging, in the decision log: at least 18 of 20, and both costly cases right. Set on 2026-12-28, before any score
