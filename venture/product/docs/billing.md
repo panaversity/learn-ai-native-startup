@@ -67,7 +67,7 @@ npm run demo -- --fresh --ready --stripe
 
 3. **Sign up and pay:** open the link, sign in as `olive@example.com`, open `/billing`, choose the plan, and pay with Stripe's test card 4242 4242 4242 4242, any later date and any three digits. `/billing` then says "Your plan is active".
 4. **Run a job and have it accepted:** answer the close's questions as Olive, and sign the month as `rae@example.com`, the accountant (`demo.md`).
-5. **Metered:** within two minutes the month is on `/billing`, and in Stripe under the customer's usage.
+5. **Metered:** within two minutes the month is on `/billing`, and in Stripe under the customer's usage. If it isn't, load the demo's database login as in step 7, and run `npm run billing:look`. It only reads: it says where the month waits, and gives the customer's address at Stripe
 6. **Dispute:** on `/billing`, say what was wrong.
 7. **Credit:** in a second PowerShell window, in `venture/product`, load the demo's own database login, and decide. The first `disputes` shows the shop's ID:
 
