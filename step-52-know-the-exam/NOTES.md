@@ -6,7 +6,7 @@
 
 ## What was done
 
-- `exam/scorer/`: reads the keys of all 510 practice questions, scores my answers, draws a timed diagnostic and grades it.
+- `exam/scorer/`: reads the keys of all 542 practice questions (510 until the academy's update of December 2026, and answers from before it are scored against the old ones), scores my answers, draws a timed diagnostic and grades it.
 - `exam/blueprint.md`: 34 objectives. A file for 31 of them, none for three.
 - `exam/my-answers.md`: only the format. `exam/readiness.md`: 51 steps missing, which is true.
 

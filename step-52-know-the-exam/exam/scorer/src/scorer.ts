@@ -4,7 +4,7 @@ import { z } from "zod";
 const Letter = z.enum(["A", "B", "C", "D"]);
 const Letters = z.array(Letter).min(1).max(2).refine((l) => new Set(l).size === l.length, "the same letter twice");
 const Question = z
-  .strictObject({ step: z.number().int().min(1).max(51), number: z.number().int().min(1).max(10), two: z.boolean(), text: z.string().min(1), key: Letters, domain: z.number().int().min(1).max(8), objective: z.string().regex(/^[1-8]\.\d{1,2}$/) })
+  .strictObject({ step: z.number().int().min(1).max(51), number: z.number().int().min(1).max(40), two: z.boolean(), text: z.string().min(1), key: Letters, domain: z.number().int().min(1).max(8), objective: z.string().regex(/^[1-8]\.\d{1,2}$/) })
   .refine((q) => q.key.length === (q.two ? 2 : 1), "the key has the wrong number of letters")
   .refine((q) => q.objective.startsWith(`${q.domain}.`), "the objective belongs to another domain");
 export type Question = z.infer<typeof Question>;
@@ -18,12 +18,16 @@ export function readStep(step: number, readme: string): Question[] {
   const [, rest = ""] = readme.split(/^## Practice questions$/m);
   const [asked = "", answered = ""] = rest.split(/^### Answers$/m);
   const keys = new Map([...answered.matchAll(/^\*\*(\d+)\. ([A-D](?:, [A-D])*)\.\*\*.*?\*Domain (\d), [^*]*?\((\d\.\d{1,2}) [^*]*\*/gm)].map(([, n, key, domain, objective]) => [Number(n), { key: key!.split(", "), domain: Number(domain), objective }]));
-  const parts = asked.split(/^(?=\*\*\d+\.\*\* )/m).slice(1);
+  // A question on a shared case can't be read without it, so each one carries its case. What stands before the first heading is a note.
+  const parts = asked.split(/^#### .*$/m).flatMap((block, i) => {
+    const [before = "", ...questions] = block.split(/^(?=\*\*\d+\.\*\* )/m);
+    return questions.map((q) => ({ part: q, shared: i && before.trim() ? `${before.trim()}\n\n` : "" }));
+  });
   if (!parts.length || parts.length !== keys.size) throw new Error(`step ${step}: ${parts.length} questions and ${keys.size} keys that can be read`);
-  return parts.map((part) => {
+  return parts.map(({ part, shared }) => {
     const number = Number(/^\*\*(\d+)/.exec(part)![1]);
-    const text = part.replace(/^\*\*\d+\.\*\* /, "").trim();
-    const out = Question.safeParse({ step, number, two: text.includes("*Choose two.*"), text, ...keys.get(number) });
+    const text = shared + part.replace(/^\*\*\d+\.\*\* /, "").trim();
+    const out = Question.safeParse({ step, number, two: part.includes("*Choose two.*"), text, ...keys.get(number) });
     if (!out.success) throw new Error(`step ${step}, question ${number}: ${out.error.issues.map((i) => i.message).join("; ")}`);
     return out.data;
   });

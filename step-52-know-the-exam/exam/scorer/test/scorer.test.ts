@@ -1,7 +1,7 @@
 // Why: a scorer that is quietly wrong would mislead every later decision. Made-up steps first, then the real READMEs.
 import { describe, expect, it } from "vitest";
 import { DRAW, drawQuestions, grade, readAnswers, readBook, readStep, score, sheet } from "../src/scorer.ts";
-import { loadBook } from "../src/files.ts";
+import { askedBook, loadBook } from "../src/files.ts";
 
 const step = (answers: string) => `## Practice questions
 
@@ -78,10 +78,22 @@ describe("my answers", () => {
 
 describe("the real practice questions", () => {
   const real = loadBook();
-  it("holds ten questions in each of 51 steps, on all 34 objectives", () => {
-    expect(real).toHaveLength(510);
+  it("holds ten questions or more in each of 51 steps, on all 34 objectives", () => {
+    expect(real).toHaveLength(542);
     expect(new Set(real.map((q) => q.step)).size).toBe(51);
     expect(new Set(real.map((q) => q.objective)).size).toBe(34);
+  });
+  it("gives a question on a shared case its case, and no question the case after it", () => {
+    const cases = real.filter((q) => /^> /.test(q.text));
+    expect(cases.length).toBeGreaterThan(200);
+    for (const q of real) expect(q.text).not.toMatch(/^#### /m);
+    for (const q of real) expect(q.text.match(/^- \*\*[A-D]\.\*\*/gm)).toHaveLength(4);
+    for (const q of real) expect(q.text.trim()).toMatch(/- \*\*D\.\*\*[^\n]*$/);
+  });
+  it("scores an old answer against the question that was asked", () => {
+    const asked = askedBook();
+    expect(asked.filter((q) => q.step === 2)).toHaveLength(10);
+    expect(asked.filter((q) => q.step === 37)).toEqual(real.filter((q) => q.step === 37));
   });
   it("draws 35 in the exam's proportions, none twice", () => {
     expect(DRAW.reduce((a, b) => a + b)).toBe(35);

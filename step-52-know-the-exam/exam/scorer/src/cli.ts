@@ -2,7 +2,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
-import { domainNames, EXAM, loadBook, objectiveNames } from "./files.ts";
+import { askedBook, domainNames, EXAM, loadBook, objectiveNames } from "./files.ts";
 import { drawQuestions, grade, readAnswers, score, sheet, type Tally } from "./scorer.ts";
 
 const [command, seedText] = process.argv.slice(2);
@@ -15,6 +15,7 @@ const stopAt = (problems: string[]) => {
 };
 
 if (command === "score") {
+  const book = askedBook();
   const read = readAnswers(readFileSync(join(EXAM, "my-answers.md"), "utf8"), book);
   const s = score(book, read);
   const byStep = new Map(s.steps.map((r) => [r.step, r]));
