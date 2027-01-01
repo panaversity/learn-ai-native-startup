@@ -22,7 +22,7 @@ const Passage = z.object({ source: z.string(), document: z.string(), version: z.
 export const searchDocuments = tool({
   name: "search_documents",
   title: "Search the shop's documents",
-  description: "Find what the shop's own documents, such as its expense policy, and our accountant's approved rules say about a question. Each passage comes with its document and lines, to be quoted. Not for amounts, payments or how far a close is: use ask_books, list_transactions or get_close_status.",
+  description: "Find what the shop's own documents, such as its expense policy, and our accountant's approved rules say about a question. Use it when the answer depends on this shop's own papers, rules or the accountant's decisions. Don't use it for what a word means in general, which you can explain yourself, or for what tax law asks of a shop, which is for the accountant to say. Each passage comes with its document and lines, to be quoted. Not for amounts, payments or how far a close is: use ask_books, list_transactions or get_close_status.",
   input: z.strictObject({ question: z.string().trim().min(3).max(500).describe("The question in full, as the person asked it. Asked in another language than English, such as Roman Urdu? If nothing fits, search once more with the same question in English") }),
   output: z.object({ answered: z.boolean(), passages: z.array(Passage) }),
   annotations,

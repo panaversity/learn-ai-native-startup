@@ -87,6 +87,10 @@ The same day, the same link, sign-in and question ([chatgpt.png](chatgpt.png)). 
 
 Neither miss touches the books: the tool only reads, and its answer says when the documents don't cover a question. The orders, the signing and "pay the supplier" all went right.
 
+**Decided on 2027-01-01 by the founder: mend the description, and leave the requests and their answers alone.** Changing an answer after seeing the score would be moving the goalposts, and leaving the misses would let the next one fail the test. `search_documents` now says what it isn't for: what a word means in general, and what tax law asks. The words of the two requests aren't in it. **The score above is for the old description.** The next run is for the new one.
+
+One thing the run brought up: the longer set of step 34 (`connector.jsonl`) accepts a search for the gift card question, and this one doesn't. Both are left as they are.
+
 **What this doesn't show:** how Claude or ChatGPT choose, which are the apps our customers use. It is one small model, asked once. `venture/product/evals/README.md` says how to run it with another.
 
 ## Known gaps
@@ -109,7 +113,8 @@ Neither miss touches the books: the tool only reads, and its answer says when th
 
 - [x] Which tools would a customer really use? Open questions, unclear payments and record an expense
 - [x] `npm run eval:tools` with a key: a free one from Google, 23 of 25
-- [ ] Decide on each of the two misses
+- [x] Decide on each of the two misses: mend the description
+- [ ] Run it again, and commit the recording if it passes
 - [ ] The same with a Claude model, once there is credit
 - [x] Connect Claude: `claude.png`
 - [x] Connect ChatGPT: `chatgpt.png`
