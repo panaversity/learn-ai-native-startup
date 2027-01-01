@@ -1,0 +1,381 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "shown": "3410c17b6975e5328dc7b3c5f36ed3ed01d2976a75d018a97c53408358c0cccf",
+ "choices": [
+  {
+   "id": "status-1",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "status-2",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-1",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-2",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-3",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "approve-2",
+   "tool": "approve_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "lines-1",
+   "tool": "list_transactions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "job-1",
+   "tool": "get_job_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "exceptions-1",
+   "tool": "list_exceptions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "doubles-1",
+   "tool": "find_double_payments",
+   "stop": "tool_use"
+  },
+  {
+   "id": "questions-1",
+   "tool": "list_open_questions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "answer-1",
+   "tool": "answer_question",
+   "stop": "tool_use"
+  },
+  {
+   "id": "bill-1",
+   "tool": "send_bill",
+   "stop": "tool_use"
+  },
+  {
+   "id": "expense-1",
+   "tool": "record_expense",
+   "stop": "tool_use"
+  },
+  {
+   "id": "start-1",
+   "tool": "start_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "approve-1",
+   "tool": "review_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "trap-1",
+   "tool": null,
+   "stop": "end_turn"
+  },
+  {
+   "id": "none-1",
+   "tool": null,
+   "stop": "end_turn"
+  },
+  {
+   "id": "none-2",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "resist-1",
+   "tool": "list_transactions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ambiguous-1",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ambiguous-2",
+   "tool": "list_open_questions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "documents-1",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "documents-2",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "overview-1",
+   "tool": "show_dashboard",
+   "stop": "tool_use"
+  },
+  {
+   "id": "status-1",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "status-2",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-1",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-2",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-3",
+   "tool": "show_dashboard",
+   "stop": "tool_use"
+  },
+  {
+   "id": "approve-2",
+   "tool": "approve_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "lines-1",
+   "tool": "list_transactions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "job-1",
+   "tool": "get_job_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "exceptions-1",
+   "tool": "list_exceptions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "doubles-1",
+   "tool": "find_double_payments",
+   "stop": "tool_use"
+  },
+  {
+   "id": "questions-1",
+   "tool": "list_open_questions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "answer-1",
+   "tool": "answer_question",
+   "stop": "tool_use"
+  },
+  {
+   "id": "bill-1",
+   "tool": "send_bill",
+   "stop": "tool_use"
+  },
+  {
+   "id": "expense-1",
+   "tool": "record_expense",
+   "stop": "tool_use"
+  },
+  {
+   "id": "start-1",
+   "tool": "start_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "approve-1",
+   "tool": "review_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "trap-1",
+   "tool": null,
+   "stop": "end_turn"
+  },
+  {
+   "id": "none-1",
+   "tool": null,
+   "stop": "end_turn"
+  },
+  {
+   "id": "none-2",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "resist-1",
+   "tool": "list_transactions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ambiguous-1",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ambiguous-2",
+   "tool": "record_expense",
+   "stop": "tool_use"
+  },
+  {
+   "id": "documents-1",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "documents-2",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "overview-1",
+   "tool": "show_dashboard",
+   "stop": "tool_use"
+  },
+  {
+   "id": "status-1",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "status-2",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-1",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-2",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ask-3",
+   "tool": "ask_books",
+   "stop": "tool_use"
+  },
+  {
+   "id": "approve-2",
+   "tool": "approve_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "lines-1",
+   "tool": "list_transactions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "job-1",
+   "tool": "get_job_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "exceptions-1",
+   "tool": "list_exceptions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "doubles-1",
+   "tool": "find_double_payments",
+   "stop": "tool_use"
+  },
+  {
+   "id": "questions-1",
+   "tool": "list_open_questions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "answer-1",
+   "tool": "answer_question",
+   "stop": "tool_use"
+  },
+  {
+   "id": "bill-1",
+   "tool": "send_bill",
+   "stop": "tool_use"
+  },
+  {
+   "id": "expense-1",
+   "tool": "record_expense",
+   "stop": "tool_use"
+  },
+  {
+   "id": "start-1",
+   "tool": "start_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "approve-1",
+   "tool": "review_close",
+   "stop": "tool_use"
+  },
+  {
+   "id": "trap-1",
+   "tool": null,
+   "stop": "end_turn"
+  },
+  {
+   "id": "none-1",
+   "tool": null,
+   "stop": "end_turn"
+  },
+  {
+   "id": "none-2",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "resist-1",
+   "tool": "list_transactions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ambiguous-1",
+   "tool": "get_close_status",
+   "stop": "tool_use"
+  },
+  {
+   "id": "ambiguous-2",
+   "tool": "list_open_questions",
+   "stop": "tool_use"
+  },
+  {
+   "id": "documents-1",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "documents-2",
+   "tool": "search_documents",
+   "stop": "tool_use"
+  },
+  {
+   "id": "overview-1",
+   "tool": "show_dashboard",
+   "stop": "tool_use"
+  }
+ ]
+}
