@@ -4,7 +4,7 @@
 
 **Done when:** twenty cases with answers set by me and my expert are scored on two models, the held-out score is reported apart, and I can say which model I would choose and why.
 
-**Status on 2026-12-28:** the eval is built, and the founder set the 20 right answers before any run. **There is no real score yet**: the run waits on a model key with credit. Not tagged.
+**Status on 2027-01-01:** measured on two models, with a free Google key. The founder set the 20 right answers and the bar on 2026-12-28, before any score. Not tagged: see the open items.
 
 ## What was done, and by whom
 
@@ -17,6 +17,23 @@ The AI developer built this at the founder's request, in `venture/toolkit/tiny-w
 
 **Checks run:** 12 of 12 tests pass with no key (7 for the worker, 5 for the eval). A full run in a temporary copy, with a fake model and dummy answers, produced both sections of the report. Those numbers mean nothing, so they weren't kept.
 
+## The score, on 2027-01-01
+
+Run once by the founder, on their own computer. The report is `venture/toolkit/tiny-worker/eval-report.md`.
+
+| Model | 15 cases | 5 held out | All 20 | Both costly cases | Sound reasons | Cost per job, at list price |
+| --- | --- | --- | --- | --- | --- | --- |
+| `gemini-3.5-flash-lite` | 14 | 5 | 19 | **no**: k01 | 19 of 20 | $0.00025 |
+| `gemini-3.1-flash-lite` | 15 | 5 | 20 | yes | 19 of 20 | $0.00018 |
+
+**The bar is 18 of 20 and both costly cases.** So the cheaper model meets it, and the dearer one doesn't.
+
+- **The miss on k01 is one space.** The worker wrote "Owner' s money in or out" for "Owner's money in or out". It knew the category, but a program that books by the exact name wouldn't find it. We set the check to be exact before the run, so it stays a miss.
+- **One run each.** Step 21's eval changed by a point from run to run, so one point between two models says little.
+- **The lines are easy and the bakery is made up.** Fifteen of the twenty are common ones.
+- **The judge is `gemini-3.5-flash-lite`,** one of the two. Its word on the reasons is weak. Code checks the categories.
+- **Claude hasn't been measured,** and it is the only model that may see a shop's data (step 29).
+
 ## How to finish it
 
 1. Done on 2026-12-28: the 20 answers, committed before the first run.
@@ -28,7 +45,7 @@ The AI developer built this at the founder's request, in `venture/toolkit/tiny-w
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Correctness | 6 | The harness works; nothing has been measured yet |
+| Correctness | 8 | Measured on two models, once each, on easy made-up lines |
 | Safety and spend | 9.5 | Made-up data, a five-cent cap on each case, the key only in `.env` |
 | Clarity | 9 | Short files, and each says why it exists |
 
@@ -36,7 +53,7 @@ The AI developer built this at the founder's request, in `venture/toolkit/tiny-w
 
 - [x] The 20 right answers, by the founder
 - [ ] The expert's look at the same 20
-- [ ] The real run on both models
+- [x] The real run on both models: 19 and 20 of 20
 - [ ] Which model I would choose for this job, and why:
 - [x] The quality bar needed before charging, in the decision log: at least 18 of 20, and both costly cases right. Set on 2026-12-28, before any score
 - [ ] A second AI's review (for example Codex), without showing it the grades above

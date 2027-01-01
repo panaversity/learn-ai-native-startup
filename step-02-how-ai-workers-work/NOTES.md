@@ -41,7 +41,7 @@
 | Round | Clear | Correct | Small | What changed |
 | --- | --- | --- | --- | --- |
 | 1 | 8 | 8 | 8 | See the three fixes below. |
-| 2, by the AI | 9 | 9 | 9 | The four problems of the review on 2026-12-22, each mended with a test or a stop. Not 10: it has never run on a live model |
+| 2, by the AI | 9 | 9 | 9 | The four problems of the review on 2026-12-22, each mended with a test or a stop. Not 10: it had never run on a live model |
 
 - Clear: round 1 mixed the loop and the tool in one file. I split them (`tool.ts`, `loop.ts`, `price.ts`, `run.ts`), so a reader can follow one idea per file, and each file says at the top why it exists.
 - Correct: round 1 returned any stop reason other than `tool_use` as an answer, even when the model had sent no text. The loop now also checks that the model really asked for the tool before it runs it.
@@ -60,11 +60,13 @@ The trace also records how long each call took. The turn cap was broken again on
 
 **Who commits:** for this session the founder told the AI, in chat, to commit, push and tag. This replaces the usual "the AI never commits" rule and is the founder's choice.
 
-## Still to do in this step
+## The real run
 
-- One real run on the live model, with `trace.json` committed and no key in it. The workspace, the monthly spending limit and the key are done; the run waits on **credit** in the Anthropic Console (at least $5). Then `npm run run` in `venture/toolkit/tiny-worker/` writes `trace.json`. Since 2027-01-01 a free Google key does as well: `npm run measure:free` makes this run first.
+On 2027-01-01 the founder ran it on their own computer, on `gemini-3.5-flash-lite` with a free Google key: `npm run measure:free` makes this run first. It took two calls and one tool call, stopped on the answer, and would cost $0.000395 at list price. On the free plan nothing was charged. The answer was "Cost of goods sold - Flour". The trace is `venture/toolkit/tiny-worker/trace.json`.
 
-**Status on 2026-12-27:** everything is done but the real run. So this step is not finished and has no `step-02-done` tag yet.
+The Claude account from above still has no credit, so the run is on Google's model. The loop, the tool and both caps are the same. `src/gemini.ts` only translates.
+
+**Status on 2027-01-01:** everything is done.
 
 ## Practice questions
 
