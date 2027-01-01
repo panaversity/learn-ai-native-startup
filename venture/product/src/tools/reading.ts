@@ -224,7 +224,7 @@ export const listExceptions = tool({
 export const showDashboard = tool({
   name: "show_dashboard",
   title: "Show an overview",
-  description: "Show a screen made for one question that needs more than one number: where money goes, how something changes over months, which months are done, or what waits for this person. You choose one to four parts and what each shows. The server fills in every value, so never put an amount or a name in the input. Not for one simple fact: use ask_books or get_close_status. Not for answering questions or signing: use list_open_questions or review_close.",
+  description: "Show a screen made for one question that needs more than one number: where money goes, how something changes over months, which months are done, or what waits for this person. When they ask for several things at once, such as how far the month is and which bills are missing, show them together here and don't call a tool for each. You choose one to four parts and what each shows. The server fills in every value, so never put an amount or a name in the input. Not for one simple fact: use ask_books or get_close_status. Not for answering questions or signing: use list_open_questions or review_close.",
   input: Layout,
   output: Dashboard,
   annotations,
