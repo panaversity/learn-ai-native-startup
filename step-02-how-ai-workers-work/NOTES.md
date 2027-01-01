@@ -64,11 +64,13 @@ The trace also records how long each call took. The turn cap was broken again on
 
 On 2027-01-01 the founder ran it on their own computer, on `gemini-3.5-flash-lite` with a free Google key: `npm run measure:free` makes this run first. It took two calls and one tool call, stopped on the answer, and would cost $0.000395 at list price. On the free plan nothing was charged. The answer was "Cost of goods sold - Flour". The trace is `venture/toolkit/tiny-worker/trace.json`.
 
-The Claude account from above still has no credit, so the run is on Google's model. The loop, the tool and both caps are the same. `src/gemini.ts` only translates.
+The Claude account from above still has no credit, so the run is on Google's model. The loop, the tool and both caps are the same. `src/gemini.ts` only translates. Of each call's time in the trace, about five seconds are our own wait, because the free plan allows few calls a minute.
 
 **Status on 2027-01-01:** everything is done.
 
 ## Practice questions
+
+Practice: 10 of 10
 
 - Score: 10 / 10 on 2026-12-27. I answered on my own, without AI. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
 - Domains of misses: none. Two questions were on domain 1 and eight on domain 4.

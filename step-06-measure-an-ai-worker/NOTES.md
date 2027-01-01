@@ -34,6 +34,18 @@ Run once by the founder, on their own computer. The report is `venture/toolkit/t
 - **The judge is `gemini-3.5-flash-lite`,** one of the two. Its word on the reasons is weak. Code checks the categories.
 - **Claude hasn't been measured,** and it is the only model that may see a shop's data (step 29).
 
+## A second AI's review, on 2027-01-01
+
+ChatGPT got the report, the twenty cases and the Promptfoo settings from the founder, without the grades below. It didn't see the code. **Its grades: correctness 7, clarity 8, honesty 8.** Its verdict: a good first experiment, and no proof that the worker is safe with a real shop's books.
+
+| Its weakest points | Is it right? | What follows |
+| --- | --- | --- |
+| The held-out cases aren't new enough: c13 has the same supplier as c02, c10 is a utility bill like c04, and five are few | Yes. All are one bakery too | The next set needs new suppliers, other shops, more of the owner's money and more unclear lines. These 20 stay as they are, to compare with |
+| The exact check counts a stray space as a wrong category | It is true of k01. The name would also fail in a program that looks it up | Open, for the founder: whether the worker should tidy the name before it is checked. Not applied to this score |
+| The judge is one of the two models | Yes, as said above | Another company's model, or a person, for the reasons |
+
+It also asks for a worker that says "ask a person" when it can't know. Both unclear lines went right in both models, which is too few to show that.
+
 ## How to finish it
 
 1. Done on 2026-12-28: the 20 answers, committed before the first run.
@@ -56,10 +68,12 @@ Run once by the founder, on their own computer. The report is `venture/toolkit/t
 - [x] The real run on both models: 19 and 20 of 20
 - [ ] Which model I would choose for this job, and why:
 - [x] The quality bar needed before charging, in the decision log: at least 18 of 20, and both costly cases right. Set on 2026-12-28, before any score
-- [ ] A second AI's review (for example Codex), without showing it the grades above
+- [x] A second AI's review, without showing it the grades above: ChatGPT
 - [ ] Defence 1: record up to five minutes, with your voice, and link it at the top
 
 ## Practice questions
+
+Practice: 10 of 10
 
 - Score: 10 / 10 on 2026-12-28. I answered on my own, without AI. The answers are in `step-52-know-the-exam/exam/my-answers.md`, and the scorer there checked them.
 - Domains of misses: none.
