@@ -56,7 +56,7 @@ Only new work is stopped: `NEW_WORK` in `src/billing/plans.ts`. **A new tool tha
 
 ## Test mode, step by step
 
-Everything above is tested with a made-up Stripe. On 2027-01-01 the founder signed up and paid at the real one, in test mode. The rest of the steps are still to do there. For this you need a Stripe account in test mode. No money moves, and nobody gives a real card: Stripe has test cards.
+Everything above is tested with a made-up Stripe. On 2027-01-01 the founder went through all the steps below at the real one, in test mode, and reports that the credit arrived too. For this you need a Stripe account in test mode. No money moves, and nobody gives a real card: Stripe has test cards.
 
 1. Put the test key in `venture/product/.dev.vars`, as `STRIPE_KEY=sk_test_...`. Never in the chat, and never in Git. A live key is refused.
 2. Start the demo. It makes the prices in your test account and gives Stripe its link for as long as it runs:

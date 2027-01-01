@@ -2,7 +2,7 @@
 
 **Done when:** a signed month is charged once and only once, a shop that hasn't paid can read and start nothing, and no card ever comes near a chat.
 
-**Status on 2026-12-25:** built and tested against a made-up Stripe. **The step's second target isn't met:** the whole flow in Stripe's test mode needs a Stripe account, and that is the founder's. The founder chose the plan on 2027-01-01, and it is built.
+**Status on 2027-01-01:** the whole flow has run in Stripe's test mode, by the founder: signed up, paid with a test card, one month closed and signed, told to Stripe, disputed, upheld, credited. It shows the flow only. Real shops will pay by bank transfer first, and nobody has paid for real yet.
 
 ## What was done
 
@@ -41,7 +41,7 @@
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-| Never twice, never for nothing | 8 | Lost answers are tested. The real Stripe isn't |
+| Never twice, never for nothing | 8 | Lost answers are tested against a made-up Stripe. One whole run at the real one, in test mode |
 | The paid check | 9 | Eight ways in, one test for all |
 | Payment outside the AI | 8 | Tested on the wire. No real app has shown the question yet |
 | The paperwork | 4 | Drafts. No lawyer, no country |
@@ -50,11 +50,12 @@
 
 - [x] **Choose the plan first, in your own words:** by use, for each signed month, on 2027-01-01. Paid after the signature
 - [x] The price and the free time: PKR 5,000, and none
-- [ ] The whole flow in a processor's sandbox: Stripe's, in an account the founder already had from another learning project. The key goes in `.dev.vars`, never in the chat. Then the steps in `docs/billing.md`. (A new Stripe account lists no Pakistan, and Safepay hadn't opened our sandbox, both on 2027-01-01. So this shows the flow, and not how we will be paid by card)
+- [x] The whole flow in a processor's sandbox: Stripe's, in an account the founder already had from another learning project. The key goes in `.dev.vars`, never in the chat. Then the steps in `docs/billing.md`. (A new Stripe account lists no Pakistan, and Safepay hadn't opened our sandbox, both on 2027-01-01. So this shows the flow, and not how we will be paid by card)
   - [x] Signed up, and paid with Stripe's test card, by the founder on 2027-01-01: `stripe-1-plan-active.png`. The first time our code met the real Stripe
   - [x] The job, the accountant's signature (18:55:50 UTC) and the month told to Stripe nine seconds later (18:55:59). Times from `npm run billing:look`
   - [x] The shop disputed it (18:59:02), and the founder upheld it with one mistake, PKR 500: `stripe-3-dispute-upheld.png`
-  - [ ] The credit at Stripe, and a screenshot of the customer there
+  - [x] The credit of PKR 500 reached Stripe, as the founder reports. There is no screenshot of Stripe's own page
+  - **What the first real run found:** the demo stopped halfway and nobody could see where the month waited, so `npm run billing:look` now says it. And the dispute form stayed on the page with no month left to choose. Fixed
 - [ ] The country, then the table in `payments-from-abroad.md`
 - [ ] A lawyer for the terms, before anybody agrees to them
 - [x] The talk: a customer says "your result was wrong, so we won't pay". **My answer, translated by the AI:** "I have noted what you said. We will take out the records and show you whether the two payments were wrong. If the mistake was ours, we give you a credit out of that month's fee. The rest stays due." **What came of it:** our terms gave back the whole month, and I chose PKR 500 for each mistake. The answer didn't say by when we reply: the terms say five working days, still in brackets
